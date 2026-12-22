@@ -1,0 +1,21 @@
+.card {
+  padding: var(--fr-space-4);
+  border: 1px solid var(--fr-color-primary);
+  border-radius: var(--fr-radius);
+  background: var(--fr-color-surface);
+  color: var(--fr-color-text);
+  font-family: var(--fr-font-body);
+  box-shadow: 0 0 16px rgb(0 229 255 / 20%);
+}
+
+.title {
+  margin: 0 0 var(--fr-space-3);
+  font-family: var(--fr-font-display);
+  color: var(--fr-color-primary);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.body {
+  line-height: 1.5;
+}

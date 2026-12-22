@@ -1,0 +1,42 @@
+.button {
+  font-family: var(--fr-font-display);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  border: 2px solid currentcolor;
+  border-radius: var(--fr-radius);
+  background: transparent;
+  cursor: pointer;
+  transition: box-shadow 150ms ease, background-color 150ms ease;
+}
+
+.button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.button:hover:not(:disabled) {
+  box-shadow: 0 0 12px currentcolor;
+}
+
+.primary {
+  color: var(--fr-color-primary);
+}
+
+.secondary {
+  color: var(--fr-color-secondary);
+}
+
+.small {
+  padding: var(--fr-space-1) var(--fr-space-2);
+  font-size: 0.75rem;
+}
+
+.medium {
+  padding: var(--fr-space-2) var(--fr-space-3);
+  font-size: 0.875rem;
+}
+
+.large {
+  padding: var(--fr-space-3) var(--fr-space-4);
+  font-size: 1rem;
+}

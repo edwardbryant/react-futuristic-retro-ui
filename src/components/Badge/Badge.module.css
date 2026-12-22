@@ -1,0 +1,22 @@
+.badge {
+  display: inline-block;
+  padding: 2px var(--fr-space-2);
+  border: 1px solid currentcolor;
+  border-radius: 999px;
+  font-family: var(--fr-font-display);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.info {
+  color: var(--fr-color-primary);
+}
+
+.success {
+  color: var(--fr-color-success);
+}
+
+.warning {
+  color: var(--fr-color-warning);
+}

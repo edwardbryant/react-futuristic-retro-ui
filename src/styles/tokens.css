@@ -1,0 +1,18 @@
+/* Design tokens shared by all components. Edit these to restyle the library. */
+:root {
+  --fr-color-bg: #0b0f1a;
+  --fr-color-surface: #141a2b;
+  --fr-color-text: #e6f1ff;
+  --fr-color-muted: #8892b0;
+  --fr-color-primary: #00e5ff;
+  --fr-color-secondary: #ff2fd6;
+  --fr-color-success: #39ff88;
+  --fr-color-warning: #fc0;
+  --fr-font-body: system-ui, sans-serif;
+  --fr-font-display: "Courier New", monospace;
+  --fr-radius: 4px;
+  --fr-space-1: 4px;
+  --fr-space-2: 8px;
+  --fr-space-3: 16px;
+  --fr-space-4: 24px;
+}
