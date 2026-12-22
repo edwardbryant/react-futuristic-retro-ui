@@ -7,7 +7,9 @@ import styles from './Badge.module.css';
  * @param {'info' | 'success' | 'warning'} [props.tone] Colour scheme of the badge
  */
 const Badge = ({ tone = 'info', className, ...rest }) => {
-  const classes = [styles.badge, styles[tone], className].filter(Boolean).join(' ');
+  const classes = [styles.badge, styles[tone], className]
+    .filter(Boolean)
+    .join(' ');
 
   return (
     <span
@@ -15,6 +17,6 @@ const Badge = ({ tone = 'info', className, ...rest }) => {
       {...rest}
     />
   );
-}
+};
 
 export default Badge;

@@ -25,6 +25,6 @@ const Button = ({
       {...rest}
     />
   );
-}
+};
 
 export default Button;

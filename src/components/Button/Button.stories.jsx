@@ -20,12 +20,32 @@ export default {
   },
 };
 
-export const Primary = { args: { variant: 'primary' } };
+export const Primary = {
+  args: {
+    variant: 'primary'
+  }
+};
 
-export const Secondary = { args: { variant: 'secondary' } };
+export const Secondary = {
+  args: {
+    variant: 'secondary'
+  }
+};
 
-export const Small = { args: { size: 'small' } };
+export const Small = {
+  args: {
+    size: 'small'
+  }
+};
 
-export const Large = { args: { size: 'large' } };
+export const Large = {
+  args: {
+    size: 'large'
+  }
+};
 
-export const Disabled = { args: { disabled: true } };
+export const Disabled = {
+  args: {
+    disabled: true
+  }
+};

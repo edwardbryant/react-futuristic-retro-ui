@@ -6,8 +6,15 @@ import styles from './Card.module.css';
  * @param {object} props
  * @param {import('react').ReactNode} [props.title] Optional heading shown at the top of the card
  */
-export function Card({ title, className, children, ...rest }) {
-  const classes = [styles.card, className].filter(Boolean).join(' ');
+const Card = ({
+  title,
+  className,
+  children,
+  ...rest
+}) => {
+  const classes = [styles.card, className]
+    .filter(Boolean)
+    .join(' ');
 
   return (
     <div className={classes} {...rest}>
@@ -15,4 +22,6 @@ export function Card({ title, className, children, ...rest }) {
       <div className={styles.body}>{children}</div>
     </div>
   );
-}
+};
+
+export default Card;

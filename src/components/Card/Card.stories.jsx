@@ -1,4 +1,4 @@
-import { Card } from './Card';
+import Card from './Card';
 
 export default {
   title: 'Components/Card',
@@ -16,4 +16,9 @@ export default {
 };
 
 export const Default = {};
-export const WithoutTitle = { args: { title: undefined } };
+
+export const WithoutTitle = {
+  args: {
+    title: undefined
+  }
+};
