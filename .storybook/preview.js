@@ -26,6 +26,7 @@ const preview = {
         items: [
           { value: 'steel', title: 'Steel' },
           { value: 'amber', title: 'Amber' },
+          { value: 'matrix', title: 'Matrix' },
         ],
         dynamicTitle: true,
       },

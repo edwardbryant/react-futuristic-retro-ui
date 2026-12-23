@@ -27,6 +27,19 @@
   --fr-steel-600: #141f2e; /* rgb(20 31 46)    | contrast 1.2  | panel and button backgrounds (not text) */
 
   /*
+   * MATRIX THEME COLORS
+   * Green terminal phosphor. Same steps and roles as the amber scale.
+   * Contrast is measured against --fr-matrix-black. Readable text needs 4.5 or more.
+   */
+  --fr-matrix-black: #020a04; /* rgb(2 10 4) | page and label backgrounds */
+  --fr-matrix-100: #dcffe3; /* rgb(220 255 227) | contrast 18.6 | hottest highlights, focused or active text */
+  --fr-matrix-200: #8cffa3; /* rgb(140 255 163) | contrast 16.2 | headings, hover text, glow center */
+  --fr-matrix-300: #00ff41; /* rgb(0 255 65)    | contrast 14.7 | main text, borders, fills */
+  --fr-matrix-400: #00a12b; /* rgb(0 161 43)    | contrast 5.9  | secondary text, quieter borders */
+  --fr-matrix-500: #00561a; /* rgb(0 86 26)     | contrast 2.2  | dividers, stripes, inactive parts (not text) */
+  --fr-matrix-600: #00240c; /* rgb(0 36 12)     | contrast 1.2  | panel and button backgrounds (not text) */
+
+  /*
    * ORIGINAL TOKENS
    */
   --fr-color-bg: #0b0f1a;
@@ -71,4 +84,14 @@
   --fr-theme-400: var(--fr-amber-400);
   --fr-theme-500: var(--fr-amber-500);
   --fr-theme-600: var(--fr-amber-600);
+}
+
+[data-fr-theme="matrix"] {
+  --fr-theme-black: var(--fr-matrix-black);
+  --fr-theme-100: var(--fr-matrix-100);
+  --fr-theme-200: var(--fr-matrix-200);
+  --fr-theme-300: var(--fr-matrix-300);
+  --fr-theme-400: var(--fr-matrix-400);
+  --fr-theme-500: var(--fr-matrix-500);
+  --fr-theme-600: var(--fr-matrix-600);
 }
