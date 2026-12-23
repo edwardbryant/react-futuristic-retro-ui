@@ -9,7 +9,7 @@ export default {
     variant: {
       description: 'Visual style of the button',
       control: 'select',
-      options: ['primary', 'secondary'],
+      options: ['default', 'secondary'],
     },
     size: {
       description: 'Size of the button',
@@ -20,9 +20,9 @@ export default {
   },
 };
 
-export const Primary = {
+export const Default = {
   args: {
-    variant: 'primary'
+    variant: 'default'
   }
 };
 
