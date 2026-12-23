@@ -16,6 +16,19 @@
   --fr-amber-600: #2b1800; /* rgb(43 24 0)     | contrast 1.2  | panel and button backgrounds (not text) */
 
   /*
+   * STEEL THEME COLORS
+   * Cool white/gray with a blue tint. Same steps and roles as the amber scale.
+   * Contrast is measured against --fr-steel-black. Readable text needs 4.5 or more.
+   */
+  --fr-steel-black: #070b12; /* rgb(7 11 18) | page and label backgrounds */
+  --fr-steel-100: #f2f7fb; /* rgb(242 247 251) | contrast 18.3 | hottest highlights, focused or active text */
+  --fr-steel-200: #d6e3ed; /* rgb(214 227 237) | contrast 15.1 | headings, hover text, glow center */
+  --fr-steel-300: #b3c9da; /* rgb(179 201 218) | contrast 11.5 | main text, borders, fills */
+  --fr-steel-400: #6f8ca5; /* rgb(111 140 165) | contrast 5.6  | secondary text, quieter borders */
+  --fr-steel-500: #364d63; /* rgb(54 77 99)    | contrast 2.3  | dividers, stripes, inactive parts (not text) */
+  --fr-steel-600: #141f2e; /* rgb(20 31 46)    | contrast 1.2  | panel and button backgrounds (not text) */
+
+  /*
    * ORIGINAL TOKENS
    */
   --fr-color-bg: #0b0f1a;
