@@ -23,3 +23,15 @@ Create `src/components/MyThing/` with `MyThing.jsx`, `MyThing.module.css`,
 import { Button, Card, Badge } from 'react-futuristic-retro-ui';
 import 'react-futuristic-retro-ui/style.css';
 ```
+
+## Themes
+
+Steel is the default. To use another theme, set `data-fr-theme` on `<html>`, or
+on any element to theme just that part of the page:
+
+```html
+<html data-fr-theme="amber">
+```
+
+Available themes: `steel`, `amber`. They are defined in `src/styles/tokens.css`.
+Only `Button` follows the theme so far.

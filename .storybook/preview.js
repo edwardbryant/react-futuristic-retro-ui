@@ -5,8 +5,8 @@ const preview = {
   parameters: {
     backgrounds: {
       options: {
-        // Matches --fr-color-bg in src/styles/tokens.css
-        dark: { name: 'Dark', value: '#0b0f1a' },
+        // Follows the selected theme
+        dark: { name: 'Dark', value: 'var(--fr-theme-black)' },
         light: { name: 'Light', value: '#ffffff' },
       },
     },
@@ -17,9 +17,30 @@ const preview = {
       },
     },
   },
+  globalTypes: {
+    theme: {
+      description: 'Color theme',
+      toolbar: {
+        title: 'Theme',
+        icon: 'paintbrush',
+        items: [
+          { value: 'steel', title: 'Steel' },
+          { value: 'amber', title: 'Amber' },
+        ],
+        dynamicTitle: true,
+      },
+    },
+  },
   initialGlobals: {
     backgrounds: { value: 'dark' },
+    theme: 'steel',
   },
+  decorators: [
+    (Story, { globals }) => {
+      document.documentElement.dataset.frTheme = globals.theme;
+      return Story();
+    },
+  ],
 };
 
 export default preview;

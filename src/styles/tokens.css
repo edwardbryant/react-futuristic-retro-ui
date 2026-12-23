@@ -1,13 +1,11 @@
 /* Design tokens shared by all components. Edit these to restyle the library. */
 :root {
-  /* BASE COLORS */
-  --fr-black: #0d0800;
-
   /*
    * AMBER THEME COLORS
-   * Contrast is measured against --fr-black. Readable text needs 4.5 or more.
+   * Contrast is measured against --fr-amber-black. Readable text needs 4.5 or more.
    * Use relative color syntax for opacity variations e.g., rgb(from var(--fr-amber-300) r g b / 25%);
    */
+  --fr-amber-black: #0d0800; /* rgb(13 8 0) | page and label backgrounds */
   --fr-amber-100: #fff1cc; /* rgb(255 241 204) | contrast 17.8 | hottest highlights, focused or active text */
   --fr-amber-200: #ffd27a; /* rgb(255 210 122) | contrast 14.0 | headings, hover text, glow center */
   --fr-amber-300: #ffb000; /* rgb(255 176 0)   | contrast 10.9 | main text, borders, fills */
@@ -46,4 +44,31 @@
   --fr-space-2: 8px;
   --fr-space-3: 16px;
   --fr-space-4: 24px;
+}
+
+/*
+ * THEMES
+ * Components use the --fr-theme-* names, and data-fr-theme picks the scale behind them.
+ * Set it on <html> for the whole page, or on any element to theme just that part.
+ * Steel is the default.
+ */
+:root,
+[data-fr-theme="steel"] {
+  --fr-theme-black: var(--fr-steel-black);
+  --fr-theme-100: var(--fr-steel-100);
+  --fr-theme-200: var(--fr-steel-200);
+  --fr-theme-300: var(--fr-steel-300);
+  --fr-theme-400: var(--fr-steel-400);
+  --fr-theme-500: var(--fr-steel-500);
+  --fr-theme-600: var(--fr-steel-600);
+}
+
+[data-fr-theme="amber"] {
+  --fr-theme-black: var(--fr-amber-black);
+  --fr-theme-100: var(--fr-amber-100);
+  --fr-theme-200: var(--fr-amber-200);
+  --fr-theme-300: var(--fr-amber-300);
+  --fr-theme-400: var(--fr-amber-400);
+  --fr-theme-500: var(--fr-amber-500);
+  --fr-theme-600: var(--fr-amber-600);
 }

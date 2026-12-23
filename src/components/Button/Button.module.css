@@ -16,9 +16,9 @@
 /* DEFAULT BUTTON */
 
 .Button.default {
-  border: 2px solid var(--fr-amber-300);
-  color: var(--fr-amber-300);
-  background: rgb(from var(--fr-amber-300) r g b / 5%);
+  border: 2px solid var(--fr-theme-300);
+  color: var(--fr-theme-300);
+  background: rgb(from var(--fr-theme-300) r g b / 5%);
 }
 
 .Button.default > span {
@@ -29,12 +29,12 @@
 
 .Button.default.blur {
   text-shadow:
-    0 0 1px var(--fr-amber-200),
-    0 0 4px rgb(from var(--fr-amber-300) r g b / 10%),
-    0 0 6px rgb(from var(--fr-amber-400) r g b / 20%);
+    0 0 1px var(--fr-theme-200),
+    0 0 4px rgb(from var(--fr-theme-300) r g b / 10%),
+    0 0 6px rgb(from var(--fr-theme-400) r g b / 20%);
   box-shadow:
-    0 0 6px rgb(from var(--fr-amber-300) r g b / 55%),
-    inset 0 0 12px rgb(from var(--fr-amber-400) r g b / 22%);
+    0 0 6px rgb(from var(--fr-theme-300) r g b / 55%),
+    inset 0 0 12px rgb(from var(--fr-theme-400) r g b / 22%);
 }
 
 .Button.default:disabled {
@@ -43,34 +43,34 @@
 }
 
 .Button.default:hover:not(:disabled) {
-  background: var(--fr-amber-300);
-  color: var(--fr-black);
+  background: var(--fr-theme-300);
+  color: var(--fr-theme-black);
 }
 
 /* ACCENT BUTTON */
 
 .Button.accent {
-  border: 2px solid var(--fr-amber-300);
-  color: rgb(from var(--fr-amber-300) r g b / 95%);
+  border: 2px solid var(--fr-theme-300);
+  color: rgb(from var(--fr-theme-300) r g b / 95%);
   background:
-    repeating-linear-gradient(135deg, rgb(from var(--fr-amber-300) r g b / 25%) 0 2px, transparent 2px 5px),
-    radial-gradient(ellipse at 30% 20%, rgb(from var(--fr-amber-500) r g b / 90%), rgb(from var(--fr-amber-600) r g b / 90%));
+    repeating-linear-gradient(135deg, rgb(from var(--fr-theme-300) r g b / 25%) 0 2px, transparent 2px 5px),
+    radial-gradient(ellipse at 30% 20%, rgb(from var(--fr-theme-500) r g b / 90%), rgb(from var(--fr-theme-600) r g b / 90%));
 }
 
 .Button.accent > span {
   display: inline-block;
   padding: 0 4px;
-  background: var(--fr-black);
+  background: var(--fr-theme-black);
 }
 
 .Button.accent.blur {
   text-shadow:
-    0 0 1px var(--fr-amber-200),
-    0 0 4px rgb(from var(--fr-amber-300) r g b / 10%),
-    0 0 6px rgb(from var(--fr-amber-400) r g b / 20%);
+    0 0 1px var(--fr-theme-200),
+    0 0 4px rgb(from var(--fr-theme-300) r g b / 10%),
+    0 0 6px rgb(from var(--fr-theme-400) r g b / 20%);
   box-shadow:
-    0 0 6px rgb(from var(--fr-amber-300) r g b / 55%),
-    inset 0 0 12px rgb(from var(--fr-amber-400) r g b / 22%);
+    0 0 6px rgb(from var(--fr-theme-300) r g b / 55%),
+    inset 0 0 12px rgb(from var(--fr-theme-400) r g b / 22%);
 }
 
 .Button.accent:disabled {
@@ -79,17 +79,17 @@
 }
 
 .Button.accent:hover:not(:disabled) {
-  /* Inverted: dark stripes on slightly dimmed amber, same angle and spacing as above */
+  /* Inverted: dark stripes on a slightly dimmed fill, same angle and spacing as above */
   background:
-    repeating-linear-gradient(135deg, rgb(from var(--fr-amber-500) r g b / 25%) 0 2px, transparent 2px 5px),
-    color-mix(in srgb, var(--fr-amber-300) 70%, var(--fr-amber-400));
+    repeating-linear-gradient(135deg, rgb(from var(--fr-theme-500) r g b / 25%) 0 2px, transparent 2px 5px),
+    color-mix(in srgb, var(--fr-theme-300) 70%, var(--fr-theme-400));
 }
 
 /* GHOST BUTTON */
 
 .Button.ghost {
   border: 2px solid transparent;
-  color: var(--fr-amber-300);
+  color: var(--fr-theme-300);
   background: transparent;
 }
 
@@ -101,9 +101,9 @@
 
 .Button.ghost.blur {
   text-shadow:
-    0 0 1px var(--fr-amber-200),
-    0 0 4px rgb(from var(--fr-amber-300) r g b / 10%),
-    0 0 6px rgb(from var(--fr-amber-400) r g b / 20%);
+    0 0 1px var(--fr-theme-200),
+    0 0 4px rgb(from var(--fr-theme-300) r g b / 10%),
+    0 0 6px rgb(from var(--fr-theme-400) r g b / 20%);
 }
 
 .Button.ghost:disabled {
@@ -112,7 +112,7 @@
 }
 
 .Button.ghost:hover:not(:disabled) {
-  background: rgb(from var(--fr-amber-300) r g b / 5%);
+  background: rgb(from var(--fr-theme-300) r g b / 5%);
 }
 
 .small {
