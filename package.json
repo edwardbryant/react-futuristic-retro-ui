@@ -7,7 +7,8 @@
     "**/*.css"
   ],
   "files": [
-    "dist"
+    "dist",
+    "src/styles/fonts/VT323-LICENSE.txt"
   ],
   "main": "./dist/index.cjs",
   "module": "./dist/index.js",

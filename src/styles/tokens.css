@@ -77,7 +77,7 @@
    * OTHER
    */
   --fr-font-body: system-ui, sans-serif;
-  --fr-font-display: "Courier New", monospace;
+  --fr-font-display: "VT323", consolas, "Courier New", monospace;
   --fr-radius: 1px;
 
   /*

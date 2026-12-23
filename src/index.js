@@ -1,3 +1,4 @@
+import './styles/fonts.css';
 import './styles/tokens.css';
 
 export * from './components/Button';

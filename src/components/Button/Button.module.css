@@ -5,7 +5,7 @@
   white-space: nowrap;
   overflow: hidden;
   cursor: pointer;
-  font-weight: bold;
+  font-weight: normal;
   font-family: var(--fr-font-display);
   transition:
     color 150ms ease,
@@ -180,15 +180,15 @@
 
 .small {
   padding: var(--fr-space-1) var(--fr-space-2);
-  font-size: 0.75rem;
+  font-size: 1rem;
 }
 
 .medium {
   padding: var(--fr-space-2) var(--fr-space-3);
-  font-size: 0.875rem;
+  font-size: 1rem;
 }
 
 .large {
   padding: var(--fr-space-3) var(--fr-space-4);
-  font-size: 1rem;
+  font-size: 1.2rem;
 }
