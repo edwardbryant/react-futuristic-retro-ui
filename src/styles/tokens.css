@@ -1,5 +1,20 @@
 /* Design tokens shared by all components. Edit these to restyle the library. */
 :root {
+  /* base colors */
+  --fr-color-black: #0b0f1a;
+
+  /* gray theme colors */
+  --fr-gray-color-primary: #fff;
+
+  /* cyan theme colors */
+  --fr-cyan-color-primary: #fff;
+
+  /* matrix theme colors */
+  --fr-matrix-color-primary: #fff;
+
+  /* amber theme colors */
+  --fr-phosphor-color-primary: rgb(255 176 0);
+  --fr-phosphor-color-background-tint: rgb(255 176 0 / 5%);
   --fr-color-bg: #0b0f1a;
   --fr-color-surface: #141a2b;
   --fr-color-text: #e6f1ff;
@@ -10,7 +25,7 @@
   --fr-color-warning: #fc0;
   --fr-font-body: system-ui, sans-serif;
   --fr-font-display: "Courier New", monospace;
-  --fr-radius: 4px;
+  --fr-radius: 1px;
   --fr-space-1: 4px;
   --fr-space-2: 8px;
   --fr-space-3: 16px;
