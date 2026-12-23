@@ -10,7 +10,7 @@ import styles from './Button.module.css';
  */
 const Button = ({
   variant = 'default',
-  size = 'large',
+  size = 'medium',
   blur = true,
   className,
   type = 'button',
