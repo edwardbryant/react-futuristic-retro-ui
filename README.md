@@ -52,3 +52,21 @@ import { SoundProvider } from 'react-futuristic-retro-ui/sounds';
 
 Buttons then play a sound on hover (mouse only) and on click. Browsers block
 audio until the user first clicks or presses a key, so earlier hovers are silent.
+
+## Hotkeys
+
+Button's `hotkey` prop only shows a label. To make the key work, use the
+`useHotkey` hook with the same key:
+
+```jsx
+import { Button, useHotkey } from 'react-futuristic-retro-ui';
+
+useHotkey('F2', handleSave, { enabled: !saving });
+
+<Button hotkey="F2" loading={saving} onClick={handleSave}>Save</Button>
+```
+
+It works anywhere on the page. If two parts of the page use the same key, such as
+a dialog over a form, set `enabled: false` on the one that shouldn't respond.
+While someone is typing in a field, only `ESC`, F keys, and `CTRL` or `CMD`
+combinations work.

@@ -1,4 +1,6 @@
+import { useState } from 'react';
 import { fn } from 'storybook/test';
+import { useHotkey } from '../../hotkeys/useHotkey';
 import Button from './Button';
 
 const meta = {
@@ -56,6 +58,31 @@ export const Bracket = {
   args: {
     variant: 'bracket'
   }
+};
+
+const HotkeyDemo = ({ hotkey, onClick, ...args }) => {
+  const [count, setCount] = useState(0);
+  const handleClick = (event) => {
+    setCount((current) => current + 1);
+    onClick?.(event);
+  };
+
+  useHotkey(hotkey, handleClick, { enabled: !args.loading && !args.disabled });
+
+  return (
+    <div style={{ color: 'var(--fr-theme-300)', fontFamily: 'var(--fr-font-display)' }}>
+      <Button {...args} hotkey={hotkey} onClick={handleClick} />
+      <p>Click the button or press {hotkey}. Count: {count}</p>
+    </div>
+  );
+};
+
+/* Uses the useHotkey hook, so the key works as well as the click */
+export const WorkingHotkey = {
+  args: {
+    hotkey: 'F2'
+  },
+  render: (args) => <HotkeyDemo {...args} />,
 };
 
 /* Columns in AllVariations. Add an entry here for each new on/off prop. */
