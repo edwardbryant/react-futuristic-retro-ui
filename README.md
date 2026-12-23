@@ -36,3 +36,19 @@ on any element to theme just that part of the page:
 Available themes: `steel`, `amber`, `matrix`, `nostromo`, `nixie`. They are
 defined in `src/styles/tokens.css`.
 Only `Button` follows the theme so far.
+
+## Sounds
+
+Sounds are optional and off by default. To turn them on, wrap your app in
+`SoundProvider`, which is a separate import so other apps never load it:
+
+```jsx
+import { SoundProvider } from 'react-futuristic-retro-ui/sounds';
+
+<SoundProvider volume={0.3} muted={false}>
+  <App />
+</SoundProvider>
+```
+
+Buttons then play a sound on hover (mouse only) and on click. Browsers block
+audio until the user first clicks or presses a key, so earlier hovers are silent.

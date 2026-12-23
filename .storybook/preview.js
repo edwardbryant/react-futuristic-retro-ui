@@ -1,3 +1,5 @@
+import { createElement } from 'react';
+import { SoundProvider } from '../src/sounds';
 import '../src/styles/fonts.css';
 import '../src/styles/tokens.css';
 
@@ -19,6 +21,18 @@ const preview = {
     },
   },
   globalTypes: {
+    sound: {
+      description: 'Button sounds',
+      toolbar: {
+        title: 'Sound',
+        icon: 'bell',
+        items: [
+          { value: 'off', title: 'Sound off' },
+          { value: 'on', title: 'Sound on' },
+        ],
+        dynamicTitle: true,
+      },
+    },
     theme: {
       description: 'Color theme',
       toolbar: {
@@ -36,13 +50,18 @@ const preview = {
     },
   },
   initialGlobals: {
+    sound: 'off',
     backgrounds: { value: 'dark' },
     theme: 'steel',
   },
   decorators: [
     (Story, { globals }) => {
       document.documentElement.dataset.frTheme = globals.theme;
-      return Story();
+      return createElement(
+        SoundProvider,
+        { muted: globals.sound !== 'on' },
+        createElement(Story),
+      );
     },
   ],
 };

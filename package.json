@@ -17,6 +17,10 @@
       "import": "./dist/index.js",
       "require": "./dist/index.cjs"
     },
+    "./sounds": {
+      "import": "./dist/sounds.js",
+      "require": "./dist/sounds.cjs"
+    },
     "./style.css": "./dist/style.css"
   },
   "scripts": {

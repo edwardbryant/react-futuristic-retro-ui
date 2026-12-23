@@ -6,9 +6,13 @@ export default defineConfig({
   plugins: [react()],
   build: {
     lib: {
-      entry: resolve(import.meta.dirname, 'src/index.js'),
+      entry: {
+        index: resolve(import.meta.dirname, 'src/index.js'),
+        // Separate file, so apps that don't use sounds never load them
+        sounds: resolve(import.meta.dirname, 'src/sounds/index.js'),
+      },
       formats: ['es', 'cjs'],
-      fileName: (format) => (format === 'es' ? 'index.js' : 'index.cjs'),
+      fileName: (format, name) => `${name}.${format === 'es' ? 'js' : 'cjs'}`,
       cssFileName: 'style',
     },
     rollupOptions: {

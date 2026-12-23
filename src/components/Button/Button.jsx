@@ -1,3 +1,5 @@
+import { useContext } from 'react';
+import { SoundContext } from '../../sounds/SoundContext';
 import styles from './Button.module.css';
 
 /**
@@ -20,8 +22,11 @@ const Button = ({
   type = 'button',
   children,
   onClick,
+  onPointerEnter,
   ...rest
 }) => {
+  const playSound = useContext(SoundContext);
+
   const classes = [
     styles.Button,
     styles[variant],
@@ -40,7 +45,16 @@ const Button = ({
       event.preventDefault();
       return;
     }
+    playSound('click');
     onClick?.(event);
+  };
+
+  const handlePointerEnter = (event) => {
+    // Touch screens report a tap as a hover, so only a mouse makes the hover sound
+    if (event.pointerType === 'mouse' && !loading && !event.currentTarget.disabled) {
+      playSound('hover');
+    }
+    onPointerEnter?.(event);
   };
 
   // aria-disabled rather than disabled, so keyboard focus isn't lost
@@ -53,6 +67,7 @@ const Button = ({
       {...rest}
       {...loadingProps}
       onClick={handleClick}
+      onPointerEnter={handlePointerEnter}
     >
       <span>{children}</span>
     </button>
