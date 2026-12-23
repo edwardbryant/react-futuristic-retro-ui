@@ -33,6 +33,6 @@ on any element to theme just that part of the page:
 <html data-fr-theme="amber">
 ```
 
-Available themes: `steel`, `amber`, `matrix`, `nostromo`. They are defined in
-`src/styles/tokens.css`.
+Available themes: `steel`, `amber`, `matrix`, `nostromo`, `nixie`. They are
+defined in `src/styles/tokens.css`.
 Only `Button` follows the theme so far.
