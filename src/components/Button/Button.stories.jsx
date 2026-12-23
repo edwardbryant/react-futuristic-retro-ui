@@ -24,6 +24,10 @@ const meta = {
       description: 'Adds a subtle brightness flicker',
       control: 'boolean',
     },
+    hotkey: {
+      description: 'Key shown before the label. Label only: it does not listen for the key',
+      control: 'text',
+    },
     loading: {
       description: 'Shows a loader and ignores clicks, without changing size',
       control: 'boolean',
@@ -60,6 +64,8 @@ const states = [
   { label: 'No blur', props: { blur: false } },
   { label: 'No flicker', props: { flicker: false } },
   { label: 'Loading', props: { loading: true } },
+  { label: 'Hotkey', props: { hotkey: 'F2' } },
+  { label: 'Hotkey, loading', props: { hotkey: 'F2', loading: true } },
   { label: 'Disabled', props: { disabled: true } },
 ];
 

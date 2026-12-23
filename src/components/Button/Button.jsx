@@ -1,5 +1,6 @@
 import { useContext } from 'react';
 import { SoundContext } from '../../sounds/SoundContext';
+import { toKeyShortcuts } from '../../hotkeys/keyShortcuts';
 import styles from './Button.module.css';
 
 /**
@@ -10,6 +11,7 @@ import styles from './Button.module.css';
  * @param {'small' | 'medium' | 'large'} [props.size] Size of the button
  * @param {boolean} [props.blur] Adds a soft glow to the text and border
  * @param {boolean} [props.flicker] Adds a brightness flicker to the component
+ * @param {string} [props.hotkey] Key shown before the label, such as 'F2' or 'CTRL+S'. Label only: it doesn't listen for the key
  * @param {boolean} [props.loading] Shows a loader and ignores clicks, without changing size
  */
 const Button = ({
@@ -18,6 +20,7 @@ const Button = ({
   blur = true,
   flicker = true,
   loading = false,
+  hotkey,
   className,
   type = 'button',
   children,
@@ -64,11 +67,13 @@ const Button = ({
     <button
       type={type}
       className={classes}
+      aria-keyshortcuts={hotkey ? toKeyShortcuts(hotkey) : undefined}
       {...rest}
       {...loadingProps}
       onClick={handleClick}
       onPointerEnter={handlePointerEnter}
     >
+      {hotkey && <kbd className={styles.hotkey} aria-hidden="true">{hotkey}</kbd>}
       <span>{children}</span>
     </button>
   );
