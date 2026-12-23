@@ -40,6 +40,19 @@
   --fr-matrix-600: #00240c; /* rgb(0 36 12)     | contrast 1.2  | panel and button backgrounds (not text) */
 
   /*
+   * NOSTROMO THEME COLORS
+   * Cyan-blue CRT glow on deep navy. Same steps and roles as the amber scale.
+   * Contrast is measured against --fr-nostromo-black. Readable text needs 4.5 or more.
+   */
+  --fr-nostromo-black: #02101b; /* rgb(2 16 27) | page and label backgrounds */
+  --fr-nostromo-100: #dcfaff; /* rgb(220 250 255) | contrast 17.5 | hottest highlights, focused or active text */
+  --fr-nostromo-200: #9beefb; /* rgb(155 238 251) | contrast 14.7 | headings, hover text, glow center */
+  --fr-nostromo-300: #45d3ee; /* rgb(69 211 238)  | contrast 10.8 | main text, borders, fills */
+  --fr-nostromo-400: #1f8fb0; /* rgb(31 143 176)  | contrast 5.1  | secondary text, quieter borders */
+  --fr-nostromo-500: #0f4f6e; /* rgb(15 79 110)   | contrast 2.2  | dividers, stripes, inactive parts (not text) */
+  --fr-nostromo-600: #072a40; /* rgb(7 42 64)     | contrast 1.3  | panel and button backgrounds (not text) */
+
+  /*
    * ORIGINAL TOKENS
    */
   --fr-color-bg: #0b0f1a;
@@ -94,4 +107,14 @@
   --fr-theme-400: var(--fr-matrix-400);
   --fr-theme-500: var(--fr-matrix-500);
   --fr-theme-600: var(--fr-matrix-600);
+}
+
+[data-fr-theme="nostromo"] {
+  --fr-theme-black: var(--fr-nostromo-black);
+  --fr-theme-100: var(--fr-nostromo-100);
+  --fr-theme-200: var(--fr-nostromo-200);
+  --fr-theme-300: var(--fr-nostromo-300);
+  --fr-theme-400: var(--fr-nostromo-400);
+  --fr-theme-500: var(--fr-nostromo-500);
+  --fr-theme-600: var(--fr-nostromo-600);
 }
