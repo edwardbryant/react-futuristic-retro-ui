@@ -20,6 +20,10 @@ const meta = {
       description: 'Adds a soft glow to the text and border',
       control: 'boolean',
     },
+    loading: {
+      description: 'Shows a loader and ignores clicks, without changing size',
+      control: 'boolean',
+    },
     disabled: { control: 'boolean' },
   },
 };
@@ -50,6 +54,7 @@ export const Bracket = {
 const states = [
   { label: 'Default', props: {} },
   { label: 'No blur', props: { blur: false } },
+  { label: 'Loading', props: { loading: true } },
   { label: 'Disabled', props: { disabled: true } },
 ];
 

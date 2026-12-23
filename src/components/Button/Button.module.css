@@ -42,7 +42,7 @@
   cursor: not-allowed;
 }
 
-.Button.default:hover:not(:disabled) {
+.Button.default:hover:not(:disabled, .loading) {
   background: var(--fr-theme-300);
   color: var(--fr-theme-black);
 }
@@ -78,7 +78,7 @@
   cursor: not-allowed;
 }
 
-.Button.accent:hover:not(:disabled) {
+.Button.accent:hover:not(:disabled, .loading) {
   /* Inverted: dark stripes on a slightly dimmed fill, same angle and spacing as above */
   background:
     repeating-linear-gradient(135deg, rgb(from var(--fr-theme-500) r g b / 25%) 0 2px, transparent 2px 5px),
@@ -111,8 +111,48 @@
   cursor: not-allowed;
 }
 
-.Button.ghost:hover:not(:disabled) {
+.Button.ghost:hover:not(:disabled, .loading) {
   background: rgb(from var(--fr-theme-300) r g b / 5%);
+}
+
+/* LOADING STATE */
+
+.Button.loading {
+  position: relative;
+  cursor: progress;
+}
+
+/* The label is hidden but still takes up its space, so the button keeps its size */
+.Button.loading > span {
+  color: transparent;
+  text-shadow: none;
+}
+
+/* Three 6px blocks with 4px gaps: one bright block jumps across three dim ones */
+.Button.loading::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 26px;
+  height: 6px;
+  margin: auto;
+  background:
+    linear-gradient(var(--fr-theme-300) 0 0) 0 0 / 6px 100% no-repeat,
+    repeating-linear-gradient(90deg, rgb(from var(--fr-theme-300) r g b / 30%) 0 6px, transparent 6px 10px);
+  animation: loading-blocks 900ms step-end infinite;
+}
+
+@keyframes loading-blocks {
+  0% { background-position: 0 0, 0 0; }
+  33.33% { background-position: 10px 0, 0 0; }
+  66.66% { background-position: 20px 0, 0 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .Button.loading::after {
+    background: repeating-linear-gradient(90deg, var(--fr-theme-300) 0 6px, transparent 6px 10px);
+    animation: none;
+  }
 }
 
 /* BRACKET BUTTON */
@@ -147,7 +187,7 @@
 .Button.bracket.blur {
   text-shadow: 0 0 1px var(--fr-theme-200);
 
-  /* Unlike box-shadow, this follows the shape of the corners */
+  /* Unlike box-shadow, this follows the shape of the corners. */
   filter: drop-shadow(0 0 4px rgb(from var(--fr-theme-300) r g b / 55%));
 }
 
@@ -156,7 +196,7 @@
   cursor: not-allowed;
 }
 
-.Button.bracket:hover:not(:disabled) {
+.Button.bracket:hover:not(:disabled, .loading) {
   background-color: rgb(from var(--fr-theme-300) r g b / 15%);
 }
 
@@ -176,6 +216,12 @@
 
 .Button.bracket.small > span::after {
   content: " ]" / "";
+}
+
+/* Keep the [ ] characters visible around the loader */
+.Button.bracket.loading > span::before,
+.Button.bracket.loading > span::after {
+  color: var(--fr-theme-300);
 }
 
 .small {
