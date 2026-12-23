@@ -7,12 +7,14 @@ import styles from './Button.module.css';
  * @param {'default' | 'accent' | 'ghost' | 'bracket'} [props.variant] Visual style of the button
  * @param {'small' | 'medium' | 'large'} [props.size] Size of the button
  * @param {boolean} [props.blur] Adds a soft glow to the text and border
+ * @param {boolean} [props.flicker] Adds a brightness flicker to the component
  * @param {boolean} [props.loading] Shows a loader and ignores clicks, without changing size
  */
 const Button = ({
   variant = 'default',
   size = 'medium',
   blur = true,
+  flicker = true,
   loading = false,
   className,
   type = 'button',
@@ -25,6 +27,7 @@ const Button = ({
     styles[variant],
     styles[size],
     blur && styles.blur,
+    flicker && styles.flicker,
     loading && styles.loading,
     className,
   ]

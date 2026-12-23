@@ -13,6 +13,10 @@
     background-color 150ms ease;
 }
 
+.Button.flicker {
+  animation: phosphor-flicker 4s infinite;
+}
+
 /* DEFAULT BUTTON */
 
 .Button.default {
@@ -187,8 +191,10 @@
 .Button.bracket.blur {
   text-shadow: 0 0 1px var(--fr-theme-200);
 
-  /* Unlike box-shadow, this follows the shape of the corners. */
-  filter: drop-shadow(0 0 4px rgb(from var(--fr-theme-300) r g b / 55%));
+  /* Unlike box-shadow, this follows the shape of the corners. The flicker reuses it. */
+  --button-glow: drop-shadow(0 0 4px rgb(from var(--fr-theme-300) r g b / 55%));
+
+  filter: var(--button-glow);
 }
 
 .Button.bracket:disabled {
@@ -237,4 +243,20 @@
 .large {
   padding: var(--fr-space-3) var(--fr-space-4);
   font-size: 1.2rem;
+}
+
+/* Animating filter replaces any other filter, so each step includes the button's glow, if it has one */
+@keyframes phosphor-flicker {
+  0%, 100% { filter: var(--button-glow, brightness(1)) brightness(1); }
+  42% { filter: var(--button-glow, brightness(1)) brightness(1); }
+  43% { filter: var(--button-glow, brightness(1)) brightness(0.88); }
+  44% { filter: var(--button-glow, brightness(1)) brightness(1.04); }
+  71% { filter: var(--button-glow, brightness(1)) brightness(0.96); }
+  72% { filter: var(--button-glow, brightness(1)) brightness(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .Button.flicker, .Button.flicker::after {
+    animation: none;
+  }
 }
