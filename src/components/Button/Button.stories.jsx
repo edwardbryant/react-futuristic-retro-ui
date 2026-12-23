@@ -9,7 +9,7 @@ const meta = {
     variant: {
       description: 'Visual style of the button',
       control: 'select',
-      options: ['default', 'accent', 'ghost'],
+      options: ['default', 'accent', 'ghost', 'bracket'],
     },
     size: {
       description: 'Size of the button',
@@ -37,6 +37,12 @@ export const Accent = {
 export const Ghost = {
   args: {
     variant: 'ghost'
+  }
+};
+
+export const Bracket = {
+  args: {
+    variant: 'bracket'
   }
 };
 

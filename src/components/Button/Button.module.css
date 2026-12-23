@@ -115,6 +115,69 @@
   background: rgb(from var(--fr-theme-300) r g b / 5%);
 }
 
+/* BRACKET BUTTON */
+
+.Button.bracket {
+  --bracket-length: 10px;
+  --bracket-width: 2px;
+  --bracket-line:
+    var(--fr-theme-300) var(--bracket-length),
+    transparent 0 calc(100% - var(--bracket-length)),
+    var(--fr-theme-300) 0;
+
+  /* Transparent border keeps the same size as the other variants */
+  border: 2px solid transparent;
+  color: var(--fr-theme-300);
+
+  /* One line per edge, visible only at its two ends, which forms the corners */
+  background:
+    linear-gradient(90deg, var(--bracket-line)) top / 100% var(--bracket-width) no-repeat,
+    linear-gradient(90deg, var(--bracket-line)) bottom / 100% var(--bracket-width) no-repeat,
+    linear-gradient(var(--bracket-line)) left / var(--bracket-width) 100% no-repeat,
+    linear-gradient(var(--bracket-line)) right / var(--bracket-width) 100% no-repeat;
+  background-origin: border-box;
+}
+
+.Button.bracket > span {
+  display: inline-block;
+  padding: 0 4px;
+  background: transparent;
+}
+
+.Button.bracket.blur {
+  text-shadow: 0 0 1px var(--fr-theme-200);
+
+  /* Unlike box-shadow, this follows the shape of the corners */
+  filter: drop-shadow(0 0 4px rgb(from var(--fr-theme-300) r g b / 55%));
+}
+
+.Button.bracket:disabled {
+  opacity: 0.25;
+  cursor: not-allowed;
+}
+
+.Button.bracket:hover:not(:disabled) {
+  background-color: rgb(from var(--fr-theme-300) r g b / 15%);
+}
+
+/* Small is too tight for corners, so it uses characters instead: [ LABEL ] */
+.Button.bracket.small {
+  background-image: none;
+}
+
+.Button.bracket.small > span {
+  padding: 0;
+}
+
+/* The empty text after the slash stops screen readers announcing the brackets */
+.Button.bracket.small > span::before {
+  content: "[ " / "";
+}
+
+.Button.bracket.small > span::after {
+  content: " ]" / "";
+}
+
 .small {
   padding: var(--fr-space-1) var(--fr-space-2);
   font-size: 0.75rem;
