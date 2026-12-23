@@ -6,7 +6,7 @@
   /*
    * AMBER THEME COLORS
    * Contrast is measured against --fr-black. Readable text needs 4.5 or more.
-   * Use relative color syntax for opacity variations e.g., rgb(from var(--fr-phosphor-color-primary) r g b / 25%);
+   * Use relative color syntax for opacity variations e.g., rgb(from var(--fr-amber-300) r g b / 25%);
    */
   --fr-amber-100: #fff1cc; /* rgb(255 241 204) | contrast 17.8 | hottest highlights, focused or active text */
   --fr-amber-200: #ffd27a; /* rgb(255 210 122) | contrast 14.0 | headings, hover text, glow center */
@@ -14,8 +14,6 @@
   --fr-amber-400: #b87400; /* rgb(184 116 0)   | contrast 5.3  | secondary text, quieter borders */
   --fr-amber-500: #6b3f00; /* rgb(107 63 0)    | contrast 2.2  | dividers, stripes, inactive parts (not text) */
   --fr-amber-600: #2b1800; /* rgb(43 24 0)     | contrast 1.2  | panel and button backgrounds (not text) */
-  --fr-amber-transparent-tint: rgb(255 176 0 / 5%); /* primary at 5% opacity | subtle fill behind buttons */
-
 
   /*
    * ORIGINAL TOKENS
