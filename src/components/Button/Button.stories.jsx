@@ -9,32 +9,64 @@ export default {
     variant: {
       description: 'Visual style of the button',
       control: 'select',
-      options: ['default', 'secondary'],
+      options: ['default', 'accent', 'ghost'],
     },
     size: {
       description: 'Size of the button',
       control: 'select',
       options: ['small', 'medium', 'large'],
     },
+    blur: {
+      description: 'Adds a soft glow to the text and border',
+      control: 'boolean',
+    },
     disabled: { control: 'boolean' },
   },
 };
 
-export const Default = {
+export const Default = {};
+
+export const DefaultNoBlur = {
   args: {
-    variant: 'default'
+    blur: false
   }
 };
 
-export const Secondary = {
+export const Accent = {
   args: {
-    variant: 'secondary'
+    variant: 'accent'
+  }
+};
+
+export const AccentNoBlur = {
+  args: {
+    variant: 'accent',
+    blur: false
+  }
+};
+
+export const Ghost = {
+  args: {
+    variant: 'ghost'
+  }
+};
+
+export const GhostNoBlur = {
+  args: {
+    variant: 'ghost',
+    blur: false
   }
 };
 
 export const Small = {
   args: {
     size: 'small'
+  }
+};
+
+export const Medium = {
+  args: {
+    size: 'medium'
   }
 };
 
