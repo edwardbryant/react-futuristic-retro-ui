@@ -1,7 +1,7 @@
 import { fn } from 'storybook/test';
 import Button from './Button';
 
-export default {
+const meta = {
   title: 'Components/Button',
   component: Button,
   args: { children: 'Launch', onClick: fn() },
@@ -24,24 +24,13 @@ export default {
   },
 };
 
-export const Default = {};
+export default meta;
 
-export const DefaultNoBlur = {
-  args: {
-    blur: false
-  }
-};
+export const Default = {};
 
 export const Accent = {
   args: {
     variant: 'accent'
-  }
-};
-
-export const AccentNoBlur = {
-  args: {
-    variant: 'accent',
-    blur: false
   }
 };
 
@@ -51,33 +40,51 @@ export const Ghost = {
   }
 };
 
-export const GhostNoBlur = {
-  args: {
-    variant: 'ghost',
-    blur: false
-  }
-};
+/* Columns in AllVariations. Add an entry here for each new on/off prop. */
+const states = [
+  { label: 'Default', props: {} },
+  { label: 'No blur', props: { blur: false } },
+  { label: 'Disabled', props: { disabled: true } },
+];
 
-export const Small = {
-  args: {
-    size: 'small'
-  }
-};
-
-export const Medium = {
-  args: {
-    size: 'medium'
-  }
-};
-
-export const Large = {
-  args: {
-    size: 'large'
-  }
-};
-
-export const Disabled = {
-  args: {
-    disabled: true
-  }
+/* Rows come from the variant and size options in argTypes, so new ones appear automatically. */
+export const AllVariations = {
+  parameters: {
+    controls: { disable: true }
+  },
+  render: ({ children, onClick }) => (
+    <table
+      style={{
+        color: 'var(--fr-theme-300)',
+        fontFamily: 'var(--fr-font-display)',
+        borderSpacing: 16,
+        textAlign: 'left',
+      }}
+    >
+      <thead>
+        <tr>
+          <th>Variant / size</th>
+          {states.map(({ label }) => (
+            <th key={label} scope="col">{label}</th>
+          ))}
+        </tr>
+      </thead>
+      <tbody>
+        {meta.argTypes.variant.options.flatMap((variant) =>
+          meta.argTypes.size.options.map((size) => (
+            <tr key={`${variant}-${size}`}>
+              <th scope="row">{variant} / {size}</th>
+              {states.map(({ label, props }) => (
+                <td key={label}>
+                  <Button variant={variant} size={size} onClick={onClick} {...props}>
+                    {children}
+                  </Button>
+                </td>
+              ))}
+            </tr>
+          ))
+        )}
+      </tbody>
+    </table>
+  ),
 };
