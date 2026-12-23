@@ -66,6 +66,21 @@
   --fr-nixie-600: #331204; /* rgb(51 18 4)     | contrast 1.2  | panel and button backgrounds (not text) */
 
   /*
+   * SPACING FOR PADDING/MARGINS
+   */
+  --fr-space-1: 4px;
+  --fr-space-2: 8px;
+  --fr-space-3: 16px;
+  --fr-space-4: 24px;
+
+  /*
+   * OTHER
+   */
+  --fr-font-body: system-ui, sans-serif;
+  --fr-font-display: "Courier New", monospace;
+  --fr-radius: 1px;
+
+  /*
    * ORIGINAL TOKENS
    */
   --fr-color-bg: #0b0f1a;
@@ -76,13 +91,6 @@
   --fr-color-secondary: #ff2fd6;
   --fr-color-success: #39ff88;
   --fr-color-warning: #fc0;
-  --fr-font-body: system-ui, sans-serif;
-  --fr-font-display: "Courier New", monospace;
-  --fr-radius: 1px;
-  --fr-space-1: 4px;
-  --fr-space-2: 8px;
-  --fr-space-3: 16px;
-  --fr-space-4: 24px;
 }
 
 /*
