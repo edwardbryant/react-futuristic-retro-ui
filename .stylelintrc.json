@@ -2,8 +2,8 @@
   "extends": ["stylelint-config-standard"],
   "rules": {
     "selector-class-pattern": [
-      "^[a-z][a-zA-Z0-9]*$",
-      { "message": "Use camelCase class names (CSS Modules)" }
+      "^[a-zA-Z][a-zA-Z0-9]*$",
+      { "message": "Use camelCase or PascalCase class names (CSS Modules)" }
     ],
     "selector-pseudo-class-no-unknown": [
       true,
