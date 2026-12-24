@@ -70,3 +70,8 @@ It works anywhere on the page. If two parts of the page use the same key, such a
 a dialog over a form, set `enabled: false` on the one that shouldn't respond.
 While someone is typing in a field, only `ESC`, F keys, and `CTRL` or `CMD`
 combinations work.
+
+## Credits
+
+The icons are from [Pixelarticons](https://pixelarticons.com), made by
+[Halfmage](https://x.com/halfmage).
