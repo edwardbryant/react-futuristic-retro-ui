@@ -1,10 +1,10 @@
 import IconButton from './IconButton';
-import { CloseIcon } from '../../icons';
+import * as icons from '../../icons';
 
 const meta = {
   title: 'Components/IconButton',
   component: IconButton,
-  args: { label: 'Close', children: <CloseIcon /> },
+  args: { label: 'Close', children: <icons.CloseIcon /> },
   argTypes: {
     label: {
       description: 'Describes the button to screen readers. Not shown on screen',
@@ -77,7 +77,13 @@ const states = [
   { label: 'Disabled', props: { disabled: true } },
 ];
 
-/* Rows come from the variant and size options in argTypes, so new ones appear automatically. */
+/* 'ChevronDownIcon' becomes 'Chevron Down' */
+const getIconLabel = (name) => name.replace(/Icon$/, '').replace(/(?!^)([A-Z])/g, ' $1');
+
+/*
+ * Rows come from the variant and size options in argTypes, and the last row from the icons
+ * directory's exports, so new ones appear automatically.
+ */
 export const AllVariations = {
   parameters: {
     controls: { disable: true }
@@ -114,6 +120,18 @@ export const AllVariations = {
             </tr>
           ))
         )}
+        <tr>
+          <th scope="row">Icons</th>
+          <td colSpan={states.length}>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 16 }}>
+              {Object.entries(icons).map(([name, Icon]) => (
+                <IconButton key={name} label={getIconLabel(name)} title={getIconLabel(name)}>
+                  <Icon />
+                </IconButton>
+              ))}
+            </div>
+          </td>
+        </tr>
       </tbody>
     </table>
   ),
