@@ -9,6 +9,7 @@ import styles from './CrtScreen.module.css';
  *
  * @param {object} props
  * @param {import('react').ReactNode} [props.children] The page's content, shown on the screen
+ * @param {boolean} [props.hasFrame] Adds the outer frame and the dark border inside it. When false, the screen fills the whole window
  * @param {'metal' | 'white' | 'black'} [props.frameVariant] What the frame is made of: scratched metal, yellowed white plastic or textured black plastic
  * @param {number} [props.outerFrameWidth] Width of the outer frame in pixels. It gets narrower on small windows. 0 leaves only the corners
  * @param {boolean} [props.scanlines] Adds fine dark lines across the screen
@@ -20,6 +21,7 @@ import styles from './CrtScreen.module.css';
  */
 const CrtScreen = ({
   children,
+  hasFrame = true,
   frameVariant = 'metal',
   outerFrameWidth = 30,
   scanlines = true,
@@ -34,7 +36,7 @@ const CrtScreen = ({
 }) => {
   const classes = [
     styles.CrtScreen,
-    styles[frameVariant],
+    hasFrame ? styles[frameVariant] : styles.noFrame,
     outerFrameWidth === 0 && styles.cornersOnly,
     blur && styles.blur,
     className,
@@ -44,13 +46,13 @@ const CrtScreen = ({
 
   return (
     <div className={classes} style={{ '--max-frame-width': `${outerFrameWidth}px`, ...style }} {...rest}>
-      {frameVariant === 'metal' && (
+      {hasFrame && frameVariant === 'metal' && (
         <MetalSurface className={styles.surface} outerFrameWidth={outerFrameWidth} />
       )}
-      {(frameVariant === 'white' || frameVariant === 'black') && (
+      {hasFrame && (frameVariant === 'white' || frameVariant === 'black') && (
         <PlasticSurface className={styles.surface} variant={frameVariant} />
       )}
-      <div className={styles.recess} />
+      {hasFrame && <div className={styles.recess} />}
       <div className={styles.screen}>
         <div className={styles.content}>{children}</div>
         {/* Drawn over the content, and don't block clicks */}

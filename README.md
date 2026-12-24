@@ -54,6 +54,8 @@ import { CrtScreen } from 'react-futuristic-retro-ui';
 dirty, yellowed plastic) or `black` (textured plastic). `outerFrameWidth` sets its width in
 pixels (30 by default, and narrower on small windows). With `0`, only the corners show.
 
+To use the screen and its effects with no frame or borders, set `hasFrame={false}`.
+
 Each effect has its own prop. `scanlines`, `flicker`, `vignette`, `glare` and
 `blur` are on by default, and `sweep` is off. The moving effects stop for people who prefer
 reduced motion.

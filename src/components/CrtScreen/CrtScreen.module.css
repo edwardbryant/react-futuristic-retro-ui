@@ -107,6 +107,13 @@
     0 0 28px rgb(from var(--fr-theme-300) r g b / 22%);
 }
 
+/* Without a frame, the screen fills the window right to its edges */
+.CrtScreen.noFrame .screen {
+  inset: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
 .content {
   position: absolute;
   inset: 0;

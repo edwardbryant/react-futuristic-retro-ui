@@ -7,6 +7,7 @@ const meta = {
   // The component fills the whole window
   parameters: { layout: 'fullscreen' },
   args: {
+    hasFrame: true,
     frameVariant: 'metal',
     outerFrameWidth: 30,
     scanlines: true,
@@ -27,6 +28,10 @@ const meta = {
     children: {
       description: "The page's content, shown on the screen",
       control: false,
+    },
+    hasFrame: {
+      description: 'Adds the outer frame and the dark border inside it. When false, the screen fills the whole window',
+      control: 'boolean',
     },
     frameVariant: {
       description: 'What the frame is made of: scratched metal, yellowed white plastic or textured black plastic',
@@ -100,6 +105,13 @@ export const NoEffects = {
 export const CornersOnly = {
   args: {
     outerFrameWidth: 0,
+  },
+};
+
+/* Just the screen and its effects, with no borders */
+export const NoFrame = {
+  args: {
+    hasFrame: false,
   },
 };
 
