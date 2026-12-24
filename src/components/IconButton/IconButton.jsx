@@ -1,3 +1,5 @@
+import { useContext } from 'react';
+import { SoundContext } from '../../sounds/SoundContext';
 import styles from './IconButton.module.css';
 
 /**
@@ -18,8 +20,12 @@ const IconButton = ({
   flicker = false,
   className,
   type = 'button',
+  onClick,
+  onPointerEnter,
   ...rest
 }) => {
+  const playSound = useContext(SoundContext);
+
   const classes = [
     styles.IconButton,
     styles[variant],
@@ -31,12 +37,27 @@ const IconButton = ({
     .filter(Boolean)
     .join(' ');
 
+  const handleClick = (event) => {
+    playSound('click');
+    onClick?.(event);
+  };
+
+  const handlePointerEnter = (event) => {
+    // Touch screens report a tap as a hover, so only a mouse makes the hover sound
+    if (event.pointerType === 'mouse' && !event.currentTarget.disabled) {
+      playSound('hover');
+    }
+    onPointerEnter?.(event);
+  };
+
   return (
     <button
       type={type}
       className={classes}
       aria-label={label}
       {...rest}
+      onClick={handleClick}
+      onPointerEnter={handlePointerEnter}
     />
   );
 };
