@@ -4,3 +4,4 @@ import './styles/tokens.css';
 export * from './components/Button';
 export * from './components/Card';
 export { useHotkey } from './hotkeys/useHotkey';
+export * from './icons';
