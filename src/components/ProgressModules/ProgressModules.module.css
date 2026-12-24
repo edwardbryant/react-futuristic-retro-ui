@@ -1,0 +1,65 @@
+.ProgressModules {
+  --square-border: rgb(from var(--fr-theme-300) r g b / 55%);
+  --square-fill: rgb(from var(--fr-theme-300) r g b / 75%);
+  --square-bright: color-mix(in srgb, var(--fr-theme-100), var(--fr-theme-200));
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  margin: 0 2px var(--fr-space-1);
+  color: var(--fr-theme-400);
+  font: 14px/1 var(--fr-font-display);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.squares {
+  display: grid;
+  gap: 2px;
+}
+
+.square {
+  aspect-ratio: 1;
+  border: 1px solid var(--square-border);
+}
+
+.full {
+  background: var(--square-fill);
+}
+
+.blur .square {
+  box-shadow: 0 0 4px rgb(from var(--fr-theme-300) r g b / 25%);
+}
+
+.blur .full {
+  --square-glow: 0 0 6px rgb(from var(--fr-theme-300) r g b / 70%);
+  --square-bright-glow: 0 0 6px var(--fr-theme-200), 0 0 12px rgb(from var(--fr-theme-300) r g b / 90%);
+
+  box-shadow: var(--square-glow);
+}
+
+.blinking {
+  animation: module-blink ease-in-out infinite;
+}
+
+/* Eases up to bright, holds there a moment, and eases back, over about a fifth of the time */
+@keyframes module-blink {
+  0%, 78%, 100% {
+    background: var(--square-fill);
+    border-color: var(--square-border);
+    box-shadow: var(--square-glow, none);
+  }
+
+  85%, 91% {
+    background: var(--square-bright);
+    border-color: var(--square-bright);
+    box-shadow: var(--square-bright-glow, none);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .blinking {
+    animation: none;
+  }
+}
