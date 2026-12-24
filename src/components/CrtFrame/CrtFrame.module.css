@@ -1,0 +1,185 @@
+.CrtFrame {
+  /* The frameWidth prop sets --max-frame-width. Must match getFrameWidth in metalMarks.js */
+  --frame-width: min(var(--max-frame-width), 15vmin);
+
+  /* Dark gap between the frame and the screen */
+  --frame-gap: min(14px, 2.5vmin);
+
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+}
+
+/* FRAME */
+
+/* These look the same in every theme. Only the screen changes color. */
+
+.CrtFrame.metal {
+  background: linear-gradient(135deg, #a2a8ad 0%, #7e8489 30%, #959ba0 55%, #5d6267 100%);
+}
+
+/* Off-white, with yellow and shadow building up toward the outer edge */
+.CrtFrame.white {
+  background: linear-gradient(160deg, #f0ebdc 0%, #e8e1cc 45%, #dbd1b6 100%);
+  box-shadow:
+    inset 0 2px 1px rgb(255 255 255 / 60%),
+    inset 0 -3px 3px rgb(70 50 15 / 40%),
+    inset 0 0 22px rgb(140 100 30 / 28%);
+}
+
+/* Nearly one even color, so the molded texture shows rather than any reflections */
+.CrtFrame.black {
+  --frame-lip-highlight: rgb(255 255 255 / 12%);
+
+  background: linear-gradient(160deg, #161719 0%, #121315 50%, #0f1011 100%);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 14%),
+    inset 0 -2px 3px rgb(0 0 0 / 45%);
+}
+
+.surface {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Light catching the outer edge */
+.CrtFrame.metal .surface {
+  outline: 1px solid rgb(255 255 255 / 25%);
+  outline-offset: -1px;
+}
+
+/* The opening in the frame, with a dark lip and a thin highlight around it */
+.recess {
+  position: absolute;
+  inset: var(--frame-width);
+  border-radius: 18px;
+  background: #0a0a0b;
+  box-shadow:
+    0 0 0 4px rgb(0 0 0 / 65%),
+    0 0 0 5px var(--frame-lip-highlight, rgb(255 255 255 / 22%));
+}
+
+/* With no frame, the dark lip fills the corners, so no light areas or highlights show */
+.CrtFrame.noFrame {
+  box-shadow: none;
+}
+
+.CrtFrame.noFrame .surface {
+  outline: none;
+}
+
+.CrtFrame.noFrame .recess {
+  box-shadow: 0 0 0 18px rgb(0 0 0 / 65%);
+}
+
+/* SCREEN */
+
+.screen {
+  position: absolute;
+  inset: calc(var(--frame-width) + var(--frame-gap));
+  overflow: hidden;
+  border-radius: 22px / 26px;
+  color: var(--fr-theme-300);
+  background:
+    radial-gradient(
+      ellipse at center,
+      var(--fr-theme-600) 0%,
+      var(--fr-theme-black) 60%,
+      color-mix(in srgb, var(--fr-theme-black) 50%, #000) 100%
+    );
+  font-family: var(--fr-font-display);
+  font-size: 1.5rem;
+  line-height: 1.3;
+  letter-spacing: 0.04em;
+  box-shadow: 0 0 0 2px #000;
+}
+
+.CrtFrame.blur .screen {
+  text-shadow:
+    0 0 1px var(--fr-theme-200),
+    0 0 4px rgb(from var(--fr-theme-300) r g b / 50%),
+    0 0 10px rgb(from var(--fr-theme-400) r g b / 50%);
+  box-shadow:
+    0 0 0 2px #000,
+    0 0 28px rgb(from var(--fr-theme-300) r g b / 22%);
+}
+
+.content {
+  position: absolute;
+  inset: 0;
+  overflow: auto;
+  padding: var(--fr-space-4);
+  scrollbar-color: var(--fr-theme-400) transparent;
+
+  /* Keeps any z-index in the content below the effects */
+  isolation: isolate;
+}
+
+/* EFFECTS */
+
+.effect {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.scanlines {
+  background: repeating-linear-gradient(to bottom, rgb(0 0 0 / 32%) 0 1px, transparent 1px 3px);
+}
+
+.glare {
+  background: radial-gradient(ellipse at 28% 18%, rgb(from var(--fr-theme-100) r g b / 7%), transparent 55%);
+}
+
+.vignette {
+  box-shadow:
+    inset 0 0 70px rgb(0 0 0 / 85%),
+    inset 0 0 18px rgb(from var(--fr-theme-400) r g b / 25%);
+}
+
+/* Fades a dark layer in and out. A filter on the screen would also change how
+   position: fixed works for anything inside it. */
+.flicker {
+  background: #000;
+  opacity: 0;
+  animation: screen-flicker 4s infinite;
+}
+
+@keyframes screen-flicker {
+  0%, 42% { opacity: 0.03; }
+  43% { opacity: 0.14; }
+  44% { opacity: 0; }
+  71% { opacity: 0.07; }
+  72%, 100% { opacity: 0.03; }
+}
+
+.sweep {
+  background:
+    linear-gradient(
+      to bottom,
+      transparent 40%,
+      rgb(from var(--fr-theme-300) r g b / 10%) 58%,
+      transparent 60%
+    );
+  animation: screen-sweep 8s linear infinite;
+}
+
+@keyframes screen-sweep {
+  from { transform: translateY(-60%); }
+  to { transform: translateY(60%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flicker {
+    animation: none;
+  }
+
+  /* A band that doesn't move would look like a mistake */
+  .sweep {
+    display: none;
+  }
+}
