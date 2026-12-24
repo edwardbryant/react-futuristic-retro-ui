@@ -1,10 +1,10 @@
 import IconButton from './IconButton';
-import { Close } from '../../icons';
+import { CloseIcon } from '../../icons';
 
 export default {
   title: 'Components/IconButton',
   component: IconButton,
-  args: { label: 'Close', children: <Close /> },
+  args: { label: 'Close', children: <CloseIcon /> },
   argTypes: {
     label: {
       description: 'Describes the button to screen readers. Not shown on screen',

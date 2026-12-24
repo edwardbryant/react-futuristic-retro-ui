@@ -20,7 +20,7 @@ Create `src/components/MyThing/` with `MyThing.jsx`, `MyThing.module.css`,
 ## Usage
 
 ```jsx
-import { Button, Card, IconButton, Close } from 'react-futuristic-retro-ui';
+import { Button, Card, IconButton, CloseIcon } from 'react-futuristic-retro-ui';
 import 'react-futuristic-retro-ui/style.css';
 ```
 
