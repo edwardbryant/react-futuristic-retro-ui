@@ -15,7 +15,7 @@ const IconButton = ({
   variant = 'square',
   size = 'normal',
   blur = true,
-  flicker = true,
+  flicker = false,
   className,
   type = 'button',
   ...rest

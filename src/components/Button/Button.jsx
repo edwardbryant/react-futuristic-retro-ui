@@ -18,7 +18,7 @@ const Button = ({
   variant = 'default',
   size = 'medium',
   blur = true,
-  flicker = true,
+  flicker = false,
   loading = false,
   hotkey,
   className,

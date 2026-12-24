@@ -89,7 +89,7 @@ export const WorkingHotkey = {
 const states = [
   { label: 'Default', props: {} },
   { label: 'No blur', props: { blur: false } },
-  { label: 'No flicker', props: { flicker: false } },
+  { label: 'Flicker', props: { flicker: true } },
   { label: 'Loading', props: { loading: true } },
   { label: 'Hotkey', props: { hotkey: 'F2' } },
   { label: 'Hotkey, loading', props: { hotkey: 'F2', loading: true } },
