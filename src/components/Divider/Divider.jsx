@@ -1,0 +1,48 @@
+import { useId } from 'react';
+import styles from './Divider.module.css';
+
+/**
+ * Accepts all native `<div>` attributes, plus:
+ *
+ * @param {object} props
+ * @param {'solid' | 'dashed' | 'striped'} [props.variant] Visual style of the line
+ * @param {'horizontal' | 'vertical'} [props.orientation] 'vertical' fills the height of a flex or grid row
+ * @param {boolean} [props.blur] Adds a soft glow to the line and label
+ * @param {import('react').ReactNode} [props.children] Optional label, shown in the middle of the line
+ */
+const Divider = ({
+  variant = 'solid',
+  orientation = 'horizontal',
+  blur = true,
+  className,
+  children,
+  ...rest
+}) => {
+  const labelId = useId();
+  const hasLabel = children !== undefined && children !== null && children !== false && children !== '';
+
+  const classes = [
+    styles.Divider,
+    styles[variant],
+    styles[orientation],
+    blur && styles.blur,
+    className,
+  ]
+    .filter(Boolean)
+    .join(' ');
+
+  // Screen readers ignore the contents of a separator, so the label also has to be its name
+  return (
+    <div
+      role="separator"
+      aria-orientation={orientation}
+      aria-labelledby={hasLabel ? labelId : undefined}
+      {...rest}
+      className={classes}
+    >
+      {hasLabel && <span id={labelId} className={styles.label}>{children}</span>}
+    </div>
+  );
+};
+
+export default Divider;

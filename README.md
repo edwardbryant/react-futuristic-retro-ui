@@ -35,7 +35,7 @@ on any element to theme just that part of the page:
 
 Available themes: `steel`, `amber`, `matrix`, `nostromo`, `nixie`. They are
 defined in `src/styles/tokens.css`.
-Only `Button`, `IconButton` and `CrtScreen`'s screen follow the theme so far.
+Only `Button`, `IconButton`, `Divider` and `CrtScreen`'s screen follow the theme so far.
 
 ## CRT screen
 

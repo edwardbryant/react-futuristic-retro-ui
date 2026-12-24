@@ -1,0 +1,81 @@
+.Divider {
+  --divider-color: var(--fr-theme-500);
+  --divider-width: 2px;
+
+  display: flex;
+  align-items: center;
+}
+
+/* The line on each side of the label. Without a label, only the first is drawn. */
+.Divider::before,
+.Divider::after {
+  content: "";
+  flex: 1;
+  background: var(--divider-line);
+}
+
+.Divider:not(:has(> .label))::after {
+  display: none;
+}
+
+.label {
+  color: var(--fr-theme-400);
+  font-family: var(--fr-font-display);
+  font-size: 1rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* ORIENTATION */
+
+.horizontal {
+  --divider-angle: 90deg;
+
+  width: 100%;
+}
+
+.horizontal::before,
+.horizontal::after {
+  height: var(--divider-width);
+}
+
+.horizontal > .label {
+  padding: 0 var(--fr-space-2);
+}
+
+.vertical {
+  --divider-angle: 180deg;
+
+  flex-direction: column;
+  align-self: stretch;
+  min-height: 1em;
+}
+
+.vertical::before,
+.vertical::after {
+  width: var(--divider-width);
+}
+
+.vertical > .label {
+  padding: var(--fr-space-1) 0;
+}
+
+/* VARIANTS */
+
+.solid {
+  --divider-line: var(--divider-color);
+}
+
+.dashed {
+  --divider-line: repeating-linear-gradient(var(--divider-angle), var(--divider-color) 0 6px, transparent 6px 10px);
+}
+
+.striped {
+  --divider-width: 8px;
+  --divider-line: repeating-linear-gradient(135deg, var(--divider-color) 0 2px, transparent 2px 5px);
+}
+
+/* Unlike box-shadow, this follows the shape of the dashes, stripes and label */
+.blur {
+  filter: drop-shadow(0 0 4px rgb(from var(--fr-theme-300) r g b / 55%));
+}
