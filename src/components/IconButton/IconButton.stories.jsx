@@ -1,7 +1,7 @@
 import IconButton from './IconButton';
 import { CloseIcon } from '../../icons';
 
-export default {
+const meta = {
   title: 'Components/IconButton',
   component: IconButton,
   args: { label: 'Close', children: <CloseIcon /> },
@@ -30,6 +30,8 @@ export default {
     },
   },
 };
+
+export default meta;
 
 export const Square = {
   args: {
@@ -64,5 +66,55 @@ export const Inline = {
         </p>
       ))}
     </div>
+  ),
+};
+
+/* Columns in AllVariations. Add an entry here for each new on/off prop. */
+const states = [
+  { label: 'Default', props: {} },
+  { label: 'No blur', props: { blur: false } },
+  { label: 'Flicker', props: { flicker: true } },
+  { label: 'Disabled', props: { disabled: true } },
+];
+
+/* Rows come from the variant and size options in argTypes, so new ones appear automatically. */
+export const AllVariations = {
+  parameters: {
+    controls: { disable: true }
+  },
+  render: ({ label: buttonLabel, children }) => (
+    <table
+      style={{
+        color: 'var(--fr-theme-300)',
+        fontFamily: 'var(--fr-font-display)',
+        borderSpacing: 16,
+        textAlign: 'left',
+      }}
+    >
+      <thead>
+        <tr>
+          <th>Variant / size</th>
+          {states.map(({ label }) => (
+            <th key={label} scope="col">{label}</th>
+          ))}
+        </tr>
+      </thead>
+      <tbody>
+        {meta.argTypes.variant.options.flatMap((variant) =>
+          meta.argTypes.size.options.map((size) => (
+            <tr key={`${variant}-${size}`}>
+              <th scope="row">{variant} / {size}</th>
+              {states.map(({ label, props }) => (
+                <td key={label}>
+                  <IconButton variant={variant} size={size} label={buttonLabel} {...props}>
+                    {children}
+                  </IconButton>
+                </td>
+              ))}
+            </tr>
+          ))
+        )}
+      </tbody>
+    </table>
   ),
 };
