@@ -1,7 +1,7 @@
 import { useId } from 'react';
 
 /**
- * The fine molded texture on CrtFrame's plastic frames, plus yellowing and grime on the white one. Only used by CrtFrame.
+ * The fine molded texture on CrtScreen's plastic frames, plus yellowing and grime on the white one. Only used by CrtScreen.
  * It covers the whole window, and the screen hides the middle.
  *
  * @param {object} props

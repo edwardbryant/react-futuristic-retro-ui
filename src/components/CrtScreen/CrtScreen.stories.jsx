@@ -1,14 +1,14 @@
-import CrtFrame from './CrtFrame';
+import CrtScreen from './CrtScreen';
 import { Button } from '../Button';
 
 const meta = {
-  title: 'Components/CrtFrame',
-  component: CrtFrame,
-  // The frame fills the whole window
+  title: 'Components/CrtScreen',
+  component: CrtScreen,
+  // The component fills the whole window
   parameters: { layout: 'fullscreen' },
   args: {
-    variant: 'metal',
-    frameWidth: 30,
+    frameVariant: 'metal',
+    outerFrameWidth: 30,
     scanlines: true,
     flicker: true,
     sweep: false,
@@ -28,13 +28,13 @@ const meta = {
       description: "The page's content, shown on the screen",
       control: false,
     },
-    variant: {
+    frameVariant: {
       description: 'What the frame is made of: scratched metal, yellowed white plastic or textured black plastic',
       control: 'select',
       options: ['metal', 'white', 'black'],
     },
-    frameWidth: {
-      description: 'Width of the frame in pixels. It gets narrower on small windows. 0 leaves only the corners',
+    outerFrameWidth: {
+      description: 'Width of the outer frame in pixels. It gets narrower on small windows. 0 leaves only the corners',
       control: { type: 'range', min: 0, max: 120, step: 1 },
     },
     scanlines: {
@@ -70,13 +70,13 @@ export const Default = {};
 
 export const White = {
   args: {
-    variant: 'white',
+    frameVariant: 'white',
   },
 };
 
 export const Black = {
   args: {
-    variant: 'black',
+    frameVariant: 'black',
   },
 };
 
@@ -97,9 +97,9 @@ export const NoEffects = {
 };
 
 /* The frame shows only in the corners, outside the curve of the screen */
-export const NoFrame = {
+export const CornersOnly = {
   args: {
-    frameWidth: 0,
+    outerFrameWidth: 0,
   },
 };
 

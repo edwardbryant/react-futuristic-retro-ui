@@ -35,23 +35,23 @@ on any element to theme just that part of the page:
 
 Available themes: `steel`, `amber`, `matrix`, `nostromo`, `nixie`. They are
 defined in `src/styles/tokens.css`.
-Only `Button`, `IconButton` and `CrtFrame`'s screen follow the theme so far.
+Only `Button`, `IconButton` and `CrtScreen`'s screen follow the theme so far.
 
-## CRT frame
+## CRT screen
 
-`CrtFrame` fills the window with a CRT monitor: a frame around a glowing
+`CrtScreen` fills the window with a CRT monitor: a frame around a glowing
 screen. Put the whole page inside it:
 
 ```jsx
-import { CrtFrame } from 'react-futuristic-retro-ui';
+import { CrtScreen } from 'react-futuristic-retro-ui';
 
-<CrtFrame variant="black" sweep glare={false}>
+<CrtScreen frameVariant="black" sweep glare={false}>
   <App />
-</CrtFrame>
+</CrtScreen>
 ```
 
-`variant` sets what the frame is made of: `metal` (the default), `white` (slightly
-dirty, yellowed plastic) or `black` (textured plastic). `frameWidth` sets its width in
+`frameVariant` sets what the frame is made of: `metal` (the default), `white` (slightly
+dirty, yellowed plastic) or `black` (textured plastic). `outerFrameWidth` sets its width in
 pixels (30 by default, and narrower on small windows). With `0`, only the corners show.
 
 Each effect has its own prop. `scanlines`, `flicker`, `vignette`, `glare` and

@@ -3,7 +3,7 @@ import './styles/tokens.css';
 
 export * from './components/Button';
 export * from './components/Card';
-export * from './components/CrtFrame';
+export * from './components/CrtScreen';
 export * from './components/IconButton';
 export { useHotkey } from './hotkeys/useHotkey';
 export * from './icons';

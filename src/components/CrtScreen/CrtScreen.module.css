@@ -1,5 +1,5 @@
-.CrtFrame {
-  /* The frameWidth prop sets --max-frame-width. Must match getFrameWidth in metalMarks.js */
+.CrtScreen {
+  /* The outerFrameWidth prop sets --max-frame-width. Must match getFrameWidth in metalMarks.js */
   --frame-width: min(var(--max-frame-width), 15vmin);
 
   /* Dark gap between the frame and the screen */
@@ -14,12 +14,12 @@
 
 /* These look the same in every theme. Only the screen changes color. */
 
-.CrtFrame.metal {
+.CrtScreen.metal {
   background: linear-gradient(135deg, #a2a8ad 0%, #7e8489 30%, #959ba0 55%, #5d6267 100%);
 }
 
 /* Off-white, with yellow and shadow building up toward the outer edge */
-.CrtFrame.white {
+.CrtScreen.white {
   background: linear-gradient(160deg, #f0ebdc 0%, #e8e1cc 45%, #dbd1b6 100%);
   box-shadow:
     inset 0 2px 1px rgb(255 255 255 / 60%),
@@ -28,7 +28,7 @@
 }
 
 /* Nearly one even color, so the molded texture shows rather than any reflections */
-.CrtFrame.black {
+.CrtScreen.black {
   --frame-lip-highlight: rgb(255 255 255 / 12%);
 
   background: linear-gradient(160deg, #161719 0%, #121315 50%, #0f1011 100%);
@@ -46,7 +46,7 @@
 }
 
 /* Light catching the outer edge */
-.CrtFrame.metal .surface {
+.CrtScreen.metal .surface {
   outline: 1px solid rgb(255 255 255 / 25%);
   outline-offset: -1px;
 }
@@ -62,16 +62,16 @@
     0 0 0 5px var(--frame-lip-highlight, rgb(255 255 255 / 22%));
 }
 
-/* With no frame, the dark lip fills the corners, so no light areas or highlights show */
-.CrtFrame.noFrame {
+/* With an outer frame width of 0, the dark lip fills the corners, so no light areas or highlights show */
+.CrtScreen.cornersOnly {
   box-shadow: none;
 }
 
-.CrtFrame.noFrame .surface {
+.CrtScreen.cornersOnly .surface {
   outline: none;
 }
 
-.CrtFrame.noFrame .recess {
+.CrtScreen.cornersOnly .recess {
   box-shadow: 0 0 0 18px rgb(0 0 0 / 65%);
 }
 
@@ -97,7 +97,7 @@
   box-shadow: 0 0 0 2px #000;
 }
 
-.CrtFrame.blur .screen {
+.CrtScreen.blur .screen {
   text-shadow:
     0 0 1px var(--fr-theme-200),
     0 0 4px rgb(from var(--fr-theme-300) r g b / 50%),

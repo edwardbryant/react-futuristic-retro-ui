@@ -16,7 +16,7 @@ const createRandom = (seed) => {
   };
 };
 
-/* Must match --frame-width in CrtFrame.module.css */
+/* Must match --frame-width in CrtScreen.module.css */
 const getFrameWidth = (width, height, maxFrameWidth) =>
   Math.min(maxFrameWidth, Math.min(width, height) * 0.15);
 

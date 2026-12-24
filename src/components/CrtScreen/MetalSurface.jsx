@@ -2,14 +2,14 @@ import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import { getScratches } from './metalMarks';
 
 /**
- * The grain, stains and scratches on CrtFrame's metal border. Only used by CrtFrame.
+ * The grain, stains and scratches on CrtScreen's metal border. Only used by CrtScreen.
  * It covers the whole window, and the screen hides the middle.
  *
  * @param {object} props
  * @param {string} [props.className]
- * @param {number} props.frameWidth Width of the metal border in pixels, before it narrows for small windows
+ * @param {number} props.outerFrameWidth Width of the metal border in pixels, before it narrows for small windows
  */
-const MetalSurface = ({ className, frameWidth }) => {
+const MetalSurface = ({ className, outerFrameWidth }) => {
   const svgRef = useRef(null);
   const [{ width, height }, setSize] = useState({ width: 0, height: 0 });
   // Unique ids, so two frames on a page don't share definitions
@@ -24,8 +24,8 @@ const MetalSurface = ({ className, frameWidth }) => {
   }, []);
 
   const scratches = useMemo(
-    () => getScratches(width, height, frameWidth),
-    [width, height, frameWidth],
+    () => getScratches(width, height, outerFrameWidth),
+    [width, height, outerFrameWidth],
   );
 
   return (

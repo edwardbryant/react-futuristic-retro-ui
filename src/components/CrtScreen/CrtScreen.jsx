@@ -1,16 +1,16 @@
 import MetalSurface from './MetalSurface';
 import PlasticSurface from './PlasticSurface';
-import styles from './CrtFrame.module.css';
+import styles from './CrtScreen.module.css';
 
 /**
- * Fills the window with a CRT monitor: a metal or plastic frame around a glowing screen.
+ * Fills the window with a glowing CRT screen, set into a metal or plastic frame.
  * The page's content goes on the screen, which scrolls when the content is too tall.
  * Accepts all native `<div>` attributes, plus:
  *
  * @param {object} props
  * @param {import('react').ReactNode} [props.children] The page's content, shown on the screen
- * @param {'metal' | 'white' | 'black'} [props.variant] What the frame is made of: scratched metal, yellowed white plastic or textured black plastic
- * @param {number} [props.frameWidth] Width of the frame in pixels. It gets narrower on small windows. 0 leaves only the corners
+ * @param {'metal' | 'white' | 'black'} [props.frameVariant] What the frame is made of: scratched metal, yellowed white plastic or textured black plastic
+ * @param {number} [props.outerFrameWidth] Width of the outer frame in pixels. It gets narrower on small windows. 0 leaves only the corners
  * @param {boolean} [props.scanlines] Adds fine dark lines across the screen
  * @param {boolean} [props.flicker] Adds a brightness flicker to the whole screen
  * @param {boolean} [props.sweep] Adds a faint band of light that rolls down the screen
@@ -18,10 +18,10 @@ import styles from './CrtFrame.module.css';
  * @param {boolean} [props.glare] Adds a faint reflection on the glass
  * @param {boolean} [props.blur] Adds a soft glow to the screen's text and edge
  */
-const CrtFrame = ({
+const CrtScreen = ({
   children,
-  variant = 'metal',
-  frameWidth = 30,
+  frameVariant = 'metal',
+  outerFrameWidth = 30,
   scanlines = true,
   flicker = true,
   sweep = false,
@@ -33,9 +33,9 @@ const CrtFrame = ({
   ...rest
 }) => {
   const classes = [
-    styles.CrtFrame,
-    styles[variant],
-    frameWidth === 0 && styles.noFrame,
+    styles.CrtScreen,
+    styles[frameVariant],
+    outerFrameWidth === 0 && styles.cornersOnly,
     blur && styles.blur,
     className,
   ]
@@ -43,10 +43,12 @@ const CrtFrame = ({
     .join(' ');
 
   return (
-    <div className={classes} style={{ '--max-frame-width': `${frameWidth}px`, ...style }} {...rest}>
-      {variant === 'metal' && <MetalSurface className={styles.surface} frameWidth={frameWidth} />}
-      {(variant === 'white' || variant === 'black') && (
-        <PlasticSurface className={styles.surface} variant={variant} />
+    <div className={classes} style={{ '--max-frame-width': `${outerFrameWidth}px`, ...style }} {...rest}>
+      {frameVariant === 'metal' && (
+        <MetalSurface className={styles.surface} outerFrameWidth={outerFrameWidth} />
+      )}
+      {(frameVariant === 'white' || frameVariant === 'black') && (
+        <PlasticSurface className={styles.surface} variant={frameVariant} />
       )}
       <div className={styles.recess} />
       <div className={styles.screen}>
@@ -62,4 +64,4 @@ const CrtFrame = ({
   );
 };
 
-export default CrtFrame;
+export default CrtScreen;
