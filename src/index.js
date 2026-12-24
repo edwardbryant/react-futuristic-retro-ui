@@ -2,7 +2,6 @@ import './styles/fonts.css';
 import './styles/tokens.css';
 
 export * from './components/Button';
-export * from './components/Card';
 export * from './components/CrtScreen';
 export * from './components/Divider';
 export * from './components/IconButton';
