@@ -1,0 +1,151 @@
+
+.IconButton {
+  display: inline-block;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--fr-theme-300);
+  font-family: var(--fr-font-display);
+  white-space: nowrap;
+  overflow: hidden;
+  cursor: pointer;
+  transition:
+    color 150ms ease,
+    box-shadow 150ms ease,
+    background-color 150ms ease;
+}
+
+.IconButton.flicker {
+  animation: phosphor-flicker 4s infinite;
+}
+
+/* Icons are drawn on a 24 unit grid, so 24px keeps their pixels sharp */
+.IconButton > svg {
+  display: block;
+  width: 24px;
+  height: 24px;
+  margin: auto;
+}
+
+/* Icons are SVGs, which text-shadow doesn't affect */
+.IconButton.blur > svg {
+  filter:
+    drop-shadow(0 0 1px var(--fr-theme-200))
+    drop-shadow(0 0 4px rgb(from var(--fr-theme-300) r g b / 10%))
+    drop-shadow(0 0 6px rgb(from var(--fr-theme-400) r g b / 20%));
+}
+
+/* SQUARE ICON BUTTON */
+
+.IconButton.square {
+  height: 32px;
+  width: 32px;
+  border-radius: var(--fr-radius);
+  border: 2px solid var(--fr-theme-300);
+  color: var(--fr-theme-300);
+  background: rgb(from var(--fr-theme-300) r g b / 5%);
+}
+
+.IconButton.square.blur {
+  box-shadow:
+    0 0 6px rgb(from var(--fr-theme-300) r g b / 55%),
+    inset 0 0 12px rgb(from var(--fr-theme-400) r g b / 22%);
+}
+
+.IconButton.square:disabled {
+  opacity: 0.25;
+  cursor: not-allowed;
+}
+
+.IconButton.square:hover:not(:disabled) {
+  background: var(--fr-theme-300);
+  color: var(--fr-theme-black);
+}
+
+/* ROUND ICON BUTTON */
+
+.IconButton.round {
+  height: 32px;
+  width: 32px;
+  border-radius: 50%;
+  border: 2px solid var(--fr-theme-300);
+  color: var(--fr-theme-300);
+  background: rgb(from var(--fr-theme-300) r g b / 5%);
+}
+
+.IconButton.round.blur {
+  box-shadow:
+    0 0 6px rgb(from var(--fr-theme-300) r g b / 55%),
+    inset 0 0 12px rgb(from var(--fr-theme-400) r g b / 22%);
+}
+
+.IconButton.round:disabled {
+  opacity: 0.25;
+  cursor: not-allowed;
+}
+
+.IconButton.round:hover:not(:disabled) {
+  background: var(--fr-theme-300);
+  color: var(--fr-theme-black);
+}
+
+/* BRACKET ICON BUTTON */
+
+/* Uses characters around the icon, like the small bracket Button: [ X ] */
+.IconButton.bracket {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 32px;
+  font-size: 32px;
+  line-height: 1;
+}
+
+/* The empty text after the slash stops screen readers announcing the brackets */
+.IconButton.bracket::before {
+  content: "[" / "";
+}
+
+.IconButton.bracket::after {
+  content: "]" / "";
+}
+
+/* Icons have empty space at the sides, so this moves the brackets closer */
+.IconButton.bracket > svg {
+  flex: none;
+  margin: 0 -4px;
+}
+
+.IconButton.bracket.blur {
+  text-shadow: 0 0 1px var(--fr-theme-200);
+
+  /* Follows the shape of the brackets and icon. The flicker reuses it. */
+  --button-glow: drop-shadow(0 0 3px rgb(from var(--fr-theme-300) r g b / 25%));
+
+  filter: var(--button-glow);
+}
+
+.IconButton.bracket:disabled {
+  opacity: 0.25;
+  cursor: not-allowed;
+}
+
+.IconButton.bracket:hover:not(:disabled) {
+  background: rgb(from var(--fr-theme-300) r g b / 15%);
+}
+
+/* Animating filter replaces any other filter, so each step includes the button's glow, if it has one */
+@keyframes phosphor-flicker {
+  0%, 100% { filter: var(--button-glow, brightness(1)) brightness(1); }
+  42% { filter: var(--button-glow, brightness(1)) brightness(1); }
+  43% { filter: var(--button-glow, brightness(1)) brightness(0.88); }
+  44% { filter: var(--button-glow, brightness(1)) brightness(1.04); }
+  71% { filter: var(--button-glow, brightness(1)) brightness(0.96); }
+  72% { filter: var(--button-glow, brightness(1)) brightness(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .IconButton.flicker {
+    animation: none;
+  }
+}

@@ -3,5 +3,6 @@ import './styles/tokens.css';
 
 export * from './components/Button';
 export * from './components/Card';
+export * from './components/IconButton';
 export { useHotkey } from './hotkeys/useHotkey';
 export * from './icons';

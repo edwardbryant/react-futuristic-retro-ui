@@ -1,0 +1,41 @@
+import styles from './IconButton.module.css';
+
+/**
+ * Accepts all native `<button>` attributes, plus:
+ *
+ * @param {object} props
+ * @param {string} props.label Describes the button to screen readers, such as 'Close'. Not shown on screen
+ * @param {'square' | 'round' | 'bracket'} [props.variant] Visual style of the button
+ * @param {boolean} [props.blur] Adds a soft glow to the icon and border
+ * @param {boolean} [props.flicker] Adds a brightness flicker to the component
+ */
+const IconButton = ({
+  label,
+  variant = 'square',
+  blur = true,
+  flicker = true,
+  className,
+  type = 'button',
+  ...rest
+}) => {
+  const classes = [
+    styles.IconButton,
+    styles[variant],
+    blur && styles.blur,
+    flicker && styles.flicker,
+    className,
+  ]
+    .filter(Boolean)
+    .join(' ');
+
+  return (
+    <button
+      type={type}
+      className={classes}
+      aria-label={label}
+      {...rest}
+    />
+  );
+};
+
+export default IconButton;

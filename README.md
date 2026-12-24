@@ -20,7 +20,7 @@ Create `src/components/MyThing/` with `MyThing.jsx`, `MyThing.module.css`,
 ## Usage
 
 ```jsx
-import { Button, Card, Close } from 'react-futuristic-retro-ui';
+import { Button, Card, IconButton, Close } from 'react-futuristic-retro-ui';
 import 'react-futuristic-retro-ui/style.css';
 ```
 
@@ -35,7 +35,7 @@ on any element to theme just that part of the page:
 
 Available themes: `steel`, `amber`, `matrix`, `nostromo`, `nixie`. They are
 defined in `src/styles/tokens.css`.
-Only `Button` follows the theme so far.
+Only `Button` and `IconButton` follow the theme so far.
 
 ## Sounds
 
