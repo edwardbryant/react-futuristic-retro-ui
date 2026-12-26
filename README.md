@@ -6,7 +6,7 @@ A futuristic retro React component library.
 
 | Command                   | What it does                                      |
 | ------------------------- | ------------------------------------------------- |
-| `npm run dev`             | Start Storybook on http://localhost:6006          |
+| `npm run storybook`       | Start Storybook on http://localhost:6006          |
 | `npm run build`           | Build the library into `dist/`                    |
 | `npm run build-storybook` | Build a static Storybook into `storybook-static/` |
 | `npm run test`            | Test that every story renders without errors      |
