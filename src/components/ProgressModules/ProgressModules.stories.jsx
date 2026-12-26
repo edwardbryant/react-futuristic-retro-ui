@@ -143,11 +143,12 @@ import completeSound from './complete.wav';
   ],
 };
 
-/* Add an entry here for each new on/off prop. */
+/* Add an entry here for each new on/off prop. The last one shows a custom grid size. */
 const states = [
   { label: 'Default', props: {} },
   { label: 'No blur', props: { blur: false } },
   { label: 'No blink', props: { blink: false } },
+  { label: '16 columns, 2 rows', props: { columns: 16, rows: 2 } },
 ];
 
 /* Each one runs on a loop */
