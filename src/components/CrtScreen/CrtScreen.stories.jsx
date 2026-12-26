@@ -117,10 +117,6 @@ export const NoFrame = {
 
 /* The content scrolls, while the border and effects stay in place */
 export const LongContent = {
-  parameters: {
-    // Known issue: the screen can't be scrolled with the keyboard in every browser
-    a11y: { test: 'todo' }
-  },
   args: {
     children: Array.from({ length: 40 }, (_, index) => (
       <p key={index}>Log entry {index + 1}: no anomalies detected.</p>

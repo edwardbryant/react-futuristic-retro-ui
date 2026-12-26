@@ -54,7 +54,8 @@ const CrtScreen = ({
       )}
       {hasFrame && <div className={styles.recess} />}
       <div className={styles.screen}>
-        <div className={styles.content}>{children}</div>
+        {/* Focusable, so the keyboard can scroll it in every browser */}
+        <div className={styles.content} tabIndex={0}>{children}</div>
         {/* Drawn over the content, and don't block clicks */}
         {sweep && <div className={`${styles.effect} ${styles.sweep}`} />}
         {scanlines && <div className={`${styles.effect} ${styles.scanlines}`} />}
