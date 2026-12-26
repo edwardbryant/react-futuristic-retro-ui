@@ -1,0 +1,186 @@
+/* The space at the top is for the ship's name */
+.ProgressTravel {
+  --planet-size: 22px;
+
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--fr-space-3);
+  padding: 32px var(--fr-space-3) var(--fr-space-3);
+  color: var(--fr-theme-400);
+  font: 16px/1 var(--fr-font-display);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* STARS */
+
+.stars {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.starLayer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: calc(100% + var(--tile-width));
+  height: 100%;
+  fill: rgb(from var(--fr-theme-300) r g b / 35%);
+  animation: star-drift linear infinite;
+}
+
+@keyframes star-drift {
+  to { transform: translateX(calc(-1 * var(--tile-width))); }
+}
+
+/* PLANETS */
+
+.planet {
+  position: relative;
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  min-width: 5em;
+  transition: color 1s;
+}
+
+.planetDot {
+  position: relative;
+  width: var(--planet-size);
+  height: var(--planet-size);
+  border-radius: 50%;
+  background: rgb(from var(--fr-theme-300) r g b / 25%);
+}
+
+/* The lit planet, on top of the dim one. Fades in, as gradients can't be animated. */
+.planetDot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 35%, var(--fr-theme-100), var(--fr-theme-300) 60%);
+  box-shadow: var(--bright-glow, none);
+  opacity: 0;
+  transition: opacity 1s;
+}
+
+.origin,
+.arrived .destination {
+  color: var(--fr-theme-300);
+}
+
+.origin .planetDot::after,
+.arrived .destination .planetDot::after {
+  opacity: 1;
+}
+
+/* TRACK */
+
+.track {
+  position: relative;
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: space-between;
+  min-width: 0;
+  height: var(--planet-size);
+}
+
+.dot,
+.ship {
+  width: 6px;
+  height: 6px;
+}
+
+.dot {
+  background: rgb(from var(--fr-theme-300) r g b / 25%);
+}
+
+.passed {
+  background: var(--fr-theme-300);
+}
+
+/* Takes up the same space as a dot, so nothing shifts as it moves. The square is drawn larger. */
+.ship {
+  position: relative;
+  z-index: 1;
+}
+
+.ship::before {
+  content: "";
+  position: absolute;
+  top: calc(50% - 7px);
+  left: calc(50% - 7px);
+  width: 14px;
+  height: 14px;
+  background: var(--fr-theme-200);
+  box-shadow: var(--bright-glow, none);
+}
+
+.shipLabel {
+  position: absolute;
+  bottom: calc(100% + 12px);
+  left: 50%;
+  color: var(--fr-theme-200);
+  transform: translateX(-50%);
+}
+
+/* Has no width, so it sits midway between two dots */
+.waypoint {
+  position: relative;
+  width: 0;
+  height: 34px;
+}
+
+.waypoint::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 1px;
+  background: rgb(from var(--fr-theme-300) r g b / 55%);
+}
+
+/* Level with the planets' names */
+.waypointLabel {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  font-size: 14px;
+  transform: translateX(-50%);
+}
+
+/* GLOW */
+
+.blur .origin,
+.blur .shipLabel,
+.blur.arrived .destination {
+  text-shadow:
+    0 0 1px var(--fr-theme-200),
+    0 0 6px rgb(from var(--fr-theme-300) r g b / 55%);
+}
+
+.blur {
+  --bright-glow:
+    0 0 6px rgb(from var(--fr-theme-300) r g b / 90%),
+    0 0 16px rgb(from var(--fr-theme-300) r g b / 45%);
+}
+
+.blur .passed {
+  box-shadow: 0 0 5px rgb(from var(--fr-theme-300) r g b / 70%);
+}
+
+.blur .waypoint::before {
+  box-shadow: 0 0 4px rgb(from var(--fr-theme-300) r g b / 35%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .starLayer {
+    animation: none;
+  }
+}

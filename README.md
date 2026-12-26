@@ -43,8 +43,8 @@ on any element to theme just that part of the page:
 
 Available themes: `steel`, `amber`, `matrix`, `nostromo`, `nixie`. They are
 defined in `src/styles/tokens.css`.
-Only `Button`, `IconButton`, `Divider`, `Panel`, `ProgressBasic`, `ProgressModules` and
-`CrtScreen`'s screen follow the theme so far.
+Only `Button`, `IconButton`, `Divider`, `Panel`, `ProgressBasic`, `ProgressModules`,
+`ProgressTravel` and `CrtScreen`'s screen follow the theme so far.
 
 ## CRT screen
 
@@ -95,10 +95,11 @@ import { SoundProvider } from 'react-futuristic-retro-ui/sounds';
 </SoundProvider>
 ```
 
-Buttons then play a sound on hover (mouse only) and on click. `ProgressBasic` and
-`ProgressModules` play one as they fill in, and another when they're complete. Browsers
-block audio until the user first clicks or presses a key, so earlier sounds are silent.
-The two have different built-in sounds, but your own files replace both.
+Buttons then play a sound on hover (mouse only) and on click. `ProgressBasic`,
+`ProgressModules` and `ProgressTravel` play one as they progress, and another when they're
+complete. Browsers block audio until the user first clicks or presses a key, so earlier
+sounds are silent. `ProgressModules` has its own built-in progress sounds, but your own
+files replace them for all three.
 Progress sounds play 25% quieter than the `volume` you set, including your own files.
 
 To use your own audio files, pass their URLs in `sounds`, as `click`, `hover`,

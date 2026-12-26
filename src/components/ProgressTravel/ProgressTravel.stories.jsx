@@ -1,0 +1,191 @@
+import { useEffect, useState } from 'react';
+import blipSound from '../../sounds/files/blip.wav';
+import tickSound from '../../sounds/files/tick.wav';
+import { withSounds } from '../../sounds/examples/withSounds';
+import { withStartButton } from '../../sounds/examples/withStartButton';
+import ProgressTravel from './ProgressTravel';
+
+const meta = {
+  title: 'Progress Indicators/ProgressTravel',
+  component: ProgressTravel,
+  args: {
+    value: 45,
+    name: 'Mastodon',
+    origin: 'Earth',
+    destination: 'Astraea-IV'
+  },
+  argTypes: {
+    value: {
+      description: 'Progress so far, from 0 to max',
+      control: { type: 'range', min: 0, max: 100 },
+    },
+    max: {
+      description: 'The value that counts as complete, when the ship arrives',
+      control: 'number',
+    },
+    name: {
+      description: "The ship's name, shown above it",
+      control: 'text',
+    },
+    origin: {
+      description: 'Where the ship set out from, shown on the left',
+      control: 'text',
+    },
+    destination: {
+      description: 'Where the ship is going, shown on the right',
+      control: 'text',
+    },
+    steps: {
+      description: 'Number of dots between the planets',
+      control: { type: 'number', min: 2 },
+    },
+    waypoints: {
+      description: 'Places along the way, each marked by a line. `after` is the dot it comes after, counting from 1',
+      control: 'object',
+    },
+    stars: {
+      description: 'Shows dim stars drifting past behind the ship',
+      control: 'boolean',
+    },
+    blur: {
+      description: 'Adds a soft glow to the ship, planets and dots',
+      control: 'boolean',
+    },
+  },
+};
+
+export default meta;
+
+export const Default = {};
+
+export const SettingOut = {
+  args: {
+    value: 0
+  }
+};
+
+export const Arrived = {
+  args: {
+    value: 100
+  }
+};
+
+export const Waypoints = {
+  args: {
+    waypoints: [
+      { name: 'Burns-Dalton Wormhole', after: 12 },
+      { name: 'Relay 9', after: 28 },
+    ]
+  }
+};
+
+const RunningDemo = (args) => {
+  const [value, setValue] = useState(0);
+
+  useEffect(() => {
+    if (value >= 100) return undefined;
+    const timer = setTimeout(() => setValue(value + 1), 40 + Math.random() * 160);
+    return () => clearTimeout(timer);
+  }, [value]);
+
+  return <ProgressTravel {...args} value={value} max={100} />;
+};
+
+/* Travels at an uneven pace, as real progress might */
+export const Running = {
+  parameters: {
+    controls: { exclude: ['value', 'max'] }
+  },
+  render: (args) => <RunningDemo {...args} />,
+};
+
+/**
+ * Inside a `SoundProvider`, it ticks as the ship reaches each dot, and plays a blip when it
+ * arrives. See [SoundProvider](?path=/docs/sounds-soundprovider--docs) for all of the options.
+ */
+export const WithSounds = {
+  parameters: {
+    controls: { exclude: ['value', 'max'] },
+    docs: {
+      source: {
+        code: `import { ProgressTravel } from 'react-futuristic-retro-ui';
+import { SoundProvider } from 'react-futuristic-retro-ui/sounds';
+
+<SoundProvider volume={0.3}>
+  <ProgressTravel
+    name="Mastodon"
+    origin="Earth"
+    destination="Astraea-IV"
+    value={loaded}
+    max={total}
+  />
+</SoundProvider>`,
+      },
+    },
+  },
+  decorators: [withStartButton, withSounds({ volume: 0.3 })],
+};
+
+/**
+ * Pass the URLs of your own audio files as `progress` and `complete`. Set either to `null` to
+ * turn it off, such as to only hear when it's done. This example swaps the two built-in sounds.
+ */
+export const WithCustomSounds = {
+  parameters: {
+    controls: { exclude: ['value', 'max'] },
+    docs: {
+      source: {
+        code: `import { ProgressTravel } from 'react-futuristic-retro-ui';
+import { SoundProvider } from 'react-futuristic-retro-ui/sounds';
+import progressSound from './progress.wav';
+import completeSound from './complete.wav';
+
+<SoundProvider sounds={{ progress: progressSound, complete: completeSound }}>
+  <ProgressTravel
+    name="Mastodon"
+    origin="Earth"
+    destination="Astraea-IV"
+    value={loaded}
+    max={total}
+  />
+</SoundProvider>`,
+      },
+    },
+  },
+  decorators: [
+    withStartButton,
+    withSounds({ sounds: { progress: blipSound, complete: tickSound } }),
+  ],
+};
+
+/* Add an entry here for each new on/off prop. The last two show waypoints and a custom number of dots. */
+const states = [
+  { name: 'Default', props: {} },
+  { name: 'No blur', props: { blur: false } },
+  { name: 'No stars', props: { stars: false } },
+  { name: 'Waypoint', props: { waypoints: [{ name: 'Wormhole', after: 15 }] } },
+  { name: '12 steps', props: { steps: 12 } },
+];
+
+/* The button runs them all together */
+export const AllVariations = {
+  parameters: {
+    controls: { disable: true }
+  },
+  decorators: [withStartButton],
+  render: ({ value, max, origin, destination }) => (
+    <div style={{ display: 'grid', gap: 24 }}>
+      {states.map(({ name, props }) => (
+        <ProgressTravel
+          key={name}
+          name={name}
+          origin={origin}
+          destination={destination}
+          value={value}
+          max={max}
+          {...props}
+        />
+      ))}
+    </div>
+  ),
+};

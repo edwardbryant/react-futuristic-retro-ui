@@ -34,9 +34,9 @@ export default meta;
 const rowStyle = { display: 'flex', alignItems: 'center', gap: 16 };
 
 /**
- * Plays a sound when a button is clicked, and when a mouse moves onto it. `ProgressBasic` and
- * `ProgressModules` also have sounds, for `progress` as they fill in and `complete` when they're
- * done. Browsers block sound until the first click or key press on the page, so hovering is
+ * Plays a sound when a button is clicked, and when a mouse moves onto it. `ProgressBasic`,
+ * `ProgressModules` and `ProgressTravel` also have sounds, for `progress` as they go and
+ * `complete` when they're done. Browsers block sound until the first click or key press on the page, so hovering is
  * silent before that.
  *
  * It's a separate import, so apps that don't use sounds never load it.
