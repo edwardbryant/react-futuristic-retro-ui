@@ -1,0 +1,123 @@
+.Panel {
+  position: relative;
+  box-sizing: border-box;
+  border: 2px solid var(--fr-theme-500);
+  border-radius: var(--fr-radius);
+  background: rgb(from var(--fr-theme-400) r g b / 5%);
+  color: var(--fr-theme-300);
+  font-family: var(--fr-font-display);
+}
+
+.Panel.blur {
+  box-shadow:
+    0 0 6px rgb(from var(--fr-theme-300) r g b / 55%),
+    inset 0 0 12px rgb(from var(--fr-theme-400) r g b / 22%);
+}
+
+.Panel__header {
+  display: flex;
+  align-items: center;
+  gap: var(--fr-space-2);
+  padding: var(--fr-space-2);
+  border-bottom: 2px solid var(--fr-theme-500);
+}
+
+.Panel__title {
+  min-width: 0;
+  margin: 0;
+  padding: 0 var(--fr-space-2);
+  background: var(--fr-theme-300);
+  color: var(--fr-theme-black);
+  font: inherit;
+  font-size: 1.3rem;
+  letter-spacing: 0.04em;
+  overflow-wrap: anywhere;
+  text-transform: uppercase;
+}
+
+.actions {
+  display: flex;
+  flex-shrink: 0;
+  gap: var(--fr-space-2);
+  margin-inline-start: auto;
+}
+
+.Panel__body {
+  padding: var(--fr-space-3);
+}
+
+/* Drops the outer margins of the content, so the padding is even on all sides */
+.Panel__body > :first-child {
+  margin-top: 0;
+}
+
+.Panel__body > :last-child {
+  margin-bottom: 0;
+}
+
+/* ACCENT PANEL */
+
+/*
+ * Two diagonal stripes per tile. The tile is a whole number of pixels wide, so every stripe
+ * is drawn the same. With a repeating gradient, some stripes look darker than others.
+ */
+.Panel.accent > .Panel__header {
+  --stripe-color: rgb(from var(--fr-theme-300) r g b / 25%);
+
+  background:
+    linear-gradient(135deg, var(--stripe-color) 20%, transparent 0 50%, var(--stripe-color) 0 70%, transparent 0) 0 0 / 7px 7px,
+    rgb(from var(--fr-theme-600) r g b / 90%);
+}
+
+.Panel.accent > .Panel__header > .Panel__title {
+  background: var(--fr-theme-black);
+  color: var(--fr-theme-300);
+}
+
+/* BRACKET PANEL */
+
+.Panel.bracket {
+  /* Transparent border keeps the same size as the other variants */
+  border-color: transparent;
+  box-shadow: none;
+}
+
+/* The corners are a separate layer, so their glow doesn't affect the content */
+.Panel.bracket::before {
+  --bracket-length: 16px;
+  --bracket-width: 2px;
+  --bracket-line:
+    var(--fr-theme-300) var(--bracket-length),
+    transparent 0 calc(100% - var(--bracket-length)),
+    var(--fr-theme-300) 0;
+
+  content: "";
+  position: absolute;
+  inset: -2px;
+  pointer-events: none;
+
+  /* One line per edge, visible only at its two ends, which forms the corners */
+  background:
+    linear-gradient(90deg, var(--bracket-line)) top / 100% var(--bracket-width) no-repeat,
+    linear-gradient(90deg, var(--bracket-line)) bottom / 100% var(--bracket-width) no-repeat,
+    linear-gradient(var(--bracket-line)) left / var(--bracket-width) 100% no-repeat,
+    linear-gradient(var(--bracket-line)) right / var(--bracket-width) 100% no-repeat;
+}
+
+.Panel.bracket.blur::before {
+  filter: drop-shadow(0 0 4px rgb(from var(--fr-theme-300) r g b / 55%));
+}
+
+.Panel.bracket > .Panel__header {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.Panel.bracket > .Panel__header > .Panel__title {
+  background: transparent;
+  color: var(--fr-theme-200);
+}
+
+.Panel.bracket.blur > .Panel__header > .Panel__title {
+  text-shadow: 0 0 6px rgb(from var(--fr-theme-300) r g b / 55%);
+}

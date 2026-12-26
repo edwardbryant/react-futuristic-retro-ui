@@ -1,0 +1,45 @@
+import { useId } from 'react';
+import styles from './Panel.module.css';
+
+/**
+ * Accepts all native `<section>` attributes, plus:
+ *
+ * @param {object} props
+ * @param {import('react').ReactNode} [props.children] The panel's content
+ * @param {import('react').ReactNode} [props.title] Heading shown at the top, which also names the panel for screen readers
+ * @param {1 | 2 | 3 | 4 | 5 | 6} [props.headingLevel] Level of the title's heading, to fit the page's outline. Doesn't change its size
+ * @param {import('react').ReactNode} [props.actions] Controls shown at the end of the header, such as an IconButton
+ * @param {'default' | 'accent' | 'bracket'} [props.variant] Visual style of the panel
+ * @param {boolean} [props.blur] Adds a soft glow to the border and title
+ */
+const Panel = ({
+  children,
+  title,
+  headingLevel = 2,
+  actions,
+  variant = 'default',
+  blur = true,
+  className,
+  ...rest
+}) => {
+  const titleId = useId();
+  const Heading = `h${headingLevel}`;
+
+  const classes = [styles.Panel, styles[variant], blur && styles.blur, className]
+    .filter(Boolean)
+    .join(' ');
+
+  return (
+    <section aria-labelledby={title ? titleId : undefined} {...rest} className={classes}>
+      {(title || actions) && (
+        <div className={styles.Panel__header}>
+          {title && <Heading id={titleId} className={styles.Panel__title}>{title}</Heading>}
+          {actions && <div className={styles.actions}>{actions}</div>}
+        </div>
+      )}
+      <div className={styles.Panel__body}>{children}</div>
+    </section>
+  );
+};
+
+export default Panel;
