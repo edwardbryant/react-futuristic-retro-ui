@@ -74,7 +74,7 @@
  * Two diagonal stripes per tile. The tile is a whole number of pixels wide, so every stripe
  * is drawn the same. With a repeating gradient, some stripes look darker than others.
  */
-.striped {
+.accent {
   --divider-width: 8px;
   --divider-line: linear-gradient(135deg, var(--divider-color) 20%, transparent 0 50%, var(--divider-color) 0 70%, transparent 0) 0 0 / 7px 7px;
 }

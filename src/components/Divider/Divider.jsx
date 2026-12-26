@@ -6,7 +6,7 @@ import styles from './Divider.module.css';
  * Also accepts all native `<div>` attributes.
  *
  * @param {object} props
- * @param {'solid' | 'dashed' | 'striped'} [props.variant] Visual style of the line
+ * @param {'solid' | 'dashed' | 'accent'} [props.variant] Visual style of the line
  * @param {'horizontal' | 'vertical'} [props.orientation] 'vertical' fills the height of a flex or grid row
  * @param {boolean} [props.blur] Adds a soft glow to the line and label
  * @param {import('react').ReactNode} [props.children] Optional label, shown in the middle of the line

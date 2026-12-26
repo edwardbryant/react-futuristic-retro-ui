@@ -7,7 +7,7 @@ const meta = {
     variant: {
       description: 'Visual style of the line',
       control: 'select',
-      options: ['solid', 'dashed', 'striped'],
+      options: ['solid', 'dashed', 'accent'],
     },
     orientation: {
       description: 'Vertical fills the height of a flex or grid row',
@@ -39,9 +39,9 @@ export const Dashed = {
   }
 };
 
-export const Striped = {
+export const Accent = {
   args: {
-    variant: 'striped'
+    variant: 'accent'
   }
 };
 
