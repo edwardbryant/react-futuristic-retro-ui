@@ -1,7 +1,7 @@
 /** @type {import('@storybook/react-vite').StorybookConfig} */
 const config = {
   stories: ['../src/**/*.mdx', '../src/**/*.stories.@(js|jsx)'],
-  addons: [],
+  addons: ['@storybook/addon-vitest'],
   // Sorts the groups, and the components in each, by name. Stories keep the order in their file.
   storySorts: [{ method: 'alphabetical' }],
   framework: {
