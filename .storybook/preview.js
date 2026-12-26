@@ -5,6 +5,8 @@ import '../src/styles/tokens.css';
 
 /** @type {import('@storybook/react-vite').Preview} */
 const preview = {
+  // Adds a Docs page to every component
+  tags: ['autodocs'],
   parameters: {
     // Accessibility problems fail the tests. Set a story to 'todo' to only show them as warnings.
     a11y: { test: 'error' },

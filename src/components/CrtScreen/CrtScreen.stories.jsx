@@ -4,8 +4,11 @@ import { Button } from '../Button';
 const meta = {
   title: 'Layout/CrtScreen',
   component: CrtScreen,
-  // The component fills the whole window
-  parameters: { layout: 'fullscreen' },
+  // The component fills the whole window, so on the Docs page each story gets a window of its own
+  parameters: {
+    layout: 'fullscreen',
+    docs: { story: { inline: false, height: '420px' } },
+  },
   args: {
     hasFrame: true,
     frameVariant: 'metal',
