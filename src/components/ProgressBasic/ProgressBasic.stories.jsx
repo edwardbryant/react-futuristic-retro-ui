@@ -75,14 +75,18 @@ export const CustomCharacter = {
   }
 };
 
-const RunningDemo = (args) => {
+/* With loop, it starts again a moment after it completes */
+const RunningDemo = ({ loop = false, ...args }) => {
   const [value, setValue] = useState(0);
 
   useEffect(() => {
-    if (value >= 100) return undefined;
-    const timer = setTimeout(() => setValue(value + 1), 40 + Math.random() * 160);
+    const isComplete = value >= 100;
+    if (isComplete && !loop) return undefined;
+    const timer = isComplete
+      ? setTimeout(() => setValue(0), 2000)
+      : setTimeout(() => setValue(value + 1), 40 + Math.random() * 160);
     return () => clearTimeout(timer);
-  }, [value]);
+  }, [value, loop]);
 
   return <ProgressBasic {...args} value={value} max={100} />;
 };
@@ -148,7 +152,7 @@ const states = [
   { label: 'No blur', props: { blur: false } },
 ];
 
-/* Variants come from the options in argTypes, so new ones appear automatically. */
+/* Each one runs on a loop. Variants come from the options in argTypes, so new ones appear automatically. */
 export const AllVariations = {
   parameters: {
     controls: { disable: true }
@@ -156,17 +160,15 @@ export const AllVariations = {
   render: () => (
     <div style={{ display: 'grid', gap: 16 }}>
       {meta.argTypes.variant.options.flatMap((variant) =>
-        states.flatMap(({ label, props }) =>
-          [0, 60, 100].map((value) => (
-            <ProgressBasic
-              key={`${variant}-${label}-${value}`}
-              label={`${variant}, ${label}`}
-              variant={variant}
-              value={value}
-              {...props}
-            />
-          ))
-        )
+        states.map(({ label, props }) => (
+          <RunningDemo
+            key={`${variant}-${label}`}
+            label={`${variant}, ${label}`}
+            variant={variant}
+            loop
+            {...props}
+          />
+        ))
       )}
     </div>
   ),
