@@ -4,8 +4,11 @@ import blipSound from './files/blip.wav';
 import tickSound from './files/tick.wav';
 import { playTone } from './tones';
 
-/* Shortest time between two of the same sound, so sweeping across buttons or fast progress isn't noisy */
-const MIN_GAP_MS = { hover: 60, progress: 60 };
+/*
+ * Shortest time between two of the same sound, so sweeping across buttons, fast progress or
+ * several progress bars finishing together isn't noisy
+ */
+const MIN_GAP_MS = { hover: 60, progress: 60, complete: 60 };
 
 /* Progress bars play at this share of the volume, as they repeat a lot. Other sounds play at all of it. */
 const VOLUME_SHARE = { progress: 0.75, complete: 0.75 };
