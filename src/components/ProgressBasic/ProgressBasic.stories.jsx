@@ -96,8 +96,8 @@ export const Running = {
 };
 
 /**
- * Inside a `SoundProvider`, it rattles like an old disk drive as the percentage goes up, and plays
- * a different sound when it reaches 100%. See [SoundProvider](?path=/docs/sounds-soundprovider--docs) for all of the options.
+ * Inside a `SoundProvider`, it ticks as the percentage goes up, and plays a blip when it reaches
+ * 100%. See [SoundProvider](?path=/docs/sounds-soundprovider--docs) for all of the options.
  */
 export const WithSounds = {
   parameters: {
@@ -118,7 +118,7 @@ import { SoundProvider } from 'react-futuristic-retro-ui/sounds';
 
 /**
  * Pass the URLs of your own audio files as `progress` and `complete`. Set either to `null` to
- * turn it off, such as to only hear when it's done.
+ * turn it off, such as to only hear when it's done. This example swaps the two built-in sounds.
  */
 export const WithCustomSounds = {
   parameters: {
@@ -138,7 +138,7 @@ import completeSound from './complete.wav';
   },
   decorators: [
     withStartButton,
-    withSounds({ sounds: { progress: tickSound, complete: blipSound } }),
+    withSounds({ sounds: { progress: blipSound, complete: tickSound } }),
   ],
 };
 

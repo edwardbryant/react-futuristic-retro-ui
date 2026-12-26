@@ -1,9 +1,14 @@
 import { useCallback, useEffect, useMemo, useRef } from 'react';
 import { SoundContext } from './SoundContext';
+import blipSound from './files/blip.wav';
+import tickSound from './files/tick.wav';
 import { playTone } from './tones';
 
 /* Shortest time between two of the same sound, so sweeping across buttons or fast progress isn't noisy */
 const MIN_GAP_MS = { hover: 60, progress: 60 };
+
+/* Built-in sounds that are audio files. The rest are in tones.js. */
+const BUILT_IN_FILES = { tick: tickSound, blip: blipSound };
 
 const loadFile = (url) => {
   if (!url) return undefined;
@@ -11,6 +16,11 @@ const loadFile = (url) => {
   file.preload = 'auto';
   return file;
 };
+
+const loadFiles = (urls) =>
+  Object.fromEntries(Object.entries(urls).map(([name, url]) => [name, loadFile(url)]));
+
+const pauseFiles = (files) => Object.values(files).forEach((file) => file?.pause());
 
 /**
  * Turns on sounds for the components inside it.
@@ -35,6 +45,7 @@ const SoundProvider = ({
   const audioRef = useRef(null);
   const lastPlayedRef = useRef({});
   const filesRef = useRef({});
+  const builtInFilesRef = useRef({});
 
   useEffect(() => () => {
     audioRef.current?.close();
@@ -43,14 +54,19 @@ const SoundProvider = ({
 
   // Loads the files early, so the first sound isn't delayed
   useEffect(() => {
-    const files = Object.fromEntries(
-      Object.entries(urls).map(([name, url]) => [name, loadFile(url)]),
-    );
+    const files = loadFiles(urls);
     filesRef.current = files;
-    return () => Object.values(files).forEach((file) => file?.pause());
+    return () => pauseFiles(files);
   }, [urls]);
 
-  const play = useCallback((name) => {
+  useEffect(() => {
+    const files = loadFiles(BUILT_IN_FILES);
+    builtInFilesRef.current = files;
+    return () => pauseFiles(files);
+  }, []);
+
+  // builtIn is the built-in sound to use if the app hasn't set its own, when it isn't the usual one
+  const play = useCallback((name, builtIn = name) => {
     if (muted || volume <= 0 || urls[name] === null) return;
 
     // Browsers block audio until the user has clicked or pressed a key on the page
@@ -60,7 +76,7 @@ const SoundProvider = ({
     if (now - lastPlayedRef.current[name] < MIN_GAP_MS[name]) return;
     lastPlayedRef.current[name] = now;
 
-    const file = filesRef.current[name];
+    const file = filesRef.current[name] ?? builtInFilesRef.current[builtIn];
     if (file) {
       file.currentTime = 0;
       file.volume = Math.min(volume, 1);
@@ -73,7 +89,7 @@ const SoundProvider = ({
     if (audioRef.current.state === 'suspended') {
       audioRef.current.resume().catch(() => {});
     }
-    playTone(audioRef.current, name, Math.min(volume, 1));
+    playTone(audioRef.current, builtIn, Math.min(volume, 1));
   }, [muted, volume, urls]);
 
   return (

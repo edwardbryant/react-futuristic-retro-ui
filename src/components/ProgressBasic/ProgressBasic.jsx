@@ -33,7 +33,7 @@ const ProgressBasic = ({
   const fraction = getFraction(value, max);
   const percent = getWholePart(fraction, 100);
 
-  useProgressSound(percent, 100);
+  useProgressSound(percent, 100, { progress: 'tick', complete: 'blip' });
 
   const classes = [styles.ProgressBasic, styles[variant], blur && styles.blur, className]
     .filter(Boolean)
