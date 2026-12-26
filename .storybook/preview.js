@@ -6,10 +6,6 @@ import '../src/styles/tokens.css';
 /** @type {import('@storybook/react-vite').Preview} */
 const preview = {
   parameters: {
-    options: {
-      // Sorts the components by name. Stories within each one keep the order in their file.
-      storySort: { method: 'alphabetical' },
-    },
     backgrounds: {
       options: {
         // Follows the selected theme
