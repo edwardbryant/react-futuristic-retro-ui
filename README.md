@@ -98,6 +98,19 @@ import { SoundProvider } from 'react-futuristic-retro-ui/sounds';
 Buttons then play a sound on hover (mouse only) and on click. Browsers block
 audio until the user first clicks or presses a key, so earlier hovers are silent.
 
+To use your own audio files, pass their URLs in `sounds`. Leave one out to keep the built-in
+sound, or set it to `null` to turn it off:
+
+```jsx
+import clickSound from './click.wav';
+
+<SoundProvider sounds={{ click: clickSound, hover: null }}>
+  <App />
+</SoundProvider>
+```
+
+To change the sound of just one button, wrap it in a `SoundProvider` of its own.
+
 ## Hotkeys
 
 Button's `hotkey` prop only shows a label. To make the key work, use the
