@@ -7,6 +7,9 @@ import { playTone } from './tones';
 /* Shortest time between two of the same sound, so sweeping across buttons or fast progress isn't noisy */
 const MIN_GAP_MS = { hover: 60, progress: 60 };
 
+/* Progress bars play at this share of the volume, as they repeat a lot. Other sounds play at all of it. */
+const VOLUME_SHARE = { progress: 0.75, complete: 0.75 };
+
 /* Built-in sounds that are audio files. The rest are in tones.js. */
 const BUILT_IN_FILES = { tick: tickSound, blip: blipSound };
 
@@ -76,10 +79,11 @@ const SoundProvider = ({
     if (now - lastPlayedRef.current[name] < MIN_GAP_MS[name]) return;
     lastPlayedRef.current[name] = now;
 
+    const level = Math.min(volume, 1) * (VOLUME_SHARE[name] ?? 1);
     const file = filesRef.current[name] ?? builtInFilesRef.current[builtIn];
     if (file) {
       file.currentTime = 0;
-      file.volume = Math.min(volume, 1);
+      file.volume = level;
       file.play().catch(() => {});
       return;
     }
@@ -89,7 +93,7 @@ const SoundProvider = ({
     if (audioRef.current.state === 'suspended') {
       audioRef.current.resume().catch(() => {});
     }
-    playTone(audioRef.current, builtIn, Math.min(volume, 1));
+    playTone(audioRef.current, builtIn, level);
   }, [muted, volume, urls]);
 
   return (
