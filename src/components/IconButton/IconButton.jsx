@@ -1,5 +1,4 @@
-import { useContext } from 'react';
-import { SoundContext } from '../../sounds/SoundContext';
+import { useSound } from '../../sounds/useSound';
 import styles from './IconButton.module.css';
 
 /**
@@ -12,6 +11,7 @@ import styles from './IconButton.module.css';
  * @param {'normal' | 'inline'} [props.size] 'inline' scales with the text around it, to sit within a line of text
  * @param {boolean} [props.blur] Adds a soft glow to the icon and border
  * @param {boolean} [props.flicker] Adds a brightness flicker to the component
+ * @param {boolean} [props.sound] Plays sounds, when inside a `SoundProvider`. Set to false to turn them off
  */
 const IconButton = ({
   label,
@@ -19,13 +19,14 @@ const IconButton = ({
   size = 'normal',
   blur = true,
   flicker = false,
+  sound = true,
   className,
   type = 'button',
   onClick,
   onPointerEnter,
   ...rest
 }) => {
-  const playSound = useContext(SoundContext);
+  const playSound = useSound(sound);
 
   const classes = [
     styles.IconButton,

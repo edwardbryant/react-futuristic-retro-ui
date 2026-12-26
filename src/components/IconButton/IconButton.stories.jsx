@@ -30,6 +30,10 @@ const meta = {
       description: 'Adds a subtle brightness flicker',
       control: 'boolean',
     },
+    sound: {
+      description: 'Plays sounds, when inside a `SoundProvider`. Turn off to silence just this one',
+      control: 'boolean',
+    },
   },
 };
 

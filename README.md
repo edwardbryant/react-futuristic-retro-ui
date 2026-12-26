@@ -114,6 +114,12 @@ import clickSound from './click.wav';
 </SoundProvider>
 ```
 
+To turn sounds off for just one component, set `sound={false}` on it:
+
+```jsx
+<Button sound={false}>Launch</Button>
+```
+
 To change the sound of just one button, wrap it in a `SoundProvider` of its own.
 
 ## Hotkeys

@@ -17,6 +17,7 @@ const DEFAULT_CHARACTER = '|';
  * @param {'solid' | 'accent' | 'squares' | 'characters'} [props.variant] Visual style of the bar
  * @param {string} [props.character] The single character that fills the bar, such as '*'. Only for the `characters` variant
  * @param {boolean} [props.blur] Adds a soft glow to the bar
+ * @param {boolean} [props.sound] Plays sounds, when inside a `SoundProvider`. Set to false to turn them off
  */
 const ProgressBasic = ({
   value = 0,
@@ -25,6 +26,7 @@ const ProgressBasic = ({
   variant = 'solid',
   character = DEFAULT_CHARACTER,
   blur = true,
+  sound = true,
   className,
   style,
   ...rest
@@ -33,7 +35,7 @@ const ProgressBasic = ({
   const fraction = getFraction(value, max);
   const percent = getWholePart(fraction, 100);
 
-  useProgressSound(percent, 100, { progress: 'tick', complete: 'blip' });
+  useProgressSound(percent, 100, { enabled: sound, progress: 'tick', complete: 'blip' });
 
   const classes = [styles.ProgressBasic, styles[variant], blur && styles.blur, className]
     .filter(Boolean)

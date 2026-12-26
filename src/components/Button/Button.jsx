@@ -1,5 +1,4 @@
-import { useContext } from 'react';
-import { SoundContext } from '../../sounds/SoundContext';
+import { useSound } from '../../sounds/useSound';
 import { toKeyShortcuts } from '../../hotkeys/keyShortcuts';
 import styles from './Button.module.css';
 
@@ -14,12 +13,14 @@ import styles from './Button.module.css';
  * @param {boolean} [props.flicker] Adds a brightness flicker to the component
  * @param {string} [props.hotkey] Key shown before the label, such as 'F2' or 'CTRL+S'. Label only: it doesn't listen for the key
  * @param {boolean} [props.loading] Shows a loader and ignores clicks, without changing size
+ * @param {boolean} [props.sound] Plays sounds, when inside a `SoundProvider`. Set to false to turn them off
  */
 const Button = ({
   variant = 'default',
   size = 'medium',
   blur = true,
   flicker = false,
+  sound = true,
   loading = false,
   hotkey,
   className,
@@ -29,7 +30,7 @@ const Button = ({
   onPointerEnter,
   ...rest
 }) => {
-  const playSound = useContext(SoundContext);
+  const playSound = useSound(sound);
 
   const classes = [
     styles.Button,

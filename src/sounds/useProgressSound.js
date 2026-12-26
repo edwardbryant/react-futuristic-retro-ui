@@ -1,5 +1,5 @@
-import { useContext, useEffect, useRef } from 'react';
-import { SoundContext } from './SoundContext';
+import { useEffect, useRef } from 'react';
+import { useSound } from './useSound';
 
 /**
  * Plays a sound each time progress moves forward a step, and another when it's complete.
@@ -7,12 +7,13 @@ import { SoundContext } from './SoundContext';
  *
  * @param {number} filled Whole steps done so far
  * @param {number} count Steps in total
- * @param {object} [builtIn] Built-in sounds to use instead of the usual ones
- * @param {string} [builtIn.progress]
- * @param {string} [builtIn.complete]
+ * @param {object} options
+ * @param {boolean} options.enabled The component's `sound` prop
+ * @param {string} [options.progress] Built-in sound to use instead of the usual one
+ * @param {string} [options.complete] Built-in sound to use instead of the usual one
  */
-export const useProgressSound = (filled, count, { progress, complete } = {}) => {
-  const playSound = useContext(SoundContext);
+export const useProgressSound = (filled, count, { enabled, progress, complete }) => {
+  const playSound = useSound(enabled);
   const previousRef = useRef({ filled, count });
 
   useEffect(() => {

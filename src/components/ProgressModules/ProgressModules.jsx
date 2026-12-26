@@ -16,6 +16,7 @@ import styles from './ProgressModules.module.css';
  * @param {number} [props.rows] Number of squares down
  * @param {boolean} [props.blink] Makes some of the full squares brighten now and then
  * @param {boolean} [props.blur] Adds a soft glow to the squares
+ * @param {boolean} [props.sound] Plays sounds, when inside a `SoundProvider`. Set to false to turn them off
  */
 const ProgressModules = ({
   value = 0,
@@ -25,6 +26,7 @@ const ProgressModules = ({
   rows = 4,
   blink = true,
   blur = true,
+  sound = true,
   className,
   ...rest
 }) => {
@@ -37,7 +39,7 @@ const ProgressModules = ({
   const percent = getWholePart(fraction, 100);
   const filled = getWholePart(fraction, count);
 
-  useProgressSound(filled, count);
+  useProgressSound(filled, count, { enabled: sound });
 
   const classes = [styles.ProgressModules, blur && styles.blur, className]
     .filter(Boolean)

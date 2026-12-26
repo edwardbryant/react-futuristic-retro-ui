@@ -19,6 +19,7 @@ import styles from './ProgressTravel.module.css';
  * @param {{ name: string, after: number }[]} [props.waypoints] Places along the way, each marked by a line. `after` is the dot it comes after, counting from 1
  * @param {boolean} [props.stars] Shows dim stars drifting past behind the ship
  * @param {boolean} [props.blur] Adds a soft glow to the ship, planets and dots
+ * @param {boolean} [props.sound] Plays sounds, when inside a `SoundProvider`. Set to false to turn them off
  */
 const ProgressTravel = ({
   value = 0,
@@ -30,6 +31,7 @@ const ProgressTravel = ({
   waypoints = [],
   stars = true,
   blur = true,
+  sound = true,
   className,
   ...rest
 }) => {
@@ -38,7 +40,7 @@ const ProgressTravel = ({
   const shipDot = getWholePart(fraction, lastDot);
   const hasArrived = shipDot === lastDot;
 
-  useProgressSound(shipDot, lastDot, { progress: 'tick', complete: 'blip' });
+  useProgressSound(shipDot, lastDot, { enabled: sound, progress: 'tick', complete: 'blip' });
 
   const classes = [
     styles.ProgressTravel,

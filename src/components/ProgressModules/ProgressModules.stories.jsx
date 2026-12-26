@@ -38,6 +38,10 @@ const meta = {
       description: 'Adds a soft glow to the squares',
       control: 'boolean',
     },
+    sound: {
+      description: 'Plays sounds, when inside a `SoundProvider`. Turn off to silence just this one',
+      control: 'boolean',
+    },
   },
   decorators: [
     (Story) => (

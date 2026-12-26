@@ -28,6 +28,10 @@ const meta = {
       description: 'Adds a subtle brightness flicker',
       control: 'boolean',
     },
+    sound: {
+      description: 'Plays sounds, when inside a `SoundProvider`. Turn off to silence just this one',
+      control: 'boolean',
+    },
     hotkey: {
       description: 'Key shown before the label. Label only: it does not listen for the key',
       control: 'text',
