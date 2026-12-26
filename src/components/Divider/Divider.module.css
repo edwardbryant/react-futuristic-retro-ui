@@ -70,9 +70,13 @@
   --divider-line: repeating-linear-gradient(var(--divider-angle), var(--divider-color) 0 6px, transparent 6px 10px);
 }
 
+/*
+ * Two diagonal stripes per tile. The tile is a whole number of pixels wide, so every stripe
+ * is drawn the same. With a repeating gradient, some stripes look darker than others.
+ */
 .striped {
   --divider-width: 8px;
-  --divider-line: repeating-linear-gradient(135deg, var(--divider-color) 0 2px, transparent 2px 5px);
+  --divider-line: linear-gradient(135deg, var(--divider-color) 20%, transparent 0 50%, var(--divider-color) 0 70%, transparent 0) 0 0 / 7px 7px;
 }
 
 /* Unlike box-shadow, this follows the shape of the dashes, stripes and label */

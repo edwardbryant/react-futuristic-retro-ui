@@ -53,11 +53,17 @@
 
 /* ACCENT BUTTON */
 
+/*
+ * Two diagonal stripes per tile. The tile is a whole number of pixels wide, so every stripe
+ * is drawn the same. With a repeating gradient, some stripes look darker than others.
+ */
 .Button.accent {
+  --stripe-color: rgb(from var(--fr-theme-300) r g b / 25%);
+
   border: 2px solid var(--fr-theme-300);
   color: rgb(from var(--fr-theme-300) r g b / 95%);
   background:
-    repeating-linear-gradient(135deg, rgb(from var(--fr-theme-300) r g b / 25%) 0 2px, transparent 2px 5px),
+    linear-gradient(135deg, var(--stripe-color) 20%, transparent 0 50%, var(--stripe-color) 0 70%, transparent 0) 0 0 / 7px 7px,
     radial-gradient(ellipse at 30% 20%, rgb(from var(--fr-theme-500) r g b / 90%), rgb(from var(--fr-theme-600) r g b / 90%));
 }
 
@@ -84,8 +90,10 @@
 
 .Button.accent:hover:not(:disabled, .loading) {
   /* Inverted: dark stripes on a slightly dimmed fill, same angle and spacing as above */
+  --stripe-color: rgb(from var(--fr-theme-500) r g b / 25%);
+
   background:
-    repeating-linear-gradient(135deg, rgb(from var(--fr-theme-500) r g b / 25%) 0 2px, transparent 2px 5px),
+    linear-gradient(135deg, var(--stripe-color) 20%, transparent 0 50%, var(--stripe-color) 0 70%, transparent 0) 0 0 / 7px 7px,
     color-mix(in srgb, var(--fr-theme-300) 70%, var(--fr-theme-400));
 }
 
