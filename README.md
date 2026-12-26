@@ -69,6 +69,19 @@ Each effect has its own prop. `scanlines`, `flicker`, `vignette`, `glare` and
 `blur` are on by default, and `sweep` is off. The moving effects stop for people who prefer
 reduced motion.
 
+## Icons
+
+Icons match the size and color of the text around them, and accept any `<svg>` attribute:
+
+```jsx
+import { CloseIcon, SoundOffIcon } from 'react-futuristic-retro-ui';
+
+<CloseIcon />
+<SoundOffIcon width={32} height={32} aria-label="Muted" />
+```
+
+Screen readers skip an icon unless it has an `aria-label`.
+
 ## Sounds
 
 Sounds are optional and off by default. To turn them on, wrap your app in
