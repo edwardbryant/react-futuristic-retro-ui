@@ -1,5 +1,6 @@
 import { useId } from 'react';
 import { getFraction, getWholePart } from '../../helpers/progress';
+import { useProgressSound } from '../../sounds/useProgressSound';
 import CharacterRow from './CharacterRow';
 import styles from './ProgressBasic.module.css';
 
@@ -31,6 +32,8 @@ const ProgressBasic = ({
   const labelId = useId();
   const fraction = getFraction(value, max);
   const percent = getWholePart(fraction, 100);
+
+  useProgressSound(percent, 100);
 
   const classes = [styles.ProgressBasic, styles[variant], blur && styles.blur, className]
     .filter(Boolean)

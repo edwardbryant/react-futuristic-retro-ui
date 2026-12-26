@@ -95,9 +95,9 @@ import { SoundProvider } from 'react-futuristic-retro-ui/sounds';
 </SoundProvider>
 ```
 
-Buttons then play a sound on hover (mouse only) and on click. `ProgressModules` plays
-one as it fills in, and another when it's complete. Browsers block audio until the
-user first clicks or presses a key, so earlier sounds are silent.
+Buttons then play a sound on hover (mouse only) and on click. `ProgressBasic` and
+`ProgressModules` play one as they fill in, and another when they're complete. Browsers
+block audio until the user first clicks or presses a key, so earlier sounds are silent.
 
 To use your own audio files, pass their URLs in `sounds`, as `click`, `hover`,
 `progress` or `complete`. Leave one out to keep the built-in sound, or set it to

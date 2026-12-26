@@ -1,4 +1,8 @@
 import { useEffect, useState } from 'react';
+import blipSound from '../../sounds/examples/blip.wav';
+import tickSound from '../../sounds/examples/tick.wav';
+import { withSounds } from '../../sounds/examples/withSounds';
+import { withStartButton } from '../../sounds/examples/withStartButton';
 import ProgressBasic from './ProgressBasic';
 
 const meta = {
@@ -89,6 +93,53 @@ export const Running = {
     controls: { exclude: ['value', 'max'] }
   },
   render: (args) => <RunningDemo {...args} />,
+};
+
+/**
+ * Inside a `SoundProvider`, it rattles like an old disk drive as the percentage goes up, and plays
+ * a different sound when it reaches 100%. See [SoundProvider](?path=/docs/sounds-soundprovider--docs) for all of the options.
+ */
+export const WithSounds = {
+  parameters: {
+    controls: { exclude: ['value', 'max'] },
+    docs: {
+      source: {
+        code: `import { ProgressBasic } from 'react-futuristic-retro-ui';
+import { SoundProvider } from 'react-futuristic-retro-ui/sounds';
+
+<SoundProvider volume={0.3}>
+  <ProgressBasic value={loaded} max={total} />
+</SoundProvider>`,
+      },
+    },
+  },
+  decorators: [withStartButton, withSounds({ volume: 0.3 })],
+};
+
+/**
+ * Pass the URLs of your own audio files as `progress` and `complete`. Set either to `null` to
+ * turn it off, such as to only hear when it's done.
+ */
+export const WithCustomSounds = {
+  parameters: {
+    controls: { exclude: ['value', 'max'] },
+    docs: {
+      source: {
+        code: `import { ProgressBasic } from 'react-futuristic-retro-ui';
+import { SoundProvider } from 'react-futuristic-retro-ui/sounds';
+import progressSound from './progress.wav';
+import completeSound from './complete.wav';
+
+<SoundProvider sounds={{ progress: progressSound, complete: completeSound }}>
+  <ProgressBasic value={loaded} max={total} />
+</SoundProvider>`,
+      },
+    },
+  },
+  decorators: [
+    withStartButton,
+    withSounds({ sounds: { progress: tickSound, complete: blipSound } }),
+  ],
 };
 
 /* Add an entry here for each new on/off prop. */
