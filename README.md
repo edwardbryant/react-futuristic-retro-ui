@@ -9,7 +9,7 @@ A futuristic retro React component library.
 | `npm run storybook`          | Start Storybook on http://localhost:6006          |
 | `npm run build`              | Build the library into `dist/`                    |
 | `npm run build-storybook`    | Build a static Storybook into `storybook-static/` |
-| `npm run test`               | Test that every story renders without errors      |
+| `npm run test`               | Test that every story renders and is accessible   |
 | `npm run lint`               | Run ESLint and Stylelint                          |
 | `npm run lint:eslint`        | Run ESLint only                                   |
 | `npm run lint:stylelint`     | Run Stylelint only                                |

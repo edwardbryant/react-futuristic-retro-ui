@@ -34,6 +34,7 @@ export default defineConfig({
         ],
         test: {
           name: 'storybook',
+          setupFiles: ['.storybook/vitest.setup.js'],
           browser: {
             enabled: true,
             headless: true,
