@@ -1,6 +1,6 @@
 /**
  * The shared base for every icon. Icons match the size and color of the text around them.
- * Accepts all native `<svg>` attributes, plus:
+ * Also accepts all native `<svg>` attributes.
  *
  * @param {object} props
  * @param {import('react').ReactNode} props.children The icon's shapes, drawn on a 24 by 24 grid

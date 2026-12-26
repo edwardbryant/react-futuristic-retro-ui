@@ -4,7 +4,8 @@ import { toKeyShortcuts } from '../../hotkeys/keyShortcuts';
 import styles from './Button.module.css';
 
 /**
- * Accepts all native `<button>` attributes, plus:
+ * A text button for actions, with an optional hotkey label and loading state.
+ * Also accepts all native `<button>` attributes.
  *
  * @param {object} props
  * @param {'default' | 'accent' | 'ghost' | 'bracket'} [props.variant] Visual style of the button

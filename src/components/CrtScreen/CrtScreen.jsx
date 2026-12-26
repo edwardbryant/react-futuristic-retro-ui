@@ -5,7 +5,7 @@ import styles from './CrtScreen.module.css';
 /**
  * Fills the window with a glowing CRT screen, set into a metal or plastic frame.
  * The page's content goes on the screen, which scrolls when the content is too tall.
- * Accepts all native `<div>` attributes, plus:
+ * Also accepts all native `<div>` attributes.
  *
  * @param {object} props
  * @param {import('react').ReactNode} [props.children] The page's content, shown on the screen

@@ -3,7 +3,8 @@ import { SoundContext } from '../../sounds/SoundContext';
 import styles from './IconButton.module.css';
 
 /**
- * Accepts all native `<button>` attributes, plus:
+ * A compact button that shows only an icon, for actions such as closing a panel.
+ * Also accepts all native `<button>` attributes.
  *
  * @param {object} props
  * @param {string} props.label Describes the button to screen readers, such as 'Close'. Not shown on screen

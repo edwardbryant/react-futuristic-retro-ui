@@ -6,7 +6,8 @@ import styles from './ProgressModules.module.css';
 const getWholePart = (fraction, total) => Math.floor(fraction * total + 1e-9);
 
 /**
- * Accepts all native `<div>` attributes, plus:
+ * Shows progress as a grid of squares that fill in a scattered order, with a label and percentage.
+ * Also accepts all native `<div>` attributes.
  *
  * @param {object} props
  * @param {number} [props.value] Progress so far, from 0 to `max`

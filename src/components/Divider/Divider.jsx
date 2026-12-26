@@ -2,7 +2,8 @@ import { useId } from 'react';
 import styles from './Divider.module.css';
 
 /**
- * Accepts all native `<div>` attributes, plus:
+ * A line that separates sections of content, with an optional label in the middle.
+ * Also accepts all native `<div>` attributes.
  *
  * @param {object} props
  * @param {'solid' | 'dashed' | 'striped'} [props.variant] Visual style of the line

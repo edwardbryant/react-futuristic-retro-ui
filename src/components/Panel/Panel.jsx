@@ -2,7 +2,8 @@ import { useId } from 'react';
 import styles from './Panel.module.css';
 
 /**
- * Accepts all native `<section>` attributes, plus:
+ * A bordered container for related content, with an optional title and header controls.
+ * Also accepts all native `<section>` attributes.
  *
  * @param {object} props
  * @param {import('react').ReactNode} [props.children] The panel's content
