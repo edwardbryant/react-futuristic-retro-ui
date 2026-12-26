@@ -8,7 +8,8 @@ import ProgressBasic from './ProgressBasic';
 const meta = {
   title: 'Progress Indicators/ProgressBasic',
   component: ProgressBasic,
-  args: { value: 60 },
+  // Number controls without a value here start at 0 instead of the component's default
+  args: { value: 60, max: 100 },
   argTypes: {
     value: {
       description: 'Progress so far, from 0 to max',

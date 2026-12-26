@@ -8,8 +8,11 @@ import ProgressTravel from './ProgressTravel';
 const meta = {
   title: 'Progress Indicators/ProgressTravel',
   component: ProgressTravel,
+  // Number controls without a value here start at 0 instead of the component's default
   args: {
     value: 45,
+    max: 100,
+    steps: 40,
     name: 'Mastodon',
     origin: 'Earth',
     destination: 'Astraea-IV'
