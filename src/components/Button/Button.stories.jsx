@@ -4,7 +4,7 @@ import { useHotkey } from '../../hotkeys/useHotkey';
 import Button from './Button';
 
 const meta = {
-  title: 'Components/Button',
+  title: 'Actions/Button',
   component: Button,
   args: { children: 'Launch', onClick: fn() },
   argTypes: {

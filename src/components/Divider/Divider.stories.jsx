@@ -1,7 +1,7 @@
 import Divider from './Divider';
 
 const meta = {
-  title: 'Components/Divider',
+  title: 'Layout/Divider',
   component: Divider,
   argTypes: {
     variant: {

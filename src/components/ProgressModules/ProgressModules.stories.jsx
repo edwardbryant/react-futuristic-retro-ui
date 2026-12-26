@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import ProgressModules from './ProgressModules';
 
 const meta = {
-  title: 'Components/ProgressModules',
+  title: 'Progress Indicators/ProgressModules',
   component: ProgressModules,
   args: { value: 60 },
   argTypes: {

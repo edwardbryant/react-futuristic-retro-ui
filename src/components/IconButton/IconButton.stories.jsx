@@ -2,7 +2,7 @@ import IconButton from './IconButton';
 import * as icons from '../../icons';
 
 const meta = {
-  title: 'Components/IconButton',
+  title: 'Actions/IconButton',
   component: IconButton,
   args: { label: 'Close', children: <icons.CloseIcon /> },
   argTypes: {

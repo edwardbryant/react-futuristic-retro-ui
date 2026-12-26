@@ -17,6 +17,9 @@ A futuristic retro React component library.
 Create `src/components/MyThing/` with `MyThing.jsx`, `MyThing.module.css`,
 `MyThing.stories.jsx` and `index.js`, then export it from `src/index.js`.
 
+The `title` in the stories file sets its group in Storybook, such as `Actions/Button`.
+The groups are `Actions`, `Layout` and `Progress Indicators`.
+
 ## Usage
 
 ```jsx

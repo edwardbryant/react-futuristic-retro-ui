@@ -2,7 +2,7 @@ import CrtScreen from './CrtScreen';
 import { Button } from '../Button';
 
 const meta = {
-  title: 'Components/CrtScreen',
+  title: 'Layout/CrtScreen',
   component: CrtScreen,
   // The component fills the whole window
   parameters: { layout: 'fullscreen' },
