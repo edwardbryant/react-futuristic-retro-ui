@@ -1,4 +1,5 @@
-import { useId, useMemo } from 'react';
+import { useContext, useEffect, useId, useMemo, useRef } from 'react';
+import { SoundContext } from '../../sounds/SoundContext';
 import { getBlinks, getFillOrder } from './modulePattern';
 import styles from './ProgressModules.module.css';
 
@@ -37,6 +38,17 @@ const ProgressModules = ({
   const fraction = max > 0 ? Math.min(Math.max(value / max, 0), 1) || 0 : 0;
   const percent = getWholePart(fraction, 100);
   const filled = getWholePart(fraction, count);
+
+  const playSound = useContext(SoundContext);
+  const previousRef = useRef({ filled, count });
+
+  // Silent when it first appears, moves back or changes size
+  useEffect(() => {
+    const previous = previousRef.current;
+    previousRef.current = { filled, count };
+    if (count !== previous.count || filled <= previous.filled) return;
+    playSound(filled === count ? 'complete' : 'progress');
+  }, [filled, count, playSound]);
 
   const classes = [styles.ProgressModules, blur && styles.blur, className]
     .filter(Boolean)

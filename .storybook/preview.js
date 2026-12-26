@@ -26,7 +26,7 @@ const preview = {
   },
   globalTypes: {
     sound: {
-      description: 'Button sounds',
+      description: 'Component sounds',
       toolbar: {
         title: 'Sound',
         icon: 'bell',

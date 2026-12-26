@@ -1,9 +1,9 @@
-import { useCallback, useEffect, useRef } from 'react';
+import { useCallback, useEffect, useMemo, useRef } from 'react';
 import { SoundContext } from './SoundContext';
 import { playTone } from './tones';
 
-/* Shortest time between two hover sounds, so sweeping across buttons isn't noisy */
-const HOVER_GAP_MS = 60;
+/* Shortest time between two of the same sound, so sweeping across buttons or fast progress isn't noisy */
+const MIN_GAP_MS = { hover: 60, progress: 60 };
 
 const loadFile = (url) => {
   if (!url) return undefined;
@@ -18,7 +18,7 @@ const loadFile = (url) => {
  * @param {object} props
  * @param {number} [props.volume] From 0 (silent) to 1 (loudest)
  * @param {boolean} [props.muted] Turns all sounds off
- * @param {{ click?: string | null, hover?: string | null }} [props.sounds] URLs of audio files to play instead of the built-in sounds. null turns that sound off
+ * @param {{ click?: string | null, hover?: string | null, progress?: string | null, complete?: string | null }} [props.sounds] URLs of audio files to play instead of the built-in sounds. null turns that sound off
  * @param {import('react').ReactNode} [props.children]
  */
 const SoundProvider = ({
@@ -27,9 +27,13 @@ const SoundProvider = ({
   sounds = {},
   children,
 }) => {
-  const { click, hover } = sounds;
+  const { click, hover, progress, complete } = sounds;
+  const urls = useMemo(
+    () => ({ click, hover, progress, complete }),
+    [click, hover, progress, complete],
+  );
   const audioRef = useRef(null);
-  const lastHoverRef = useRef(-Infinity);
+  const lastPlayedRef = useRef({});
   const filesRef = useRef({});
 
   useEffect(() => () => {
@@ -37,25 +41,24 @@ const SoundProvider = ({
     audioRef.current = null;
   }, []);
 
-  // Loads the files early, so the first click isn't delayed
+  // Loads the files early, so the first sound isn't delayed
   useEffect(() => {
-    const files = { click: loadFile(click), hover: loadFile(hover) };
+    const files = Object.fromEntries(
+      Object.entries(urls).map(([name, url]) => [name, loadFile(url)]),
+    );
     filesRef.current = files;
     return () => Object.values(files).forEach((file) => file?.pause());
-  }, [click, hover]);
+  }, [urls]);
 
   const play = useCallback((name) => {
-    const isOff = { click, hover }[name] === null;
-    if (muted || volume <= 0 || isOff) return;
+    if (muted || volume <= 0 || urls[name] === null) return;
 
     // Browsers block audio until the user has clicked or pressed a key on the page
     if (navigator.userActivation?.hasBeenActive === false) return;
 
-    if (name === 'hover') {
-      const now = performance.now();
-      if (now - lastHoverRef.current < HOVER_GAP_MS) return;
-      lastHoverRef.current = now;
-    }
+    const now = performance.now();
+    if (now - lastPlayedRef.current[name] < MIN_GAP_MS[name]) return;
+    lastPlayedRef.current[name] = now;
 
     const file = filesRef.current[name];
     if (file) {
@@ -71,7 +74,7 @@ const SoundProvider = ({
       audioRef.current.resume().catch(() => {});
     }
     playTone(audioRef.current, name, Math.min(volume, 1));
-  }, [muted, volume, click, hover]);
+  }, [muted, volume, urls]);
 
   return (
     <SoundContext.Provider value={play}>

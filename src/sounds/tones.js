@@ -3,11 +3,26 @@
  * Each sound is one or more layers played together:
  *   type: a wave shape (square, triangle, sine, sawtooth) or 'noise'
  *   from/to: pitch in Hz at the start and end (waves only)
+ *   settle: climbs quickly then levels off at 'to', like a motor reaching speed (waves only, optional)
  *   cutoff: removes noise above this pitch in Hz, so lower is duller (noise only)
+ *   ring: keeps only noise close to this pitch in Hz, like a small metal part (noise only)
+ *   ringTo: slides the ring to this pitch, levelling off as it gets there (noise only, optional)
+ *   vary: changes the ring by up to this share each time, so repeats aren't identical (noise only)
  *   length: seconds
+ *   rise: seconds to fade in, for sounds that build up instead of starting at once (optional)
+ *   delay: seconds to wait before starting, to play layers one after another (optional)
  *   level: 0 to 1
  *   sharp: dies away fast like something being struck, instead of fading evenly
  */
+
+/* One rattle of an old disk drive: metal parts ringing over a low knock */
+const createRattle = ({ pitch = 1, level = 1, delay = 0 } = {}) => [
+  { type: 'noise', ring: 2650 * pitch, vary: 0.08, length: 0.035, level: 0.9 * level, sharp: true, delay },
+  { type: 'noise', ring: 1600 * pitch, vary: 0.08, length: 0.04, level: 0.9 * level, sharp: true, delay },
+  { type: 'noise', ring: 700 * pitch, vary: 0.08, length: 0.05, level, delay },
+  { type: 'triangle', from: 150 * pitch, to: 80 * pitch, length: 0.05, level: 0.12 * level, sharp: true, delay },
+];
+
 const tones = {
   hover: [
     { type: 'square', from: 1400, to: 1400, length: 0.03, level: 0.15 },
@@ -17,17 +32,32 @@ const tones = {
     { type: 'triangle', from: 195, to: 70, length: 0.14, level: 0.8, sharp: true },
     { type: 'noise', cutoff: 700, length: 0.04, level: 0.6, sharp: true },
   ],
+  progress: createRattle(),
+  // A computer drive spinning up: a click, the motor and air speeding up, then the heads ticking
+  complete: [
+    { type: 'noise', ring: 1200, length: 0.04, level: 0.8, sharp: true },
+    // The quieter one is slightly off pitch, so the motor wavers a little
+    { type: 'triangle', from: 90, to: 330, settle: true, rise: 0.5, length: 1.7, level: 0.17, delay: 0.05 },
+    { type: 'triangle', from: 91, to: 334, settle: true, rise: 0.5, length: 1.7, level: 0.03, delay: 0.05 },
+    { type: 'sine', from: 270, to: 990, settle: true, rise: 0.7, length: 1.6, level: 0.05, delay: 0.05 },
+    { type: 'noise', ring: 500, ringTo: 1900, rise: 0.8, length: 1.7, level: 0.9, delay: 0.05 },
+    ...[0.95, 1.03, 1.2, 1.28, 1.36].flatMap((delay) => createRattle({ level: 0.8, delay })),
+  ],
 };
 
-const createWave = (context, { type, from, to }, start, end) => {
+const createWave = (context, { type, from, to, settle, length }, start, end) => {
   const oscillator = context.createOscillator();
   oscillator.type = type;
   oscillator.frequency.setValueAtTime(from, start);
-  oscillator.frequency.exponentialRampToValueAtTime(to, end);
+  if (settle) {
+    oscillator.frequency.setTargetAtTime(to, start, length / 4);
+  } else {
+    oscillator.frequency.exponentialRampToValueAtTime(to, end);
+  }
   return { source: oscillator, output: oscillator };
 };
 
-const createNoise = (context, { cutoff, length }) => {
+const createNoise = (context, { cutoff, ring, ringTo, vary = 0, length }, start) => {
   const buffer = context.createBuffer(1, Math.ceil(context.sampleRate * length), context.sampleRate);
   const samples = buffer.getChannelData(0);
   for (let i = 0; i < samples.length; i += 1) {
@@ -38,22 +68,29 @@ const createNoise = (context, { cutoff, length }) => {
   source.buffer = buffer;
 
   const filter = context.createBiquadFilter();
-  filter.type = 'lowpass';
-  filter.frequency.value = cutoff;
+  if (ring) {
+    filter.type = 'bandpass';
+    filter.frequency.setValueAtTime(ring * (1 + (Math.random() * 2 - 1) * vary), start);
+    if (ringTo) filter.frequency.setTargetAtTime(ringTo, start, length / 4);
+    filter.Q.value = 5;
+  } else {
+    filter.type = 'lowpass';
+    filter.frequency.value = cutoff;
+  }
   return { source, output: source.connect(filter) };
 };
 
 const playLayer = (context, layer, volume) => {
-  const start = context.currentTime;
+  const start = context.currentTime + (layer.delay ?? 0);
   const end = start + layer.length;
   const { source, output } = layer.type === 'noise'
-    ? createNoise(context, layer)
+    ? createNoise(context, layer, start)
     : createWave(context, layer, start, end);
 
-  // Quick fade in and out, so the sound doesn't start or end with a pop
+  // Always fades in and out, even if quickly, so the sound doesn't start or end with a pop
   const gain = context.createGain();
   gain.gain.setValueAtTime(0, start);
-  gain.gain.linearRampToValueAtTime(layer.level * volume, start + 0.004);
+  gain.gain.linearRampToValueAtTime(layer.level * volume, start + (layer.rise ?? 0.004));
   if (layer.sharp) {
     gain.gain.exponentialRampToValueAtTime(0.001, end);
   } else {
