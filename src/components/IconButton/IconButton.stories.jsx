@@ -1,6 +1,6 @@
 import IconButton from './IconButton';
 import * as icons from '../../icons';
-import blipSound from '../../sounds/examples/blip.wav';
+import blipSound from '../../sounds/files/blip.wav';
 import { withSounds } from '../../sounds/examples/withSounds';
 
 const meta = {

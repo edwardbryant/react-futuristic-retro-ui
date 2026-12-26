@@ -2,8 +2,8 @@ import { Button } from '../components/Button';
 import { IconButton } from '../components/IconButton';
 import { CloseIcon } from '../icons';
 import SoundProvider from './SoundProvider';
-import blipSound from './examples/blip.wav';
-import tickSound from './examples/tick.wav';
+import blipSound from './files/blip.wav';
+import tickSound from './files/tick.wav';
 
 const meta = {
   title: 'Sounds/SoundProvider',

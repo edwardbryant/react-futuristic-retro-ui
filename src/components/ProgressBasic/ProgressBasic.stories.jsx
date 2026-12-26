@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
-import blipSound from '../../sounds/examples/blip.wav';
-import tickSound from '../../sounds/examples/tick.wav';
+import blipSound from '../../sounds/files/blip.wav';
+import tickSound from '../../sounds/files/tick.wav';
 import { withSounds } from '../../sounds/examples/withSounds';
 import { withStartButton } from '../../sounds/examples/withStartButton';
 import ProgressBasic from './ProgressBasic';

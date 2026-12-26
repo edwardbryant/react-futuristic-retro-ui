@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { fn } from 'storybook/test';
 import { useHotkey } from '../../hotkeys/useHotkey';
-import blipSound from '../../sounds/examples/blip.wav';
+import blipSound from '../../sounds/files/blip.wav';
 import { withSounds } from '../../sounds/examples/withSounds';
 import Button from './Button';
 
