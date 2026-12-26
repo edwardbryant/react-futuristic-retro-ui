@@ -83,7 +83,8 @@ const states = [
 /* Rows come from the variant and orientation options in argTypes, so new ones appear automatically. */
 export const AllVariations = {
   parameters: {
-    controls: { disable: true }
+    controls: { disable: true },
+    docs: { canvas: { sourceState: 'none' } }
   },
   render: () => (
     <table

@@ -92,7 +92,26 @@ const RunningDemo = (args) => {
 /* Fills one square at a time at an uneven pace, as real progress might */
 export const Running = {
   parameters: {
-    controls: { exclude: ['value', 'max'] }
+    controls: { exclude: ['value', 'max'] },
+    docs: {
+      source: {
+        code: `import { useEffect, useState } from 'react';
+import { ProgressModules } from 'react-futuristic-retro-ui';
+
+const Loading = () => {
+  const [value, setValue] = useState(0);
+
+  // Stands in for real progress, such as the number of files loaded so far
+  useEffect(() => {
+    if (value >= 100) return undefined;
+    const timer = setTimeout(() => setValue(value + 1), 100);
+    return () => clearTimeout(timer);
+  }, [value]);
+
+  return <ProgressModules value={value} max={100} />;
+};`,
+      },
+    },
   },
   render: (args) => <RunningDemo {...args} />,
 };
@@ -155,7 +174,8 @@ const states = [
 /* The button runs them all together */
 export const AllVariations = {
   parameters: {
-    controls: { disable: true }
+    controls: { disable: true },
+    docs: { canvas: { sourceState: 'none' } }
   },
   decorators: [withStartButton],
   render: ({ value, max }) => (

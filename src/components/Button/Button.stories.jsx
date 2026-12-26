@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import { fn } from 'storybook/test';
 import { useHotkey } from '../../hotkeys/useHotkey';
 import blipSound from '../../sounds/files/blip.wav';
 import { withSounds } from '../../sounds/examples/withSounds';
@@ -8,7 +7,7 @@ import Button from './Button';
 const meta = {
   title: 'Actions/Button',
   component: Button,
-  args: { children: 'Launch', onClick: fn() },
+  args: { children: 'Launch' },
   argTypes: {
     variant: {
       description: 'Visual style of the button',
@@ -41,6 +40,8 @@ const meta = {
       control: 'boolean',
     },
     disabled: { control: 'boolean' },
+    // Logs clicks in the Actions panel. As an arg, it would show up in the Docs code examples.
+    onClick: { action: 'click' },
   },
 };
 
@@ -85,6 +86,29 @@ const HotkeyDemo = ({ hotkey, onClick, ...args }) => {
 
 /* Uses the useHotkey hook, so the key works as well as the click */
 export const WorkingHotkey = {
+  parameters: {
+    docs: {
+      source: {
+        code: `import { useState } from 'react';
+import { Button, useHotkey } from 'react-futuristic-retro-ui';
+
+const LaunchButton = () => {
+  const [count, setCount] = useState(0);
+  const handleLaunch = () => setCount((current) => current + 1);
+
+  // Runs when F2 is pressed. The hotkey prop below only shows the label.
+  useHotkey('F2', handleLaunch);
+
+  return (
+    <>
+      <Button hotkey="F2" onClick={handleLaunch}>Launch</Button>
+      <p>Count: {count}</p>
+    </>
+  );
+};`,
+      },
+    },
+  },
   args: {
     hotkey: 'F2'
   },
@@ -146,7 +170,8 @@ const states = [
 /* Rows come from the variant and size options in argTypes, so new ones appear automatically. */
 export const AllVariations = {
   parameters: {
-    controls: { disable: true }
+    controls: { disable: true },
+    docs: { canvas: { sourceState: 'none' } }
   },
   render: ({ children, onClick }) => (
     <table

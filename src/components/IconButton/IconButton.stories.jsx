@@ -1,12 +1,13 @@
 import IconButton from './IconButton';
 import * as icons from '../../icons';
+import { CloseIcon } from '../../icons';
 import blipSound from '../../sounds/files/blip.wav';
 import { withSounds } from '../../sounds/examples/withSounds';
 
 const meta = {
   title: 'Actions/IconButton',
   component: IconButton,
-  args: { label: 'Close', children: <icons.CloseIcon /> },
+  args: { label: 'Close', children: <CloseIcon /> },
   argTypes: {
     label: {
       description: 'Describes the button to screen readers. Not shown on screen',
@@ -59,6 +60,21 @@ export const Bracket = {
 
 /* Each line has a different text size, to show that the button scales with it */
 export const Inline = {
+  parameters: {
+    docs: {
+      source: {
+        code: `import { IconButton, CloseIcon } from 'react-futuristic-retro-ui';
+
+<p style={{ fontSize: '1.5rem' }}>
+  Press{' '}
+  <IconButton size="inline" label="Close">
+    <CloseIcon />
+  </IconButton>{' '}
+  to close the panel.
+</p>`,
+      },
+    },
+  },
   args: {
     size: 'inline'
   },
@@ -137,7 +153,8 @@ const getIconLabel = (name) => name.replace(/Icon$/, '').replace(/(?!^)([A-Z])/g
  */
 export const AllVariations = {
   parameters: {
-    controls: { disable: true }
+    controls: { disable: true },
+    docs: { canvas: { sourceState: 'none' } }
   },
   render: ({ label: buttonLabel, children }) => (
     <table
