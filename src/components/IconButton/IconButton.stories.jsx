@@ -1,5 +1,7 @@
 import IconButton from './IconButton';
 import * as icons from '../../icons';
+import blipSound from '../../sounds/examples/blip.wav';
+import { withSounds } from '../../sounds/examples/withSounds';
 
 const meta = {
   title: 'Actions/IconButton',
@@ -67,6 +69,51 @@ export const Inline = {
       ))}
     </div>
   ),
+};
+
+/**
+ * Sounds are off until you wrap your app in `SoundProvider`. See [SoundProvider](?path=/docs/sounds-soundprovider--docs)
+ * for all of its options.
+ */
+export const WithSounds = {
+  parameters: {
+    docs: {
+      source: {
+        code: `import { IconButton, CloseIcon } from 'react-futuristic-retro-ui';
+import { SoundProvider } from 'react-futuristic-retro-ui/sounds';
+
+<SoundProvider volume={0.3}>
+  <IconButton label="Close" onClick={handleClose}>
+    <CloseIcon />
+  </IconButton>
+</SoundProvider>`,
+      },
+    },
+  },
+  decorators: [withSounds({ volume: 0.3 })],
+};
+
+/**
+ * Pass the URL of your own audio file in `sounds`. Here `null` turns the hover sound off. See
+ * [SoundProvider](?path=/docs/sounds-soundprovider--docs) for more examples.
+ */
+export const WithCustomSound = {
+  parameters: {
+    docs: {
+      source: {
+        code: `import { IconButton, CloseIcon } from 'react-futuristic-retro-ui';
+import { SoundProvider } from 'react-futuristic-retro-ui/sounds';
+import clickSound from './click.wav';
+
+<SoundProvider sounds={{ click: clickSound, hover: null }}>
+  <IconButton label="Close" onClick={handleClose}>
+    <CloseIcon />
+  </IconButton>
+</SoundProvider>`,
+      },
+    },
+  },
+  decorators: [withSounds({ sounds: { click: blipSound, hover: null } })],
 };
 
 /* Columns in AllVariations. Add an entry here for each new on/off prop. */
