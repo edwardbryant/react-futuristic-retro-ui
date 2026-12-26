@@ -148,3 +148,11 @@ combinations work.
 
 The icons are from [Pixelarticons](https://pixelarticons.com), made by
 [Halfmage](https://x.com/halfmage).
+
+The font is [VT323](https://fonts.google.com/specimen/VT323).
+
+## License
+
+[MIT](LICENSE). The font and icons have their own licenses, in
+[`src/styles/fonts`](src/styles/fonts/VT323-LICENSE.txt) and
+[`src/icons`](src/icons/PIXELARTICONS-LICENSE.txt).
