@@ -72,18 +72,14 @@ export const CustomGrid = {
   }
 };
 
-/* With loop, it starts again a moment after it completes */
-const RunningDemo = ({ loop = false, ...args }) => {
+const RunningDemo = (args) => {
   const [value, setValue] = useState(0);
 
   useEffect(() => {
-    const isComplete = value >= 128;
-    if (isComplete && !loop) return undefined;
-    const timer = isComplete
-      ? setTimeout(() => setValue(0), 2000)
-      : setTimeout(() => setValue(value + 1), 60 + Math.random() * 200);
+    if (value >= 128) return undefined;
+    const timer = setTimeout(() => setValue(value + 1), 60 + Math.random() * 200);
     return () => clearTimeout(timer);
-  }, [value, loop]);
+  }, [value]);
 
   return <ProgressModules {...args} value={value} max={128} />;
 };
@@ -151,15 +147,16 @@ const states = [
   { label: '16 columns, 2 rows', props: { columns: 16, rows: 2 } },
 ];
 
-/* Each one runs on a loop */
+/* The button runs them all together */
 export const AllVariations = {
   parameters: {
     controls: { disable: true }
   },
-  render: () => (
+  decorators: [withStartButton],
+  render: ({ value, max }) => (
     <div style={{ display: 'grid', gap: 24 }}>
       {states.map(({ label, props }) => (
-        <RunningDemo key={label} label={label} loop {...props} />
+        <ProgressModules key={label} label={label} value={value} max={max} {...props} />
       ))}
     </div>
   ),
