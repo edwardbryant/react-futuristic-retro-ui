@@ -6,6 +6,7 @@ export * from './components/CrtScreen';
 export * from './components/Divider';
 export * from './components/IconButton';
 export * from './components/Panel';
+export * from './components/ProgressBasic';
 export * from './components/ProgressModules';
 export { useHotkey } from './hotkeys/useHotkey';
 export * from './icons';

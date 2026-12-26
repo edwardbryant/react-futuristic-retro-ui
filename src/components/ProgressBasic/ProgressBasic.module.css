@@ -1,0 +1,124 @@
+.ProgressBasic {
+  display: flex;
+  align-items: center;
+  gap: var(--fr-space-2);
+  color: var(--fr-theme-400);
+  font: 14px/1 var(--fr-font-display);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.bar {
+  flex: 1;
+  min-width: 0;
+}
+
+.track {
+  position: relative;
+  box-sizing: border-box;
+  height: 12px;
+}
+
+.fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: var(--progress);
+  overflow: hidden;
+}
+
+/* Always wide enough for 100%, so the bar doesn't change size as the number grows */
+.percent {
+  min-width: calc(4ch + 0.32em);
+  text-align: right;
+}
+
+/* SOLID AND STRIPED */
+
+.solid .track,
+.striped .track {
+  border: 1px solid rgb(from var(--fr-theme-300) r g b / 55%);
+}
+
+.solid .fill {
+  background: var(--fr-theme-300);
+}
+
+/* The same stripes as the accent button. See Button.module.css for how they're drawn. */
+.striped .fill {
+  --stripe-color: rgb(from var(--fr-theme-300) r g b / 25%);
+
+  background:
+    linear-gradient(135deg, var(--stripe-color) 20%, transparent 0 50%, var(--stripe-color) 0 70%, transparent 0) 0 0 / 7px 7px,
+    radial-gradient(ellipse at 30% 20%, rgb(from var(--fr-theme-500) r g b / 90%), rgb(from var(--fr-theme-600) r g b / 90%));
+}
+
+/* SQUARES AND CHARACTERS */
+
+/* Rounded down to whole cells, so a square or character is never cut off partway */
+.squares .track,
+.characters .track {
+  width: round(down, 100%, var(--cell));
+}
+
+/* The tiny extra stops a width that's just under a whole cell from losing it */
+.squares .fill,
+.characters .fill {
+  width: round(down, var(--progress) + 0.05px, var(--cell));
+}
+
+/* Each cell is a 12px square and a 2px gap */
+.squares {
+  --cell: 14px;
+  --square-border: rgb(from var(--fr-theme-300) r g b / 55%);
+  --square-edge: linear-gradient(90deg, transparent 1px, var(--square-border) 0 11px, transparent 0);
+}
+
+.squares .track {
+  background:
+    var(--square-edge) top / var(--cell) 1px repeat-x,
+    var(--square-edge) bottom / var(--cell) 1px repeat-x,
+    linear-gradient(90deg, var(--square-border) 1px, transparent 0 11px, var(--square-border) 0 12px, transparent 0) 0 0 / var(--cell) 100%;
+  background-position-x: 0;
+}
+
+.squares .fill {
+  background: linear-gradient(90deg, rgb(from var(--fr-theme-300) r g b / 75%) 12px, transparent 0) 0 0 / var(--cell) 100%;
+}
+
+/* Must match CELL_WIDTH in CharacterRow.jsx */
+.characters {
+  --cell: 8px;
+}
+
+.characters .track {
+  height: 16px;
+  color: var(--fr-theme-500);
+}
+
+.characters .fill {
+  color: var(--fr-theme-300);
+}
+
+.characterRow {
+  display: block;
+  width: 100%;
+  height: 100%;
+  fill: currentcolor;
+  font-size: 16px;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+/* GLOW */
+
+.solid.blur .fill,
+.striped.blur .fill {
+  box-shadow: 0 0 6px rgb(from var(--fr-theme-300) r g b / 70%);
+}
+
+/* Unlike box-shadow, this follows the shape of each square or character */
+.squares.blur .fill,
+.characters.blur .fill {
+  filter: drop-shadow(0 0 3px rgb(from var(--fr-theme-300) r g b / 70%));
+}

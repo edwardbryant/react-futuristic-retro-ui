@@ -1,0 +1,67 @@
+import { useId } from 'react';
+import { getFraction, getWholePart } from '../../helpers/progress';
+import CharacterRow from './CharacterRow';
+import styles from './ProgressBasic.module.css';
+
+const DEFAULT_CHARACTER = '|';
+
+/**
+ * Shows progress in a single row: a label, a bar that fills from left to right, and a percentage.
+ * Also accepts all native `<div>` attributes.
+ *
+ * @param {object} props
+ * @param {number} [props.value] Progress so far, from 0 to `max`
+ * @param {number} [props.max] The value that counts as complete
+ * @param {string} [props.label] Shown before the bar, and names the progress bar for screen readers
+ * @param {'solid' | 'striped' | 'squares' | 'characters'} [props.variant] Visual style of the bar
+ * @param {string} [props.character] The single character that fills the bar, such as '*'. Only for the `characters` variant
+ * @param {boolean} [props.blur] Adds a soft glow to the bar
+ */
+const ProgressBasic = ({
+  value = 0,
+  max = 100,
+  label = 'Progress',
+  variant = 'solid',
+  character = DEFAULT_CHARACTER,
+  blur = true,
+  className,
+  style,
+  ...rest
+}) => {
+  const labelId = useId();
+  const fraction = getFraction(value, max);
+  const percent = getWholePart(fraction, 100);
+
+  const classes = [styles.ProgressBasic, styles[variant], blur && styles.blur, className]
+    .filter(Boolean)
+    .join(' ');
+
+  // Array.from keeps characters such as emoji whole
+  const characterRow = variant === 'characters' && (
+    <CharacterRow character={Array.from(character)[0] ?? DEFAULT_CHARACTER} />
+  );
+
+  return (
+    <div
+      role="progressbar"
+      aria-labelledby={labelId}
+      aria-valuemin={0}
+      aria-valuemax={100}
+      aria-valuenow={percent}
+      {...rest}
+      className={classes}
+      style={{ ...style, '--progress': `${fraction * 100}%` }}
+    >
+      <span id={labelId}>{label}</span>
+      <div className={styles.bar} aria-hidden="true">
+        <div className={styles.track}>
+          {characterRow}
+          <div className={styles.fill}>{characterRow}</div>
+        </div>
+      </div>
+      <span className={styles.percent}>{percent}%</span>
+    </div>
+  );
+};
+
+export default ProgressBasic;

@@ -1,0 +1,122 @@
+import { useEffect, useState } from 'react';
+import ProgressBasic from './ProgressBasic';
+
+const meta = {
+  title: 'Progress Indicators/ProgressBasic',
+  component: ProgressBasic,
+  args: { value: 60 },
+  argTypes: {
+    value: {
+      description: 'Progress so far, from 0 to max',
+      control: { type: 'range', min: 0, max: 100 },
+    },
+    max: {
+      description: 'The value that counts as complete',
+      control: 'number',
+    },
+    label: {
+      description: 'Shown before the bar, and names the progress bar for screen readers',
+      control: 'text',
+    },
+    variant: {
+      description: 'Visual style of the bar',
+      control: 'select',
+      options: ['solid', 'striped', 'squares', 'characters'],
+    },
+    character: {
+      description: 'The single character that fills the bar. Only for the `characters` variant',
+      control: 'text',
+    },
+    blur: {
+      description: 'Adds a soft glow to the bar',
+      control: 'boolean',
+    },
+  },
+  decorators: [
+    (Story) => (
+      <div style={{ maxWidth: 480 }}>
+        <Story />
+      </div>
+    ),
+  ],
+};
+
+export default meta;
+
+export const Default = {};
+
+export const Striped = {
+  args: {
+    variant: 'striped'
+  }
+};
+
+export const Squares = {
+  args: {
+    variant: 'squares'
+  }
+};
+
+export const Characters = {
+  args: {
+    variant: 'characters'
+  }
+};
+
+/* Set `character` to fill the bar with any single character */
+export const CustomCharacter = {
+  args: {
+    variant: 'characters',
+    character: '*'
+  }
+};
+
+const RunningDemo = (args) => {
+  const [value, setValue] = useState(0);
+
+  useEffect(() => {
+    if (value >= 100) return undefined;
+    const timer = setTimeout(() => setValue(value + 1), 40 + Math.random() * 160);
+    return () => clearTimeout(timer);
+  }, [value]);
+
+  return <ProgressBasic {...args} value={value} max={100} />;
+};
+
+/* Fills at an uneven pace, as real progress might */
+export const Running = {
+  parameters: {
+    controls: { exclude: ['value', 'max'] }
+  },
+  render: (args) => <RunningDemo {...args} />,
+};
+
+/* Add an entry here for each new on/off prop. */
+const states = [
+  { label: 'Default', props: {} },
+  { label: 'No blur', props: { blur: false } },
+];
+
+/* Variants come from the options in argTypes, so new ones appear automatically. */
+export const AllVariations = {
+  parameters: {
+    controls: { disable: true }
+  },
+  render: () => (
+    <div style={{ display: 'grid', gap: 16 }}>
+      {meta.argTypes.variant.options.flatMap((variant) =>
+        states.flatMap(({ label, props }) =>
+          [0, 60, 100].map((value) => (
+            <ProgressBasic
+              key={`${variant}-${label}-${value}`}
+              label={`${variant}, ${label}`}
+              variant={variant}
+              value={value}
+              {...props}
+            />
+          ))
+        )
+      )}
+    </div>
+  ),
+};
