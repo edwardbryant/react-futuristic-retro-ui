@@ -1,10 +1,8 @@
 import { useContext, useEffect, useId, useMemo, useRef } from 'react';
+import { getFraction, getWholePart } from '../../helpers/progress';
 import { SoundContext } from '../../sounds/SoundContext';
 import { getBlinks, getFillOrder } from './modulePattern';
 import styles from './ProgressModules.module.css';
-
-/* Rounds down, so nothing looks complete early. The tiny extra stops 0.29 * 100 becoming 28. */
-const getWholePart = (fraction, total) => Math.floor(fraction * total + 1e-9);
 
 /**
  * Shows progress as a grid of squares that fill in a scattered order, with a label and percentage.
@@ -35,7 +33,7 @@ const ProgressModules = ({
   const fillOrder = useMemo(() => getFillOrder(count), [count]);
   const blinks = useMemo(() => getBlinks(count), [count]);
 
-  const fraction = max > 0 ? Math.min(Math.max(value / max, 0), 1) || 0 : 0;
+  const fraction = getFraction(value, max);
   const percent = getWholePart(fraction, 100);
   const filled = getWholePart(fraction, count);
 
