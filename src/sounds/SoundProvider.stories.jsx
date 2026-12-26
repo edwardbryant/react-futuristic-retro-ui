@@ -92,7 +92,8 @@ import hoverSound from './hover.wav';
 
 /**
  * Components use the closest `SoundProvider` around them, so give a button its own to change just
- * that one. It doesn't inherit `volume` or `muted` from the provider outside it.
+ * that one. Here the second button has its own hover and click sounds. Any sound you leave out
+ * is the built-in one, and `volume` and `muted` aren't inherited from the provider outside it.
  */
 export const DifferentSoundForOneButton = {
   parameters: {
@@ -100,12 +101,13 @@ export const DifferentSoundForOneButton = {
       source: {
         code: `import { Button } from 'react-futuristic-retro-ui';
 import { SoundProvider } from 'react-futuristic-retro-ui/sounds';
-import alertSound from './alert.wav';
+import clickSound from './click.wav';
+import hoverSound from './hover.wav';
 
 <SoundProvider>
-  <Button>Built-in sound</Button>
-  <SoundProvider sounds={{ click: alertSound }}>
-    <Button variant="accent">Custom sound</Button>
+  <Button>Built-in sounds</Button>
+  <SoundProvider sounds={{ click: clickSound, hover: hoverSound }}>
+    <Button variant="accent">Custom sounds</Button>
   </SoundProvider>
 </SoundProvider>`,
       },
@@ -114,9 +116,9 @@ import alertSound from './alert.wav';
   render: (args) => (
     <SoundProvider {...args}>
       <div style={rowStyle}>
-        <Button>Built-in sound</Button>
-        <SoundProvider {...args} sounds={{ click: blipSound }}>
-          <Button variant="accent">Custom sound</Button>
+        <Button>Built-in sounds</Button>
+        <SoundProvider {...args} sounds={{ click: tickSound, hover: blipSound }}>
+          <Button variant="accent">Custom sounds</Button>
         </SoundProvider>
       </div>
     </SoundProvider>
