@@ -14,7 +14,7 @@ const DEFAULT_CHARACTER = '|';
  * @param {number} [props.value] Progress so far, from 0 to `max`
  * @param {number} [props.max] The value that counts as complete
  * @param {string} [props.label] Shown before the bar, and names the progress bar for screen readers
- * @param {'solid' | 'striped' | 'squares' | 'characters'} [props.variant] Visual style of the bar
+ * @param {'solid' | 'accent' | 'squares' | 'characters'} [props.variant] Visual style of the bar
  * @param {string} [props.character] The single character that fills the bar, such as '*'. Only for the `characters` variant
  * @param {boolean} [props.blur] Adds a soft glow to the bar
  */

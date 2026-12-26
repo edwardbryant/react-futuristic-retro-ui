@@ -33,10 +33,10 @@
   text-align: right;
 }
 
-/* SOLID AND STRIPED */
+/* SOLID AND ACCENT */
 
 .solid .track,
-.striped .track {
+.accent .track {
   border: 1px solid rgb(from var(--fr-theme-300) r g b / 55%);
 }
 
@@ -45,7 +45,7 @@
 }
 
 /* The same stripes as the accent button. See Button.module.css for how they're drawn. */
-.striped .fill {
+.accent .fill {
   --stripe-color: rgb(from var(--fr-theme-300) r g b / 25%);
 
   background:
@@ -113,7 +113,7 @@
 /* GLOW */
 
 .solid.blur .fill,
-.striped.blur .fill {
+.accent.blur .fill {
   box-shadow: 0 0 6px rgb(from var(--fr-theme-300) r g b / 70%);
 }
 

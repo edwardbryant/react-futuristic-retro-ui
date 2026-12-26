@@ -25,7 +25,7 @@ const meta = {
     variant: {
       description: 'Visual style of the bar',
       control: 'select',
-      options: ['solid', 'striped', 'squares', 'characters'],
+      options: ['solid', 'accent', 'squares', 'characters'],
     },
     character: {
       description: 'The single character that fills the bar. Only for the `characters` variant',
@@ -49,9 +49,9 @@ export default meta;
 
 export const Default = {};
 
-export const Striped = {
+export const Accent = {
   args: {
-    variant: 'striped'
+    variant: 'accent'
   }
 };
 
