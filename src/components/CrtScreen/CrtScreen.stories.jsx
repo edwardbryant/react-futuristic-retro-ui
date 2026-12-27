@@ -10,6 +10,8 @@ const meta = {
     docs: { story: { inline: false, height: '420px' } },
   },
   args: {
+    scroll: true,
+    padded: true,
     hasFrame: true,
     frameVariant: 'metal',
     outerFrameWidth: 30,
@@ -31,6 +33,14 @@ const meta = {
     children: {
       description: "The page's content, shown on the screen",
       control: false,
+    },
+    scroll: {
+      description: "Scrolls the content when it's too tall. Turn off for a layout that fills the screen and scrolls its own parts",
+      control: 'boolean',
+    },
+    padded: {
+      description: "Adds space between the content and the screen's edge",
+      control: 'boolean',
     },
     frameContent: {
       description: 'Shown on top of the frame, such as a title bar or buttons. Position it with `--fr-crt-frame-width`. Needs `hasFrame`',
@@ -161,6 +171,34 @@ export const FrameContent = {
         <span>Bridge terminal</span>
         <Button variant="ghost" size="small">Exit</Button>
       </header>
+    ),
+  },
+};
+
+const paneStyle = { overflow: 'auto', padding: 24 };
+
+/* The content reaches the screen's edges, and each side scrolls on its own */
+export const SplitScreen = {
+  args: {
+    scroll: false,
+    padded: false,
+    children: (
+      <div style={{ display: 'grid', gridTemplateColumns: '2fr 1fr', height: '100%' }}>
+        <section style={paneStyle} tabIndex={0} aria-label="Log">
+          {Array.from({ length: 40 }, (_, index) => (
+            <p key={index}>Log entry {index + 1}: no anomalies detected.</p>
+          ))}
+        </section>
+        <section
+          style={{ ...paneStyle, borderLeft: '2px solid var(--fr-theme-300)' }}
+          tabIndex={0}
+          aria-label="Crew"
+        >
+          {Array.from({ length: 20 }, (_, index) => (
+            <p key={index}>Crew member {index + 1}</p>
+          ))}
+        </section>
+      </div>
     ),
   },
 };

@@ -132,12 +132,19 @@
 .CrtScreen__content {
   position: absolute;
   inset: 0;
-  overflow: auto;
-  padding: var(--fr-space-4);
-  scrollbar-color: var(--fr-theme-400) transparent;
+  overflow: hidden;
 
   /* Keeps any z-index in the content below the effects */
   isolation: isolate;
+}
+
+.CrtScreen__content--scroll {
+  overflow: auto;
+  scrollbar-color: var(--fr-theme-400) transparent;
+}
+
+.CrtScreen__content--padded {
+  padding: var(--fr-space-4);
 }
 
 /* Drawn inside the edge, where the screen doesn't cut it off */

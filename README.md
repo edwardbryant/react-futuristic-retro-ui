@@ -167,6 +167,10 @@ screen:
 }
 ```
 
+The screen has padding, and scrolls when its content is too tall. For a layout that reaches the
+screen's edges and scrolls its own parts, set `padded={false}` and `scroll={false}`, and give the
+layout `height: 100%`.
+
 Each effect has its own prop. `scanlines`, `flicker`, `vignette`, `glare` and
 `blur` are on by default, and `sweep` is off. The moving effects stop for people who prefer
 reduced motion.

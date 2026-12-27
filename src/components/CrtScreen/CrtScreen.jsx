@@ -9,6 +9,8 @@ import styles from './CrtScreen.module.css';
  *
  * @param {object} props
  * @param {import('react').ReactNode} [props.children] The page's content, shown on the screen
+ * @param {boolean} [props.scroll] Scrolls the content when it's too tall. Turn off for a layout that fills the screen and scrolls its own parts
+ * @param {boolean} [props.padded] Adds space between the content and the screen's edge
  * @param {import('react').ReactNode} [props.frameContent] Shown on top of the frame, such as a title bar or buttons. Position it with `--fr-crt-frame-width`. Needs `hasFrame`
  * @param {boolean} [props.hasFrame] Adds the outer frame and the dark border inside it. When false, the screen fills the whole window
  * @param {'metal' | 'white' | 'black'} [props.frameVariant] What the frame is made of: scratched metal, yellowed white plastic or textured black plastic
@@ -23,6 +25,8 @@ import styles from './CrtScreen.module.css';
  */
 const CrtScreen = ({
   children,
+  scroll = true,
+  padded = true,
   frameContent,
   hasFrame = true,
   frameVariant = 'metal',
@@ -47,6 +51,14 @@ const CrtScreen = ({
     .filter(Boolean)
     .join(' ');
 
+  const contentClasses = [
+    styles.CrtScreen__content,
+    scroll && styles['CrtScreen__content--scroll'],
+    padded && styles['CrtScreen__content--padded'],
+  ]
+    .filter(Boolean)
+    .join(' ');
+
   return (
     <div className={classes} style={{ '--max-frame-width': `${outerFrameWidth}px`, ...style }} {...rest}>
       {hasFrame && frameVariant === 'metal' && (
@@ -59,8 +71,8 @@ const CrtScreen = ({
       {/* Before the screen, so the keyboard reaches it first */}
       {hasFrame && frameContent && <div className={styles.CrtScreen__frameContent}>{frameContent}</div>}
       <div className={styles.CrtScreen__screen}>
-        {/* Focusable, so the keyboard can scroll it in every browser */}
-        <div className={styles.CrtScreen__content} tabIndex={0}>{children}</div>
+        {/* Focusable when it scrolls, so the keyboard can scroll it in every browser */}
+        <div className={contentClasses} tabIndex={scroll ? 0 : undefined}>{children}</div>
         {/* Drawn over the content, and don't block clicks */}
         {sweep && <div className={`${styles.CrtScreen__effect} ${styles['CrtScreen__effect--sweep']}`} />}
         {scanlines && <div className={`${styles.CrtScreen__effect} ${styles['CrtScreen__effect--scanlines']}`} />}
