@@ -55,6 +55,18 @@
   margin-bottom: 0;
 }
 
+.Panel__footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--fr-space-2);
+  padding: var(--fr-space-2) var(--fr-space-3);
+  border-top: 2px solid var(--fr-theme-500);
+  color: var(--fr-theme-400);
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
 /* ACCENT PANEL */
 
 /*
@@ -111,6 +123,12 @@
 .Panel.bracket > .Panel__header {
   padding-bottom: 0;
   border-bottom: 0;
+}
+
+.Panel.bracket > .Panel__footer {
+  padding-top: 0;
+  padding-bottom: var(--fr-space-3);
+  border-top: 0;
 }
 
 .Panel.bracket > .Panel__header > .Panel__title {

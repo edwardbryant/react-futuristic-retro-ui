@@ -1,4 +1,5 @@
 import { CloseIcon } from '../../icons';
+import Button from '../Button/Button';
 import IconButton from '../IconButton/IconButton';
 import Panel from './Panel';
 
@@ -26,6 +27,10 @@ const meta = {
     actions: {
       description: 'Controls shown at the end of the header, such as an IconButton',
       control: false,
+    },
+    footer: {
+      description: 'Shown at the bottom of the panel. Text is small and muted, and components keep their own style',
+      control: 'text',
     },
     variant: {
       description: 'Visual style of the panel',
@@ -74,6 +79,23 @@ export const WithActions = {
   }
 };
 
+export const WithFooter = {
+  args: {
+    footer: 'Last checked 2 minutes ago'
+  }
+};
+
+export const WithFooterComponents = {
+  args: {
+    footer: (
+      <>
+        <Button size="small">Run check</Button>
+        <Button size="small" variant="bracket">View log</Button>
+      </>
+    )
+  }
+};
+
 export const WithoutTitle = {
   args: {
     title: undefined
@@ -85,6 +107,7 @@ const states = [
   { label: 'Default', props: {} },
   { label: 'No blur', props: { blur: false } },
   { label: 'Actions', props: { actions: closeButton } },
+  { label: 'Footer', props: { footer: 'Last checked 2 minutes ago' } },
   { label: 'No title', props: { title: undefined } },
 ];
 
