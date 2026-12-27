@@ -5,9 +5,26 @@ import react from '@vitejs/plugin-react';
 import { storybookTest } from '@storybook/addon-vitest/vitest-plugin';
 import { playwright } from '@vitest/browser-playwright';
 
+const srcDir = resolve(import.meta.dirname, 'src');
+
+/*
+ * Puts all of the library's CSS in a cascade layer called fr. Styles outside a layer always beat
+ * styles inside one, so users can override anything with a single class and no !important.
+ */
+const cascadeLayer = {
+  postcssPlugin: 'fr-cascade-layer',
+  Once(root, { AtRule }) {
+    if (!root.source?.input.file?.startsWith(srcDir)) return;
+    const layer = new AtRule({ name: 'layer', params: 'fr', source: root.source });
+    layer.append(root.nodes);
+    root.append(layer);
+  },
+};
+
 export default defineConfig({
   plugins: [react()],
   css: {
+    postcss: { plugins: [cascadeLayer] },
     modules: {
       // Class names are public, so users can target them. The prefix stops them clashing with an app's own.
       generateScopedName: 'fr-[local]',
