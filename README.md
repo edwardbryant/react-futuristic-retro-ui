@@ -63,6 +63,51 @@ They are defined in `src/styles/tokens.css`. If you add one, also add it to `.st
 Only `Button`, `IconButton`, `Divider`, `Panel`, `ProgressBasic`, `ProgressModules`,
 `ProgressTravel`, `Rating`, `TextInput` and `CrtScreen`'s screen follow the theme so far.
 
+## Customizing styles
+
+Start with the smallest tool that does the job:
+
+| To change                               | Use                                                        |
+| --------------------------------------- | ---------------------------------------------------------- |
+| Colors, spacing or the font everywhere  | The `--fr-*` variables in `src/styles/tokens.css`          |
+| One component                           | Its `className`, `style` or [`id`](#ids)                   |
+| Every instance, or part of a component  | The library's own `fr-` class names                        |
+
+```css
+/* Everywhere */
+:root { --fr-radius: 6px; }
+
+/* One button, with className="launch" */
+.launch { letter-spacing: 0.1em; }
+
+/* Every accent button */
+.fr-Button--accent { border-style: dashed; }
+
+/* The footer of one panel, with className="life-support" */
+.life-support .fr-Panel__footer { font-size: 12px; }
+```
+
+Class names start with `fr-` and the component's name, so they won't clash with your own. A part
+of a component comes after `__`, and a variant or state after `--`:
+
+- `fr-Panel` is the outermost element
+- `fr-Panel__footer` is a part of it
+- `fr-Panel--accent` is a variant of it
+- `fr-Rating__box--full` is a state of one part
+
+### Cascade layer
+
+The library's CSS is in a cascade layer called `fr`. Your own CSS always beats it, whatever the
+selector, so you don't need `!important`. This also applies to global styles such as a CSS
+reset: `button { border: 0; }` would remove the borders from the library's buttons. To stop
+that, put the reset in a layer before `fr`, in CSS that loads before the library's:
+
+```css
+@layer reset, fr;
+
+@import url("./reset.css") layer(reset);
+```
+
 ## Ids
 
 Every component and icon accepts an `id`, to target it in tests, styles or scripts:
