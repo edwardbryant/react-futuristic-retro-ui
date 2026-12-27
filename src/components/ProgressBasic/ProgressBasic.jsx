@@ -18,6 +18,7 @@ const DEFAULT_CHARACTER = '|';
  * @param {string} [props.character] The single character that fills the bar, such as '*'. Only for the `characters` variant
  * @param {boolean} [props.blur] Adds a soft glow to the bar
  * @param {boolean} [props.sound] Plays sounds, when inside a `SoundProvider`. Set to false to turn them off
+ * @param {string} [props.id] Id of the progress bar, for targeting it in tests, styles or scripts
  */
 const ProgressBasic = ({
   value = 0,

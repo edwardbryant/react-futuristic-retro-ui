@@ -17,6 +17,7 @@ import styles from './ProgressModules.module.css';
  * @param {boolean} [props.blink] Makes some of the full squares brighten now and then
  * @param {boolean} [props.blur] Adds a soft glow to the squares
  * @param {boolean} [props.sound] Plays sounds, when inside a `SoundProvider`. Set to false to turn them off
+ * @param {string} [props.id] Id of the progress bar, for targeting it in tests, styles or scripts
  */
 const ProgressModules = ({
   value = 0,

@@ -10,6 +10,7 @@ import styles from './Divider.module.css';
  * @param {'horizontal' | 'vertical'} [props.orientation] 'vertical' fills the height of a flex or grid row
  * @param {boolean} [props.blur] Adds a soft glow to the line and label
  * @param {import('react').ReactNode} [props.children] Optional label, shown in the middle of the line
+ * @param {string} [props.id] Id of the divider, for targeting it in tests, styles or scripts
  */
 const Divider = ({
   variant = 'solid',

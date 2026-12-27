@@ -69,6 +69,10 @@ const meta = {
       description: "Adds a soft glow to the screen's text and edge",
       control: 'boolean',
     },
+    id: {
+      description: 'Id of the outermost element, for targeting it in tests, styles or scripts',
+      control: 'text',
+    },
   },
 };
 

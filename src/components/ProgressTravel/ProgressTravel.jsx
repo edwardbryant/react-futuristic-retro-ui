@@ -20,6 +20,7 @@ import styles from './ProgressTravel.module.css';
  * @param {boolean} [props.stars] Shows dim stars drifting past behind the ship
  * @param {boolean} [props.blur] Adds a soft glow to the ship, planets and dots
  * @param {boolean} [props.sound] Plays sounds, when inside a `SoundProvider`. Set to false to turn them off
+ * @param {string} [props.id] Id of the progress bar, for targeting it in tests, styles or scripts
  */
 const ProgressTravel = ({
   value = 0,

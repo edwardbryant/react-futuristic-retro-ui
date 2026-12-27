@@ -29,6 +29,7 @@ const getClearButtonProps = (size) =>
  * @param {boolean} [props.clearable] Adds a button at the right end that clears the text. It's hidden while the field is empty, read-only or disabled
  * @param {boolean} [props.blur] Adds a soft glow to the text and border
  * @param {boolean} [props.sound] Plays sounds for the clear button, when inside a `SoundProvider`. Set to false to turn them off
+ * @param {string} [props.id] Id of the `<input>` itself, for its label's `htmlFor`, tests, styles or scripts
  */
 const TextInput = ({
   size = 'medium',

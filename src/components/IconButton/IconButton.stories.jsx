@@ -35,6 +35,10 @@ const meta = {
       description: 'Plays sounds, when inside a `SoundProvider`. Turn off to silence just this one',
       control: 'boolean',
     },
+    id: {
+      description: 'Id of the button, for targeting it in tests, styles or scripts',
+      control: 'text',
+    },
   },
 };
 

@@ -63,6 +63,17 @@ They are defined in `src/styles/tokens.css`. If you add one, also add it to `.st
 Only `Button`, `IconButton`, `Divider`, `Panel`, `ProgressBasic`, `ProgressModules`,
 `ProgressTravel`, `Rating`, `TextInput` and `CrtScreen`'s screen follow the theme so far.
 
+## Ids
+
+Every component and icon accepts an `id`, to target it in tests, styles or scripts:
+
+```jsx
+<Panel id="life-support" title="Life support">…</Panel>
+```
+
+It goes on the component's outermost element, except in `TextInput`, where it goes on the
+`<input>` so a `<label htmlFor>` works.
+
 ## CRT screen
 
 `CrtScreen` fills the window with a CRT monitor: a frame around a glowing

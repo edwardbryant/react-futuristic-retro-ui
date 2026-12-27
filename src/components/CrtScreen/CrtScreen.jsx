@@ -18,6 +18,7 @@ import styles from './CrtScreen.module.css';
  * @param {boolean} [props.vignette] Darkens the screen toward its edges, like a curved tube
  * @param {boolean} [props.glare] Adds a faint reflection on the glass
  * @param {boolean} [props.blur] Adds a soft glow to the screen's text and edge
+ * @param {string} [props.id] Id of the outermost element, for targeting it in tests, styles or scripts
  */
 const CrtScreen = ({
   children,

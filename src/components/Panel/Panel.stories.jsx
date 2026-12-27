@@ -41,6 +41,10 @@ const meta = {
       description: 'Adds a soft glow to the border and title',
       control: 'boolean',
     },
+    id: {
+      description: 'Id of the panel, for targeting it in tests, styles or scripts',
+      control: 'text',
+    },
   },
   decorators: [
     (Story) => (

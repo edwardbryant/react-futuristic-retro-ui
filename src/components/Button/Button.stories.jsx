@@ -39,6 +39,10 @@ const meta = {
       description: 'Shows a loader and ignores clicks, without changing size',
       control: 'boolean',
     },
+    id: {
+      description: 'Id of the button, for targeting it in tests, styles or scripts',
+      control: 'text',
+    },
     disabled: { control: 'boolean' },
     // Logs clicks in the Actions panel. As an arg, it would show up in the Docs code examples.
     onClick: { action: 'click' },

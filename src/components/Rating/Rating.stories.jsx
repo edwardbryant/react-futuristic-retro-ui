@@ -24,6 +24,10 @@ const meta = {
       description: 'Adds a soft glow to the label and full boxes',
       control: 'boolean',
     },
+    id: {
+      description: 'Id of the rating, for targeting it in tests, styles or scripts',
+      control: 'text',
+    },
   },
   decorators: [
     (Story) => (

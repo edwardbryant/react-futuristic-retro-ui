@@ -7,6 +7,7 @@ import styles from './Rating.module.css';
  *
  * @param {object} props
  * @param {import('react').ReactNode} [props.children] The `Rating`s to stack
+ * @param {string} [props.id] Id of the group, for targeting it in tests, styles or scripts
  */
 const RatingGroup = ({ children, className, ...rest }) => (
   <div {...rest} className={[styles.RatingGroup, className].filter(Boolean).join(' ')}>

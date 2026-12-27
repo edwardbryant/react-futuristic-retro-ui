@@ -12,6 +12,7 @@ import styles from './IconButton.module.css';
  * @param {boolean} [props.blur] Adds a soft glow to the icon and border
  * @param {boolean} [props.flicker] Adds a brightness flicker to the component
  * @param {boolean} [props.sound] Plays sounds, when inside a `SoundProvider`. Set to false to turn them off
+ * @param {string} [props.id] Id of the button, for targeting it in tests, styles or scripts
  */
 const IconButton = ({
   label,

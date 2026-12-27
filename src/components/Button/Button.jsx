@@ -14,6 +14,7 @@ import styles from './Button.module.css';
  * @param {string} [props.hotkey] Key shown before the label, such as 'F2' or 'CTRL+S'. Label only: it doesn't listen for the key
  * @param {boolean} [props.loading] Shows a loader and ignores clicks, without changing size
  * @param {boolean} [props.sound] Plays sounds, when inside a `SoundProvider`. Set to false to turn them off
+ * @param {string} [props.id] Id of the button, for targeting it in tests, styles or scripts
  */
 const Button = ({
   variant = 'default',

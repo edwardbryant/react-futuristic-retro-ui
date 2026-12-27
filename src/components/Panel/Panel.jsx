@@ -13,6 +13,7 @@ import styles from './Panel.module.css';
  * @param {import('react').ReactNode} [props.footer] Shown at the bottom of the panel. Text is small and muted, and components keep their own style
  * @param {'default' | 'accent' | 'bracket'} [props.variant] Visual style of the panel
  * @param {boolean} [props.blur] Adds a soft glow to the border and title
+ * @param {string} [props.id] Id of the panel, for targeting it in tests, styles or scripts
  */
 const Panel = ({
   children,

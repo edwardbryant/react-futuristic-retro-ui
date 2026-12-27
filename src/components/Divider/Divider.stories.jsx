@@ -22,6 +22,10 @@ const meta = {
       description: 'Optional label, shown in the middle of the line',
       control: 'text',
     },
+    id: {
+      description: 'Id of the divider, for targeting it in tests, styles or scripts',
+      control: 'text',
+    },
   },
 };
 

@@ -31,6 +31,10 @@ const meta = {
       description: 'Plays sounds for the clear button, when inside a `SoundProvider`. Turn off to silence just this one',
       control: 'boolean',
     },
+    id: {
+      description: "Id of the `<input>` itself, for its label's `htmlFor`, tests, styles or scripts",
+      control: 'text',
+    },
     placeholder: { control: 'text' },
     readOnly: { control: 'boolean' },
     disabled: { control: 'boolean' },

@@ -18,6 +18,7 @@ const getFillClass = (index, score) => {
  * @param {number} [props.max] The highest score, which is also the number of boxes
  * @param {string} [props.label] Shown on the left, and names the rating for screen readers
  * @param {boolean} [props.blur] Adds a soft glow to the label and full boxes
+ * @param {string} [props.id] Id of the rating, for targeting it in tests, styles or scripts
  */
 const Rating = ({
   value = 0,
