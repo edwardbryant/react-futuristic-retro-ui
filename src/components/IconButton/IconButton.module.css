@@ -43,6 +43,20 @@
   vertical-align: middle;
 }
 
+/* FOCUS */
+
+/* The gap separates the ring from the button's own border */
+.IconButton:focus-visible {
+  outline: 2px solid var(--fr-theme-100);
+  outline-offset: 3px;
+}
+
+/* Thinner and closer, so it doesn't crowd the text around it */
+.IconButton.IconButton--inline:focus-visible {
+  outline-width: 1px;
+  outline-offset: 2px;
+}
+
 .IconButton > svg {
   display: block;
   width: var(--icon-size);

@@ -62,6 +62,13 @@ export const Bracket = {
   }
 };
 
+/** Tab to the button to see its focus ring. Mouse clicks don't normally show it. */
+export const Focused = {
+  play: ({ canvas }) => {
+    canvas.getByRole('button').focus();
+  },
+};
+
 /* Each line has a different text size, to show that the button scales with it */
 export const Inline = {
   parameters: {
