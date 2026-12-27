@@ -1,0 +1,115 @@
+import { Button } from '../Button';
+import TextInput from './TextInput';
+
+const meta = {
+  title: 'Forms/TextInput',
+  component: TextInput,
+  args: { 'aria-label': 'Ship name', placeholder: 'Ship name' },
+  argTypes: {
+    blur: {
+      description: 'Adds a soft glow to the text and border',
+      control: 'boolean',
+    },
+    placeholder: { control: 'text' },
+    disabled: { control: 'boolean' },
+    // Logs typing in the Actions panel. As an arg, it would show up in the Docs code examples.
+    onChange: { action: 'change' },
+  },
+};
+
+export default meta;
+
+export const Default = {};
+
+export const Filled = {
+  args: {
+    defaultValue: 'Mastodon'
+  }
+};
+
+export const Disabled = {
+  args: {
+    defaultValue: 'Mastodon',
+    disabled: true
+  }
+};
+
+/* A visible label, and a Button beside it */
+export const WithLabel = {
+  parameters: {
+    docs: {
+      source: {
+        code: `import { useState } from 'react';
+import { Button, TextInput } from 'react-futuristic-retro-ui';
+
+const ShipForm = ({ onSave }) => {
+  const [name, setName] = useState('');
+
+  const handleSubmit = (event) => {
+    event.preventDefault();
+    onSave(name);
+  };
+
+  return (
+    <form onSubmit={handleSubmit}>
+      <label htmlFor="ship-name">Ship name</label>
+      <TextInput
+        id="ship-name"
+        value={name}
+        onChange={(event) => setName(event.target.value)}
+      />
+      <Button type="submit">Save</Button>
+    </form>
+  );
+};`,
+      },
+    },
+  },
+  args: {
+    'aria-label': undefined,
+    placeholder: undefined
+  },
+  render: (args) => (
+    <div style={{ color: 'var(--fr-theme-300)', fontFamily: 'var(--fr-font-display)' }}>
+      <label htmlFor="ship-name" style={{ display: 'block', marginBottom: 8 }}>Ship name</label>
+      <div style={{ display: 'flex', gap: 8 }}>
+        <TextInput {...args} id="ship-name" />
+        <Button>Save</Button>
+      </div>
+    </div>
+  ),
+};
+
+/* Add an entry here for each new on/off prop. */
+const states = [
+  { label: 'Default', props: {} },
+  { label: 'Placeholder', props: { defaultValue: undefined, placeholder: 'Ship name' } },
+  { label: 'No blur', props: { blur: false } },
+  { label: 'Read only', props: { readOnly: true } },
+  { label: 'Disabled', props: { disabled: true } },
+];
+
+export const AllVariations = {
+  parameters: {
+    controls: { disable: true },
+    docs: { canvas: { sourceState: 'none' } }
+  },
+  render: () => (
+    <div
+      style={{
+        display: 'grid',
+        justifyItems: 'start',
+        gap: 16,
+        color: 'var(--fr-theme-300)',
+        fontFamily: 'var(--fr-font-display)',
+      }}
+    >
+      {states.map(({ label, props }) => (
+        <label key={label} style={{ display: 'grid', gap: 8 }}>
+          {label}
+          <TextInput defaultValue="Mastodon" {...props} />
+        </label>
+      ))}
+    </div>
+  ),
+};

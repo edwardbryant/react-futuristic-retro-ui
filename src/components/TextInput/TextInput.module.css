@@ -1,0 +1,64 @@
+/* The same height as a medium Button, so they line up side by side */
+.TextInput {
+  box-sizing: border-box;
+  max-width: 100%;
+  padding: var(--fr-space-2);
+  border: 2px solid var(--fr-theme-400);
+  border-radius: var(--fr-radius);
+  background: rgb(from var(--fr-theme-300) r g b / 5%);
+  color: var(--fr-theme-300);
+  caret-color: var(--fr-theme-100);
+  font-family: var(--fr-font-display);
+  font-size: 1rem;
+  letter-spacing: 0.04em;
+  transition:
+    border-color 150ms ease,
+    box-shadow 150ms ease;
+}
+
+.TextInput::placeholder {
+  color: var(--fr-theme-400);
+  opacity: 1;
+}
+
+.TextInput::selection {
+  background: var(--fr-theme-300);
+  color: var(--fr-theme-black);
+  text-shadow: none;
+}
+
+.TextInput:focus {
+  border-color: var(--fr-theme-200);
+  outline: 1px solid var(--fr-theme-200);
+}
+
+.TextInput:disabled {
+  opacity: 0.25;
+  cursor: not-allowed;
+}
+
+/* Browsers color autofilled fields themselves, and only a shadow and text fill can cover it */
+.TextInput:autofill {
+  box-shadow: inset 0 0 0 100px var(--fr-theme-600);
+  -webkit-text-fill-color: var(--fr-theme-300);
+}
+
+.TextInput:hover:not(:disabled, :focus) {
+  border-color: var(--fr-theme-300);
+}
+
+.blur {
+  text-shadow: 0 0 4px rgb(from var(--fr-theme-300) r g b / 35%);
+}
+
+.blur:not(:autofill) {
+  box-shadow:
+    0 0 6px rgb(from var(--fr-theme-300) r g b / 25%),
+    inset 0 0 12px rgb(from var(--fr-theme-400) r g b / 15%);
+}
+
+.blur:focus:not(:autofill) {
+  box-shadow:
+    0 0 10px rgb(from var(--fr-theme-300) r g b / 60%),
+    inset 0 0 12px rgb(from var(--fr-theme-400) r g b / 22%);
+}

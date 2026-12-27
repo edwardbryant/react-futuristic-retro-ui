@@ -10,5 +10,6 @@ export * from './components/ProgressBasic';
 export * from './components/ProgressModules';
 export * from './components/ProgressTravel';
 export * from './components/Rating';
+export * from './components/TextInput';
 export { useHotkey } from './hotkeys/useHotkey';
 export * from './icons';
