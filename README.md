@@ -258,6 +258,8 @@ The icons are from [Pixelarticons](https://pixelarticons.com), made by
 
 The font is [VT323](https://fonts.google.com/specimen/VT323).
 
+The portrait in the `ImageBox` examples was generated with Google Gemini. It isn't a real person.
+
 ## License
 
 [MIT](LICENSE). The font and icons have their own licenses, in
