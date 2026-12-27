@@ -34,7 +34,7 @@ Create `src/components/MyThing/` with `MyThing.jsx`, `MyThing.module.css`,
 `MyThing.stories.jsx` and `index.js`, then export it from `src/index.js`.
 
 The `title` in the stories file sets its group in Storybook, such as `Actions/Button`.
-The groups are `Actions`, `Icons`, `Layout`, `Progress Indicators`, `Sounds` and
+The groups are `Actions`, `Demos`, `Icons`, `Layout`, `Progress Indicators`, `Sounds` and
 `Themes`.
 
 Each story on a Docs page has a "Show code" button. If a story uses a demo component or
