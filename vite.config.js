@@ -7,6 +7,12 @@ import { playwright } from '@vitest/browser-playwright';
 
 export default defineConfig({
   plugins: [react()],
+  css: {
+    modules: {
+      // Class names are public, so users can target them. The prefix stops them clashing with an app's own.
+      generateScopedName: 'fr-[local]',
+    },
+  },
   build: {
     lib: {
       entry: {

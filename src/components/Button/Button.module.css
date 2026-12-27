@@ -14,7 +14,7 @@
 }
 
 .Button.Button--flicker {
-  animation: phosphor-flicker 4s infinite;
+  animation: button-flicker 4s infinite;
 }
 
 /* DEFAULT BUTTON */
@@ -272,7 +272,7 @@
 }
 
 /* Animating filter replaces any other filter, so each step includes the button's glow, if it has one */
-@keyframes phosphor-flicker {
+@keyframes button-flicker {
   0%, 100% { filter: var(--button-glow, brightness(1)) brightness(1); }
   42% { filter: var(--button-glow, brightness(1)) brightness(1); }
   43% { filter: var(--button-glow, brightness(1)) brightness(0.88); }
