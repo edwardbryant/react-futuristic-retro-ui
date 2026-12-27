@@ -4,7 +4,7 @@
 
 Try every component in your browser, with live controls, themes and code examples.
 
-[![A spaceship control screen in the amber theme, built with the library: a journey tracker, panels, progress bars and buttons on a glowing CRT monitor](docs/screenshot.jpg)](https://edwardbryant.github.io/react-futuristic-retro-ui/)
+[![A spaceship control screen in the amber theme, built with the library: a journey tracker, panels, progress bars and buttons on a glowing CRT monitor](docs/screenshot.jpg)](https://edwardbryant.github.io/react-futuristic-retro-ui/?path=/story/demos-spaceship--spaceship&globals=theme:amber)
 
 **react-futuristic-retro-ui** is a React component library that brings the glowing screens and
 chunky controls of retro sci-fi computers to modern web apps. It includes buttons, panels,
