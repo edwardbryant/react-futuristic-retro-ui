@@ -1,8 +1,10 @@
 import Rating from './Rating';
+import RatingGroup from './RatingGroup';
 
 const meta = {
   title: 'Data Display/Rating',
   component: Rating,
+  subcomponents: { RatingGroup },
   // Number controls without a value here start at 0 instead of the component's default
   args: { value: 6, max: 10, label: 'Research' },
   argTypes: {
@@ -56,18 +58,33 @@ export const FiveBoxes = {
   }
 };
 
-/* The boxes and scores line up, however long the labels are */
+/**
+ * Put ratings in a `RatingGroup` to line up their boxes and scores. It leaves just enough space for
+ * the longest label.
+ */
 export const Stacked = {
   parameters: {
-    controls: { disable: true }
+    controls: { disable: true },
+    docs: {
+      source: {
+        code: `import { Rating, RatingGroup } from 'react-futuristic-retro-ui';
+
+<RatingGroup>
+  <Rating label="Xeno-Biology" value={4} />
+  <Rating label="Field Biosurveys" value={3} />
+  <Rating label="Chemistry" value={2} />
+  <Rating label="Research" value={3} />
+</RatingGroup>`,
+      },
+    },
   },
   render: () => (
-    <div style={{ display: 'grid', gap: 8 }}>
+    <RatingGroup>
       <Rating label="Xeno-Biology" value={4} />
       <Rating label="Field Biosurveys" value={3} />
       <Rating label="Chemistry" value={2} />
       <Rating label="Research" value={3} />
-    </div>
+    </RatingGroup>
   ),
 };
 

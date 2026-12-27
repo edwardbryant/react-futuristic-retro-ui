@@ -1,0 +1,17 @@
+import styles from './Rating.module.css';
+
+/**
+ * Stacks `Rating`s so their boxes and scores line up, leaving just enough space for the longest
+ * label. Put them directly inside it.
+ * Also accepts all native `<div>` attributes.
+ *
+ * @param {object} props
+ * @param {import('react').ReactNode} [props.children] The `Rating`s to stack
+ */
+const RatingGroup = ({ children, className, ...rest }) => (
+  <div {...rest} className={[styles.RatingGroup, className].filter(Boolean).join(' ')}>
+    {children}
+  </div>
+);
+
+export default RatingGroup;

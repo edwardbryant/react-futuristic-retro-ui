@@ -3,7 +3,7 @@ import styles from './Rating.module.css';
 
 /**
  * Shows a score as a row of boxes, with a label on the left and the score on the right, such
- * as 6/10. Ratings of the same width line up when stacked.
+ * as 6/10. To stack several and line them up, put them in a `RatingGroup`.
  * Also accepts all native `<div>` attributes.
  *
  * @param {object} props
@@ -43,7 +43,7 @@ const Rating = ({
           <span key={index} className={index < score ? `${styles.box} ${styles.full}` : styles.box} />
         ))}
       </span>
-      {/* Always as wide as the highest score, so the boxes line up in a stack of ratings */}
+      {/* Always as wide as the highest score, so the rating doesn't change size */}
       <span className={styles.score} style={{ minWidth: `${`${count}/${count}`.length}ch` }}>
         {score}/{count}
       </span>
