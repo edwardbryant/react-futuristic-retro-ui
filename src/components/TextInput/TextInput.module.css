@@ -1,6 +1,7 @@
 /* The same height as a medium Button, so they line up side by side */
 .TextInput {
   box-sizing: border-box;
+  width: 320px;
   max-width: 100%;
   padding: var(--fr-space-2);
   border: 2px solid var(--fr-theme-400);
@@ -69,6 +70,7 @@
 .clearable {
   position: relative;
   display: inline-flex;
+  width: 320px;
   max-width: 100%;
   font-size: 1rem;
 }

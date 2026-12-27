@@ -7,7 +7,7 @@ const meta = {
   args: { 'aria-label': 'Ship name', placeholder: 'Ship name' },
   argTypes: {
     width: {
-      description: "A fixed width in pixels, such as `300` or `'300px'`, or a percentage of the space around it, such as `'50%'`. Never wider than that space",
+      description: "A fixed width in pixels, such as `300` or `'300px'`, or a percentage of the space around it, such as `'50%'`. 320 pixels by default, and never wider than that space",
       control: 'text',
     },
     clearable: {
@@ -50,7 +50,7 @@ export const Clearable = {
 
 export const FixedWidth = {
   args: {
-    width: 300
+    width: 200
   }
 };
 
