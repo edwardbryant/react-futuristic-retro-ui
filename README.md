@@ -10,23 +10,11 @@ See [the live Storybook](https://edwardbryant.github.io/react-futuristic-retro-u
 
 ## Installation
 
-The library needs React 18 or later. It isn't on npm yet, so for now, build a package from the
-source:
-
 ```sh
-git clone https://github.com/edwardbryant/react-futuristic-retro-ui.git
-cd react-futuristic-retro-ui
-npm ci
-npm run build
-npm pack
+npm install react-futuristic-retro-ui
 ```
 
-That creates a `.tgz` file. Install it from your own project's folder, changing the path to
-match where you cloned the library:
-
-```sh
-npm install ../react-futuristic-retro-ui/react-futuristic-retro-ui-0.1.0.tgz
-```
+The library needs React 18 or later.
 
 ## Usage
 
