@@ -1,0 +1,127 @@
+# Contributing
+
+Thanks for your interest in improving the library. Bug reports, ideas and pull requests are all
+welcome. This guide is for changing the library itself. To use it in your own project, see the
+[README](README.md).
+
+## Reporting bugs and suggesting ideas
+
+[Open an issue](https://github.com/edwardbryant/react-futuristic-retro-ui/issues). For a bug,
+include the component and props you used, what you expected, what happened instead, and your
+browser. A screenshot helps with anything visual.
+
+Before starting on a new component or a large change, open an issue first, so we can agree on
+the approach before you put time into it. Small fixes can go straight to a pull request.
+
+## Setting up
+
+You need Node.js and npm. The project's own builds use Node 24.
+
+```sh
+git clone https://github.com/edwardbryant/react-futuristic-retro-ui.git
+cd react-futuristic-retro-ui
+npm ci
+npx playwright install chromium
+npm run storybook
+```
+
+Storybook opens at http://localhost:6006 and updates as you edit. The tests run in Chromium,
+which is what the Playwright command installs.
+
+## Scripts
+
+| Command                      | What it does                                      |
+| ---------------------------- | ------------------------------------------------- |
+| `npm run storybook`          | Start Storybook on http://localhost:6006          |
+| `npm run build`              | Build the library into `dist/`                    |
+| `npm run build-storybook`    | Build a static Storybook into `storybook-static/` |
+| `npm run test`               | Test that every story renders and is accessible   |
+| `npm run lint`               | Run ESLint and Stylelint                          |
+| `npm run lint:eslint`        | Run ESLint only                                   |
+| `npm run lint:stylelint`     | Run Stylelint only                                |
+| `npm run lint:fix`           | Auto-fix ESLint and Stylelint issues              |
+| `npm run lint:eslint:fix`    | Auto-fix ESLint issues only                       |
+| `npm run lint:stylelint:fix` | Auto-fix Stylelint issues only                    |
+
+## Making changes
+
+### Adding a component
+
+Create `src/components/MyThing/` with `MyThing.jsx`, `MyThing.module.css`,
+`MyThing.stories.jsx` and `index.js`, then export it from `src/index.js`.
+
+### Adding a theme
+
+1. In `src/styles/tokens.css`, add a color scale with the same steps as the others, then a
+   `[data-fr-theme="mytheme"]` block that uses it. The comments give each step's role and
+   contrast. Colors used for text need a contrast of 4.5 or more.
+2. Add it to `.storybook/themes.js`, so it's in Storybook's theme menu and stories.
+3. Add its name to the list of themes in the README.
+
+### Code style
+
+- Use plain JavaScript (`.js` and `.jsx`), not TypeScript.
+- Write components as arrow functions, with a default export at the bottom of the file.
+- Re-export each component by name from its `index.js`:
+  `export { default as Button } from './Button';`
+- Accept `className` and any other native attributes, and pass them to the component's element.
+- Document every prop with JSDoc, and add a matching entry to `argTypes` in the stories.
+- If your change affects people using the library, update the README too.
+
+### Styles
+
+Class names start with the component's name. Parts and modifiers are in camelCase:
+
+| Class                | Use                               |
+| -------------------- | --------------------------------- |
+| `.Panel`             | The component's outermost element |
+| `.Panel__footer`     | A part of it                      |
+| `.Panel--accent`     | A variant or state of it          |
+| `.Rating__box--full` | A variant or state of a part      |
+
+- Leave out the `fr-` prefix and the `fr` cascade layer. The build adds both.
+- Class names are public, so renaming or removing one is a breaking change. Mention it in your
+  pull request.
+- Animation names are shared by the whole library, so give each `@keyframes` a unique name.
+- Use the `--fr-theme-*` colors, so the component works in every theme, and the `--fr-space-*`
+  sizes for spacing. They're all in `src/styles/tokens.css`, with notes on which colors are
+  readable as text.
+- Turn off or tone down movement for people who prefer reduced motion.
+
+### Stories
+
+Every story is also a test: it has to render without errors and pass the accessibility checks.
+Add one for each new variant or state. Spread `args` over multiple lines, with a blank line
+between stories.
+
+The `title` in the stories file sets its group in Storybook, such as `Actions/Button`.
+The groups are `Actions`, `Data Display`, `Demos`, `Forms`, `Icons`, `Layout`,
+`Progress Indicators`, `Sounds` and `Themes`.
+
+Each story on a Docs page has a "Show code" button. If a story uses a demo component or
+other story-only code, write the example yourself in `parameters.docs.source.code`, or hide
+the button with `parameters.docs.canvas.sourceState: 'none'`.
+
+## Checking your changes
+
+Run all four before you open a pull request. Each one catches problems the others miss:
+
+```sh
+npm run build
+npm run lint
+npm run build-storybook
+npm run test
+```
+
+`npm run lint:fix` fixes many lint problems for you. For visual changes, also look at the
+component in each theme, using the theme menu in Storybook's toolbar.
+
+## Opening a pull request
+
+- Keep each pull request to one topic, and make a separate commit for each logical change.
+- Start commit messages with a verb, such as "Add footer to Panel".
+- Say what changed and why, with before and after screenshots if it looks different.
+
+By contributing, you agree that your work is released under the project's [MIT license](LICENSE).
+If you add a font, icon, sound or other file made by someone else, include its license and say
+where it came from.

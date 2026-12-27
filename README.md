@@ -13,40 +13,48 @@ flicker and glare, along with five color themes, keyboard shortcuts and optional
 Every component is documented in Storybook with live examples and automated accessibility
 checks, and the collection is still growing.
 
-## Scripts
+## Installation
 
-| Command                      | What it does                                      |
-| ---------------------------- | ------------------------------------------------- |
-| `npm run storybook`          | Start Storybook on http://localhost:6006          |
-| `npm run build`              | Build the library into `dist/`                    |
-| `npm run build-storybook`    | Build a static Storybook into `storybook-static/` |
-| `npm run test`               | Test that every story renders and is accessible   |
-| `npm run lint`               | Run ESLint and Stylelint                          |
-| `npm run lint:eslint`        | Run ESLint only                                   |
-| `npm run lint:stylelint`     | Run Stylelint only                                |
-| `npm run lint:fix`           | Auto-fix ESLint and Stylelint issues              |
-| `npm run lint:eslint:fix`    | Auto-fix ESLint issues only                       |
-| `npm run lint:stylelint:fix` | Auto-fix Stylelint issues only                    |
+The library needs React 18 or later. It isn't on npm yet, so for now, build a package from the
+source:
 
-## Adding a component
+```sh
+git clone https://github.com/edwardbryant/react-futuristic-retro-ui.git
+cd react-futuristic-retro-ui
+npm ci
+npm run build
+npm pack
+```
 
-Create `src/components/MyThing/` with `MyThing.jsx`, `MyThing.module.css`,
-`MyThing.stories.jsx` and `index.js`, then export it from `src/index.js`.
+That creates a `.tgz` file. Install it from your own project's folder, changing the path to
+match where you cloned the library:
 
-The `title` in the stories file sets its group in Storybook, such as `Actions/Button`.
-The groups are `Actions`, `Data Display`, `Demos`, `Forms`, `Icons`, `Layout`,
-`Progress Indicators`, `Sounds` and `Themes`.
-
-Each story on a Docs page has a "Show code" button. If a story uses a demo component or
-other story-only code, write the example yourself in `parameters.docs.source.code`, or hide
-the button with `parameters.docs.canvas.sourceState: 'none'`.
+```sh
+npm install ../react-futuristic-retro-ui/react-futuristic-retro-ui-0.1.0.tgz
+```
 
 ## Usage
 
+Import the stylesheet once, then use the components anywhere in your app:
+
 ```jsx
-import { Button, IconButton, CloseIcon } from 'react-futuristic-retro-ui';
+import { Button, Panel } from 'react-futuristic-retro-ui';
 import 'react-futuristic-retro-ui/style.css';
+
+const App = () => (
+  <Panel title="Life support" footer="Last checked 2 minutes ago">
+    <p>Oxygen at 98%. All decks pressurized.</p>
+    <Button>Run check</Button>
+  </Panel>
+);
 ```
+
+The stylesheet includes the font. The colors are made for dark backgrounds, so set one on your
+page, such as `background: var(--fr-theme-black)`, or put the page inside a
+[`CrtScreen`](#crt-screen).
+
+Every component and its props are in the
+[Storybook](https://edwardbryant.github.io/react-futuristic-retro-ui/).
 
 ## Themes
 
@@ -59,19 +67,19 @@ on any element to theme just that part of the page:
 
 Available themes: `steel`, `amber`, `matrix`, `nostromo`, `nixie`. See them side by side in
 [Storybook](https://edwardbryant.github.io/react-futuristic-retro-ui/?path=/story/themes-all-themes--all-themes).
-They are defined in `src/styles/tokens.css`. If you add one, also add it to `.storybook/themes.js`.
-Only `Button`, `IconButton`, `Divider`, `Panel`, `ProgressBasic`, `ProgressModules`,
-`ProgressTravel`, `Rating`, `TextInput` and `CrtScreen`'s screen follow the theme so far.
+
+Every component follows the theme, except `CrtScreen`'s frame, which looks the same in all of
+them.
 
 ## Customizing styles
 
 Start with the smallest tool that does the job:
 
-| To change                               | Use                                                        |
-| --------------------------------------- | ---------------------------------------------------------- |
-| Colors, spacing or the font everywhere  | The `--fr-*` variables in `src/styles/tokens.css`          |
-| One component                           | Its `className`, `style` or [`id`](#ids)                   |
-| Every instance, or part of a component  | The library's own `fr-` class names                        |
+| To change                              | Use                                      |
+| -------------------------------------- | ---------------------------------------- |
+| Colors, spacing or the font everywhere | The [`--fr-*` variables](#variables)     |
+| One component                          | Its `className`, `style` or [`id`](#ids) |
+| Every instance, or part of a component | The library's own `fr-` class names      |
 
 ```css
 /* Everywhere */
@@ -94,6 +102,21 @@ of a component comes after `__`, and a variant or state after `--`:
 - `fr-Panel__footer` is a part of it
 - `fr-Panel--accent` is a variant of it
 - `fr-Rating__box--full` is a state of one part
+
+### Variables
+
+Set these on `:root` to change the whole page, or on any element to change just that part:
+
+| Variable                             | What it sets                                  |
+| ------------------------------------ | --------------------------------------------- |
+| `--fr-theme-100` to `--fr-theme-600` | The theme's colors, from brightest to darkest |
+| `--fr-theme-black`                   | The background color                          |
+| `--fr-space-1` to `--fr-space-4`     | Spacing, from smallest to largest             |
+| `--fr-font-display`                  | The font                                      |
+| `--fr-radius`                        | How rounded the corners are                   |
+
+Most text uses `--fr-theme-300`, and quieter text uses `--fr-theme-400`. The
+[full list](src/styles/tokens.css) has every value.
 
 ### Cascade layer
 
@@ -168,9 +191,9 @@ import { SoundProvider } from 'react-futuristic-retro-ui/sounds';
 </SoundProvider>
 ```
 
-Buttons, including `TextInput`'s clear button, then play a sound on hover (mouse only) and on click. `ProgressBasic`,
-`ProgressModules` and `ProgressTravel` play one as they progress, and another when they're
-complete. Browsers block audio until the user first clicks or presses a key, so earlier
+Buttons, including `TextInput`'s clear button, then play a sound on hover (mouse only) and on
+click. `ProgressBasic`, `ProgressModules` and `ProgressTravel` play one as they progress, and
+another when they're complete. Browsers block audio until the user first clicks or presses a key, so earlier
 sounds are silent. `ProgressModules` has its own built-in progress sounds, but your own
 files replace them for all three.
 Progress sounds play 25% quieter than the `volume` you set, including your own files.
@@ -212,6 +235,11 @@ It works anywhere on the page. If two parts of the page use the same key, such a
 a dialog over a form, set `enabled: false` on the one that shouldn't respond.
 While someone is typing in a field, only `ESC`, F keys, and `CTRL` or `CMD`
 combinations work.
+
+## Contributing
+
+Found a bug, have an idea or want to help build the library? See
+[CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Credits
 
