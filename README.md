@@ -34,7 +34,8 @@ Create `src/components/MyThing/` with `MyThing.jsx`, `MyThing.module.css`,
 `MyThing.stories.jsx` and `index.js`, then export it from `src/index.js`.
 
 The `title` in the stories file sets its group in Storybook, such as `Actions/Button`.
-The groups are `Actions`, `Icons`, `Layout`, `Progress Indicators` and `Sounds`.
+The groups are `Actions`, `Icons`, `Layout`, `Progress Indicators`, `Sounds` and
+`Themes`.
 
 Each story on a Docs page has a "Show code" button. If a story uses a demo component or
 other story-only code, write the example yourself in `parameters.docs.source.code`, or hide
@@ -56,8 +57,9 @@ on any element to theme just that part of the page:
 <html data-fr-theme="amber">
 ```
 
-Available themes: `steel`, `amber`, `matrix`, `nostromo`, `nixie`. They are
-defined in `src/styles/tokens.css`.
+Available themes: `steel`, `amber`, `matrix`, `nostromo`, `nixie`. See them side by side in
+[Storybook](https://edwardbryant.github.io/react-futuristic-retro-ui/?path=/story/themes-all-themes--all-themes).
+They are defined in `src/styles/tokens.css`. If you add one, also add it to `.storybook/themes.js`.
 Only `Button`, `IconButton`, `Divider`, `Panel`, `ProgressBasic`, `ProgressModules`,
 `ProgressTravel` and `CrtScreen`'s screen follow the theme so far.
 
