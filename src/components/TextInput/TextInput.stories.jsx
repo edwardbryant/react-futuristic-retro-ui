@@ -6,11 +6,20 @@ const meta = {
   component: TextInput,
   args: { 'aria-label': 'Ship name', placeholder: 'Ship name' },
   argTypes: {
+    clearable: {
+      description: "Adds a button at the right end that clears the text. It's hidden while the field is empty, read-only or disabled",
+      control: 'boolean',
+    },
     blur: {
       description: 'Adds a soft glow to the text and border',
       control: 'boolean',
     },
+    sound: {
+      description: 'Plays sounds for the clear button, when inside a `SoundProvider`. Turn off to silence just this one',
+      control: 'boolean',
+    },
     placeholder: { control: 'text' },
+    readOnly: { control: 'boolean' },
     disabled: { control: 'boolean' },
     // Logs typing in the Actions panel. As an arg, it would show up in the Docs code examples.
     onChange: { action: 'change' },
@@ -24,6 +33,14 @@ export const Default = {};
 export const Filled = {
   args: {
     defaultValue: 'Mastodon'
+  }
+};
+
+/* The button appears once there's text to clear. Clearing it runs `onChange`, like deleting the text. */
+export const Clearable = {
+  args: {
+    defaultValue: 'Mastodon',
+    clearable: true
   }
 };
 
@@ -84,6 +101,7 @@ const ShipForm = ({ onSave }) => {
 const states = [
   { label: 'Default', props: {} },
   { label: 'Placeholder', props: { defaultValue: undefined, placeholder: 'Ship name' } },
+  { label: 'Clearable', props: { clearable: true } },
   { label: 'No blur', props: { blur: false } },
   { label: 'Read only', props: { readOnly: true } },
   { label: 'Disabled', props: { disabled: true } },

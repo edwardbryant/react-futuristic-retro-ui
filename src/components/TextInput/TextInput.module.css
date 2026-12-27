@@ -62,3 +62,34 @@
     0 0 10px rgb(from var(--fr-theme-300) r g b / 60%),
     inset 0 0 12px rgb(from var(--fr-theme-400) r g b / 22%);
 }
+
+/* CLEAR BUTTON */
+
+/* Goes around the input and its button. The input fills it, whatever width it's given. */
+.clearable {
+  position: relative;
+  display: inline-flex;
+  max-width: 100%;
+  font-size: 1rem;
+}
+
+.clearable > input {
+  flex: 1;
+  min-width: 0;
+
+  /* Keeps the text clear of the button */
+  padding-inline-end: 48px;
+}
+
+.clear {
+  position: absolute;
+  inset: 0 10px 0 auto;
+  display: flex;
+  align-items: center;
+}
+
+/* Also stops the hidden button being reached with the Tab key */
+.TextInput:placeholder-shown + .clear,
+.TextInput:read-only + .clear {
+  visibility: hidden;
+}
