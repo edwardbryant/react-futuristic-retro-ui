@@ -71,6 +71,13 @@ export const Bracket = {
   }
 };
 
+/** Tab to the button to see its focus ring. Mouse clicks don't normally show it. */
+export const Focused = {
+  play: ({ canvas }) => {
+    canvas.getByRole('button').focus();
+  },
+};
+
 const HotkeyDemo = ({ hotkey, onClick, ...args }) => {
   const [count, setCount] = useState(0);
   const handleClick = (event) => {
