@@ -30,6 +30,7 @@
 }
 
 .box {
+  position: relative;
   box-sizing: border-box;
   flex: 0 1 10px;
   width: 10px;
@@ -40,6 +41,14 @@
 
 .full {
   border-color: var(--fr-theme-300);
+  background: var(--fr-theme-300);
+}
+
+/* Covers the left half of the box, including its border */
+.half::before {
+  content: "";
+  position: absolute;
+  inset: -1px 50% -1px -1px;
   background: var(--fr-theme-300);
 }
 
@@ -55,6 +64,7 @@
     0 0 6px rgb(from var(--fr-theme-300) r g b / 45%);
 }
 
-.blur .full {
+.blur .full,
+.blur .half::before {
   box-shadow: 0 0 5px rgb(from var(--fr-theme-300) r g b / 60%);
 }

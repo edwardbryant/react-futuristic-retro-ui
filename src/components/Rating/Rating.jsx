@@ -1,13 +1,20 @@
 import { useId } from 'react';
 import styles from './Rating.module.css';
 
+/* The class for how full a box is: all of it, half of it or none */
+const getFillClass = (index, score) => {
+  if (index + 1 <= score) return styles.full;
+  if (index < score) return styles.half;
+  return undefined;
+};
+
 /**
  * Shows a score as a row of boxes, with a label on the left and the score on the right, such
  * as 6/10. To stack several and line them up, put them in a `RatingGroup`.
  * Also accepts all native `<div>` attributes.
  *
  * @param {object} props
- * @param {number} [props.value] The score, from 0 to `max`. Rounds down to a whole number
+ * @param {number} [props.value] The score, from 0 to `max`, in halves such as 3.5. Rounds down to the nearest half
  * @param {number} [props.max] The highest score, which is also the number of boxes
  * @param {string} [props.label] Shown on the left, and names the rating for screen readers
  * @param {boolean} [props.blur] Adds a soft glow to the label and full boxes
@@ -22,7 +29,7 @@ const Rating = ({
 }) => {
   const labelId = useId();
   const count = Math.max(Math.floor(max) || 0, 1);
-  const score = Math.min(Math.max(Math.floor(value) || 0, 0), count);
+  const score = Math.min(Math.max(Math.floor(value * 2) / 2 || 0, 0), count);
 
   const classes = [styles.Rating, blur && styles.blur, className].filter(Boolean).join(' ');
 
@@ -40,10 +47,13 @@ const Rating = ({
       <span id={labelId} className={styles.label}>{label}</span>
       <span className={styles.boxes} style={{ '--box-count': count }}>
         {Array.from({ length: count }, (_, index) => (
-          <span key={index} className={index < score ? `${styles.box} ${styles.full}` : styles.box} />
+          <span
+            key={index}
+            className={[styles.box, getFillClass(index, score)].filter(Boolean).join(' ')}
+          />
         ))}
       </span>
-      {/* Always as wide as the highest score, so the rating doesn't change size */}
+      {/* At least as wide as the highest score, so whole scores never change its size */}
       <span className={styles.score} style={{ minWidth: `${`${count}/${count}`.length}ch` }}>
         {score}/{count}
       </span>

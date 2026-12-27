@@ -9,8 +9,8 @@ const meta = {
   args: { value: 6, max: 10, label: 'Research' },
   argTypes: {
     value: {
-      description: 'The score, from 0 to max. Rounds down to a whole number',
-      control: { type: 'number', min: 0 },
+      description: 'The score, from 0 to max, in halves such as 3.5. Rounds down to the nearest half',
+      control: { type: 'number', min: 0, step: 0.5 },
     },
     max: {
       description: 'The highest score, which is also the number of boxes',
@@ -47,6 +47,13 @@ export const Empty = {
 export const Full = {
   args: {
     value: 10
+  }
+};
+
+/* A half score fills half of its last box */
+export const HalfScore = {
+  args: {
+    value: 3.5
   }
 };
 
@@ -88,10 +95,11 @@ export const Stacked = {
   ),
 };
 
-/* Add an entry here for each new on/off prop. The last two show a custom number of boxes. */
+/* Add an entry here for each new on/off prop. The rest show a half score and custom numbers of boxes. */
 const states = [
   { label: 'Default', props: {} },
   { label: 'No blur', props: { blur: false } },
+  { label: 'Half score', props: { value: 3.5 } },
   { label: '5 boxes', props: { value: 3, max: 5 } },
   { label: '16 boxes', props: { value: 11, max: 16 } },
 ];
