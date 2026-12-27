@@ -9,6 +9,7 @@ import styles from './CrtScreen.module.css';
  *
  * @param {object} props
  * @param {import('react').ReactNode} [props.children] The page's content, shown on the screen
+ * @param {import('react').ReactNode} [props.frameContent] Shown on top of the frame, such as a title bar or buttons. Position it with `--fr-crt-frame-width`. Needs `hasFrame`
  * @param {boolean} [props.hasFrame] Adds the outer frame and the dark border inside it. When false, the screen fills the whole window
  * @param {'metal' | 'white' | 'black'} [props.frameVariant] What the frame is made of: scratched metal, yellowed white plastic or textured black plastic
  * @param {number} [props.outerFrameWidth] Width of the outer frame in pixels. It gets narrower on small windows. 0 leaves only the corners
@@ -22,6 +23,7 @@ import styles from './CrtScreen.module.css';
  */
 const CrtScreen = ({
   children,
+  frameContent,
   hasFrame = true,
   frameVariant = 'metal',
   outerFrameWidth = 30,
@@ -54,6 +56,8 @@ const CrtScreen = ({
         <PlasticSurface className={styles.CrtScreen__surface} variant={frameVariant} />
       )}
       {hasFrame && <div className={styles.CrtScreen__recess} />}
+      {/* Before the screen, so the keyboard reaches it first */}
+      {hasFrame && frameContent && <div className={styles.CrtScreen__frameContent}>{frameContent}</div>}
       <div className={styles.CrtScreen__screen}>
         {/* Focusable, so the keyboard can scroll it in every browser */}
         <div className={styles.CrtScreen__content} tabIndex={0}>{children}</div>

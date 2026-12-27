@@ -32,6 +32,10 @@ const meta = {
       description: "The page's content, shown on the screen",
       control: false,
     },
+    frameContent: {
+      description: 'Shown on top of the frame, such as a title bar or buttons. Position it with `--fr-crt-frame-width`. Needs `hasFrame`',
+      control: false,
+    },
     hasFrame: {
       description: 'Adds the outer frame and the dark border inside it. When false, the screen fills the whole window',
       control: 'boolean',
@@ -128,5 +132,35 @@ export const LongContent = {
     children: Array.from({ length: 40 }, (_, index) => (
       <p key={index}>Log entry {index + 1}: no anomalies detected.</p>
     )),
+  },
+};
+
+/* A title and a button set into the frame, sized to fit its width */
+export const FrameContent = {
+  args: {
+    outerFrameWidth: 60,
+    frameContent: (
+      <header
+        style={{
+          position: 'absolute',
+          top: 'calc(var(--fr-crt-frame-width) * 0.2)',
+          left: 'var(--fr-crt-frame-width)',
+          right: 'var(--fr-crt-frame-width)',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+          boxSizing: 'border-box',
+          height: 'calc(var(--fr-crt-frame-width) * 0.6)',
+          padding: '0 12px',
+          borderRadius: 4,
+          color: 'var(--fr-theme-300)',
+          background: 'var(--fr-theme-black)',
+          fontSize: 'calc(var(--fr-crt-frame-width) * 0.4)',
+        }}
+      >
+        <span>Bridge terminal</span>
+        <Button variant="ghost" size="small">Exit</Button>
+      </header>
+    ),
   },
 };

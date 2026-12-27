@@ -1,9 +1,10 @@
 .CrtScreen {
-  /* The outerFrameWidth prop sets --max-frame-width. Must match getFrameWidth in metalMarks.js */
-  --frame-width: min(var(--max-frame-width), 15vmin);
+  /* Both of these are public, for placing frameContent.
+     The outerFrameWidth prop sets --max-frame-width. Must match getFrameWidth in metalMarks.js */
+  --fr-crt-frame-width: min(var(--max-frame-width), 15vmin);
 
   /* Dark gap between the frame and the screen */
-  --frame-gap: min(14px, 2.5vmin);
+  --fr-crt-frame-gap: min(14px, 2.5vmin);
 
   position: fixed;
   inset: 0;
@@ -54,7 +55,7 @@
 /* The opening in the frame, with a dark lip and a thin highlight around it */
 .CrtScreen__recess {
   position: absolute;
-  inset: var(--frame-width);
+  inset: var(--fr-crt-frame-width);
   border-radius: 18px;
   background: #0a0a0b;
   box-shadow:
@@ -75,11 +76,25 @@
   box-shadow: 0 0 0 18px rgb(0 0 0 / 65%);
 }
 
+/* Covers the whole window, above the screen too, so parts can overlap its edge.
+   Only the parts themselves take clicks. */
+.CrtScreen__frameContent {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  font-family: var(--fr-font-display);
+  pointer-events: none;
+}
+
+.CrtScreen__frameContent > * {
+  pointer-events: auto;
+}
+
 /* SCREEN */
 
 .CrtScreen__screen {
   position: absolute;
-  inset: calc(var(--frame-width) + var(--frame-gap));
+  inset: calc(var(--fr-crt-frame-width) + var(--fr-crt-frame-gap));
   overflow: hidden;
   border-radius: 22px / 26px;
   color: var(--fr-theme-300);

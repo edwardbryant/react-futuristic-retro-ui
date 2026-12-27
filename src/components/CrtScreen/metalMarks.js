@@ -7,7 +7,7 @@ const SCRATCH_SEED = 5150;
 /* One scratch for this many square pixels of metal */
 const SCRATCH_AREA = 2600;
 
-/* Must match --frame-width in CrtScreen.module.css */
+/* Must match --fr-crt-frame-width in CrtScreen.module.css */
 const getFrameWidth = (width, height, maxFrameWidth) =>
   Math.min(maxFrameWidth, Math.min(width, height) * 0.15);
 

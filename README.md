@@ -146,6 +146,27 @@ pixels (30 by default, and narrower on small windows). With `0`, only the corner
 
 To use the screen and its effects with no frame or borders, set `hasFrame={false}`.
 
+To put a title bar or buttons on the frame, pass them as `frameContent` and position them
+yourself. `CrtScreen` sets two variables to help, which follow the frame as it narrows:
+`--fr-crt-frame-width`, and `--fr-crt-frame-gap` for the dark gap between the frame and the
+screen:
+
+```jsx
+<CrtScreen outerFrameWidth={60} frameContent={<header className="title-bar">Bridge</header>}>
+  <App />
+</CrtScreen>
+```
+
+```css
+.title-bar {
+  position: absolute;
+  top: calc(var(--fr-crt-frame-width) * 0.2);
+  left: var(--fr-crt-frame-width);
+  right: var(--fr-crt-frame-width);
+  height: calc(var(--fr-crt-frame-width) * 0.6);
+}
+```
+
 Each effect has its own prop. `scanlines`, `flicker`, `vignette`, `glare` and
 `blur` are on by default, and `sweep` is off. The moving effects stop for people who prefer
 reduced motion.
