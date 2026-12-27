@@ -60,8 +60,10 @@ on any element to theme just that part of the page:
 <html data-fr-theme="amber">
 ```
 
-Available themes: `steel`, `amber`, `matrix`, `nostromo`, `nixie`. See them side by side in
-[Storybook](https://edwardbryant.github.io/react-futuristic-retro-ui/?path=/story/themes-all-themes--all-themes).
+Available themes: `steel`, `amber`, `matrix`, `nostromo`, `nixie`. Click the image to see them
+in the live Storybook:
+
+[![The same panel of colors, progress bars and buttons in each of the five themes: gray-blue steel, yellow amber, green matrix, cyan nostromo and orange nixie](docs/themes.png)](https://edwardbryant.github.io/react-futuristic-retro-ui/?path=/story/themes-all-themes--all-themes)
 
 Every component follows the theme, except `CrtScreen`'s frame, which looks the same in all of
 them.
