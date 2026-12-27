@@ -59,8 +59,8 @@ export const FiveBoxes = {
 };
 
 /**
- * Put ratings in a `RatingGroup` to line up their boxes and scores. It leaves just enough space for
- * the longest label.
+ * Put ratings in a `RatingGroup` to line up their labels, boxes and scores in columns, even when
+ * some have shorter labels or fewer boxes. Each column is just wide enough for its longest item.
  */
 export const Stacked = {
   parameters: {
@@ -72,7 +72,7 @@ export const Stacked = {
 <RatingGroup>
   <Rating label="Xeno-Biology" value={4} />
   <Rating label="Field Biosurveys" value={3} />
-  <Rating label="Chemistry" value={2} />
+  <Rating label="Chemistry" value={2} max={5} />
   <Rating label="Research" value={3} />
 </RatingGroup>`,
       },
@@ -82,7 +82,7 @@ export const Stacked = {
     <RatingGroup>
       <Rating label="Xeno-Biology" value={4} />
       <Rating label="Field Biosurveys" value={3} />
-      <Rating label="Chemistry" value={2} />
+      <Rating label="Chemistry" value={2} max={5} />
       <Rating label="Research" value={3} />
     </RatingGroup>
   ),
@@ -102,10 +102,10 @@ export const AllVariations = {
     docs: { canvas: { sourceState: 'none' } }
   },
   render: () => (
-    <div style={{ display: 'grid', gap: 8 }}>
+    <RatingGroup>
       {states.map(({ label, props }) => (
         <Rating key={label} label={label} value={6} {...props} />
       ))}
-    </div>
+    </RatingGroup>
   ),
 };
