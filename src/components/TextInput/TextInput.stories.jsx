@@ -6,6 +6,10 @@ const meta = {
   component: TextInput,
   args: { 'aria-label': 'Ship name', placeholder: 'Ship name' },
   argTypes: {
+    width: {
+      description: "A fixed width in pixels, such as `300` or `'300px'`, or a percentage of the space around it, such as `'50%'`. Never wider than that space",
+      control: 'text',
+    },
     clearable: {
       description: "Adds a button at the right end that clears the text. It's hidden while the field is empty, read-only or disabled",
       control: 'boolean',
@@ -41,6 +45,18 @@ export const Clearable = {
   args: {
     defaultValue: 'Mastodon',
     clearable: true
+  }
+};
+
+export const FixedWidth = {
+  args: {
+    width: 300
+  }
+};
+
+export const PercentageWidth = {
+  args: {
+    width: '50%'
   }
 };
 

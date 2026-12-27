@@ -19,11 +19,13 @@ const clearInput = (input) => {
  * Also accepts all native `<input>` attributes.
  *
  * @param {object} props
+ * @param {number | string} [props.width] A fixed width in pixels, such as 300, or a percentage of the space around it, such as '50%'. Never wider than that space
  * @param {boolean} [props.clearable] Adds a button at the right end that clears the text. It's hidden while the field is empty, read-only or disabled
  * @param {boolean} [props.blur] Adds a soft glow to the text and border
  * @param {boolean} [props.sound] Plays sounds for the clear button, when inside a `SoundProvider`. Set to false to turn them off
  */
 const TextInput = ({
+  width,
   clearable = false,
   blur = true,
   sound = true,
@@ -34,6 +36,7 @@ const TextInput = ({
   ...rest
 }) => {
   const wrapperRef = useRef(null);
+  const outerStyle = { width, ...style };
   const inputClasses = [styles.TextInput, blur && styles.blur];
 
   if (!clearable) {
@@ -43,7 +46,7 @@ const TextInput = ({
         placeholder={placeholder}
         {...rest}
         className={[...inputClasses, className].filter(Boolean).join(' ')}
-        style={style}
+        style={outerStyle}
       />
     );
   }
@@ -52,7 +55,7 @@ const TextInput = ({
     <span
       ref={wrapperRef}
       className={[styles.clearable, className].filter(Boolean).join(' ')}
-      style={style}
+      style={outerStyle}
     >
       {/* The CSS uses the placeholder to tell when the field is empty, so there's always one */}
       <input
