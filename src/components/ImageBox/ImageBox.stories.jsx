@@ -1,13 +1,14 @@
+import exampleImage from '../../../docs/example-image.jpg';
 import ImageBox from './ImageBox';
 // Without no-inline, the Docs code examples would show the whole file as a data URL
-import portrait from './examples/portrait.svg?no-inline';
+import colorImage from './examples/portrait.svg?no-inline';
 
 const meta = {
   title: 'Components/ImageBox',
   component: ImageBox,
   args: {
-    src: portrait,
-    alt: 'Astronaut in a white helmet',
+    src: exampleImage,
+    alt: 'Person with a shaved head and neck tattoos, wearing a dark shirt',
   },
   argTypes: {
     src: {
@@ -55,8 +56,11 @@ export default meta;
 
 export const Default = {};
 
+/* The other stories' photo is black and white, so this one needs its own image */
 export const FullColor = {
   args: {
+    src: colorImage,
+    alt: 'Astronaut in a white helmet',
     grayscale: false
   }
 };
