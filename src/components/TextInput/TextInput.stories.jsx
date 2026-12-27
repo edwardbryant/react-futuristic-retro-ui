@@ -10,6 +10,10 @@ const meta = {
       description: "A fixed width in pixels, such as `300` or `'300px'`, or a percentage of the space around it, such as `'50%'`. 320 pixels by default, and never wider than that space",
       control: 'text',
     },
+    prompt: {
+      description: 'Shows a > before the text, like a command line',
+      control: 'boolean',
+    },
     clearable: {
       description: "Adds a button at the right end that clears the text. It's hidden while the field is empty, read-only or disabled",
       control: 'boolean',
@@ -37,6 +41,12 @@ export const Default = {};
 export const Filled = {
   args: {
     defaultValue: 'Mastodon'
+  }
+};
+
+export const WithoutPrompt = {
+  args: {
+    prompt: false
   }
 };
 
@@ -117,6 +127,7 @@ const ShipForm = ({ onSave }) => {
 const states = [
   { label: 'Default', props: {} },
   { label: 'Placeholder', props: { defaultValue: undefined, placeholder: 'Ship name' } },
+  { label: 'No prompt', props: { prompt: false } },
   { label: 'Clearable', props: { clearable: true } },
   { label: 'No blur', props: { blur: false } },
   { label: 'Read only', props: { readOnly: true } },
