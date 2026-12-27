@@ -29,7 +29,7 @@ const Panel = ({
   const titleId = useId();
   const Heading = `h${headingLevel}`;
 
-  const classes = [styles.Panel, styles[variant], blur && styles.blur, className]
+  const classes = [styles.Panel, styles[`Panel--${variant}`], blur && styles['Panel--blur'], className]
     .filter(Boolean)
     .join(' ');
 
@@ -38,7 +38,7 @@ const Panel = ({
       {(title || actions) && (
         <div className={styles.Panel__header}>
           {title && <Heading id={titleId} className={styles.Panel__title}>{title}</Heading>}
-          {actions && <div className={styles.actions}>{actions}</div>}
+          {actions && <div className={styles.Panel__actions}>{actions}</div>}
         </div>
       )}
       <div className={styles.Panel__body}>{children}</div>

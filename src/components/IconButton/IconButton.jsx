@@ -31,10 +31,10 @@ const IconButton = ({
 
   const classes = [
     styles.IconButton,
-    styles[variant],
-    styles[size],
-    blur && styles.blur,
-    flicker && styles.flicker,
+    styles[`IconButton--${variant}`],
+    styles[`IconButton--${size}`],
+    blur && styles['IconButton--blur'],
+    flicker && styles['IconButton--flicker'],
     className,
   ]
     .filter(Boolean)

@@ -3,8 +3,8 @@ import styles from './Rating.module.css';
 
 /* The class for how full a box is: all of it, half of it or none */
 const getFillClass = (index, score) => {
-  if (index + 1 <= score) return styles.full;
-  if (index < score) return styles.half;
+  if (index + 1 <= score) return styles['Rating__box--full'];
+  if (index < score) return styles['Rating__box--half'];
   return undefined;
 };
 
@@ -32,7 +32,7 @@ const Rating = ({
   const count = Math.max(Math.floor(max) || 0, 1);
   const score = Math.min(Math.max(Math.floor(value * 2) / 2 || 0, 0), count);
 
-  const classes = [styles.Rating, blur && styles.blur, className].filter(Boolean).join(' ');
+  const classes = [styles.Rating, blur && styles['Rating--blur'], className].filter(Boolean).join(' ');
 
   return (
     <div
@@ -45,17 +45,17 @@ const Rating = ({
       {...rest}
       className={classes}
     >
-      <span id={labelId} className={styles.label}>{label}</span>
-      <span className={styles.boxes} style={{ '--box-count': count }}>
+      <span id={labelId} className={styles.Rating__label}>{label}</span>
+      <span className={styles.Rating__boxes} style={{ '--box-count': count }}>
         {Array.from({ length: count }, (_, index) => (
           <span
             key={index}
-            className={[styles.box, getFillClass(index, score)].filter(Boolean).join(' ')}
+            className={[styles.Rating__box, getFillClass(index, score)].filter(Boolean).join(' ')}
           />
         ))}
       </span>
       {/* At least as wide as the highest score, so whole scores never change its size */}
-      <span className={styles.score} style={{ minWidth: `${`${count}/${count}`.length}ch` }}>
+      <span className={styles.Rating__score} style={{ minWidth: `${`${count}/${count}`.length}ch` }}>
         {score}/{count}
       </span>
     </div>

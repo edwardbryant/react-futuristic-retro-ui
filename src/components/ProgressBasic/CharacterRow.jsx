@@ -12,7 +12,7 @@ const CharacterRow = ({ character }) => {
   const patternId = useId();
 
   return (
-    <svg className={styles.characterRow}>
+    <svg className={styles.ProgressBasic__characterRow}>
       <pattern id={patternId} width={CELL_WIDTH} height="100%" patternUnits="userSpaceOnUse">
         <text x={CELL_WIDTH / 2} y="50%" textAnchor="middle" dominantBaseline="central">
           {character}

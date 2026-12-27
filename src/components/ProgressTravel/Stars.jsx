@@ -27,11 +27,11 @@ const Stars = () => {
   const id = useId();
 
   return (
-    <div className={styles.stars} aria-hidden="true">
+    <div className={styles.ProgressTravel__stars} aria-hidden="true">
       {LAYERS.map(({ name, size, tileWidth, seconds, stars }) => (
         <svg
           key={name}
-          className={styles.starLayer}
+          className={styles.ProgressTravel__starLayer}
           style={{ '--tile-width': `${tileWidth}px`, animationDuration: `${seconds}s` }}
         >
           <pattern

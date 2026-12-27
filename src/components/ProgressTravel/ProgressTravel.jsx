@@ -45,8 +45,8 @@ const ProgressTravel = ({
 
   const classes = [
     styles.ProgressTravel,
-    hasArrived && styles.arrived,
-    blur && styles.blur,
+    hasArrived && styles['ProgressTravel--arrived'],
+    blur && styles['ProgressTravel--blur'],
     className,
   ]
     .filter(Boolean)
@@ -63,32 +63,32 @@ const ProgressTravel = ({
       className={classes}
     >
       {stars && <Stars />}
-      <div className={`${styles.planet} ${styles.origin}`}>
-        <span className={styles.planetDot} />
+      <div className={`${styles.ProgressTravel__planet} ${styles['ProgressTravel__planet--origin']}`}>
+        <span className={styles.ProgressTravel__planetDot} />
         <span>{origin}</span>
       </div>
-      <div className={styles.track}>
+      <div className={styles.ProgressTravel__track}>
         {Array.from({ length: lastDot + 1 }, (_, index) => (
           <Fragment key={index}>
             {index === shipDot ? (
-              <span className={styles.ship}>
-                <span className={styles.shipLabel}>{name}</span>
+              <span className={styles.ProgressTravel__ship}>
+                <span className={styles.ProgressTravel__shipLabel}>{name}</span>
               </span>
             ) : (
-              <span className={index < shipDot ? `${styles.dot} ${styles.passed}` : styles.dot} />
+              <span className={index < shipDot ? `${styles.ProgressTravel__dot} ${styles['ProgressTravel__dot--passed']}` : styles.ProgressTravel__dot} />
             )}
             {waypoints
               .filter(({ after }) => after === index + 1)
               .map((waypoint) => (
-                <span key={waypoint.name} className={styles.waypoint}>
-                  <span className={styles.waypointLabel}>{waypoint.name}</span>
+                <span key={waypoint.name} className={styles.ProgressTravel__waypoint}>
+                  <span className={styles.ProgressTravel__waypointLabel}>{waypoint.name}</span>
                 </span>
               ))}
           </Fragment>
         ))}
       </div>
-      <div className={`${styles.planet} ${styles.destination}`}>
-        <span className={styles.planetDot} />
+      <div className={`${styles.ProgressTravel__planet} ${styles['ProgressTravel__planet--destination']}`}>
+        <span className={styles.ProgressTravel__planetDot} />
         <span>{destination}</span>
       </div>
     </div>

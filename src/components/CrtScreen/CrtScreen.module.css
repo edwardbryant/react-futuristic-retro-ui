@@ -14,12 +14,12 @@
 
 /* These look the same in every theme. Only the screen changes color. */
 
-.CrtScreen.metal {
+.CrtScreen.CrtScreen--metal {
   background: linear-gradient(135deg, #a2a8ad 0%, #7e8489 30%, #959ba0 55%, #5d6267 100%);
 }
 
 /* Off-white, with yellow and shadow building up toward the outer edge */
-.CrtScreen.white {
+.CrtScreen.CrtScreen--white {
   background: linear-gradient(160deg, #f0ebdc 0%, #e8e1cc 45%, #dbd1b6 100%);
   box-shadow:
     inset 0 2px 1px rgb(255 255 255 / 60%),
@@ -28,7 +28,7 @@
 }
 
 /* Nearly one even color, so the molded texture shows rather than any reflections */
-.CrtScreen.black {
+.CrtScreen.CrtScreen--black {
   --frame-lip-highlight: rgb(255 255 255 / 12%);
 
   background: linear-gradient(160deg, #161719 0%, #121315 50%, #0f1011 100%);
@@ -37,7 +37,7 @@
     inset 0 -2px 3px rgb(0 0 0 / 45%);
 }
 
-.surface {
+.CrtScreen__surface {
   position: absolute;
   inset: 0;
   display: block;
@@ -46,13 +46,13 @@
 }
 
 /* Light catching the outer edge */
-.CrtScreen.metal .surface {
+.CrtScreen.CrtScreen--metal .CrtScreen__surface {
   outline: 1px solid rgb(255 255 255 / 25%);
   outline-offset: -1px;
 }
 
 /* The opening in the frame, with a dark lip and a thin highlight around it */
-.recess {
+.CrtScreen__recess {
   position: absolute;
   inset: var(--frame-width);
   border-radius: 18px;
@@ -63,21 +63,21 @@
 }
 
 /* With an outer frame width of 0, the dark lip fills the corners, so no light areas or highlights show */
-.CrtScreen.cornersOnly {
+.CrtScreen.CrtScreen--cornersOnly {
   box-shadow: none;
 }
 
-.CrtScreen.cornersOnly .surface {
+.CrtScreen.CrtScreen--cornersOnly .CrtScreen__surface {
   outline: none;
 }
 
-.CrtScreen.cornersOnly .recess {
+.CrtScreen.CrtScreen--cornersOnly .CrtScreen__recess {
   box-shadow: 0 0 0 18px rgb(0 0 0 / 65%);
 }
 
 /* SCREEN */
 
-.screen {
+.CrtScreen__screen {
   position: absolute;
   inset: calc(var(--frame-width) + var(--frame-gap));
   overflow: hidden;
@@ -97,7 +97,7 @@
   box-shadow: 0 0 0 2px #000;
 }
 
-.CrtScreen.blur .screen {
+.CrtScreen.CrtScreen--blur .CrtScreen__screen {
   text-shadow:
     0 0 1px var(--fr-theme-200),
     0 0 4px rgb(from var(--fr-theme-300) r g b / 50%),
@@ -108,13 +108,13 @@
 }
 
 /* Without a frame, the screen fills the window right to its edges */
-.CrtScreen.noFrame .screen {
+.CrtScreen.CrtScreen--noFrame .CrtScreen__screen {
   inset: 0;
   border-radius: 0;
   box-shadow: none;
 }
 
-.content {
+.CrtScreen__content {
   position: absolute;
   inset: 0;
   overflow: auto;
@@ -126,29 +126,29 @@
 }
 
 /* Drawn inside the edge, where the screen doesn't cut it off */
-.content:focus-visible {
+.CrtScreen__content:focus-visible {
   outline: 2px solid var(--fr-theme-300);
   outline-offset: -8px;
 }
 
 /* EFFECTS */
 
-.effect {
+.CrtScreen__effect {
   position: absolute;
   inset: 0;
   border-radius: inherit;
   pointer-events: none;
 }
 
-.scanlines {
+.CrtScreen__effect--scanlines {
   background: repeating-linear-gradient(to bottom, rgb(0 0 0 / 32%) 0 1px, transparent 1px 3px);
 }
 
-.glare {
+.CrtScreen__effect--glare {
   background: radial-gradient(ellipse at 28% 18%, rgb(from var(--fr-theme-100) r g b / 7%), transparent 55%);
 }
 
-.vignette {
+.CrtScreen__effect--vignette {
   box-shadow:
     inset 0 0 70px rgb(0 0 0 / 85%),
     inset 0 0 18px rgb(from var(--fr-theme-400) r g b / 25%);
@@ -156,7 +156,7 @@
 
 /* Fades a dark layer in and out. A filter on the screen would also change how
    position: fixed works for anything inside it. */
-.flicker {
+.CrtScreen__effect--flicker {
   background: #000;
   opacity: 0;
   animation: screen-flicker 4s infinite;
@@ -170,7 +170,7 @@
   72%, 100% { opacity: 0.03; }
 }
 
-.sweep {
+.CrtScreen__effect--sweep {
   background:
     linear-gradient(
       to bottom,
@@ -187,12 +187,12 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .flicker {
+  .CrtScreen__effect--flicker {
     animation: none;
   }
 
   /* A band that doesn't move would look like a mistake */
-  .sweep {
+  .CrtScreen__effect--sweep {
     display: none;
   }
 }

@@ -16,14 +16,14 @@
 
 /* STARS */
 
-.stars {
+.ProgressTravel__stars {
   position: absolute;
   inset: 0;
   overflow: hidden;
   pointer-events: none;
 }
 
-.starLayer {
+.ProgressTravel__starLayer {
   position: absolute;
   top: 0;
   left: 0;
@@ -39,7 +39,7 @@
 
 /* PLANETS */
 
-.planet {
+.ProgressTravel__planet {
   position: relative;
   display: flex;
   flex: none;
@@ -50,7 +50,7 @@
   transition: color 1s;
 }
 
-.planetDot {
+.ProgressTravel__planetDot {
   position: relative;
   width: var(--planet-size);
   height: var(--planet-size);
@@ -59,7 +59,7 @@
 }
 
 /* The lit planet, on top of the dim one. Fades in, as gradients can't be animated. */
-.planetDot::after {
+.ProgressTravel__planetDot::after {
   content: "";
   position: absolute;
   inset: 0;
@@ -70,19 +70,19 @@
   transition: opacity 1s;
 }
 
-.origin,
-.arrived .destination {
+.ProgressTravel__planet--origin,
+.ProgressTravel--arrived .ProgressTravel__planet--destination {
   color: var(--fr-theme-300);
 }
 
-.origin .planetDot::after,
-.arrived .destination .planetDot::after {
+.ProgressTravel__planet--origin .ProgressTravel__planetDot::after,
+.ProgressTravel--arrived .ProgressTravel__planet--destination .ProgressTravel__planetDot::after {
   opacity: 1;
 }
 
 /* TRACK */
 
-.track {
+.ProgressTravel__track {
   position: relative;
   display: flex;
   flex: 1;
@@ -92,27 +92,27 @@
   height: var(--planet-size);
 }
 
-.dot,
-.ship {
+.ProgressTravel__dot,
+.ProgressTravel__ship {
   width: 6px;
   height: 6px;
 }
 
-.dot {
+.ProgressTravel__dot {
   background: rgb(from var(--fr-theme-300) r g b / 25%);
 }
 
-.passed {
+.ProgressTravel__dot--passed {
   background: var(--fr-theme-300);
 }
 
 /* Takes up the same space as a dot, so nothing shifts as it moves. The square is drawn larger. */
-.ship {
+.ProgressTravel__ship {
   position: relative;
   z-index: 1;
 }
 
-.ship::before {
+.ProgressTravel__ship::before {
   content: "";
   position: absolute;
   top: calc(50% - 7px);
@@ -123,7 +123,7 @@
   box-shadow: var(--bright-glow, none);
 }
 
-.shipLabel {
+.ProgressTravel__shipLabel {
   position: absolute;
   bottom: calc(100% + 12px);
   left: 50%;
@@ -132,13 +132,13 @@
 }
 
 /* Has no width, so it sits midway between two dots */
-.waypoint {
+.ProgressTravel__waypoint {
   position: relative;
   width: 0;
   height: 34px;
 }
 
-.waypoint::before {
+.ProgressTravel__waypoint::before {
   content: "";
   position: absolute;
   inset: 0 auto 0 0;
@@ -147,7 +147,7 @@
 }
 
 /* Level with the planets' names */
-.waypointLabel {
+.ProgressTravel__waypointLabel {
   position: absolute;
   top: calc(100% + 4px);
   left: 0;
@@ -157,30 +157,30 @@
 
 /* GLOW */
 
-.blur .origin,
-.blur .shipLabel,
-.blur.arrived .destination {
+.ProgressTravel--blur .ProgressTravel__planet--origin,
+.ProgressTravel--blur .ProgressTravel__shipLabel,
+.ProgressTravel--blur.ProgressTravel--arrived .ProgressTravel__planet--destination {
   text-shadow:
     0 0 1px var(--fr-theme-200),
     0 0 6px rgb(from var(--fr-theme-300) r g b / 55%);
 }
 
-.blur {
+.ProgressTravel--blur {
   --bright-glow:
     0 0 6px rgb(from var(--fr-theme-300) r g b / 90%),
     0 0 16px rgb(from var(--fr-theme-300) r g b / 45%);
 }
 
-.blur .passed {
+.ProgressTravel--blur .ProgressTravel__dot--passed {
   box-shadow: 0 0 5px rgb(from var(--fr-theme-300) r g b / 70%);
 }
 
-.blur .waypoint::before {
+.ProgressTravel--blur .ProgressTravel__waypoint::before {
   box-shadow: 0 0 4px rgb(from var(--fr-theme-300) r g b / 35%);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .starLayer {
+  .ProgressTravel__starLayer {
     animation: none;
   }
 }

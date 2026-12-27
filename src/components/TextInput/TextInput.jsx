@@ -47,10 +47,10 @@ const TextInput = ({
   const wrapperRef = useRef(null);
   const classes = [
     styles.TextInput,
-    styles[size],
-    prompt && styles.hasPrompt,
-    clearable && styles.clearable,
-    blur && styles.blur,
+    styles[`TextInput--${size}`],
+    prompt && styles['TextInput--hasPrompt'],
+    clearable && styles['TextInput--clearable'],
+    blur && styles['TextInput--blur'],
     className,
   ]
     .filter(Boolean)
@@ -58,16 +58,16 @@ const TextInput = ({
 
   return (
     <span ref={wrapperRef} className={classes} style={{ width, ...style }}>
-      {prompt && <ChevronRightIcon className={styles.prompt} />}
+      {prompt && <ChevronRightIcon className={styles.TextInput__prompt} />}
       {/* The CSS uses the placeholder to tell when a clearable field is empty, so it always has one */}
       <input
         type={type}
         placeholder={clearable ? placeholder || ' ' : placeholder}
         {...rest}
-        className={styles.input}
+        className={styles.TextInput__input}
       />
       {clearable && (
-        <span className={styles.clear}>
+        <span className={styles.TextInput__clear}>
           <IconButton
             {...getClearButtonProps(size)}
             label="Clear"

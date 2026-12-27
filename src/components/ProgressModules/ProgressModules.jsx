@@ -42,7 +42,7 @@ const ProgressModules = ({
 
   useProgressSound(filled, count, { enabled: sound });
 
-  const classes = [styles.ProgressModules, blur && styles.blur, className]
+  const classes = [styles.ProgressModules, blur && styles['ProgressModules--blur'], className]
     .filter(Boolean)
     .join(' ');
 
@@ -56,18 +56,18 @@ const ProgressModules = ({
       {...rest}
       className={classes}
     >
-      <div className={styles.header}>
+      <div className={styles.ProgressModules__header}>
         <span id={labelId}>{label}</span>
         <span>{percent}%</span>
       </div>
-      <div className={styles.squares} style={{ gridTemplateColumns: `repeat(${columns}, 1fr)` }}>
+      <div className={styles.ProgressModules__squares} style={{ gridTemplateColumns: `repeat(${columns}, 1fr)` }}>
         {fillOrder.map((place, index) => {
           const isFull = place < filled;
           const blinkStyle = isFull && blink ? blinks[index] : undefined;
           const squareClasses = [
-            styles.square,
-            isFull && styles.full,
-            blinkStyle && styles.blinking,
+            styles.ProgressModules__square,
+            isFull && styles['ProgressModules__square--full'],
+            blinkStyle && styles['ProgressModules__square--blinking'],
           ]
             .filter(Boolean)
             .join(' ');

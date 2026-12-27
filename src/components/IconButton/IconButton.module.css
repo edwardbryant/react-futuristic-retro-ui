@@ -15,14 +15,14 @@
     background-color 150ms ease;
 }
 
-.IconButton.flicker {
+.IconButton.IconButton--flicker {
   animation: phosphor-flicker 4s infinite;
 }
 
 /* SIZES */
 
 /* Icons are drawn on a 24 unit grid, so 24px keeps their pixels sharp */
-.IconButton.normal {
+.IconButton.IconButton--normal {
   --button-size: 32px;
   --button-border: 2px;
   --icon-size: 24px;
@@ -31,7 +31,7 @@
 }
 
 /* Scales with the surrounding text. The negative margin stops it pushing lines apart. */
-.IconButton.inline {
+.IconButton.IconButton--inline {
   --button-size: 1.25em;
   --button-border: 1px;
   --icon-size: 1.125em;
@@ -51,7 +51,7 @@
 }
 
 /* Icons are SVGs, which text-shadow doesn't affect */
-.IconButton.blur > svg {
+.IconButton.IconButton--blur > svg {
   filter:
     drop-shadow(0 0 1px var(--fr-theme-200))
     drop-shadow(0 0 4px rgb(from var(--fr-theme-300) r g b / 10%))
@@ -60,7 +60,7 @@
 
 /* SQUARE ICON BUTTON */
 
-.IconButton.square {
+.IconButton.IconButton--square {
   height: var(--button-size);
   width: var(--button-size);
   border-radius: var(--fr-radius);
@@ -69,25 +69,25 @@
   background: rgb(from var(--fr-theme-300) r g b / 5%);
 }
 
-.IconButton.square.blur {
+.IconButton.IconButton--square.IconButton--blur {
   box-shadow:
     0 0 6px rgb(from var(--fr-theme-300) r g b / 55%),
     inset 0 0 12px rgb(from var(--fr-theme-400) r g b / 22%);
 }
 
-.IconButton.square:disabled {
+.IconButton.IconButton--square:disabled {
   opacity: 0.25;
   cursor: not-allowed;
 }
 
-.IconButton.square:hover:not(:disabled) {
+.IconButton.IconButton--square:hover:not(:disabled) {
   background: var(--fr-theme-300);
   color: var(--fr-theme-black);
 }
 
 /* ROUND ICON BUTTON */
 
-.IconButton.round {
+.IconButton.IconButton--round {
   height: var(--button-size);
   width: var(--button-size);
   border-radius: 50%;
@@ -96,18 +96,18 @@
   background: rgb(from var(--fr-theme-300) r g b / 5%);
 }
 
-.IconButton.round.blur {
+.IconButton.IconButton--round.IconButton--blur {
   box-shadow:
     0 0 6px rgb(from var(--fr-theme-300) r g b / 55%),
     inset 0 0 12px rgb(from var(--fr-theme-400) r g b / 22%);
 }
 
-.IconButton.round:disabled {
+.IconButton.IconButton--round:disabled {
   opacity: 0.25;
   cursor: not-allowed;
 }
 
-.IconButton.round:hover:not(:disabled) {
+.IconButton.IconButton--round:hover:not(:disabled) {
   background: var(--fr-theme-300);
   color: var(--fr-theme-black);
 }
@@ -115,7 +115,7 @@
 /* BRACKET ICON BUTTON */
 
 /* Uses characters around the icon, like the small bracket Button: [ X ] */
-.IconButton.bracket {
+.IconButton.IconButton--bracket {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -123,27 +123,27 @@
   line-height: 1;
 }
 
-.IconButton.bracket::before,
-.IconButton.bracket::after {
+.IconButton.IconButton--bracket::before,
+.IconButton.IconButton--bracket::after {
   font-size: var(--bracket-size);
 }
 
 /* The empty text after the slash stops screen readers announcing the brackets */
-.IconButton.bracket::before {
+.IconButton.IconButton--bracket::before {
   content: "[" / "";
 }
 
-.IconButton.bracket::after {
+.IconButton.IconButton--bracket::after {
   content: "]" / "";
 }
 
 /* Icons have empty space at the sides, so this moves the brackets closer */
-.IconButton.bracket > svg {
+.IconButton.IconButton--bracket > svg {
   flex: none;
   margin: 0 var(--bracket-gap);
 }
 
-.IconButton.bracket.blur {
+.IconButton.IconButton--bracket.IconButton--blur {
   text-shadow: 0 0 1px var(--fr-theme-200);
 
   /* Follows the shape of the brackets and icon. The flicker reuses it. */
@@ -152,12 +152,12 @@
   filter: var(--button-glow);
 }
 
-.IconButton.bracket:disabled {
+.IconButton.IconButton--bracket:disabled {
   opacity: 0.25;
   cursor: not-allowed;
 }
 
-.IconButton.bracket:hover:not(:disabled) {
+.IconButton.IconButton--bracket:hover:not(:disabled) {
   background: rgb(from var(--fr-theme-300) r g b / 15%);
 }
 
@@ -172,7 +172,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .IconButton.flicker {
+  .IconButton.IconButton--flicker {
     animation: none;
   }
 }

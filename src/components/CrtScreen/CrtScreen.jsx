@@ -37,9 +37,9 @@ const CrtScreen = ({
 }) => {
   const classes = [
     styles.CrtScreen,
-    hasFrame ? styles[frameVariant] : styles.noFrame,
-    outerFrameWidth === 0 && styles.cornersOnly,
-    blur && styles.blur,
+    hasFrame ? styles[`CrtScreen--${frameVariant}`] : styles['CrtScreen--noFrame'],
+    outerFrameWidth === 0 && styles['CrtScreen--cornersOnly'],
+    blur && styles['CrtScreen--blur'],
     className,
   ]
     .filter(Boolean)
@@ -48,21 +48,21 @@ const CrtScreen = ({
   return (
     <div className={classes} style={{ '--max-frame-width': `${outerFrameWidth}px`, ...style }} {...rest}>
       {hasFrame && frameVariant === 'metal' && (
-        <MetalSurface className={styles.surface} outerFrameWidth={outerFrameWidth} />
+        <MetalSurface className={styles.CrtScreen__surface} outerFrameWidth={outerFrameWidth} />
       )}
       {hasFrame && (frameVariant === 'white' || frameVariant === 'black') && (
-        <PlasticSurface className={styles.surface} variant={frameVariant} />
+        <PlasticSurface className={styles.CrtScreen__surface} variant={frameVariant} />
       )}
-      {hasFrame && <div className={styles.recess} />}
-      <div className={styles.screen}>
+      {hasFrame && <div className={styles.CrtScreen__recess} />}
+      <div className={styles.CrtScreen__screen}>
         {/* Focusable, so the keyboard can scroll it in every browser */}
-        <div className={styles.content} tabIndex={0}>{children}</div>
+        <div className={styles.CrtScreen__content} tabIndex={0}>{children}</div>
         {/* Drawn over the content, and don't block clicks */}
-        {sweep && <div className={`${styles.effect} ${styles.sweep}`} />}
-        {scanlines && <div className={`${styles.effect} ${styles.scanlines}`} />}
-        {glare && <div className={`${styles.effect} ${styles.glare}`} />}
-        {vignette && <div className={`${styles.effect} ${styles.vignette}`} />}
-        {flicker && <div className={`${styles.effect} ${styles.flicker}`} />}
+        {sweep && <div className={`${styles.CrtScreen__effect} ${styles['CrtScreen__effect--sweep']}`} />}
+        {scanlines && <div className={`${styles.CrtScreen__effect} ${styles['CrtScreen__effect--scanlines']}`} />}
+        {glare && <div className={`${styles.CrtScreen__effect} ${styles['CrtScreen__effect--glare']}`} />}
+        {vignette && <div className={`${styles.CrtScreen__effect} ${styles['CrtScreen__effect--vignette']}`} />}
+        {flicker && <div className={`${styles.CrtScreen__effect} ${styles['CrtScreen__effect--flicker']}`} />}
       </div>
     </div>
   );

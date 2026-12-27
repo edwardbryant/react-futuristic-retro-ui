@@ -9,18 +9,18 @@
   white-space: nowrap;
 }
 
-.bar {
+.ProgressBasic__bar {
   flex: 1;
   min-width: 0;
 }
 
-.track {
+.ProgressBasic__track {
   position: relative;
   box-sizing: border-box;
   height: 12px;
 }
 
-.fill {
+.ProgressBasic__fill {
   position: absolute;
   inset: 0 auto 0 0;
   width: var(--progress);
@@ -28,24 +28,24 @@
 }
 
 /* Always wide enough for 100%, so the bar doesn't change size as the number grows */
-.percent {
+.ProgressBasic__percent {
   min-width: calc(4ch + 0.32em);
   text-align: right;
 }
 
 /* SOLID AND ACCENT */
 
-.solid .track,
-.accent .track {
+.ProgressBasic--solid .ProgressBasic__track,
+.ProgressBasic--accent .ProgressBasic__track {
   border: 1px solid rgb(from var(--fr-theme-300) r g b / 55%);
 }
 
-.solid .fill {
+.ProgressBasic--solid .ProgressBasic__fill {
   background: var(--fr-theme-300);
 }
 
 /* The same stripes as the accent button. See Button.module.css for how they're drawn. */
-.accent .fill {
+.ProgressBasic--accent .ProgressBasic__fill {
   --stripe-color: rgb(from var(--fr-theme-300) r g b / 25%);
 
   background:
@@ -56,25 +56,25 @@
 /* SQUARES AND CHARACTERS */
 
 /* Rounded down to whole cells, so a square or character is never cut off partway */
-.squares .track,
-.characters .track {
+.ProgressBasic--squares .ProgressBasic__track,
+.ProgressBasic--characters .ProgressBasic__track {
   width: round(down, 100%, var(--cell));
 }
 
 /* The tiny extra stops a width that's just under a whole cell from losing it */
-.squares .fill,
-.characters .fill {
+.ProgressBasic--squares .ProgressBasic__fill,
+.ProgressBasic--characters .ProgressBasic__fill {
   width: round(down, var(--progress) + 0.05px, var(--cell));
 }
 
 /* Each cell is a 12px square and a 2px gap */
-.squares {
+.ProgressBasic--squares {
   --cell: 14px;
   --square-border: rgb(from var(--fr-theme-300) r g b / 55%);
   --square-edge: linear-gradient(90deg, transparent 1px, var(--square-border) 0 11px, transparent 0);
 }
 
-.squares .track {
+.ProgressBasic--squares .ProgressBasic__track {
   background:
     var(--square-edge) top / var(--cell) 1px repeat-x,
     var(--square-edge) bottom / var(--cell) 1px repeat-x,
@@ -82,25 +82,25 @@
   background-position-x: 0;
 }
 
-.squares .fill {
+.ProgressBasic--squares .ProgressBasic__fill {
   background: linear-gradient(90deg, rgb(from var(--fr-theme-300) r g b / 75%) 12px, transparent 0) 0 0 / var(--cell) 100%;
 }
 
 /* Must match CELL_WIDTH in CharacterRow.jsx */
-.characters {
+.ProgressBasic--characters {
   --cell: 8px;
 }
 
-.characters .track {
+.ProgressBasic--characters .ProgressBasic__track {
   height: 16px;
   color: var(--fr-theme-500);
 }
 
-.characters .fill {
+.ProgressBasic--characters .ProgressBasic__fill {
   color: var(--fr-theme-300);
 }
 
-.characterRow {
+.ProgressBasic__characterRow {
   display: block;
   width: 100%;
   height: 100%;
@@ -112,13 +112,13 @@
 
 /* GLOW */
 
-.solid.blur .fill,
-.accent.blur .fill {
+.ProgressBasic--solid.ProgressBasic--blur .ProgressBasic__fill,
+.ProgressBasic--accent.ProgressBasic--blur .ProgressBasic__fill {
   box-shadow: 0 0 6px rgb(from var(--fr-theme-300) r g b / 70%);
 }
 
 /* Unlike box-shadow, this follows the shape of each square or character */
-.squares.blur .fill,
-.characters.blur .fill {
+.ProgressBasic--squares.ProgressBasic--blur .ProgressBasic__fill,
+.ProgressBasic--characters.ProgressBasic--blur .ProgressBasic__fill {
   filter: drop-shadow(0 0 3px rgb(from var(--fr-theme-300) r g b / 70%));
 }

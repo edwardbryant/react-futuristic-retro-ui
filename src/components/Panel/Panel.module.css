@@ -8,7 +8,7 @@
   font-family: var(--fr-font-display);
 }
 
-.Panel.blur {
+.Panel.Panel--blur {
   box-shadow:
     0 0 6px rgb(from var(--fr-theme-300) r g b / 55%),
     inset 0 0 12px rgb(from var(--fr-theme-400) r g b / 22%);
@@ -35,7 +35,7 @@
   text-transform: uppercase;
 }
 
-.actions {
+.Panel__actions {
   display: flex;
   flex-shrink: 0;
   gap: var(--fr-space-2);
@@ -73,7 +73,7 @@
  * Two diagonal stripes per tile. The tile is a whole number of pixels wide, so every stripe
  * is drawn the same. With a repeating gradient, some stripes look darker than others.
  */
-.Panel.accent > .Panel__header {
+.Panel.Panel--accent > .Panel__header {
   --stripe-color: rgb(from var(--fr-theme-300) r g b / 25%);
 
   background:
@@ -81,21 +81,21 @@
     rgb(from var(--fr-theme-600) r g b / 90%);
 }
 
-.Panel.accent > .Panel__header > .Panel__title {
+.Panel.Panel--accent > .Panel__header > .Panel__title {
   background: var(--fr-theme-black);
   color: var(--fr-theme-300);
 }
 
 /* BRACKET PANEL */
 
-.Panel.bracket {
+.Panel.Panel--bracket {
   /* Transparent border keeps the same size as the other variants */
   border-color: transparent;
   box-shadow: none;
 }
 
 /* The corners are a separate layer, so their glow doesn't affect the content */
-.Panel.bracket::before {
+.Panel.Panel--bracket::before {
   --bracket-length: 16px;
   --bracket-width: 2px;
   --bracket-line:
@@ -116,26 +116,26 @@
     linear-gradient(var(--bracket-line)) right / var(--bracket-width) 100% no-repeat;
 }
 
-.Panel.bracket.blur::before {
+.Panel.Panel--bracket.Panel--blur::before {
   filter: drop-shadow(0 0 4px rgb(from var(--fr-theme-300) r g b / 55%));
 }
 
-.Panel.bracket > .Panel__header {
+.Panel.Panel--bracket > .Panel__header {
   padding-bottom: 0;
   border-bottom: 0;
 }
 
-.Panel.bracket > .Panel__footer {
+.Panel.Panel--bracket > .Panel__footer {
   padding-top: 0;
   padding-bottom: var(--fr-space-3);
   border-top: 0;
 }
 
-.Panel.bracket > .Panel__header > .Panel__title {
+.Panel.Panel--bracket > .Panel__header > .Panel__title {
   background: transparent;
   color: var(--fr-theme-200);
 }
 
-.Panel.bracket.blur > .Panel__header > .Panel__title {
+.Panel.Panel--bracket.Panel--blur > .Panel__header > .Panel__title {
   text-shadow: 0 0 6px rgb(from var(--fr-theme-300) r g b / 55%);
 }

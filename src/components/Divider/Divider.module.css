@@ -14,11 +14,11 @@
   background: var(--divider-line);
 }
 
-.Divider:not(:has(> .label))::after {
+.Divider:not(:has(> .Divider__label))::after {
   display: none;
 }
 
-.label {
+.Divider__label {
   color: var(--fr-theme-400);
   font-family: var(--fr-font-display);
   font-size: 1rem;
@@ -28,22 +28,22 @@
 
 /* ORIENTATION */
 
-.horizontal {
+.Divider--horizontal {
   --divider-angle: 90deg;
 
   width: 100%;
 }
 
-.horizontal::before,
-.horizontal::after {
+.Divider--horizontal::before,
+.Divider--horizontal::after {
   height: var(--divider-width);
 }
 
-.horizontal > .label {
+.Divider--horizontal > .Divider__label {
   padding: 0 var(--fr-space-2);
 }
 
-.vertical {
+.Divider--vertical {
   --divider-angle: 180deg;
 
   flex-direction: column;
@@ -51,22 +51,22 @@
   min-height: 1em;
 }
 
-.vertical::before,
-.vertical::after {
+.Divider--vertical::before,
+.Divider--vertical::after {
   width: var(--divider-width);
 }
 
-.vertical > .label {
+.Divider--vertical > .Divider__label {
   padding: var(--fr-space-1) 0;
 }
 
 /* VARIANTS */
 
-.solid {
+.Divider--solid {
   --divider-line: var(--divider-color);
 }
 
-.dashed {
+.Divider--dashed {
   --divider-line: repeating-linear-gradient(var(--divider-angle), var(--divider-color) 0 6px, transparent 6px 10px);
 }
 
@@ -74,12 +74,12 @@
  * Two diagonal stripes per tile. The tile is a whole number of pixels wide, so every stripe
  * is drawn the same. With a repeating gradient, some stripes look darker than others.
  */
-.accent {
+.Divider--accent {
   --divider-width: 8px;
   --divider-line: linear-gradient(135deg, var(--divider-color) 20%, transparent 0 50%, var(--divider-color) 0 70%, transparent 0) 0 0 / 7px 7px;
 }
 
 /* Unlike box-shadow, this follows the shape of the dashes, stripes and label */
-.blur {
+.Divider--blur {
   filter: drop-shadow(0 0 4px rgb(from var(--fr-theme-300) r g b / 55%));
 }

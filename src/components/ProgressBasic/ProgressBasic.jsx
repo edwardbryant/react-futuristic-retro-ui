@@ -38,7 +38,7 @@ const ProgressBasic = ({
 
   useProgressSound(percent, 100, { enabled: sound, progress: 'tick', complete: 'blip' });
 
-  const classes = [styles.ProgressBasic, styles[variant], blur && styles.blur, className]
+  const classes = [styles.ProgressBasic, styles[`ProgressBasic--${variant}`], blur && styles['ProgressBasic--blur'], className]
     .filter(Boolean)
     .join(' ');
 
@@ -59,13 +59,13 @@ const ProgressBasic = ({
       style={{ ...style, '--progress': `${fraction * 100}%` }}
     >
       <span id={labelId}>{label}</span>
-      <div className={styles.bar} aria-hidden="true">
-        <div className={styles.track}>
+      <div className={styles.ProgressBasic__bar} aria-hidden="true">
+        <div className={styles.ProgressBasic__track}>
           {characterRow}
-          <div className={styles.fill}>{characterRow}</div>
+          <div className={styles.ProgressBasic__fill}>{characterRow}</div>
         </div>
       </div>
-      <span className={styles.percent}>{percent}%</span>
+      <span className={styles.ProgressBasic__percent}>{percent}%</span>
     </div>
   );
 };

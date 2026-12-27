@@ -35,11 +35,11 @@ const Button = ({
 
   const classes = [
     styles.Button,
-    styles[variant],
-    styles[size],
-    blur && styles.blur,
-    flicker && styles.flicker,
-    loading && styles.loading,
+    styles[`Button--${variant}`],
+    styles[`Button--${size}`],
+    blur && styles['Button--blur'],
+    flicker && styles['Button--flicker'],
+    loading && styles['Button--loading'],
     className,
   ]
     .filter(Boolean)
@@ -76,7 +76,7 @@ const Button = ({
       onClick={handleClick}
       onPointerEnter={handlePointerEnter}
     >
-      {hotkey && <kbd className={styles.hotkey} aria-hidden="true">{hotkey}</kbd>}
+      {hotkey && <kbd className={styles.Button__hotkey} aria-hidden="true">{hotkey}</kbd>}
       <span>{children}</span>
     </button>
   );

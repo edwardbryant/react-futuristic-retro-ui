@@ -25,9 +25,9 @@ const Divider = ({
 
   const classes = [
     styles.Divider,
-    styles[variant],
-    styles[orientation],
-    blur && styles.blur,
+    styles[`Divider--${variant}`],
+    styles[`Divider--${orientation}`],
+    blur && styles['Divider--blur'],
     className,
   ]
     .filter(Boolean)
@@ -42,7 +42,7 @@ const Divider = ({
       {...rest}
       className={classes}
     >
-      {hasLabel && <span id={labelId} className={styles.label}>{children}</span>}
+      {hasLabel && <span id={labelId} className={styles.Divider__label}>{children}</span>}
     </div>
   );
 };

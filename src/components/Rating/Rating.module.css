@@ -23,13 +23,13 @@
 }
 
 /* Boxes are 10px wide with 3px gaps, and get narrower, down to 4px, if there isn't room */
-.boxes {
+.Rating__boxes {
   display: flex;
   gap: 3px;
   min-width: calc(var(--box-count) * 7px - 3px);
 }
 
-.box {
+.Rating__box {
   position: relative;
   box-sizing: border-box;
   flex: 0 1 10px;
@@ -39,32 +39,32 @@
   border: 1px solid rgb(from var(--fr-theme-300) r g b / 45%);
 }
 
-.full {
+.Rating__box--full {
   border-color: var(--fr-theme-300);
   background: var(--fr-theme-300);
 }
 
 /* Covers the left half of the box, including its border */
-.half::before {
+.Rating__box--half::before {
   content: "";
   position: absolute;
   inset: -1px 50% -1px -1px;
   background: var(--fr-theme-300);
 }
 
-.score {
+.Rating__score {
   color: var(--fr-theme-400);
   text-align: right;
   white-space: nowrap;
 }
 
-.blur .label {
+.Rating--blur .Rating__label {
   text-shadow:
     0 0 1px var(--fr-theme-200),
     0 0 6px rgb(from var(--fr-theme-300) r g b / 45%);
 }
 
-.blur .full,
-.blur .half::before {
+.Rating--blur .Rating__box--full,
+.Rating--blur .Rating__box--half::before {
   box-shadow: 0 0 5px rgb(from var(--fr-theme-300) r g b / 60%);
 }

@@ -2,8 +2,8 @@
   "extends": ["stylelint-config-standard"],
   "rules": {
     "selector-class-pattern": [
-      "^[a-zA-Z][a-zA-Z0-9]*(__[a-z][a-zA-Z0-9]*)?$",
-      { "message": "Use camelCase or PascalCase class names, with an optional __camelCase part, such as Panel__header (CSS Modules)" }
+      "^[A-Z][a-zA-Z0-9]*(__[a-z][a-zA-Z0-9]*)?(--[a-z][a-zA-Z0-9]*)?$",
+      { "message": "Start with the component name, then an optional __part and --modifier in camelCase, such as Panel__header, Button--blur or Rating__box--full" }
     ],
     "selector-pseudo-class-no-unknown": [
       true,

@@ -12,7 +12,7 @@
  * Each is the same height as a Button of that size, so they line up side by side. The prompt and
  * small clear button scale with the text. --clear-space fits the clear button and a gap.
  */
-.small {
+.TextInput--small {
   --padding-block: 6px;
   --padding-inline: 6px;
   --clear-space: 2.5em;
@@ -20,7 +20,7 @@
   font-size: 12px;
 }
 
-.medium {
+.TextInput--medium {
   --padding-block: var(--fr-space-2);
   --padding-inline: var(--fr-space-2);
   --clear-space: 2.5em;
@@ -28,7 +28,7 @@
   font-size: 1rem;
 }
 
-.large {
+.TextInput--large {
   --padding-block: var(--fr-space-3);
   --padding-inline: var(--fr-space-2);
   --clear-space: 42px;
@@ -41,7 +41,7 @@
   opacity: 0.25;
 }
 
-.input {
+.TextInput__input {
   box-sizing: border-box;
   flex: 1;
   min-width: 0;
@@ -59,40 +59,40 @@
     box-shadow 150ms ease;
 }
 
-.input::placeholder {
+.TextInput__input::placeholder {
   color: var(--fr-theme-400);
   opacity: 1;
 }
 
-.input::selection {
+.TextInput__input::selection {
   background: var(--fr-theme-300);
   color: var(--fr-theme-black);
   text-shadow: none;
 }
 
-.input:focus {
+.TextInput__input:focus {
   border-color: var(--fr-theme-200);
   outline: 1px solid var(--fr-theme-200);
 }
 
-.input:disabled {
+.TextInput__input:disabled {
   cursor: not-allowed;
 }
 
 /* Browsers color autofilled fields themselves, and only a shadow and text fill can cover it */
-.input:autofill {
+.TextInput__input:autofill {
   box-shadow: inset 0 0 0 100px var(--fr-theme-600);
   -webkit-text-fill-color: var(--fr-theme-300);
 }
 
-.input:hover:not(:disabled, :focus) {
+.TextInput__input:hover:not(:disabled, :focus) {
   border-color: var(--fr-theme-300);
 }
 
 /* PROMPT */
 
 /* On top of the input, but clicks go through to it. The icon has its own empty space at the sides. */
-.prompt {
+.TextInput__prompt {
   position: absolute;
   inset: 0 auto 0 calc(var(--padding-inline) - 2px);
   width: 1.125em;
@@ -103,18 +103,18 @@
 }
 
 /* Keeps the text clear of the prompt */
-.hasPrompt > input {
+.TextInput--hasPrompt > input {
   padding-inline-start: calc(var(--padding-inline) - 2px + 1.375em);
 }
 
 /* CLEAR BUTTON */
 
 /* Keeps the text clear of the button */
-.clearable > input {
+.TextInput--clearable > input {
   padding-inline-end: calc(var(--padding-inline) + var(--clear-space));
 }
 
-.clear {
+.TextInput__clear {
   position: absolute;
   inset: 0 calc(var(--padding-inline) + 2px) 0 auto;
   display: flex;
@@ -122,30 +122,30 @@
 }
 
 /* Also stops the hidden button being reached with the Tab key */
-.input:placeholder-shown + .clear,
-.input:read-only + .clear {
+.TextInput__input:placeholder-shown + .TextInput__clear,
+.TextInput__input:read-only + .TextInput__clear {
   visibility: hidden;
 }
 
 /* GLOW */
 
-.blur > input {
+.TextInput--blur > input {
   text-shadow: 0 0 4px rgb(from var(--fr-theme-300) r g b / 35%);
 }
 
-.blur > input:not(:autofill) {
+.TextInput--blur > input:not(:autofill) {
   box-shadow:
     0 0 6px rgb(from var(--fr-theme-300) r g b / 25%),
     inset 0 0 12px rgb(from var(--fr-theme-400) r g b / 15%);
 }
 
-.blur > input:focus:not(:autofill) {
+.TextInput--blur > input:focus:not(:autofill) {
   box-shadow:
     0 0 10px rgb(from var(--fr-theme-300) r g b / 60%),
     inset 0 0 12px rgb(from var(--fr-theme-400) r g b / 22%);
 }
 
 /* The prompt is an SVG, which text-shadow doesn't affect */
-.blur > .prompt {
+.TextInput--blur > .TextInput__prompt {
   filter: drop-shadow(0 0 3px rgb(from var(--fr-theme-300) r g b / 45%));
 }

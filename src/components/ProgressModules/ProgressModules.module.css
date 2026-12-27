@@ -4,7 +4,7 @@
   --square-bright: color-mix(in srgb, var(--fr-theme-100), var(--fr-theme-200));
 }
 
-.header {
+.ProgressModules__header {
   display: flex;
   justify-content: space-between;
   margin: 0 2px var(--fr-space-1);
@@ -14,32 +14,32 @@
   text-transform: uppercase;
 }
 
-.squares {
+.ProgressModules__squares {
   display: grid;
   gap: 2px;
 }
 
-.square {
+.ProgressModules__square {
   aspect-ratio: 1;
   border: 1px solid var(--square-border);
 }
 
-.full {
+.ProgressModules__square--full {
   background: var(--square-fill);
 }
 
-.blur .square {
+.ProgressModules--blur .ProgressModules__square {
   box-shadow: 0 0 4px rgb(from var(--fr-theme-300) r g b / 25%);
 }
 
-.blur .full {
+.ProgressModules--blur .ProgressModules__square--full {
   --square-glow: 0 0 6px rgb(from var(--fr-theme-300) r g b / 70%);
   --square-bright-glow: 0 0 6px var(--fr-theme-200), 0 0 12px rgb(from var(--fr-theme-300) r g b / 90%);
 
   box-shadow: var(--square-glow);
 }
 
-.blinking {
+.ProgressModules__square--blinking {
   animation: module-blink ease-in-out infinite;
 }
 
@@ -59,7 +59,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .blinking {
+  .ProgressModules__square--blinking {
     animation: none;
   }
 }
