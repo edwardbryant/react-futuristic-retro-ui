@@ -1,0 +1,94 @@
+import Rating from './Rating';
+
+const meta = {
+  title: 'Data Display/Rating',
+  component: Rating,
+  // Number controls without a value here start at 0 instead of the component's default
+  args: { value: 6, max: 10, label: 'Research' },
+  argTypes: {
+    value: {
+      description: 'The score, from 0 to max. Rounds down to a whole number',
+      control: { type: 'number', min: 0 },
+    },
+    max: {
+      description: 'The highest score, which is also the number of boxes',
+      control: { type: 'number', min: 1 },
+    },
+    label: {
+      description: 'Shown on the left, and names the rating for screen readers',
+      control: 'text',
+    },
+    blur: {
+      description: 'Adds a soft glow to the label and full boxes',
+      control: 'boolean',
+    },
+  },
+  decorators: [
+    (Story) => (
+      <div style={{ maxWidth: 360 }}>
+        <Story />
+      </div>
+    ),
+  ],
+};
+
+export default meta;
+
+export const Default = {};
+
+export const Empty = {
+  args: {
+    value: 0
+  }
+};
+
+export const Full = {
+  args: {
+    value: 10
+  }
+};
+
+/* Set `max` to change the number of boxes */
+export const FiveBoxes = {
+  args: {
+    value: 3,
+    max: 5
+  }
+};
+
+/* The boxes and scores line up, however long the labels are */
+export const Stacked = {
+  parameters: {
+    controls: { disable: true }
+  },
+  render: () => (
+    <div style={{ display: 'grid', gap: 8 }}>
+      <Rating label="Xeno-Biology" value={4} />
+      <Rating label="Field Biosurveys" value={3} />
+      <Rating label="Chemistry" value={2} />
+      <Rating label="Research" value={3} />
+    </div>
+  ),
+};
+
+/* Add an entry here for each new on/off prop. The last two show a custom number of boxes. */
+const states = [
+  { label: 'Default', props: {} },
+  { label: 'No blur', props: { blur: false } },
+  { label: '5 boxes', props: { value: 3, max: 5 } },
+  { label: '16 boxes', props: { value: 11, max: 16 } },
+];
+
+export const AllVariations = {
+  parameters: {
+    controls: { disable: true },
+    docs: { canvas: { sourceState: 'none' } }
+  },
+  render: () => (
+    <div style={{ display: 'grid', gap: 8 }}>
+      {states.map(({ label, props }) => (
+        <Rating key={label} label={label} value={6} {...props} />
+      ))}
+    </div>
+  ),
+};

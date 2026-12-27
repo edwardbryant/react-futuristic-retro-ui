@@ -1,0 +1,47 @@
+.Rating {
+  display: flex;
+  align-items: center;
+  gap: var(--fr-space-3);
+  color: var(--fr-theme-300);
+  font: 18px/1.2 var(--fr-font-display);
+}
+
+.label {
+  flex: 1;
+}
+
+/* Boxes are 10px wide with 3px gaps, and get narrower if there isn't room for all of them */
+.boxes {
+  display: flex;
+  flex: 0 1 calc(var(--box-count) * 13px - 3px);
+  gap: 3px;
+}
+
+.box {
+  box-sizing: border-box;
+  flex: 1;
+  min-width: 4px;
+  height: 14px;
+  border: 1px solid rgb(from var(--fr-theme-300) r g b / 45%);
+}
+
+.full {
+  border-color: var(--fr-theme-300);
+  background: var(--fr-theme-300);
+}
+
+.score {
+  color: var(--fr-theme-400);
+  text-align: right;
+  white-space: nowrap;
+}
+
+.blur .label {
+  text-shadow:
+    0 0 1px var(--fr-theme-200),
+    0 0 6px rgb(from var(--fr-theme-300) r g b / 45%);
+}
+
+.blur .full {
+  box-shadow: 0 0 5px rgb(from var(--fr-theme-300) r g b / 60%);
+}

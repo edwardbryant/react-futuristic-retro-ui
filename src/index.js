@@ -9,5 +9,6 @@ export * from './components/Panel';
 export * from './components/ProgressBasic';
 export * from './components/ProgressModules';
 export * from './components/ProgressTravel';
+export * from './components/Rating';
 export { useHotkey } from './hotkeys/useHotkey';
 export * from './icons';
