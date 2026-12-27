@@ -6,6 +6,11 @@ const meta = {
   component: TextInput,
   args: { 'aria-label': 'Ship name', placeholder: 'Ship name' },
   argTypes: {
+    size: {
+      description: 'Size of the text and field. Each is the same height as a Button of that size',
+      control: 'select',
+      options: ['small', 'medium', 'large'],
+    },
     width: {
       description: "A fixed width in pixels, such as `300` or `'300px'`, or a percentage of the space around it, such as `'50%'`. 320 pixels by default, and never wider than that space",
       control: 'text',
@@ -55,6 +60,18 @@ export const Clearable = {
   args: {
     defaultValue: 'Mastodon',
     clearable: true
+  }
+};
+
+export const Small = {
+  args: {
+    size: 'small'
+  }
+};
+
+export const Large = {
+  args: {
+    size: 'large'
   }
 };
 
@@ -117,13 +134,13 @@ const ShipForm = ({ onSave }) => {
       <label htmlFor="ship-name" style={{ display: 'block', marginBottom: 8 }}>Ship name</label>
       <div style={{ display: 'flex', gap: 8 }}>
         <TextInput {...args} id="ship-name" />
-        <Button>Save</Button>
+        <Button size={args.size}>Save</Button>
       </div>
     </div>
   ),
 };
 
-/* Add an entry here for each new on/off prop. */
+/* Columns come from the size options in argTypes. Add an entry here for each new on/off prop. */
 const states = [
   { label: 'Default', props: {} },
   { label: 'Placeholder', props: { defaultValue: undefined, placeholder: 'Ship name' } },
@@ -143,18 +160,24 @@ export const AllVariations = {
     <div
       style={{
         display: 'grid',
-        justifyItems: 'start',
+        gridTemplateColumns: `repeat(${meta.argTypes.size.options.length}, minmax(0, 320px))`,
+        alignItems: 'end',
         gap: 16,
         color: 'var(--fr-theme-300)',
         fontFamily: 'var(--fr-font-display)',
       }}
     >
-      {states.map(({ label, props }) => (
-        <label key={label} style={{ display: 'grid', gap: 8 }}>
-          {label}
-          <TextInput defaultValue="Mastodon" {...props} />
-        </label>
-      ))}
+      {states.flatMap(({ label, props }) =>
+        meta.argTypes.size.options.map((size) => (
+          <label
+            key={`${label}-${size}`}
+            style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: 8 }}
+          >
+            {label} / {size}
+            <TextInput size={size} defaultValue="Mastodon" {...props} />
+          </label>
+        ))
+      )}
     </div>
   ),
 };

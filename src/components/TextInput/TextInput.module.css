@@ -5,7 +5,32 @@
   width: 320px;
   min-width: 0;
   max-width: 100%;
+}
+
+/*
+ * SIZES
+ * Each is the same height as a Button of that size, so they line up side by side. The prompt and
+ * clear button scale with the text. --edge is extra space at both ends.
+ */
+.small {
+  --padding-block: 6px;
+  --edge: 0px;
+
+  font-size: 12px;
+}
+
+.medium {
+  --padding-block: var(--fr-space-2);
+  --edge: 0px;
+
   font-size: 1rem;
+}
+
+.large {
+  --padding-block: var(--fr-space-3);
+  --edge: 6px;
+
+  font-size: 1.2rem;
 }
 
 /* Fades the prompt along with the input */
@@ -13,12 +38,11 @@
   opacity: 0.25;
 }
 
-/* The same height as a medium Button, so they line up side by side */
 .input {
   box-sizing: border-box;
   flex: 1;
   min-width: 0;
-  padding: var(--fr-space-2);
+  padding: var(--padding-block) calc(0.5em + var(--edge));
   border: 2px solid var(--fr-theme-400);
   border-radius: var(--fr-radius);
   background: rgb(from var(--fr-theme-300) r g b / 5%);
@@ -67,9 +91,9 @@
 /* On top of the input, but clicks go through to it */
 .prompt {
   position: absolute;
-  inset: 0 auto 0 6px;
-  width: 18px;
-  height: 18px;
+  inset: 0 auto 0 calc(0.375em + var(--edge));
+  width: 1.125em;
+  height: 1.125em;
   margin-block: auto;
   color: var(--fr-theme-300);
   pointer-events: none;
@@ -77,19 +101,19 @@
 
 /* Keeps the text clear of the prompt */
 .hasPrompt > input {
-  padding-inline-start: 28px;
+  padding-inline-start: calc(1.75em + var(--edge));
 }
 
 /* CLEAR BUTTON */
 
 /* Keeps the text clear of the button */
 .clearable > input {
-  padding-inline-end: 48px;
+  padding-inline-end: calc(3em + var(--edge));
 }
 
 .clear {
   position: absolute;
-  inset: 0 10px 0 auto;
+  inset: 0 calc(0.625em + var(--edge)) 0 auto;
   display: flex;
   align-items: center;
 }

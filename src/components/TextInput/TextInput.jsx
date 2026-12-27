@@ -19,6 +19,7 @@ const clearInput = (input) => {
  * Also accepts all native `<input>` attributes. `className` and `style` go on the box around it.
  *
  * @param {object} props
+ * @param {'small' | 'medium' | 'large'} [props.size] Size of the text and field. Each is the same height as a Button of that size
  * @param {number | string} [props.width] A fixed width in pixels, such as 300, or a percentage of the space around it, such as '50%'. 320 pixels by default, and never wider than that space
  * @param {boolean} [props.prompt] Shows a > before the text, like a command line
  * @param {boolean} [props.clearable] Adds a button at the right end that clears the text. It's hidden while the field is empty, read-only or disabled
@@ -26,6 +27,7 @@ const clearInput = (input) => {
  * @param {boolean} [props.sound] Plays sounds for the clear button, when inside a `SoundProvider`. Set to false to turn them off
  */
 const TextInput = ({
+  size = 'medium',
   width,
   prompt = true,
   clearable = false,
@@ -40,6 +42,7 @@ const TextInput = ({
   const wrapperRef = useRef(null);
   const classes = [
     styles.TextInput,
+    styles[size],
     prompt && styles.hasPrompt,
     clearable && styles.clearable,
     blur && styles.blur,
