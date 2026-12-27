@@ -71,8 +71,8 @@
 }
 
 .TextInput__input:focus {
-  border-color: var(--fr-theme-200);
-  outline: 1px solid var(--fr-theme-200);
+  border-color: var(--fr-theme-100);
+  outline: 1px solid var(--fr-theme-100);
 }
 
 .TextInput__input:disabled {
