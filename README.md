@@ -1,13 +1,15 @@
 # react-futuristic-retro-ui
 
+## [▶ View the live Storybook](https://edwardbryant.github.io/react-futuristic-retro-ui/)
+
+Try every component in your browser, with live controls, themes and code examples.
+
 **react-futuristic-retro-ui** is a React component library that brings the glowing screens and
 chunky controls of retro sci-fi computers to modern web apps. It includes buttons, panels,
 dividers, icons, animated progress indicators and a full CRT monitor effect with scanlines,
 flicker and glare, along with five color themes, keyboard shortcuts and optional sound effects.
 Every component is documented in Storybook with live examples and automated accessibility
 checks, and the collection is still growing.
-
-**[See the components in Storybook](https://edwardbryant.github.io/react-futuristic-retro-ui/)**
 
 ## Scripts
 
