@@ -2,7 +2,7 @@ import CrtScreen from './CrtScreen';
 import { Button } from '../Button';
 
 const meta = {
-  title: 'Layout/CrtScreen',
+  title: 'Components/CrtScreen',
   component: CrtScreen,
   // The component fills the whole window, so on the Docs page each story gets a window of its own
   parameters: {

@@ -2,7 +2,7 @@ import { Button } from '../Button';
 import TextInput from './TextInput';
 
 const meta = {
-  title: 'Forms/TextInput',
+  title: 'Components/TextInput',
   component: TextInput,
   args: { 'aria-label': 'Ship name', placeholder: 'Ship name' },
   argTypes: {

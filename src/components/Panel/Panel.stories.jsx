@@ -4,7 +4,7 @@ import IconButton from '../IconButton/IconButton';
 import Panel from './Panel';
 
 const meta = {
-  title: 'Layout/Panel',
+  title: 'Components/Panel',
   component: Panel,
   args: {
     title: 'Life support',

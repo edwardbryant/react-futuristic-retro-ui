@@ -2,7 +2,7 @@ import Rating from './Rating';
 import RatingGroup from './RatingGroup';
 
 const meta = {
-  title: 'Data Display/Rating',
+  title: 'Components/Rating',
   component: Rating,
   subcomponents: { RatingGroup },
   // Number controls without a value here start at 0 instead of the component's default

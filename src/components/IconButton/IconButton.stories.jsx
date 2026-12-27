@@ -5,7 +5,7 @@ import blipSound from '../../sounds/files/blip.wav';
 import { withSounds } from '../../sounds/examples/withSounds';
 
 const meta = {
-  title: 'Actions/IconButton',
+  title: 'Components/IconButton',
   component: IconButton,
   args: { label: 'Close', children: <CloseIcon /> },
   argTypes: {

@@ -94,9 +94,9 @@ Every story is also a test: it has to render without errors and pass the accessi
 Add one for each new variant or state. Spread `args` over multiple lines, with a blank line
 between stories.
 
-The `title` in the stories file sets its group in Storybook, such as `Actions/Button`.
-The groups are `Actions`, `Data Display`, `Demos`, `Forms`, `Icons`, `Layout`,
-`Progress Indicators`, `Sounds` and `Themes`.
+The `title` in the stories file sets its group in Storybook, such as
+`Components/Button`. Components go in `Components`, which Storybook sorts by name. The other
+groups are `Demos`, `Icons`, `Sounds` and `Themes`.
 
 Each story on a Docs page has a "Show code" button. If a story uses a demo component or
 other story-only code, write the example yourself in `parameters.docs.source.code`, or hide

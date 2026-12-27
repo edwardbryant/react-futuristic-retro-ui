@@ -5,7 +5,7 @@ import { withSounds } from '../../sounds/examples/withSounds';
 import Button from './Button';
 
 const meta = {
-  title: 'Actions/Button',
+  title: 'Components/Button',
   component: Button,
   args: { children: 'Launch' },
   argTypes: {

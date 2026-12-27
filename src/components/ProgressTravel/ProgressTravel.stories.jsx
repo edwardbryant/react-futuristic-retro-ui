@@ -6,7 +6,7 @@ import { withStartButton } from '../../sounds/examples/withStartButton';
 import ProgressTravel from './ProgressTravel';
 
 const meta = {
-  title: 'Progress Indicators/ProgressTravel',
+  title: 'Components/ProgressTravel',
   component: ProgressTravel,
   // Number controls without a value here start at 0 instead of the component's default
   args: {

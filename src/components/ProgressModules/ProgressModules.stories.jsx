@@ -6,7 +6,7 @@ import { withStartButton } from '../../sounds/examples/withStartButton';
 import ProgressModules from './ProgressModules';
 
 const meta = {
-  title: 'Progress Indicators/ProgressModules',
+  title: 'Components/ProgressModules',
   component: ProgressModules,
   // Number controls without a value here start at 0 instead of the component's default
   args: { value: 60, max: 100, columns: 32, rows: 4 },
