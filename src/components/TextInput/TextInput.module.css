@@ -10,11 +10,12 @@
 /*
  * SIZES
  * Each is the same height as a Button of that size, so they line up side by side. The prompt and
- * clear button scale with the text.
+ * small clear button scale with the text. --clear-space fits the clear button and a gap.
  */
 .small {
   --padding-block: 6px;
   --padding-inline: 6px;
+  --clear-space: 2.5em;
 
   font-size: 12px;
 }
@@ -22,6 +23,7 @@
 .medium {
   --padding-block: var(--fr-space-2);
   --padding-inline: var(--fr-space-2);
+  --clear-space: 2.5em;
 
   font-size: 1rem;
 }
@@ -29,6 +31,7 @@
 .large {
   --padding-block: var(--fr-space-3);
   --padding-inline: var(--fr-space-2);
+  --clear-space: 42px;
 
   font-size: 1.2rem;
 }
@@ -108,7 +111,7 @@
 
 /* Keeps the text clear of the button */
 .clearable > input {
-  padding-inline-end: calc(var(--padding-inline) + 2.5em);
+  padding-inline-end: calc(var(--padding-inline) + var(--clear-space));
 }
 
 .clear {

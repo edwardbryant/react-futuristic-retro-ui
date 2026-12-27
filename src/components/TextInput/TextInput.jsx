@@ -14,6 +14,10 @@ const clearInput = (input) => {
   input.focus();
 };
 
+/* Only the large field has room for the full-size square button */
+const getClearButtonProps = (size) =>
+  size === 'large' ? { variant: 'square' } : { variant: 'bracket', size: 'inline' };
+
 /**
  * A single-line text field. Give it a `<label>`, or an `aria-label` if there's no visible one.
  * Also accepts all native `<input>` attributes. `className` and `style` go on the box around it.
@@ -64,9 +68,8 @@ const TextInput = ({
       {clearable && (
         <span className={styles.clear}>
           <IconButton
+            {...getClearButtonProps(size)}
             label="Clear"
-            variant="bracket"
-            size="inline"
             blur={blur}
             sound={sound}
             onClick={() => clearInput(wrapperRef.current.querySelector('input'))}
