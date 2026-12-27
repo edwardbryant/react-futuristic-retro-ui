@@ -1,0 +1,81 @@
+.ImageBox {
+  position: relative;
+  box-sizing: border-box;
+  width: 120px;
+  height: 150px;
+  border: 2px solid var(--fr-theme-300);
+  border-radius: var(--fr-radius);
+  overflow: hidden;
+  color: var(--fr-theme-300);
+  font-family: var(--fr-font-display);
+}
+
+.ImageBox__image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* EFFECTS */
+
+.ImageBox__effect {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.ImageBox__effect--scanlines {
+  background: repeating-linear-gradient(to bottom, rgb(0 0 0 / 32%) 0 1px, transparent 1px 3px);
+}
+
+/* Fades a dark layer in and out, so it doesn't replace the image's grayscale filter */
+.ImageBox__effect--flicker {
+  background: #000;
+  opacity: 0;
+  animation: image-flicker 4s infinite;
+}
+
+@keyframes image-flicker {
+  0%, 42% { opacity: 0.03; }
+  43% { opacity: 0.18; }
+  44% { opacity: 0; }
+  71% { opacity: 0.1; }
+  72%, 100% { opacity: 0.03; }
+}
+
+/* Stronger than CrtScreen's, so it shows up over bright images */
+.ImageBox__effect--sweep {
+  background:
+    linear-gradient(
+      to bottom,
+      transparent 40%,
+      rgb(from var(--fr-theme-300) r g b / 35%) 58%,
+      transparent 60%
+    );
+  animation: image-sweep 6s linear infinite;
+}
+
+@keyframes image-sweep {
+  from { transform: translateY(-60%); }
+  to { transform: translateY(60%); }
+}
+
+/* GRAYSCALE */
+
+/* The filter is on these parts rather than the box, so the border keeps its color */
+.ImageBox--grayscale > .ImageBox__image,
+.ImageBox--grayscale > .ImageBox__effect--sweep {
+  filter: grayscale(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ImageBox__effect--flicker {
+    animation: none;
+  }
+
+  /* A band that doesn't move would look like a mistake */
+  .ImageBox__effect--sweep {
+    display: none;
+  }
+}
