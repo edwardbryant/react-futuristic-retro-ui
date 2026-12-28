@@ -182,6 +182,11 @@
   vertical-align: middle;
 }
 
+/* Stays at 24px next to the larger text */
+.Button--large .Button__icon {
+  font-size: 1.5rem;
+}
+
 /* Icons are SVGs, which text-shadow doesn't affect */
 .Button--blur .Button__icon {
   filter: drop-shadow(0 0 3px rgb(from var(--fr-theme-300) r g b / 25%));
