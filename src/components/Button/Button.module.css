@@ -147,6 +147,12 @@
   text-shadow: none;
 }
 
+/* A little smaller than the button's text, and raised to stay level with it */
+.Button--large > .Button__hotkey {
+  font-size: 1.2rem;
+  vertical-align: 1px;
+}
+
 /* This label has no padding of its own, so it needs a wider gap */
 .Button.Button--bracket.Button--small > .Button__hotkey {
   margin-inline-end: var(--fr-space-2);
