@@ -1,0 +1,67 @@
+.SpecList {
+  color: var(--fr-theme-400);
+  font-family: var(--fr-font-display);
+  font-size: 1rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.SpecList__title {
+  margin: 0 0 var(--fr-space-2);
+  padding-bottom: var(--fr-space-1);
+  border-bottom: 1px solid var(--fr-theme-500);
+  font: inherit;
+  overflow-wrap: anywhere;
+}
+
+.SpecList__items {
+  display: grid;
+  gap: var(--fr-space-1);
+  margin: 0;
+}
+
+.SpecList__item {
+  display: flex;
+  align-items: baseline;
+  gap: var(--fr-space-2);
+}
+
+/* Fills the space left by the value, so the dots have room to stretch */
+.SpecList__label {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: baseline;
+  gap: var(--fr-space-2);
+
+  /* Unlike "anywhere", this keeps short words whole when the value is long */
+  overflow-wrap: break-word;
+}
+
+.SpecList__value {
+  margin: 0;
+  color: var(--fr-theme-200);
+  overflow-wrap: anywhere;
+  text-align: end;
+}
+
+/*
+ * Drawn rather than typed, so screen readers don't announce them and they aren't copied with
+ * the text. The "space" keyword only fits whole dots, so none are cut off at the ends.
+ */
+.SpecList--dots .SpecList__label::after {
+  content: "";
+  flex: 1 0 var(--fr-space-3);
+  height: 2px;
+  background: linear-gradient(90deg, transparent 3px, currentcolor 0 5px, transparent 0) 0 0 / 8px 2px space no-repeat;
+}
+
+/* Fainter than the values' glow, which would leave this darker text with too little contrast */
+.SpecList--blur > .SpecList__title {
+  text-shadow: 0 0 6px rgb(from var(--fr-theme-300) r g b / 25%);
+}
+
+.SpecList--blur .SpecList__value {
+  text-shadow:
+    0 0 1px var(--fr-theme-200),
+    0 0 6px rgb(from var(--fr-theme-300) r g b / 55%);
+}
