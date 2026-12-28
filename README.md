@@ -175,6 +175,35 @@ Each effect has its own prop. `scanlines`, `flicker`, `vignette`, `glare` and
 `blur` are on by default, and `sweep` is off. The moving effects stop for people who prefer
 reduced motion.
 
+## Backgrounds
+
+`Background` draws a faint pattern behind its content: `grid` (the default), `dots`,
+`stars` or `3d-grid`, a floor along the bottom that stretches away to a horizon.
+Use it for a section, or for the whole page with `fullPage`:
+
+```jsx
+import { Background } from 'react-futuristic-retro-ui';
+
+<Background variant="stars" fullPage>
+  <App />
+</Background>
+```
+
+The pattern is see-through, so it goes on top of any background color you set. To make it
+fainter or brighter, set `shade` to one of the theme's colors, from `600` (the darkest) to `100`
+(the brightest). The default is `500`.
+
+Inside a `CrtScreen`, turn off the screen's own padding so the pattern reaches its edges, and
+use `minHeight` instead of `fullPage`:
+
+```jsx
+<CrtScreen padded={false}>
+  <Background variant="grid" style={{ minHeight: '100%', padding: 24 }}>
+    <App />
+  </Background>
+</CrtScreen>
+```
+
 ## Icons
 
 Icons match the size and color of the text around them, and accept any `<svg>` attribute:
