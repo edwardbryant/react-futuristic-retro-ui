@@ -1,0 +1,110 @@
+.AlertBanner {
+  --banner-border: var(--fr-theme-500);
+
+  display: flex;
+  align-items: center;
+  gap: var(--fr-space-2);
+  box-sizing: border-box;
+  width: 100%;
+
+  /* As tall as a banner with a close button, so they all match */
+  min-height: 52px;
+  padding: var(--fr-space-2);
+  border: 2px solid var(--banner-border);
+  border-radius: var(--fr-radius);
+  background: rgb(from var(--fr-theme-400) r g b / 5%);
+  color: var(--fr-theme-300);
+  font-family: var(--fr-font-display);
+  font-size: 1rem;
+  letter-spacing: 0.04em;
+}
+
+/* One row, unless it's too narrow for the title and message side by side */
+.AlertBanner__content {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--fr-space-1) var(--fr-space-3);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.AlertBanner__heading {
+  display: flex;
+  align-items: center;
+  gap: var(--fr-space-2);
+  box-sizing: border-box;
+  min-width: 0;
+
+  /* The same height with or without an icon */
+  min-height: 32px;
+  padding: var(--fr-space-1);
+}
+
+.AlertBanner__icon {
+  flex: none;
+}
+
+/* The larger padding makes one line of text as tall as the icon beside it */
+.AlertBanner__message {
+  min-width: 0;
+  padding: var(--fr-space-2) var(--fr-space-1);
+}
+
+.AlertBanner__title {
+  color: var(--fr-theme-200);
+  font-weight: normal;
+  text-transform: uppercase;
+}
+
+/* Stays level with the title when the message wraps */
+.AlertBanner__close {
+  flex: none;
+  align-self: flex-start;
+  margin-inline-start: auto;
+}
+
+/* TYPES */
+
+.AlertBanner--warning,
+.AlertBanner--urgent {
+  --banner-border: var(--fr-theme-400);
+}
+
+/* The same stripes as the accent Button and Panel */
+.AlertBanner--urgent {
+  --stripe-color: rgb(from var(--fr-theme-300) r g b / 25%);
+
+  background:
+    linear-gradient(135deg, var(--stripe-color) 20%, transparent 0 50%, var(--stripe-color) 0 70%, transparent 0) 0 0 / 7px 7px,
+    rgb(from var(--fr-theme-600) r g b / 90%);
+}
+
+/* Keeps the text readable, with the stripes showing between the title and message */
+.AlertBanner--urgent .AlertBanner__heading,
+.AlertBanner--urgent .AlertBanner__message {
+  padding-inline: var(--fr-space-2);
+  background: var(--fr-theme-black);
+}
+
+/* Starts darker than the other titles, so the pulse is easier to see */
+.AlertBanner--urgent .AlertBanner__title {
+  color: var(--fr-theme-300);
+}
+
+/* GLOW */
+
+.AlertBanner--blur {
+  box-shadow:
+    0 0 4px rgb(from var(--fr-theme-300) r g b / 45%),
+    inset 0 0 8px rgb(from var(--fr-theme-400) r g b / 18%);
+}
+
+/* Icons are SVGs, which text-shadow doesn't affect */
+.AlertBanner--blur .AlertBanner__icon {
+  filter: drop-shadow(0 0 2px rgb(from var(--fr-theme-300) r g b / 40%));
+}
+
+.AlertBanner--blur .AlertBanner__title {
+  text-shadow: 0 0 4px rgb(from var(--fr-theme-300) r g b / 45%);
+}
