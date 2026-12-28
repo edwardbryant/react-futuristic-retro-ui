@@ -1,14 +1,12 @@
 import exampleImage from '../../../docs/example-image.jpg';
 import ImageBox from './ImageBox';
-// Without no-inline, the Docs code examples would show the whole file as a data URL
-import colorImage from './examples/portrait.svg?no-inline';
 
 const meta = {
   title: 'Components/ImageBox',
   component: ImageBox,
   args: {
     src: exampleImage,
-    alt: 'Person with a shaved head and neck tattoos, wearing a dark shirt',
+    alt: 'Field technician with a red beard, wearing navy overalls',
   },
   argTypes: {
     src: {
@@ -62,15 +60,12 @@ export const Default = {};
 
 export const WithCaption = {
   args: {
-    caption: 'Chief engineer'
+    caption: 'Field technician'
   }
 };
 
-/* The other stories' photo is black and white, so this one needs its own image */
 export const FullColor = {
   args: {
-    src: colorImage,
-    alt: 'Astronaut in a white helmet',
     grayscale: false
   }
 };
