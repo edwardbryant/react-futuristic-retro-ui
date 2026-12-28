@@ -19,13 +19,17 @@ const meta = {
       description: 'Describes the image to screen readers. Use an empty string if it\'s only decorative',
       control: 'text',
     },
+    caption: {
+      description: 'Text shown under the image, no wider than it',
+      control: 'text',
+    },
     width: {
       description: 'Width of the box including its border, in pixels or as a CSS length',
       control: 'number',
       table: { defaultValue: { summary: '120' } },
     },
     height: {
-      description: 'Height of the box including its border, in pixels or as a CSS length',
+      description: 'Height of the box including its border, in pixels or as a CSS length. Doesn\'t count the caption, unless it\'s a percentage',
       control: 'number',
       table: { defaultValue: { summary: '150' } },
     },
@@ -55,6 +59,12 @@ const meta = {
 export default meta;
 
 export const Default = {};
+
+export const WithCaption = {
+  args: {
+    caption: 'Chief engineer'
+  }
+};
 
 /* The other stories' photo is black and white, so this one needs its own image */
 export const FullColor = {

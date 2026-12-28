@@ -10,6 +10,41 @@
   font-family: var(--fr-font-display);
 }
 
+/* CAPTION */
+
+/* With a caption, the frame has the border and height, and the caption goes under it */
+.ImageBox--hasCaption {
+  display: flex;
+  flex-direction: column;
+  height: auto;
+  margin: 0;
+  border: 0;
+  overflow: visible;
+}
+
+/* Gives up space to the caption when the whole component is given a height */
+.ImageBox__frame {
+  position: relative;
+  box-sizing: border-box;
+  flex: 1 1 auto;
+  height: 150px;
+  min-height: 0;
+  border: 2px solid var(--fr-theme-300);
+  border-radius: var(--fr-radius);
+  overflow: hidden;
+}
+
+.ImageBox__caption {
+  margin-top: var(--fr-space-1);
+  color: var(--fr-theme-400);
+  font-size: 14px;
+  letter-spacing: 0.04em;
+  overflow-wrap: anywhere;
+  text-transform: uppercase;
+}
+
+/* IMAGE */
+
 .ImageBox__image {
   display: block;
   width: 100%;
@@ -64,8 +99,8 @@
 /* GRAYSCALE */
 
 /* The filter is on these parts rather than the box, so the border keeps its color */
-.ImageBox--grayscale > .ImageBox__image,
-.ImageBox--grayscale > .ImageBox__effect--sweep {
+.ImageBox--grayscale .ImageBox__image,
+.ImageBox--grayscale .ImageBox__effect--sweep {
   filter: grayscale(1);
 }
 
