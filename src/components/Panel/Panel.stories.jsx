@@ -37,6 +37,17 @@ const meta = {
       control: 'select',
       options: ['default', 'accent', 'bracket'],
     },
+    background: {
+      description: 'Pattern drawn behind the panel\'s body, but not its header or footer',
+      control: 'select',
+      options: [undefined, 'grid', 'dots', 'stars', '3d-grid'],
+    },
+    backgroundShade: {
+      description: 'Which of the theme\'s colors to draw the background in, from 100 (brightest) to 600 (darkest)',
+      control: 'select',
+      options: [100, 200, 300, 400, 500, 600],
+      table: { defaultValue: { summary: '500' } },
+    },
     blur: {
       description: 'Adds a soft glow to the border and title',
       control: 'boolean',
@@ -100,6 +111,14 @@ export const WithFooterComponents = {
   }
 };
 
+/** The pattern is only behind the body, not the header or footer. */
+export const WithBackground = {
+  args: {
+    background: 'grid',
+    footer: 'Last checked 2 minutes ago'
+  }
+};
+
 export const WithoutTitle = {
   args: {
     title: undefined
@@ -112,6 +131,7 @@ const states = [
   { label: 'No blur', props: { blur: false } },
   { label: 'Actions', props: { actions: closeButton } },
   { label: 'Footer', props: { footer: 'Last checked 2 minutes ago' } },
+  { label: 'Background', props: { background: 'dots', footer: 'Last checked 2 minutes ago' } },
   { label: 'No title', props: { title: undefined } },
 ];
 

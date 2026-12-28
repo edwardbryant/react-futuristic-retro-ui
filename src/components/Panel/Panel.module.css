@@ -67,6 +67,18 @@
   overflow-wrap: anywhere;
 }
 
+/* BACKGROUND */
+
+/* Fills the space between the header and footer, even when the panel is taller than its content */
+.Panel--hasBackground {
+  display: flex;
+  flex-direction: column;
+}
+
+.Panel__background {
+  flex: 1 0 auto;
+}
+
 /* ACCENT PANEL */
 
 /*

@@ -193,6 +193,13 @@ The pattern is see-through, so it goes on top of any background color you set. T
 fainter or brighter, set `shade` to one of the theme's colors, from `600` (the darkest) to `100`
 (the brightest). The default is `500`.
 
+`Panel` has its own `background` prop, which takes the same patterns and draws them behind the
+panel's body, but not its header or footer:
+
+```jsx
+<Panel title="Scanner" background="grid" backgroundShade={400}>…</Panel>
+```
+
 Inside a `CrtScreen`, turn off the screen's own padding so the pattern reaches its edges, and
 use `minHeight` instead of `fullPage`:
 

@@ -1,4 +1,5 @@
 import { useId } from 'react';
+import Background from '../Background/Background';
 import styles from './Panel.module.css';
 
 /**
@@ -12,6 +13,8 @@ import styles from './Panel.module.css';
  * @param {import('react').ReactNode} [props.actions] Controls shown at the end of the header, such as an IconButton
  * @param {import('react').ReactNode} [props.footer] Shown at the bottom of the panel. Text is small and muted, and components keep their own style
  * @param {'default' | 'accent' | 'bracket'} [props.variant] Visual style of the panel
+ * @param {'grid' | 'dots' | 'stars' | '3d-grid'} [props.background] Pattern drawn behind the panel's body, but not its header or footer. None by default
+ * @param {100 | 200 | 300 | 400 | 500 | 600} [props.backgroundShade] Which of the theme's colors to draw the background in, from 100 (brightest) to 600 (darkest). 500 by default
  * @param {boolean} [props.blur] Adds a soft glow to the border and title
  * @param {string} [props.id] Id of the panel, for targeting it in tests, styles or scripts
  */
@@ -22,6 +25,8 @@ const Panel = ({
   actions,
   footer,
   variant = 'default',
+  background,
+  backgroundShade,
   blur = true,
   className,
   ...rest
@@ -29,9 +34,17 @@ const Panel = ({
   const titleId = useId();
   const Heading = `h${headingLevel}`;
 
-  const classes = [styles.Panel, styles[`Panel--${variant}`], blur && styles['Panel--blur'], className]
+  const classes = [
+    styles.Panel,
+    styles[`Panel--${variant}`],
+    background && styles['Panel--hasBackground'],
+    blur && styles['Panel--blur'],
+    className,
+  ]
     .filter(Boolean)
     .join(' ');
+
+  const body = <div className={styles.Panel__body}>{children}</div>;
 
   return (
     <section aria-labelledby={title ? titleId : undefined} {...rest} className={classes}>
@@ -41,7 +54,13 @@ const Panel = ({
           {actions && <div className={styles.Panel__actions}>{actions}</div>}
         </div>
       )}
-      <div className={styles.Panel__body}>{children}</div>
+      {background
+        ? (
+          <Background variant={background} shade={backgroundShade} className={styles.Panel__background}>
+            {body}
+          </Background>
+        )
+        : body}
       {footer && <div className={styles.Panel__footer}>{footer}</div>}
     </section>
   );
