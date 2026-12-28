@@ -1,0 +1,26 @@
+.PulsatingText {
+  animation: text-pulse 3s ease-in-out infinite;
+}
+
+.PulsatingText--blur {
+  --pulse-glow:
+    0 0 1px var(--fr-theme-200),
+    0 0 8px rgb(from var(--fr-theme-300) r g b / 80%);
+}
+
+/* With no start or end, it pulses from whatever color and glow the text already has */
+@keyframes text-pulse {
+  50% {
+    color: var(--fr-theme-100);
+    text-shadow: var(--pulse-glow, none);
+  }
+}
+
+/* Stays bright instead, so the text still stands out */
+@media (prefers-reduced-motion: reduce) {
+  .PulsatingText {
+    color: var(--fr-theme-100);
+    text-shadow: var(--pulse-glow, none);
+    animation: none;
+  }
+}
