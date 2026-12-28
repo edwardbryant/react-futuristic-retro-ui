@@ -1,8 +1,11 @@
 export { default as AddIcon } from './AddIcon';
+export { default as CheckIcon } from './CheckIcon';
 export { default as ChevronDownIcon } from './ChevronDownIcon';
 export { default as ChevronLeftIcon } from './ChevronLeftIcon';
 export { default as ChevronRightIcon } from './ChevronRightIcon';
 export { default as ChevronUpIcon } from './ChevronUpIcon';
 export { default as CloseIcon } from './CloseIcon';
+export { default as InfoIcon } from './InfoIcon';
 export { default as SoundOffIcon } from './SoundOffIcon';
 export { default as SoundOnIcon } from './SoundOnIcon';
+export { default as WarningIcon } from './WarningIcon';
