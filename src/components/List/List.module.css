@@ -1,0 +1,60 @@
+/* The title and items match SpecList's title and labels, so the two look right side by side */
+.List {
+  color: var(--fr-theme-400);
+  font-family: var(--fr-font-display);
+  font-size: 1rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.List__title {
+  margin: 0 0 var(--fr-space-2);
+  padding-bottom: var(--fr-space-1);
+  border-bottom: 1px solid var(--fr-theme-500);
+  font: inherit;
+  overflow-wrap: anywhere;
+}
+
+.List__items {
+  display: grid;
+  gap: var(--fr-space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.List__item {
+  position: relative;
+  overflow-wrap: anywhere;
+}
+
+/* BULLETS */
+
+/* The space stays clear on every line, so long items don't wrap under their bullet */
+.List--bullets .List__item {
+  padding-inline-start: calc(10px + var(--fr-space-2));
+}
+
+/* The same colors as a full square in ProgressModules */
+.List--bullets .List__item::before {
+  content: "";
+  position: absolute;
+  top: 3px;
+  inset-inline-start: 0;
+  box-sizing: border-box;
+  width: 10px;
+  height: 10px;
+  border: 1px solid rgb(from var(--fr-theme-300) r g b / 55%);
+  background: rgb(from var(--fr-theme-300) r g b / 75%);
+}
+
+/* GLOW */
+
+/* Faint, as a stronger glow would leave this darker text with too little contrast */
+.List--blur > .List__title {
+  text-shadow: 0 0 6px rgb(from var(--fr-theme-300) r g b / 25%);
+}
+
+.List--blur .List__item::before {
+  box-shadow: 0 0 6px rgb(from var(--fr-theme-300) r g b / 70%);
+}
