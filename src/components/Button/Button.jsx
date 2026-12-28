@@ -3,7 +3,7 @@ import { toKeyShortcuts } from '../../hotkeys/keyShortcuts';
 import styles from './Button.module.css';
 
 /**
- * A text button for actions, with an optional hotkey label and loading state.
+ * A text button for actions, with an optional icon, hotkey label and loading state.
  * Also accepts all native `<button>` attributes.
  *
  * @param {object} props
@@ -12,6 +12,7 @@ import styles from './Button.module.css';
  * @param {boolean} [props.blur] Adds a soft glow to the text and border
  * @param {boolean} [props.flicker] Adds a brightness flicker to the component
  * @param {string} [props.hotkey] Key shown before the label, such as 'F2' or 'CTRL+S'. Label only: it doesn't listen for the key
+ * @param {import('react').ReactNode} [props.icon] Icon shown before the text, such as `<AddIcon />`. For a button with only an icon, use IconButton
  * @param {boolean} [props.loading] Shows a loader and ignores clicks, without changing size
  * @param {boolean} [props.sound] Plays sounds, when inside a `SoundProvider`. Set to false to turn them off
  * @param {string} [props.id] Id of the button, for targeting it in tests, styles or scripts
@@ -24,6 +25,7 @@ const Button = ({
   sound = true,
   loading = false,
   hotkey,
+  icon,
   className,
   type = 'button',
   children,
@@ -77,7 +79,10 @@ const Button = ({
       onPointerEnter={handlePointerEnter}
     >
       {hotkey && <kbd className={styles.Button__hotkey} aria-hidden="true">{hotkey}</kbd>}
-      <span>{children}</span>
+      <span>
+        {icon && <span className={styles.Button__icon}>{icon}</span>}
+        {children}
+      </span>
     </button>
   );
 };

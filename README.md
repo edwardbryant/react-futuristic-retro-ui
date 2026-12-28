@@ -224,6 +224,12 @@ import { CloseIcon, SoundOffIcon } from 'react-futuristic-retro-ui';
 
 Screen readers skip an icon unless it has an `aria-label`.
 
+To put an icon before a button's text, pass it as `icon`:
+
+```jsx
+<Button icon={<AddIcon />}>Add crew</Button>
+```
+
 ## Sounds
 
 Sounds are optional and off by default. To turn them on, wrap your app in

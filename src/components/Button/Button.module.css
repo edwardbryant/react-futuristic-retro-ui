@@ -159,6 +159,28 @@
   color: var(--fr-theme-300);
 }
 
+/* ICON */
+
+/*
+ * Icons are as tall as the font size, so this makes them 24px next to 16px text, which keeps their
+ * pixels sharp. The negative margins stop them making the button taller, and trim the empty space
+ * around the icon. The capital letters sit a little high, so the icon moves up to match.
+ */
+.Button__icon {
+  position: relative;
+  top: -2px;
+  display: inline-flex;
+  margin-block: -0.25em;
+  margin-inline: -0.125em var(--fr-space-1);
+  font-size: 1.5em;
+  vertical-align: middle;
+}
+
+/* Icons are SVGs, which text-shadow doesn't affect */
+.Button--blur .Button__icon {
+  filter: drop-shadow(0 0 3px rgb(from var(--fr-theme-300) r g b / 25%));
+}
+
 /* LOADING STATE */
 
 .Button.Button--loading {
@@ -170,6 +192,11 @@
   position: relative;
   color: transparent;
   text-shadow: none;
+}
+
+/* Hidden separately, as an icon can have its own colors */
+.Button.Button--loading .Button__icon {
+  visibility: hidden;
 }
 
 /* Three 6px blocks with 4px gaps: one bright block jumps across three dim ones */

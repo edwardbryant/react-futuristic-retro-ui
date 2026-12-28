@@ -1,4 +1,6 @@
 import { useState } from 'react';
+import * as icons from '../../icons';
+import { AddIcon } from '../../icons';
 import { useHotkey } from '../../hotkeys/useHotkey';
 import blipSound from '../../sounds/files/blip.wav';
 import { withSounds } from '../../sounds/examples/withSounds';
@@ -35,6 +37,15 @@ const meta = {
       description: 'Key shown before the label. Label only: it does not listen for the key',
       control: 'text',
     },
+    icon: {
+      description: 'Icon shown before the text. For a button with only an icon, use IconButton',
+      control: 'select',
+      options: ['None', ...Object.keys(icons)],
+      mapping: {
+        None: undefined,
+        ...Object.fromEntries(Object.entries(icons).map(([name, Icon]) => [name, <Icon key={name} />])),
+      },
+    },
     loading: {
       description: 'Shows a loader and ignores clicks, without changing size',
       control: 'boolean',
@@ -68,6 +79,13 @@ export const Ghost = {
 export const Bracket = {
   args: {
     variant: 'bracket'
+  }
+};
+
+export const WithIcon = {
+  args: {
+    icon: <AddIcon />,
+    children: 'Add crew'
   }
 };
 
@@ -174,6 +192,9 @@ const states = [
   { label: 'Flicker', props: { flicker: true } },
   { label: 'Loading', props: { loading: true } },
   { label: 'Hotkey', props: { hotkey: 'F2' } },
+  { label: 'Icon', props: { icon: <AddIcon /> } },
+  { label: 'Icon, hotkey', props: { icon: <AddIcon />, hotkey: 'F2' } },
+  { label: 'Icon, loading', props: { icon: <AddIcon />, loading: true } },
   { label: 'Hotkey, loading', props: { hotkey: 'F2', loading: true } },
   { label: 'Disabled', props: { disabled: true } },
 ];
