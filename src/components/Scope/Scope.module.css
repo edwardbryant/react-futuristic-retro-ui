@@ -1,0 +1,100 @@
+.Scope {
+  display: flex;
+  flex-direction: column;
+  color: var(--fr-theme-400);
+  font-family: var(--fr-font-display);
+}
+
+.Scope__title {
+  margin: 0 0 var(--fr-space-2);
+  padding-bottom: var(--fr-space-1);
+  border-bottom: 1px solid var(--fr-theme-500);
+  font: inherit;
+  font-size: 1rem;
+  letter-spacing: 0.04em;
+  overflow-wrap: anywhere;
+  text-transform: uppercase;
+}
+
+/* 120px tall, or whatever is left under the title when the scope is given a height */
+.Scope__screen {
+  position: relative;
+  flex: 1 1 120px;
+  min-height: 0;
+}
+
+.Scope__layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: none;
+}
+
+.Scope__grid {
+  stroke: rgb(from var(--fr-theme-500) r g b / 60%);
+  stroke-width: 1px;
+}
+
+.Scope__center {
+  stroke: rgb(from var(--fr-theme-300) r g b / 20%);
+  stroke-width: 1px;
+}
+
+.Scope__threshold {
+  stroke: var(--fr-theme-400);
+  stroke-width: 1px;
+  stroke-dasharray: 6 4;
+}
+
+/* At the start of the line, away from the latest reading */
+.Scope__thresholdLabel {
+  position: absolute;
+  left: 0;
+  padding-inline: var(--fr-space-1);
+  font-size: 14px;
+  line-height: 1.1;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transform: translateY(-100%);
+  pointer-events: none;
+}
+
+.Scope__thresholdLabel--under {
+  transform: translateY(1px);
+}
+
+.Scope__trace {
+  stroke: var(--fr-theme-300);
+  stroke-width: 1.5px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* WARNING */
+
+.Scope__threshold--warning {
+  stroke: var(--fr-theme-100);
+}
+
+.Scope__thresholdLabel--warning {
+  color: var(--fr-theme-100);
+}
+
+.Scope--warning .Scope__trace {
+  stroke: var(--fr-theme-100);
+  stroke-width: 2px;
+}
+
+/* GLOW */
+
+/* Fainter than the trace's glow, which would leave this darker text with too little contrast */
+.Scope--blur > .Scope__title {
+  text-shadow: 0 0 6px rgb(from var(--fr-theme-300) r g b / 25%);
+}
+
+/* On the whole layer rather than the trace, so the glow isn't cut off at the edges */
+.Scope--blur .Scope__layer--trace {
+  filter: drop-shadow(0 0 3px rgb(from var(--fr-theme-300) r g b / 70%));
+}

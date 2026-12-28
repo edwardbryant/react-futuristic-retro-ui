@@ -211,6 +211,35 @@ use `minHeight` instead of `fullPage`:
 </CrtScreen>
 ```
 
+## Scope
+
+`Scope` draws a glowing trace, like an oscilloscope. On its own it moves like a voice, for
+decoration, but it can also show real data:
+
+```jsx
+import { Scope } from 'react-futuristic-retro-ui';
+
+<Scope />
+<Scope level={0.6} label="Engine load: 60%" />
+<Scope values={[96, 97, 95, 98]} min={0} max={100} label="Oxygen: 98%" />
+<Scope analyser={analyserNode} label="Microphone" />
+```
+
+- `level` sets the height of the voice, from `0` (flat) to `1`.
+- `values` draws your own numbers as a line. Pass a new array to update it.
+- `thresholds` adds dashed lines, such as `[30, 70]`. Without `values`, the scale is from `-1` (the
+  bottom) to `1` (the top). Use `{ value: 80, warn: 'above' }` (or `'below'`) to brighten the trace
+  while the latest value, or the `level`, is past that line. Add a `label`, such as
+  `{ value: 80, label: 'Max' }`, to show what a line means.
+- `grid` adds faint measuring lines that split the scale into quarters.
+- `analyser` draws live sound from a Web Audio
+  [`AnalyserNode`](https://developer.mozilla.org/en-US/docs/Web/API/AnalyserNode). Your app sets up
+  the audio, and asks for permission if it uses the microphone.
+
+Add a `title` to show a heading above the trace. Screen readers skip the trace unless it has a
+`title` or a `label`, which can say more, such as the latest reading. The made-up voice holds still for people who prefer
+reduced motion, but `values` and `analyser` still update.
+
 ## Icons
 
 Icons match the size and color of the text around them, and accept any `<svg>` attribute:
