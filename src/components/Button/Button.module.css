@@ -303,7 +303,7 @@
 
 .Button--large {
   padding: var(--fr-space-3) var(--fr-space-4);
-  font-size: 1.2rem;
+  font-size: 1.4rem;
 }
 
 /* Animating filter replaces any other filter, so each step includes the button's glow, if it has one */
