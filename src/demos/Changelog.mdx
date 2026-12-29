@@ -1,0 +1,10 @@
+import { Markdown, Meta } from '@storybook/addon-docs/blocks';
+import changelog from '../../CHANGELOG.md?raw';
+
+{/* Has the same name as its group, so Storybook shows one item in the sidebar instead of two */}
+
+<Meta title="Changelog" name="Changelog" />
+
+{/* Storybook doesn't turn [0.7.0] into a link on its own, but does with [0.7.0][0.7.0] */}
+
+<Markdown>{changelog.replace(/^## \[(.+?)\]/gm, '## [$1][$1]')}</Markdown>
