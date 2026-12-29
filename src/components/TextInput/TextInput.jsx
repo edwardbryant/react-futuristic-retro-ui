@@ -1,4 +1,4 @@
-import { forwardRef, useId, useRef } from 'react';
+import { forwardRef, useEffect, useId, useRef, useState } from 'react';
 import { ChevronRightIcon, CloseIcon, WarningIcon } from '../../icons';
 import { IconButton } from '../IconButton';
 import { PulsatingText } from '../PulsatingText';
@@ -14,6 +14,9 @@ const clearInput = (input) => {
   input.dispatchEvent(new Event('input', { bubbles: true }));
   input.focus();
 };
+
+/* How long the error takes to slide away, in milliseconds. Must match .TextInput__errorSlide. */
+const SLIDE_MS = 200;
 
 /* Only the large field has room for the full-size square button */
 const getClearButtonProps = (size) =>
@@ -51,6 +54,19 @@ const TextInput = ({
   const fieldRef = useRef(null);
   const errorId = useId();
   const hasMessage = Boolean(error) && error !== true;
+
+  // Keeps the last message after the error is cleared, to show while it slides away
+  const [message, setMessage] = useState(null);
+  if (hasMessage && message !== error) setMessage(error);
+  const isClosing = !hasMessage && message !== null;
+
+  // A timer rather than the transition's end event, which doesn't come if there's no transition
+  useEffect(() => {
+    if (!isClosing) return undefined;
+    const timer = setTimeout(() => setMessage(null), SLIDE_MS);
+    return () => clearTimeout(timer);
+  }, [isClosing]);
+
   const classes = [
     styles.TextInput,
     styles[`TextInput--${size}`],
@@ -91,12 +107,15 @@ const TextInput = ({
           </span>
         )}
       </span>
-      {hasMessage && (
-        <span className={styles.TextInput__errorSlide}>
-          <span id={errorId} className={styles.TextInput__error} role="alert">
+      {(hasMessage || isClosing) && (
+        <span
+          className={`${styles.TextInput__errorSlide} ${isClosing ? styles['TextInput__errorSlide--closing'] : ''}`.trim()}
+          aria-hidden={isClosing || undefined}
+        >
+          <span id={errorId} className={styles.TextInput__error} role={isClosing ? undefined : 'alert'}>
             <PulsatingText blur={blur} className={styles.TextInput__errorMessage}>
               <WarningIcon className={styles.TextInput__errorIcon} />
-              <span className={styles.TextInput__errorText}>{error}</span>
+              <span className={styles.TextInput__errorText}>{hasMessage ? error : message}</span>
             </PulsatingText>
           </span>
         </span>

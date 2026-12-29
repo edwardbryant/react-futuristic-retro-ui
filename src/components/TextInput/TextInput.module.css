@@ -179,10 +179,17 @@
 .TextInput__errorSlide {
   display: grid;
   grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  transition: grid-template-rows 200ms ease-out;
   animation: text-input-error-slide 200ms ease-out;
 
   /* Hides the part of the row that's still behind the input, but not the glow around the rest */
   clip-path: inset(0 -8px -8px);
+}
+
+/* Slides back up. If a new error comes before it's gone, it slides down again from where it is. */
+.TextInput__errorSlide--closing {
+  grid-template-rows: minmax(0, 0fr);
+  transition-timing-function: ease-in;
 }
 
 /* Like a small urgent AlertBanner. It has no top border, as it hangs from the input's bottom one. */
@@ -244,6 +251,11 @@
 
 @media (prefers-reduced-motion: reduce) {
   .TextInput__errorSlide {
+    transition: none;
     animation: none;
+  }
+
+  .TextInput__errorSlide--closing {
+    visibility: hidden;
   }
 }
