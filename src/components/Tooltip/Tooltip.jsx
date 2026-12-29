@@ -5,7 +5,7 @@ import styles from './Tooltip.module.css';
 
 /**
  * An info icon that shows a short explanation in a box, joined to it by a line. Clicking or tapping
- * the icon opens and closes it. It also closes with Escape, or when people click or move the focus
+ * the icon opens and closes it. While it's open, a bright pulse runs along the line every 2 seconds. It also closes with Escape, or when people click or move the focus
  * elsewhere. The box can go past the edges of a Panel or CrtScreen, and moves to another corner of
  * the icon if there's no room.
  * Also accepts all native `<span>` attributes.
@@ -100,6 +100,7 @@ const Tooltip = ({
       >
         <svg className={styles.Tooltip__line} width={LINE_WIDTH} height={LINE_HEIGHT} aria-hidden="true">
           <path d={LINE_PATH} />
+          <path d={LINE_PATH} className={styles.Tooltip__pulse} />
         </svg>
         {children}
       </span>

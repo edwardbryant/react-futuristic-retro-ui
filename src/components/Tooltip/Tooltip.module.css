@@ -100,6 +100,24 @@
   scale: -1 -1;
 }
 
+/* THE PULSE */
+
+/* A single dash, 6px long, that starts just before the 46px line and moves past its end */
+.Tooltip__pulse {
+  stroke: var(--fr-theme-100);
+  stroke-width: 3px;
+  stroke-dasharray: 6 100;
+  stroke-dashoffset: 6;
+
+  /* Waits for the line to be drawn */
+  animation: tooltip-pulse 2s linear 200ms infinite;
+}
+
+/* Runs for the first 0.6 seconds, then rests */
+@keyframes tooltip-pulse {
+  30%, 100% { stroke-dashoffset: -46; }
+}
+
 /* OPENING */
 
 /* Draws the line out from the icon, then the box. The 40px and 12px make room for the line and glow. */
@@ -122,6 +140,10 @@
   .Tooltip__box {
     animation: none;
   }
+
+  .Tooltip__pulse {
+    display: none;
+  }
 }
 
 /* GLOW */
@@ -129,6 +151,10 @@
 /* Icons are SVGs, which text-shadow doesn't affect */
 .Tooltip--blur .Tooltip__icon {
   filter: drop-shadow(0 0 3px rgb(from var(--fr-theme-300) r g b / 40%));
+}
+
+.Tooltip--blur .Tooltip__pulse {
+  filter: drop-shadow(0 0 3px var(--fr-theme-300));
 }
 
 .Tooltip--blur .Tooltip__box {
