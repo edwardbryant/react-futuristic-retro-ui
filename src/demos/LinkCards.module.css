@@ -1,0 +1,33 @@
+.LinkCards {
+  display: grid;
+  gap: var(--fr-space-4);
+  box-sizing: border-box;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 48px var(--fr-space-4);
+  color: var(--fr-theme-300);
+  font: 1.25rem/1.4 var(--fr-font-display);
+}
+
+.LinkCards h2 {
+  margin: 0;
+  color: var(--fr-theme-200);
+  font-size: 2rem;
+  font-weight: normal;
+}
+
+.LinkCards__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr));
+  gap: var(--fr-space-4);
+}
+
+.LinkCards__card {
+  display: grid;
+  justify-items: start;
+  gap: var(--fr-space-3);
+}
+
+.LinkCards__card p {
+  margin: 0;
+}
