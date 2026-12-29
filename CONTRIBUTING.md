@@ -120,6 +120,8 @@ npm run build-storybook
 npm run test
 ```
 
+GitHub also runs them on every pull request, and on every push to `main`.
+
 `npm run lint:fix` fixes many lint problems for you. For visual changes, also look at the
 component in each theme, using the theme menu in Storybook's toolbar.
 

@@ -1,0 +1,43 @@
+# Lints, tests and builds everything on every push to main and every pull request
+name: Checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  # Adds a button to run it by hand from the Actions tab
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# A newer push to a pull request replaces the run before it, but every push to main is checked
+concurrency:
+  group: checks-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - id: install
+        run: npm ci
+      # Each check runs even if one before it failed, so a single run shows every problem
+      - run: npm run lint
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+      - run: npm run build
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+      - run: npm run build-storybook
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+      # The tests run in a real browser
+      - id: browser
+        run: npx playwright install --with-deps chromium
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+      - run: npm run test
+        if: ${{ !cancelled() && steps.browser.outcome == 'success' }}
