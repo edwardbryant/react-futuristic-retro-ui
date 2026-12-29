@@ -1,0 +1,105 @@
+.Meter {
+  display: flex;
+  gap: var(--fr-space-2);
+  box-sizing: border-box;
+
+  /* As tall as the urgent frame, so nothing below it moves when the level changes */
+  min-height: 36px;
+  color: var(--fr-theme-400);
+  font: 14px/1 var(--fr-font-display);
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+
+  /* Stops it picking up the glow of a CrtScreen around it, which makes the darker text hard to read */
+  text-shadow: none;
+}
+
+.Meter__label,
+.Meter__bar,
+.Meter__value {
+  display: flex;
+  align-items: center;
+}
+
+.Meter__label {
+  gap: var(--fr-space-1);
+  text-transform: uppercase;
+}
+
+.Meter__icon {
+  flex: none;
+}
+
+.Meter__bar {
+  flex: 1;
+  min-width: 0;
+}
+
+.Meter__track {
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  height: 12px;
+  border: 1px solid rgb(from var(--fr-theme-300) r g b / 55%);
+}
+
+.Meter__fill {
+  width: var(--level);
+  height: 100%;
+  background: var(--fr-theme-300);
+}
+
+/* The dark edges keep it visible on both the filled and empty parts */
+.Meter__mark {
+  position: absolute;
+  top: -4px;
+  bottom: -4px;
+  width: 2px;
+  margin-left: -1px;
+  background: var(--fr-theme-200);
+  box-shadow: 0 0 0 1px var(--fr-theme-black);
+}
+
+/* Keeps the case of units, such as kPa */
+.Meter__value {
+  justify-content: flex-end;
+  min-width: calc(var(--value-length) * (1ch + 0.08em));
+  white-space: pre;
+}
+
+/* LEVELS */
+
+.Meter--warning {
+  color: var(--fr-theme-200);
+}
+
+.Meter--warning .Meter__track {
+  border-color: var(--fr-theme-200);
+}
+
+/* The same stripes as the urgent AlertBanner */
+.Meter--urgent {
+  --stripe-color: rgb(from var(--fr-theme-300) r g b / 25%);
+
+  padding: 4px;
+  border: 2px solid var(--fr-theme-400);
+  border-radius: var(--fr-radius);
+  background:
+    linear-gradient(135deg, var(--stripe-color) 20%, transparent 0 50%, var(--stripe-color) 0 70%, transparent 0) 0 0 / 7px 7px,
+    rgb(from var(--fr-theme-600) r g b / 90%);
+  color: var(--fr-theme-300);
+}
+
+/* Keeps each part readable, with the stripes showing between them */
+.Meter--urgent .Meter__label,
+.Meter--urgent .Meter__bar,
+.Meter--urgent .Meter__value {
+  padding-inline: var(--fr-space-2);
+  background: var(--fr-theme-black);
+}
+
+/* GLOW */
+
+.Meter--blur .Meter__fill {
+  box-shadow: 0 0 6px rgb(from var(--fr-theme-300) r g b / 70%);
+}

@@ -22,6 +22,7 @@ See [the live Storybook](https://edwardbryant.github.io/react-futuristic-retro-u
 | `IconButton`                 | A compact button that shows only an icon                           |
 | `ImageBox`                   | A framed image with an optional caption and screen effects         |
 | `List`                       | A list with square bullets and an optional heading                 |
+| [`Meter`](#meter)            | A reading such as fuel, with marks and warnings at set levels      |
 | `Panel`                      | A bordered box with an optional header, actions and footer         |
 | `ProgressBasic`              | A progress bar in a single row, with a label and percentage        |
 | `ProgressModules`            | Progress as a grid of squares that fill in a scattered order       |
@@ -315,6 +316,34 @@ use `minHeight` instead of `fullPage`:
   </Background>
 </CrtScreen>
 ```
+
+## Meter
+
+`Meter` shows a reading that goes up and down, such as fuel or temperature. For a task that finishes,
+use `ProgressBasic` instead.
+
+```jsx
+import { Meter } from 'react-futuristic-retro-ui';
+
+<Meter
+  label="Oxygen"
+  value={18}
+  unit="%"
+  thresholds={[
+    { value: 25, warn: 'below' },
+    { value: 10, warn: 'below', type: 'urgent' },
+  ]}
+/>
+```
+
+- `thresholds` marks each value on the bar. With `warn: 'below'` (or `'above'`), the meter gets
+  brighter and shows a warning icon while the value is past it. `type: 'urgent'` adds a striped frame
+  and a pulsing label. A plain number, such as `50`, only adds a mark.
+- `min` and `max` set the scale, which is from `0` to `100` unless you change it.
+- `unit` is shown right after the value. Start it with a space to leave a gap, such as `" kPa"`.
+
+Screen readers can read the value and its level, but don't announce when it changes. If people need to
+act right away, show an `AlertBanner` too.
 
 ## Scope
 

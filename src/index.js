@@ -9,6 +9,7 @@ export * from './components/Divider';
 export * from './components/IconButton';
 export * from './components/ImageBox';
 export * from './components/List';
+export * from './components/Meter';
 export * from './components/Panel';
 export * from './components/ProgressBasic';
 export * from './components/ProgressModules';
