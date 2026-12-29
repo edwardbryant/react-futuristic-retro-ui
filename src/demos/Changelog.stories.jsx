@@ -31,7 +31,10 @@ const ChangelogPage = () => (
       <header className={styles.Changelog__content} dangerouslySetInnerHTML={{ __html: intro }} />
     </Background>
     <Divider variant="accent" />
-    <div className={styles.Changelog__content} dangerouslySetInnerHTML={{ __html: versions }} />
+    <div
+      className={`${styles.Changelog__content} ${styles.Changelog__versions}`}
+      dangerouslySetInnerHTML={{ __html: versions }}
+    />
     <GetInvolved />
   </main>
 );

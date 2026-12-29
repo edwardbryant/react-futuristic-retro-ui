@@ -51,6 +51,11 @@
   padding-left: 1.5em;
 }
 
+/* Indents everything under each version number */
+.Changelog__versions > :not(h2) {
+  margin-left: var(--fr-space-4);
+}
+
 .Changelog__content li {
   margin-bottom: var(--fr-space-2);
 }
