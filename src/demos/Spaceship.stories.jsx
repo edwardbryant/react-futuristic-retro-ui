@@ -228,7 +228,7 @@ const SpaceshipDemo = () => {
                 level={isTravelling ? 0.8 : 0.15}
                 label={`Engine output: ${isTravelling ? 'high' : 'idle'}`}
               />
-              <List title="Checks passed" items={ENGINE_CHECKS} />
+              <List title="Checks passed" items={ENGINE_CHECKS} blur={false} />
             </div>
           </Panel>
           <Panel title="Crew" variant="bracket">
