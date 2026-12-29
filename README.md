@@ -76,6 +76,10 @@ The stylesheet includes the font. The colors are made for dark backgrounds, so s
 page, such as `background: var(--fr-theme-black)`, or put the page inside a
 [`CrtScreen`](#crt-screen).
 
+Import only the components you need. Bundlers that remove unused code, such as Vite, leave the rest
+out of your app's production build. The stylesheet is a single file, so it always includes every
+component's styles.
+
 Every component and its props are in the
 [Storybook](https://edwardbryant.github.io/react-futuristic-retro-ui/).
 
