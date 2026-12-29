@@ -2,6 +2,9 @@
   --square-border: rgb(from var(--fr-theme-300) r g b / 55%);
   --square-fill: rgb(from var(--fr-theme-300) r g b / 75%);
   --square-bright: color-mix(in srgb, var(--fr-theme-100), var(--fr-theme-200));
+
+  /* Stops it picking up the glow of a CrtScreen around it, which makes the darker text hard to read */
+  text-shadow: none;
 }
 
 .ProgressModules__header {

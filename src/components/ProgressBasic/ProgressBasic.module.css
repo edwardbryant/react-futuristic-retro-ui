@@ -7,6 +7,9 @@
   letter-spacing: 0.08em;
   text-transform: uppercase;
   white-space: nowrap;
+
+  /* Stops it picking up the glow of a CrtScreen around it, which makes the darker text hard to read */
+  text-shadow: none;
 }
 
 .ProgressBasic__bar {

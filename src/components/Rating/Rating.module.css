@@ -7,6 +7,9 @@
   column-gap: var(--fr-space-3);
   color: var(--fr-theme-300);
   font: 18px/1.2 var(--fr-font-display);
+
+  /* Stops it picking up the glow of a CrtScreen around it, which makes the darker text hard to read */
+  text-shadow: none;
 }
 
 .RatingGroup {
