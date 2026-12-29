@@ -36,9 +36,17 @@
   margin-top: 0;
 }
 
+/* Looks like the title of a Panel */
 .Changelog__content h3 {
-  margin: var(--fr-space-4) 0 var(--fr-space-2);
-  font-size: 1.5rem;
+  width: fit-content;
+  margin: var(--fr-space-4) 0 var(--fr-space-3);
+  padding: 0 var(--fr-space-2);
+  background: var(--fr-theme-300);
+  color: var(--fr-theme-black);
+  font-size: 1.3rem;
+  letter-spacing: 0.04em;
+  line-height: 1.4;
+  text-transform: uppercase;
 }
 
 .Changelog__content p,
