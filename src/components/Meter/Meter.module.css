@@ -44,7 +44,7 @@
   box-sizing: border-box;
   width: 100%;
   height: 12px;
-  border: 1px solid rgb(from var(--fr-theme-300) r g b / 55%);
+  border: 1px solid currentcolor;
 }
 
 /* A line from the bar to the value's bracket, across the bar's padding and the gap after it */
@@ -115,10 +115,6 @@
   color: var(--fr-theme-200);
 }
 
-.Meter--warning .Meter__track {
-  border-color: var(--fr-theme-200);
-}
-
 /* The same stripes as the urgent AlertBanner */
 .Meter--urgent {
   --stripe-color: rgb(from var(--fr-theme-300) r g b / 25%);
@@ -128,10 +124,6 @@
     linear-gradient(135deg, var(--stripe-color) 20%, transparent 0 50%, var(--stripe-color) 0 70%, transparent 0) 0 0 / 7px 7px,
     rgb(from var(--fr-theme-600) r g b / 90%);
   color: var(--fr-theme-300);
-}
-
-.Meter--urgent .Meter__track {
-  border-color: var(--fr-theme-300);
 }
 
 /* Keeps each part readable, with the stripes showing between them */
