@@ -12,7 +12,7 @@
   background: none;
   color: inherit;
   font-size: inherit;
-  cursor: help;
+  cursor: pointer;
 }
 
 /* Makes it easier to tap, without taking up more room */

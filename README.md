@@ -34,7 +34,7 @@ See [the live Storybook](https://edwardbryant.github.io/react-futuristic-retro-u
 | `SpecList`                   | A list of labels and their values, such as a ship's specifications |
 | [`Terminal`](#terminal)      | Output that appears line by line, with an optional command line    |
 | `TextInput`                  | A single-line text field with an optional label and error message  |
-| [`Tooltip`](#tooltip)        | An info icon that opens a box of text, joined to it by a line      |
+| [`Tooltip`](#tooltip)        | An info icon that opens a box of text when clicked                 |
 
 **Icons**
 
@@ -442,12 +442,11 @@ import { Tooltip } from 'react-futuristic-retro-ui';
 </p>
 ```
 
-- It opens on hover, on keyboard focus or with a tap, and closes with Escape.
+- Clicking or tapping the icon opens and closes it, so it works the same on phones. It also closes with
+  Escape, or when people click or tab elsewhere.
 - `placement` is the side it opens on: `top`, `bottom`, `left` or `right`. If there's no room there,
   it uses another side.
 - `label` names the icon for screen readers, which then read the text in the box.
-
-Use it for short text only. People can't reach links or buttons inside it with a keyboard.
 
 ## Icons
 

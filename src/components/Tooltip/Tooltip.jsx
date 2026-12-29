@@ -3,14 +3,11 @@ import { InfoIcon } from '../../icons';
 import { placeBox } from './placeBox';
 import styles from './Tooltip.module.css';
 
-/* Time to move the mouse across the gap between the icon and the box, in milliseconds */
-const CLOSE_DELAY = 200;
-
 /**
- * An info icon that shows a short explanation in a box, joined to it by a line. It opens when the
- * mouse is over the icon, when the icon has keyboard focus, or with a tap. Escape closes it. The box
- * can go past the edges of a Panel or CrtScreen, and moves to another side if there's no room. For text
- * only, as people can't reach links or buttons in it with a keyboard.
+ * An info icon that shows a short explanation in a box, joined to it by a line. Clicking or tapping
+ * the icon opens and closes it. It also closes with Escape, or when people click or move the focus
+ * elsewhere. The box can go past the edges of a Panel or CrtScreen, and moves to another side if
+ * there's no room.
  * Also accepts all native `<span>` attributes.
  *
  * @param {object} props
@@ -32,10 +29,6 @@ const Tooltip = ({
   const boxId = useId();
   const buttonRef = useRef(null);
   const boxRef = useRef(null);
-  const closeTimer = useRef(0);
-  const isMouse = useRef(false);
-
-  useEffect(() => () => clearTimeout(closeTimer.current), []);
 
   useEffect(() => {
     if (!isOpen) return undefined;
@@ -47,9 +40,12 @@ const Tooltip = ({
     place();
 
     const handleKeyDown = (event) => {
-      if (event.key === 'Escape') setIsOpen(false);
+      if (event.key !== 'Escape') return;
+      // Otherwise the focus would be lost along with the box, such as from a link in it
+      if (box.contains(document.activeElement)) button.focus();
+      setIsOpen(false);
     };
-    const handlePointerDown = (event) => {
+    const closeFromOutside = (event) => {
       if (!button.contains(event.target) && !box.contains(event.target)) setIsOpen(false);
     };
     const sizes = new ResizeObserver(place);
@@ -62,7 +58,8 @@ const Tooltip = ({
     });
     visibility.observe(button);
     document.addEventListener('keydown', handleKeyDown);
-    document.addEventListener('pointerdown', handlePointerDown);
+    document.addEventListener('pointerdown', closeFromOutside);
+    document.addEventListener('focusin', closeFromOutside);
     window.addEventListener('resize', place);
     // Captures, to include scrolling inside other elements
     window.addEventListener('scroll', place, true);
@@ -70,32 +67,13 @@ const Tooltip = ({
       sizes.disconnect();
       visibility.disconnect();
       document.removeEventListener('keydown', handleKeyDown);
-      document.removeEventListener('pointerdown', handlePointerDown);
+      document.removeEventListener('pointerdown', closeFromOutside);
+      document.removeEventListener('focusin', closeFromOutside);
       window.removeEventListener('resize', place);
       window.removeEventListener('scroll', place, true);
       if (box.isConnected) box.hidePopover();
     };
   }, [isOpen, placement]);
-
-  const handlePointerEnter = (event) => {
-    if (event.pointerType !== 'mouse') return;
-    clearTimeout(closeTimer.current);
-    setIsOpen(true);
-  };
-
-  const handlePointerLeave = (event) => {
-    if (event.pointerType !== 'mouse') return;
-    clearTimeout(closeTimer.current);
-    closeTimer.current = setTimeout(() => setIsOpen(false), CLOSE_DELAY);
-  };
-
-  // Only for the keyboard, as a tap also moves focus here, just before the click that opens it
-  const handleFocus = (event) => {
-    if (event.currentTarget.matches(':focus-visible')) setIsOpen(true);
-  };
-
-  // The mouse has already opened it by being there, so a click shouldn't close it
-  const handleClick = () => setIsOpen((current) => isMouse.current || !current);
 
   const classes = [styles.Tooltip, blur && styles['Tooltip--blur'], className]
     .filter(Boolean)
@@ -109,24 +87,16 @@ const Tooltip = ({
         className={styles.Tooltip__button}
         aria-label={label}
         aria-describedby={boxId}
-        onPointerEnter={handlePointerEnter}
-        onPointerLeave={handlePointerLeave}
-        onPointerDown={(event) => { isMouse.current = event.pointerType === 'mouse'; }}
-        onKeyDown={() => { isMouse.current = false; }}
-        onFocus={handleFocus}
-        onBlur={() => setIsOpen(false)}
-        onClick={handleClick}
+        aria-expanded={isOpen}
+        onClick={() => setIsOpen((current) => !current)}
       >
         <InfoIcon className={styles.Tooltip__icon} />
       </button>
       <span
         ref={boxRef}
         id={boxId}
-        role="tooltip"
         popover="manual"
         className={styles.Tooltip__box}
-        onPointerEnter={handlePointerEnter}
-        onPointerLeave={handlePointerLeave}
       >
         {children}
       </span>

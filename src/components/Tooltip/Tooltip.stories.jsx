@@ -44,9 +44,9 @@ const meta = {
 
 export default meta;
 
-/* Opens the box when the story is viewed on its own. On this page, hover over the icon. */
+/* Opens the box when the story is viewed on its own. On this page, click the icon. */
 const openBox = async ({ canvasElement }) => {
-  await userEvent.hover(within(canvasElement).getAllByRole('button')[0]);
+  await userEvent.click(within(canvasElement).getAllByRole('button')[0]);
 };
 
 export const Default = {
