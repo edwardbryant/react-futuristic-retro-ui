@@ -1,3 +1,4 @@
+import { forwardRef } from 'react';
 import { useSound } from '../../sounds/useSound';
 import styles from './IconButton.module.css';
 
@@ -26,7 +27,7 @@ const IconButton = ({
   onClick,
   onPointerEnter,
   ...rest
-}) => {
+}, ref) => {
   const playSound = useSound(sound);
 
   const classes = [
@@ -59,10 +60,11 @@ const IconButton = ({
       className={classes}
       aria-label={label}
       {...rest}
+      ref={ref}
       onClick={handleClick}
       onPointerEnter={handlePointerEnter}
     />
   );
 };
 
-export default IconButton;
+export default /* @__PURE__ */ forwardRef(IconButton);

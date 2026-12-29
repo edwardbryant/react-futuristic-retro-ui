@@ -1,3 +1,4 @@
+import { forwardRef } from 'react';
 import { useSound } from '../../sounds/useSound';
 import { toKeyShortcuts } from '../../hotkeys/keyShortcuts';
 import styles from './Button.module.css';
@@ -32,7 +33,7 @@ const Button = ({
   onClick,
   onPointerEnter,
   ...rest
-}) => {
+}, ref) => {
   const playSound = useSound(sound);
 
   const classes = [
@@ -74,6 +75,7 @@ const Button = ({
       className={classes}
       aria-keyshortcuts={hotkey ? toKeyShortcuts(hotkey) : undefined}
       {...rest}
+      ref={ref}
       {...loadingProps}
       onClick={handleClick}
       onPointerEnter={handlePointerEnter}
@@ -87,4 +89,4 @@ const Button = ({
   );
 };
 
-export default Button;
+export default /* @__PURE__ */ forwardRef(Button);

@@ -1,3 +1,4 @@
+import { forwardRef } from 'react';
 import FloorGrid from './FloorGrid';
 import styles from './Background.module.css';
 
@@ -25,7 +26,7 @@ const Background = ({
   className,
   style,
   ...rest
-}) => {
+}, ref) => {
   const classes = [
     styles.Background,
     styles[`Background--${getVariantClass(variant)}`],
@@ -36,11 +37,11 @@ const Background = ({
     .join(' ');
 
   return (
-    <div {...rest} className={classes} style={{ '--pattern-color': `var(--fr-theme-${shade})`, ...style }}>
+    <div {...rest} ref={ref} className={classes} style={{ '--pattern-color': `var(--fr-theme-${shade})`, ...style }}>
       {variant === '3d-grid' && <FloorGrid />}
       {children}
     </div>
   );
 };
 
-export default Background;
+export default /* @__PURE__ */ forwardRef(Background);

@@ -1,4 +1,4 @@
-import { useRef } from 'react';
+import { forwardRef, useRef } from 'react';
 import { ChevronRightIcon, CloseIcon } from '../../icons';
 import { IconButton } from '../IconButton';
 import styles from './TextInput.module.css';
@@ -43,7 +43,7 @@ const TextInput = ({
   type = 'text',
   placeholder,
   ...rest
-}) => {
+}, ref) => {
   const wrapperRef = useRef(null);
   const classes = [
     styles.TextInput,
@@ -64,6 +64,7 @@ const TextInput = ({
         type={type}
         placeholder={clearable ? placeholder || ' ' : placeholder}
         {...rest}
+        ref={ref}
         className={styles.TextInput__input}
       />
       {clearable && (
@@ -83,4 +84,4 @@ const TextInput = ({
   );
 };
 
-export default TextInput;
+export default /* @__PURE__ */ forwardRef(TextInput);

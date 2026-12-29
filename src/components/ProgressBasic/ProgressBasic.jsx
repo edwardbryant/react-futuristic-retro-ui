@@ -1,4 +1,4 @@
-import { useId } from 'react';
+import { forwardRef, useId } from 'react';
 import { getFraction, getWholePart } from '../../helpers/progress';
 import { useProgressSound } from '../../sounds/useProgressSound';
 import CharacterRow from './CharacterRow';
@@ -31,7 +31,7 @@ const ProgressBasic = ({
   className,
   style,
   ...rest
-}) => {
+}, ref) => {
   const labelId = useId();
   const fraction = getFraction(value, max);
   const percent = getWholePart(fraction, 100);
@@ -55,6 +55,7 @@ const ProgressBasic = ({
       aria-valuemax={100}
       aria-valuenow={percent}
       {...rest}
+      ref={ref}
       className={classes}
       style={{ ...style, '--progress': `${fraction * 100}%` }}
     >
@@ -70,4 +71,4 @@ const ProgressBasic = ({
   );
 };
 
-export default ProgressBasic;
+export default /* @__PURE__ */ forwardRef(ProgressBasic);

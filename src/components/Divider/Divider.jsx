@@ -1,4 +1,4 @@
-import { useId } from 'react';
+import { forwardRef, useId } from 'react';
 import styles from './Divider.module.css';
 
 /**
@@ -19,7 +19,7 @@ const Divider = ({
   className,
   children,
   ...rest
-}) => {
+}, ref) => {
   const labelId = useId();
   const hasLabel = children !== undefined && children !== null && children !== false && children !== '';
 
@@ -40,6 +40,7 @@ const Divider = ({
       aria-orientation={orientation}
       aria-labelledby={hasLabel ? labelId : undefined}
       {...rest}
+      ref={ref}
       className={classes}
     >
       {hasLabel && <span id={labelId} className={styles.Divider__label}>{children}</span>}
@@ -47,4 +48,4 @@ const Divider = ({
   );
 };
 
-export default Divider;
+export default /* @__PURE__ */ forwardRef(Divider);

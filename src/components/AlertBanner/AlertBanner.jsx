@@ -1,3 +1,4 @@
+import { forwardRef } from 'react';
 import { CheckIcon, CloseIcon, InfoIcon, WarningIcon } from '../../icons';
 import IconButton from '../IconButton/IconButton';
 import PulsatingText from '../PulsatingText/PulsatingText';
@@ -33,7 +34,7 @@ const AlertBanner = ({
   sound = true,
   className,
   ...rest
-}) => {
+}, ref) => {
   const { Icon, role } = TYPES[type];
 
   const classes = [
@@ -46,7 +47,7 @@ const AlertBanner = ({
     .join(' ');
 
   return (
-    <div role={role} {...rest} className={classes}>
+    <div role={role} {...rest} ref={ref} className={classes}>
       <div className={styles.AlertBanner__content}>
         <div className={styles.AlertBanner__heading}>
           {Icon && <Icon className={styles.AlertBanner__icon} width={24} height={24} />}
@@ -84,4 +85,4 @@ const AlertBanner = ({
   );
 };
 
-export default AlertBanner;
+export default /* @__PURE__ */ forwardRef(AlertBanner);

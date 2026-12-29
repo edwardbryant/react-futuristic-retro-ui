@@ -65,6 +65,10 @@ Create `src/components/MyThing/` with `MyThing.jsx`, `MyThing.module.css`,
 - Re-export each component by name from its `index.js`:
   `export { default as Button } from './Button';`
 - Accept `className` and any other native attributes, and pass them to the component's element.
+- Accept a `ref` as the second argument, and put it on the same element as the `id`. Then export the
+  component as `export default /* @__PURE__ */ forwardRef(Button);`, as React 18 needs `forwardRef`.
+  The comment lets apps leave out components they don't use. Don't set `displayName`, which stops
+  that working.
 - Document every prop with JSDoc, and add a matching entry to `argTypes` in the stories.
 - If your change affects people using the library, update the README too.
 

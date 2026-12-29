@@ -209,6 +209,27 @@ Every component and icon accepts an `id`, to target it in tests, styles or scrip
 It goes on the component's outermost element, except in `TextInput`, where it goes on the
 `<input>` so a `<label htmlFor>` works.
 
+## Refs
+
+Every component and icon also accepts a `ref`, to focus or measure its element. It goes on the same
+element as the `id`:
+
+```jsx
+import { useRef } from 'react';
+import { Button, TextInput } from 'react-futuristic-retro-ui';
+
+const Search = () => {
+  const inputRef = useRef(null);
+
+  return (
+    <>
+      <TextInput ref={inputRef} aria-label="Search" />
+      <Button onClick={() => inputRef.current.focus()}>Search again</Button>
+    </>
+  );
+};
+```
+
 ## CRT screen
 
 `CrtScreen` fills the window with a CRT monitor: a frame around a glowing

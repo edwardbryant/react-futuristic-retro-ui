@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef } from 'react';
+import { forwardRef, useEffect, useId, useRef } from 'react';
 import { useReducedMotion } from '../../helpers/useReducedMotion';
 import {
   FLAT_PATH,
@@ -79,7 +79,7 @@ const Scope = ({
   blur = true,
   className,
   ...rest
-}) => {
+}, ref) => {
   const titleId = useId();
   const Heading = `h${headingLevel}`;
   const svgRef = useRef(null);
@@ -155,7 +155,7 @@ const Scope = ({
   const isNamed = Boolean(label || title);
 
   return (
-    <div {...rest} className={classes}>
+    <div {...rest} ref={ref} className={classes}>
       {title && <Heading id={titleId} className={styles.Scope__title}>{title}</Heading>}
       <div className={styles.Scope__screen}>
         {/* Separate from the trace, so it doesn't glow */}
@@ -216,4 +216,4 @@ const Scope = ({
   );
 };
 
-export default Scope;
+export default /* @__PURE__ */ forwardRef(Scope);

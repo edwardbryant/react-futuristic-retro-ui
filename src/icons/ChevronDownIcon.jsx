@@ -1,9 +1,10 @@
+import { forwardRef } from 'react';
 import Icon from './Icon';
 
-const ChevronDownIcon = (props) => (
-  <Icon {...props}>
+const ChevronDownIcon = (props, ref) => (
+  <Icon {...props} ref={ref}>
     <path d="M13 16h-2v-2h2v2Zm-2-2H9v-2h2v2Zm4 0h-2v-2h2v2Zm-6-2H7v-2h2v2Zm8 0h-2v-2h2v2ZM7 10H5V8h2v2Zm12 0h-2V8h2v2Z"/>
   </Icon>
 );
 
-export default ChevronDownIcon;
+export default /* @__PURE__ */ forwardRef(ChevronDownIcon);

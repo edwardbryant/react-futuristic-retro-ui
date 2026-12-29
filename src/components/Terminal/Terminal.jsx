@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { forwardRef, useEffect, useImperativeHandle, useRef, useState } from 'react';
 import { useReducedMotion } from '../../helpers/useReducedMotion';
 import { useSound } from '../../sounds/useSound';
 import { START, changeLines, finishAll, finishLine, getLine, typeTo } from './terminalProgress';
@@ -44,7 +44,7 @@ const Terminal = ({
   className,
   onClick,
   ...rest
-}) => {
+}, ref) => {
   const [storedProgress, setProgress] = useState(START);
   const [isScrollable, setIsScrollable] = useState(false);
   const screenRef = useRef(null);
@@ -61,6 +61,9 @@ const Terminal = ({
   if (progress.lines !== lines) progress = changeLines(progress, lines);
   if (instant && progress.line < lines.length) progress = finishAll(lines);
   if (progress !== storedProgress) setProgress(progress);
+
+  // Gives the app the same element that's used here
+  useImperativeHandle(ref, () => screenRef.current, []);
 
   const lineCount = lines.length;
   const isDone = progress.line >= lineCount;
@@ -193,4 +196,4 @@ const Terminal = ({
   );
 };
 
-export default Terminal;
+export default /* @__PURE__ */ forwardRef(Terminal);

@@ -1,4 +1,4 @@
-import { useId } from 'react';
+import { forwardRef, useId } from 'react';
 import styles from './List.module.css';
 
 /**
@@ -21,7 +21,7 @@ const List = ({
   blur = true,
   className,
   ...rest
-}) => {
+}, ref) => {
   const titleId = useId();
   const Heading = `h${headingLevel}`;
 
@@ -35,7 +35,7 @@ const List = ({
     .join(' ');
 
   return (
-    <section aria-labelledby={title ? titleId : undefined} {...rest} className={classes}>
+    <section aria-labelledby={title ? titleId : undefined} {...rest} ref={ref} className={classes}>
       {title && <Heading id={titleId} className={styles.List__title}>{title}</Heading>}
       {/* Safari doesn't treat a list without its own bullets as a list, unless it has the role */}
       <ul role="list" className={styles.List__items}>
@@ -47,4 +47,4 @@ const List = ({
   );
 };
 
-export default List;
+export default /* @__PURE__ */ forwardRef(List);

@@ -1,4 +1,4 @@
-import { useId } from 'react';
+import { forwardRef, useId } from 'react';
 import styles from './SpecList.module.css';
 
 /**
@@ -21,7 +21,7 @@ const SpecList = ({
   blur = true,
   className,
   ...rest
-}) => {
+}, ref) => {
   const titleId = useId();
   const Heading = `h${headingLevel}`;
 
@@ -35,7 +35,7 @@ const SpecList = ({
     .join(' ');
 
   return (
-    <section aria-labelledby={title ? titleId : undefined} {...rest} className={classes}>
+    <section aria-labelledby={title ? titleId : undefined} {...rest} ref={ref} className={classes}>
       {title && <Heading id={titleId} className={styles.SpecList__title}>{title}</Heading>}
       <dl className={styles.SpecList__items}>
         {items.map(({ label, value }, index) => (
@@ -49,4 +49,4 @@ const SpecList = ({
   );
 };
 
-export default SpecList;
+export default /* @__PURE__ */ forwardRef(SpecList);

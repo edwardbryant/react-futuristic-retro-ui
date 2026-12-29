@@ -1,3 +1,4 @@
+import { forwardRef } from 'react';
 import styles from './PulsatingText.module.css';
 
 /**
@@ -11,12 +12,12 @@ import styles from './PulsatingText.module.css';
  * @param {boolean} [props.blur] Adds a soft glow that pulses with the text
  * @param {string} [props.id] Id of the text, for targeting it in tests, styles or scripts
  */
-const PulsatingText = ({ children, blur = true, className, ...rest }) => {
+const PulsatingText = ({ children, blur = true, className, ...rest }, ref) => {
   const classes = [styles.PulsatingText, blur && styles['PulsatingText--blur'], className]
     .filter(Boolean)
     .join(' ');
 
-  return <span {...rest} className={classes}>{children}</span>;
+  return <span {...rest} ref={ref} className={classes}>{children}</span>;
 };
 
-export default PulsatingText;
+export default /* @__PURE__ */ forwardRef(PulsatingText);

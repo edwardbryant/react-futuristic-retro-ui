@@ -1,4 +1,4 @@
-import { useId } from 'react';
+import { forwardRef, useId } from 'react';
 import styles from './Rating.module.css';
 
 /* The class for how full a box is: all of it, half of it or none */
@@ -27,7 +27,7 @@ const Rating = ({
   blur = true,
   className,
   ...rest
-}) => {
+}, ref) => {
   const labelId = useId();
   const count = Math.max(Math.floor(max) || 0, 1);
   const score = Math.min(Math.max(Math.floor(value * 2) / 2 || 0, 0), count);
@@ -43,6 +43,7 @@ const Rating = ({
       aria-valuenow={score}
       aria-valuetext={`${score} out of ${count}`}
       {...rest}
+      ref={ref}
       className={classes}
     >
       <span id={labelId} className={styles.Rating__label}>{label}</span>
@@ -62,4 +63,4 @@ const Rating = ({
   );
 };
 
-export default Rating;
+export default /* @__PURE__ */ forwardRef(Rating);

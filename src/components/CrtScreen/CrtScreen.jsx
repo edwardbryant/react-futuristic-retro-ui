@@ -1,3 +1,4 @@
+import { forwardRef } from 'react';
 import MetalSurface from './MetalSurface';
 import PlasticSurface from './PlasticSurface';
 import styles from './CrtScreen.module.css';
@@ -40,7 +41,7 @@ const CrtScreen = ({
   className,
   style,
   ...rest
-}) => {
+}, ref) => {
   const classes = [
     styles.CrtScreen,
     hasFrame ? styles[`CrtScreen--${frameVariant}`] : styles['CrtScreen--noFrame'],
@@ -60,7 +61,7 @@ const CrtScreen = ({
     .join(' ');
 
   return (
-    <div className={classes} style={{ '--max-frame-width': `${outerFrameWidth}px`, ...style }} {...rest}>
+    <div className={classes} style={{ '--max-frame-width': `${outerFrameWidth}px`, ...style }} {...rest} ref={ref}>
       {hasFrame && frameVariant === 'metal' && (
         <MetalSurface className={styles.CrtScreen__surface} outerFrameWidth={outerFrameWidth} />
       )}
@@ -84,4 +85,4 @@ const CrtScreen = ({
   );
 };
 
-export default CrtScreen;
+export default /* @__PURE__ */ forwardRef(CrtScreen);

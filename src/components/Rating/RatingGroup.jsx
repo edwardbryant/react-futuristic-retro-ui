@@ -1,3 +1,4 @@
+import { forwardRef } from 'react';
 import styles from './Rating.module.css';
 
 /**
@@ -9,10 +10,10 @@ import styles from './Rating.module.css';
  * @param {import('react').ReactNode} [props.children] The `Rating`s to stack
  * @param {string} [props.id] Id of the group, for targeting it in tests, styles or scripts
  */
-const RatingGroup = ({ children, className, ...rest }) => (
-  <div {...rest} className={[styles.RatingGroup, className].filter(Boolean).join(' ')}>
+const RatingGroup = ({ children, className, ...rest }, ref) => (
+  <div {...rest} ref={ref} className={[styles.RatingGroup, className].filter(Boolean).join(' ')}>
     {children}
   </div>
 );
 
-export default RatingGroup;
+export default /* @__PURE__ */ forwardRef(RatingGroup);

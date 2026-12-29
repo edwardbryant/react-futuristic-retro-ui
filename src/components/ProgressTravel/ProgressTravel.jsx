@@ -1,4 +1,4 @@
-import { Fragment } from 'react';
+import { forwardRef, Fragment } from 'react';
 import { getFraction, getWholePart } from '../../helpers/progress';
 import { useProgressSound } from '../../sounds/useProgressSound';
 import Stars from './Stars';
@@ -35,7 +35,7 @@ const ProgressTravel = ({
   sound = true,
   className,
   ...rest
-}) => {
+}, ref) => {
   const lastDot = Math.max(steps - 1, 1);
   const fraction = getFraction(value, max);
   const shipDot = getWholePart(fraction, lastDot);
@@ -60,6 +60,7 @@ const ProgressTravel = ({
       aria-valuemax={100}
       aria-valuenow={getWholePart(fraction, 100)}
       {...rest}
+      ref={ref}
       className={classes}
     >
       {stars && <Stars />}
@@ -95,4 +96,4 @@ const ProgressTravel = ({
   );
 };
 
-export default ProgressTravel;
+export default /* @__PURE__ */ forwardRef(ProgressTravel);

@@ -1,4 +1,4 @@
-import { useId } from 'react';
+import { forwardRef, useId } from 'react';
 import Background from '../Background/Background';
 import styles from './Panel.module.css';
 
@@ -30,7 +30,7 @@ const Panel = ({
   blur = true,
   className,
   ...rest
-}) => {
+}, ref) => {
   const titleId = useId();
   const Heading = `h${headingLevel}`;
 
@@ -47,7 +47,7 @@ const Panel = ({
   const body = <div className={styles.Panel__body}>{children}</div>;
 
   return (
-    <section aria-labelledby={title ? titleId : undefined} {...rest} className={classes}>
+    <section aria-labelledby={title ? titleId : undefined} {...rest} ref={ref} className={classes}>
       {(title || actions) && (
         <div className={styles.Panel__header}>
           {title && <Heading id={titleId} className={styles.Panel__title}>{title}</Heading>}
@@ -66,4 +66,4 @@ const Panel = ({
   );
 };
 
-export default Panel;
+export default /* @__PURE__ */ forwardRef(Panel);

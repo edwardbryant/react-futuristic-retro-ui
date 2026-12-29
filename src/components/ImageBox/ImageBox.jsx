@@ -1,3 +1,4 @@
+import { forwardRef } from 'react';
 import styles from './ImageBox.module.css';
 
 /**
@@ -31,7 +32,7 @@ const ImageBox = ({
   className,
   style,
   ...rest
-}) => {
+}, ref) => {
   const classes = [
     styles.ImageBox,
     grayscale && styles['ImageBox--grayscale'],
@@ -53,14 +54,14 @@ const ImageBox = ({
 
   // The default size is in the CSS, so a className can change it too
   if (!caption) {
-    return <div id={id} className={classes} style={{ width, height, ...style }}>{content}</div>;
+    return <div ref={ref} id={id} className={classes} style={{ width, height, ...style }}>{content}</div>;
   }
 
   // A percentage is of the space around the figure, so the figure needs it rather than the frame
   const isPercentage = typeof height === 'string' && height.endsWith('%');
 
   return (
-    <figure id={id} className={classes} style={{ width, height: isPercentage ? height : undefined, ...style }}>
+    <figure ref={ref} id={id} className={classes} style={{ width, height: isPercentage ? height : undefined, ...style }}>
       <div className={styles.ImageBox__frame} style={{ height: isPercentage ? undefined : height }}>
         {content}
       </div>
@@ -69,4 +70,4 @@ const ImageBox = ({
   );
 };
 
-export default ImageBox;
+export default /* @__PURE__ */ forwardRef(ImageBox);

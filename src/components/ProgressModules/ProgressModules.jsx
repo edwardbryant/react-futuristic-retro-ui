@@ -1,4 +1,4 @@
-import { useId, useMemo } from 'react';
+import { forwardRef, useId, useMemo } from 'react';
 import { getFraction, getWholePart } from '../../helpers/progress';
 import { useProgressSound } from '../../sounds/useProgressSound';
 import { getBlinks, getFillOrder } from './modulePattern';
@@ -30,7 +30,7 @@ const ProgressModules = ({
   sound = true,
   className,
   ...rest
-}) => {
+}, ref) => {
   const labelId = useId();
   const count = columns * rows;
   const fillOrder = useMemo(() => getFillOrder(count), [count]);
@@ -54,6 +54,7 @@ const ProgressModules = ({
       aria-valuemax={100}
       aria-valuenow={percent}
       {...rest}
+      ref={ref}
       className={classes}
     >
       <div className={styles.ProgressModules__header}>
@@ -79,4 +80,4 @@ const ProgressModules = ({
   );
 };
 
-export default ProgressModules;
+export default /* @__PURE__ */ forwardRef(ProgressModules);
