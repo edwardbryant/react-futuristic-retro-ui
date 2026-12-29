@@ -53,6 +53,7 @@
 
 .AlertBanner__title {
   color: var(--fr-theme-200);
+  font-size: 1.25rem;
   font-weight: normal;
   text-transform: uppercase;
 }
