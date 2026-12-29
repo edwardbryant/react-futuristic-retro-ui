@@ -4,6 +4,8 @@ import { storybookThemes } from './storybookThemes';
 
 /* Customizes Storybook's own interface. The styles for the name are in manager-head.html. */
 addons.setConfig({
+  // Every group in the sidebar starts closed. Add any new group here, in lowercase.
+  sidebar: { collapsedRoots: ['demos', 'icons', 'sounds', 'themes', 'components'] },
   layoutCustomisations: {
     // The welcome page has no controls or actions, so it gets the space instead
     showPanel: ({ storyId }, defaultValue) => (storyId === 'welcome--welcome' ? false : defaultValue),
