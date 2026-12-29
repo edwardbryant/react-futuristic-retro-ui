@@ -1,0 +1,153 @@
+.Tooltip {
+  display: inline-block;
+  color: var(--fr-theme-300);
+  vertical-align: middle;
+}
+
+.Tooltip__button {
+  position: relative;
+  display: block;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font-size: inherit;
+  cursor: help;
+}
+
+/* Makes it easier to tap, without taking up more room */
+.Tooltip__button::after {
+  content: "";
+  position: absolute;
+  inset: -6px;
+}
+
+.Tooltip__button:hover {
+  color: var(--fr-theme-100);
+}
+
+.Tooltip__button:focus-visible {
+  outline: 1px solid var(--fr-theme-100);
+  outline-offset: 2px;
+}
+
+.Tooltip__icon {
+  display: block;
+  width: 1.25em;
+  height: 1.25em;
+}
+
+/* Browsers hide it until it's opened, so don't set display here. placeBox.js sets its position. */
+.Tooltip__box {
+  /* Must match LINE_LENGTH in placeBox.js */
+  --line-length: 16px;
+
+  /* How far the opening animation shows around the box, to include its glow */
+  --reveal: -12px;
+  --reveal-line: calc(-1 * var(--line-length));
+
+  position: fixed;
+  inset: auto;
+  box-sizing: border-box;
+  width: max-content;
+  max-width: min(280px, 100vw - 16px);
+  margin: 0;
+  padding: var(--fr-space-2) 12px;
+  overflow: visible;
+  border: 1px solid var(--fr-theme-300);
+  border-radius: var(--fr-radius);
+  background: var(--fr-theme-black);
+  color: var(--fr-theme-200);
+
+  /* Undoes any text styles from around it, such as a Panel's title */
+  font: 1rem/1.25 var(--fr-font-display);
+  letter-spacing: 0.04em;
+  overflow-wrap: anywhere;
+  text-align: start;
+  text-shadow: none;
+  text-transform: none;
+  white-space: normal;
+  animation: tooltip-open 200ms ease-out;
+}
+
+/* THE LINE */
+
+.Tooltip__box::before {
+  content: "";
+  position: absolute;
+  background: var(--fr-theme-300);
+}
+
+/* Moved by the width of the border, as positions are measured from inside it */
+.Tooltip__box:is([data-side="top"], [data-side="bottom"])::before {
+  left: calc(var(--line-offset) - 1.5px);
+  width: 1px;
+  height: var(--line-length);
+}
+
+.Tooltip__box:is([data-side="left"], [data-side="right"])::before {
+  top: calc(var(--line-offset) - 1.5px);
+  width: var(--line-length);
+  height: 1px;
+}
+
+.Tooltip__box[data-side="top"]::before {
+  top: calc(100% + 1px);
+}
+
+.Tooltip__box[data-side="bottom"]::before {
+  bottom: calc(100% + 1px);
+}
+
+.Tooltip__box[data-side="left"]::before {
+  left: calc(100% + 1px);
+}
+
+.Tooltip__box[data-side="right"]::before {
+  right: calc(100% + 1px);
+}
+
+/* OPENING */
+
+/* Draws the line out from the icon, then the box */
+.Tooltip__box[data-side="top"] {
+  --reveal-from: inset(calc(100% + var(--line-length)) var(--reveal) var(--reveal-line));
+  --reveal-to: inset(var(--reveal) var(--reveal) var(--reveal-line));
+}
+
+.Tooltip__box[data-side="bottom"] {
+  --reveal-from: inset(var(--reveal-line) var(--reveal) calc(100% + var(--line-length)));
+  --reveal-to: inset(var(--reveal-line) var(--reveal) var(--reveal));
+}
+
+.Tooltip__box[data-side="left"] {
+  --reveal-from: inset(var(--reveal) var(--reveal-line) var(--reveal) calc(100% + var(--line-length)));
+  --reveal-to: inset(var(--reveal) var(--reveal-line) var(--reveal) var(--reveal));
+}
+
+.Tooltip__box[data-side="right"] {
+  --reveal-from: inset(var(--reveal) calc(100% + var(--line-length)) var(--reveal) var(--reveal-line));
+  --reveal-to: inset(var(--reveal) var(--reveal) var(--reveal) var(--reveal-line));
+}
+
+@keyframes tooltip-open {
+  from { clip-path: var(--reveal-from); }
+  to { clip-path: var(--reveal-to); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .Tooltip__box {
+    animation: none;
+  }
+}
+
+/* GLOW */
+
+/* Icons are SVGs, which text-shadow doesn't affect */
+.Tooltip--blur .Tooltip__icon {
+  filter: drop-shadow(0 0 3px rgb(from var(--fr-theme-300) r g b / 40%));
+}
+
+.Tooltip--blur .Tooltip__box {
+  box-shadow: 0 0 6px rgb(from var(--fr-theme-300) r g b / 45%);
+}

@@ -20,5 +20,6 @@ export * from './components/Scope';
 export * from './components/SpecList';
 export * from './components/Terminal';
 export * from './components/TextInput';
+export * from './components/Tooltip';
 export { useHotkey } from './hotkeys/useHotkey';
 export * from './icons';

@@ -34,6 +34,7 @@ See [the live Storybook](https://edwardbryant.github.io/react-futuristic-retro-u
 | `SpecList`                   | A list of labels and their values, such as a ship's specifications |
 | [`Terminal`](#terminal)      | Output that appears line by line, with an optional command line    |
 | `TextInput`                  | A single-line text field with an optional label and error message  |
+| [`Tooltip`](#tooltip)        | An info icon that opens a box of text, joined to it by a line      |
 
 **Icons**
 
@@ -426,6 +427,27 @@ setLines((current) => [...current, { id: nextId, text }].slice(-200));
 It grows to fit its lines unless you set a height, as here. Then it scrolls to follow the newest one.
 `lineDelay` and `typeDelay` set the speed in milliseconds, and `instant` shows everything at once.
 For people who prefer reduced motion, lines still appear one at a time, but aren't typed out.
+
+## Tooltip
+
+`Tooltip` is an info icon that explains something in a box, joined to it by a line. Put it next to the
+text it explains:
+
+```jsx
+import { Tooltip } from 'react-futuristic-retro-ui';
+
+<p>
+  Oxygen: 82%{' '}
+  <Tooltip label="About oxygen">The share of breathable air left in the tanks.</Tooltip>
+</p>
+```
+
+- It opens on hover, on keyboard focus or with a tap, and closes with Escape.
+- `placement` is the side it opens on: `top`, `bottom`, `left` or `right`. If there's no room there,
+  it uses another side.
+- `label` names the icon for screen readers, which then read the text in the box.
+
+Use it for short text only. People can't reach links or buttons inside it with a keyboard.
 
 ## Icons
 
