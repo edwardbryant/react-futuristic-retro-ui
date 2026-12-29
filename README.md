@@ -8,6 +8,46 @@ See [the live Storybook](https://edwardbryant.github.io/react-futuristic-retro-u
 
 [![A spaceship control screen in the amber theme, built with the library: a journey tracker, panels, progress bars and buttons on a glowing CRT monitor](docs/screenshot.jpg)](https://edwardbryant.github.io/react-futuristic-retro-ui/?path=/story/demos-spaceship--spaceship&globals=theme:amber)
 
+## What's included
+
+**Components**
+
+| Component                    | What it is                                                         |
+| ---------------------------- | ------------------------------------------------------------------ |
+| `AlertBanner`                | A full-width message with an icon, from success to urgent          |
+| [`Background`](#backgrounds) | A faint grid, dots, stars or 3D floor behind a section or page     |
+| `Button`                     | A text button with an optional icon, hotkey label and loader       |
+| [`CrtScreen`](#crt-screen)   | A full-window CRT monitor with a frame and screen effects          |
+| `Divider`                    | A line between sections, with an optional label                    |
+| `IconButton`                 | A compact button that shows only an icon                           |
+| `ImageBox`                   | A framed image with an optional caption and screen effects         |
+| `List`                       | A list with square bullets and an optional heading                 |
+| `Panel`                      | A bordered box with an optional header, actions and footer         |
+| `ProgressBasic`              | A progress bar in a single row, with a label and percentage        |
+| `ProgressModules`            | Progress as a grid of squares that fill in a scattered order       |
+| `ProgressTravel`             | Progress as a ship traveling between two planets                   |
+| `PulsatingText`              | Text that slowly pulses, for highly important messages             |
+| `Rating`                     | A score as a row of boxes, such as 6/10                            |
+| `RatingGroup`                | Stacks several `Rating`s so they line up                           |
+| [`Scope`](#scope)            | A glowing oscilloscope trace, for decoration, data or live sound   |
+| `SpecList`                   | A list of labels and their values, such as a ship's specifications |
+| `TextInput`                  | A single-line text field with an optional prompt and clear button  |
+
+**Icons**
+
+`AddIcon`, `CheckIcon`, `ChevronDownIcon`, `ChevronLeftIcon`, `ChevronRightIcon`,
+`ChevronUpIcon`, `CloseIcon`, `InfoIcon`, `SoundOffIcon`, `SoundOnIcon` and `WarningIcon`. See
+[Icons](#icons) for how to use them.
+
+**Hooks**
+
+- [`useHotkey`](#hotkeys) runs a function when a key is pressed.
+
+**Sounds**
+
+- [`SoundProvider`](#sounds) turns on sounds for the components inside it. Import it from
+  `react-futuristic-retro-ui/sounds`.
+
 ## Installation
 
 ```sh
