@@ -1,26 +1,26 @@
 import { forwardRef, useEffect, useId, useRef, useState } from 'react';
 import { InfoIcon } from '../../icons';
-import { placeBox } from './placeBox';
+import { LINE_HEIGHT, LINE_PATH, LINE_WIDTH, placeBox } from './placeBox';
 import styles from './Tooltip.module.css';
 
 /**
  * An info icon that shows a short explanation in a box, joined to it by a line. Clicking or tapping
  * the icon opens and closes it. It also closes with Escape, or when people click or move the focus
- * elsewhere. The box can go past the edges of a Panel or CrtScreen, and moves to another side if
- * there's no room.
+ * elsewhere. The box can go past the edges of a Panel or CrtScreen, and moves to another corner of
+ * the icon if there's no room.
  * Also accepts all native `<span>` attributes.
  *
  * @param {object} props
  * @param {import('react').ReactNode} props.children The text in the box
  * @param {string} [props.label] Names the icon for screen readers, which then read the text in the box
- * @param {'top' | 'bottom' | 'left' | 'right'} [props.placement] Side of the icon to show the box on, if there's room
+ * @param {'top-left' | 'top-right' | 'bottom-left' | 'bottom-right'} [props.placement] Corner of the icon to show the box at, if there's room
  * @param {boolean} [props.blur] Adds a soft glow to the icon and box
  * @param {string} [props.id] Id of the outermost element, for targeting it in tests, styles or scripts
  */
 const Tooltip = ({
   children,
   label = 'More information',
-  placement = 'top',
+  placement = 'top-right',
   blur = true,
   className,
   ...rest
@@ -98,6 +98,9 @@ const Tooltip = ({
         popover="manual"
         className={styles.Tooltip__box}
       >
+        <svg className={styles.Tooltip__line} width={LINE_WIDTH} height={LINE_HEIGHT} aria-hidden="true">
+          <path d={LINE_PATH} />
+        </svg>
         {children}
       </span>
     </span>

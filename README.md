@@ -444,8 +444,8 @@ import { Tooltip } from 'react-futuristic-retro-ui';
 
 - Clicking or tapping the icon opens and closes it, so it works the same on phones. It also closes with
   Escape, or when people click or tab elsewhere.
-- `placement` is the side it opens on: `top`, `bottom`, `left` or `right`. If there's no room there,
-  it uses another side.
+- `placement` is the corner of the icon that the box opens at: `top-left`, `top-right`, `bottom-left` or
+  `bottom-right`. If there's no room there, it uses another corner.
 - `label` names the icon for screen readers, which then read the text in the box.
 
 ## Icons

@@ -19,9 +19,9 @@ const meta = {
       control: 'text',
     },
     placement: {
-      description: "Side of the icon to show the box on, if there's room",
+      description: "Corner of the icon to show the box at, if there's room",
       control: 'select',
-      options: ['top', 'bottom', 'left', 'right'],
+      options: ['top-left', 'top-right', 'bottom-left', 'bottom-right'],
     },
     blur: {
       description: 'Adds a soft glow to the icon and box',
@@ -53,23 +53,23 @@ export const Default = {
   play: openBox,
 };
 
-export const Bottom = {
+export const TopLeft = {
   args: {
-    placement: 'bottom'
+    placement: 'top-left'
   },
   play: openBox,
 };
 
-export const Left = {
+export const BottomLeft = {
   args: {
-    placement: 'left'
+    placement: 'bottom-left'
   },
   play: openBox,
 };
 
-export const Right = {
+export const BottomRight = {
   args: {
-    placement: 'right'
+    placement: 'bottom-right'
   },
   play: openBox,
 };

@@ -1,54 +1,75 @@
-/* Length of the line between the icon and the box. Must match --line-length in Tooltip.module.css */
-const LINE_LENGTH = 16;
+/*
+ * The line leaves the icon at 45 degrees, then runs level to the side of the box. These are how far
+ * each part goes across, in pixels. The diagonal goes just as far up or down.
+ */
+const DIAGONAL = 24;
+const LEVEL = 12;
+
+/* The line's size and shape, for a box above and to the right. The others are mirrored in the CSS. */
+export const LINE_WIDTH = DIAGONAL + LEVEL;
+export const LINE_HEIGHT = DIAGONAL;
+export const LINE_PATH = `M0 ${DIAGONAL}.5 L${DIAGONAL} .5 H${LINE_WIDTH}`;
+
+/* Where the line meets the box, from its near corner. It's the middle of a box with one line of text. */
+const JOIN = 19;
+
+/* The closest that can get to the far corner, when the box has to slide along to stay in the window */
+const MIN_JOIN = 8;
 
 /* Smallest space to leave between the box and the edge of the window */
 const MARGIN = 8;
 
-/* The icon is drawn on a 24 unit grid, with 2 empty units around it */
-const ICON_INSET = 2 / 24;
+/* The icon's ring crosses the diagonal 8 units from its center, on a 24 unit grid */
+const RING = 8 / 24;
 
-const OPPOSITES = { top: 'bottom', bottom: 'top', left: 'right', right: 'left' };
-
-const clamp = (value, min, max) => Math.max(min, Math.min(value, max));
+/* Keeps to the preferred side if there's room, or uses whichever side has more */
+const pickSide = (preferred, other, size, room) =>
+  (room[preferred] >= size || room[preferred] >= room[other] ? preferred : other);
 
 /**
- * Moves the box beside the icon, on the first side with room for it: the one asked for, the one
- * opposite, then above or below. The line always points at the middle of the icon, even when the
- * box has to shift along to stay in the window.
+ * Moves the box to a corner of the icon. Uses a different corner if there's no room at the one asked
+ * for, and makes the box narrower if it's too wide for either side.
  *
  * @param {HTMLElement} box
  * @param {Element} icon
- * @param {'top' | 'bottom' | 'left' | 'right'} placement The side to try first
+ * @param {'top-left' | 'top-right' | 'bottom-left' | 'bottom-right'} placement The corner to try first
  */
 export const placeBox = (box, icon, placement) => {
   const { clientWidth, clientHeight } = document.documentElement;
-  const { offsetWidth: width, offsetHeight: height } = box;
   const rect = icon.getBoundingClientRect();
-  const inset = rect.width * ICON_INSET;
   const centerX = rect.left + rect.width / 2;
   const centerY = rect.top + rect.height / 2;
+  const ring = rect.width * RING;
+  const [vertical, horizontal] = placement.split('-');
 
-  // Where the box's near corner goes on each side
-  const spots = {
-    top: rect.top + inset - LINE_LENGTH - height,
-    bottom: rect.bottom - inset + LINE_LENGTH,
-    left: rect.left + inset - LINE_LENGTH - width,
-    right: rect.right - inset + LINE_LENGTH,
+  // From the icon's center to the side of the box
+  const across = ring + LINE_WIDTH;
+  const roomAcross = {
+    left: centerX - across - MARGIN,
+    right: clientWidth - centerX - across - MARGIN,
   };
-  const fits = {
-    top: spots.top >= MARGIN,
-    bottom: spots.bottom + height <= clientHeight - MARGIN,
-    left: spots.left >= MARGIN,
-    right: spots.right + width <= clientWidth - MARGIN,
+  // Measured at its usual width, before any narrowing
+  box.style.maxWidth = '';
+  const x = pickSide(horizontal, horizontal === 'left' ? 'right' : 'left', box.offsetWidth, roomAcross);
+  if (box.offsetWidth > roomAcross[x]) box.style.maxWidth = `${roomAcross[x]}px`;
+  const { offsetWidth: width, offsetHeight: height } = box;
+
+  // From the icon's center to the near edge of the box
+  const along = ring + DIAGONAL - JOIN;
+  const roomAlong = {
+    top: centerY - along - MARGIN,
+    bottom: clientHeight - centerY - along - MARGIN,
   };
-  const side = [placement, OPPOSITES[placement], 'top', 'bottom'].find((name) => fits[name]) ?? 'bottom';
+  const y = pickSide(vertical, vertical === 'top' ? 'bottom' : 'top', height, roomAlong);
 
-  const isVertical = side === 'top' || side === 'bottom';
-  const left = isVertical ? clamp(centerX - width / 2, MARGIN, clientWidth - MARGIN - width) : spots[side];
-  const top = isVertical ? spots[side] : clamp(centerY - height / 2, MARGIN, clientHeight - MARGIN - height);
+  // If it's too tall for either, it slides back beside the icon, which the line keeps it clear of
+  const overflow = Math.max(height - roomAlong[y], 0);
+  const join = Math.round(JOIN + Math.min(overflow, Math.max(height - JOIN - MIN_JOIN, 0)));
+  const lineY = y === 'top' ? centerY - ring - DIAGONAL : centerY + ring + DIAGONAL;
 
-  box.dataset.side = side;
-  box.style.left = `${left}px`;
-  box.style.top = `${top}px`;
-  box.style.setProperty('--line-offset', `${isVertical ? centerX - left : centerY - top}px`);
+  // Whole pixels keep the line sharp
+  box.style.left = `${Math.round(x === 'right' ? centerX + across : centerX - across - width)}px`;
+  box.style.top = `${Math.round(y === 'bottom' ? lineY - join : lineY + join - height)}px`;
+  box.style.setProperty('--join', `${join}px`);
+  box.dataset.corner = `${y}-${x}`;
 };

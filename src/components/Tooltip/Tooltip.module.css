@@ -39,13 +39,6 @@
 
 /* Browsers hide it until it's opened, so don't set display here. placeBox.js sets its position. */
 .Tooltip__box {
-  /* Must match LINE_LENGTH in placeBox.js */
-  --line-length: 16px;
-
-  /* How far the opening animation shows around the box, to include its glow */
-  --reveal: -12px;
-  --reveal-line: calc(-1 * var(--line-length));
-
   position: fixed;
   inset: auto;
   box-sizing: border-box;
@@ -72,62 +65,52 @@
 
 /* THE LINE */
 
-.Tooltip__box::before {
-  content: "";
+/* Drawn for a box above and to the right of the icon, then mirrored for the other corners */
+.Tooltip__line {
   position: absolute;
-  background: var(--fr-theme-300);
+  overflow: visible;
+  fill: none;
+  stroke: var(--fr-theme-300);
 }
 
-/* Moved by the width of the border, as positions are measured from inside it */
-.Tooltip__box:is([data-side="top"], [data-side="bottom"])::before {
-  left: calc(var(--line-offset) - 1.5px);
-  width: 1px;
-  height: var(--line-length);
-}
-
-.Tooltip__box:is([data-side="left"], [data-side="right"])::before {
-  top: calc(var(--line-offset) - 1.5px);
-  width: var(--line-length);
-  height: 1px;
-}
-
-.Tooltip__box[data-side="top"]::before {
-  top: calc(100% + 1px);
-}
-
-.Tooltip__box[data-side="bottom"]::before {
-  bottom: calc(100% + 1px);
-}
-
-.Tooltip__box[data-side="left"]::before {
-  left: calc(100% + 1px);
-}
-
-.Tooltip__box[data-side="right"]::before {
+/* The extra pixel is the box's border, as positions are measured from inside it */
+.Tooltip__box[data-corner$="right"] .Tooltip__line {
   right: calc(100% + 1px);
+}
+
+.Tooltip__box[data-corner$="left"] .Tooltip__line {
+  left: calc(100% + 1px);
+  scale: -1 1;
+}
+
+/* Hangs down from where it joins the box, which placeBox.js sets as --join */
+.Tooltip__box[data-corner^="top"] .Tooltip__line {
+  top: calc(100% + 1px - var(--join));
+}
+
+.Tooltip__box[data-corner^="bottom"] .Tooltip__line {
+  bottom: calc(100% + 1px - var(--join));
+}
+
+.Tooltip__box[data-corner="bottom-right"] .Tooltip__line {
+  scale: 1 -1;
+}
+
+.Tooltip__box[data-corner="bottom-left"] .Tooltip__line {
+  scale: -1 -1;
 }
 
 /* OPENING */
 
-/* Draws the line out from the icon, then the box */
-.Tooltip__box[data-side="top"] {
-  --reveal-from: inset(calc(100% + var(--line-length)) var(--reveal) var(--reveal-line));
-  --reveal-to: inset(var(--reveal) var(--reveal) var(--reveal-line));
+/* Draws the line out from the icon, then the box. The 40px and 12px make room for the line and glow. */
+.Tooltip__box[data-corner$="right"] {
+  --reveal-from: inset(-12px calc(100% + 40px) -12px -40px);
+  --reveal-to: inset(-12px -12px -12px -40px);
 }
 
-.Tooltip__box[data-side="bottom"] {
-  --reveal-from: inset(var(--reveal-line) var(--reveal) calc(100% + var(--line-length)));
-  --reveal-to: inset(var(--reveal-line) var(--reveal) var(--reveal));
-}
-
-.Tooltip__box[data-side="left"] {
-  --reveal-from: inset(var(--reveal) var(--reveal-line) var(--reveal) calc(100% + var(--line-length)));
-  --reveal-to: inset(var(--reveal) var(--reveal-line) var(--reveal) var(--reveal));
-}
-
-.Tooltip__box[data-side="right"] {
-  --reveal-from: inset(var(--reveal) calc(100% + var(--line-length)) var(--reveal) var(--reveal-line));
-  --reveal-to: inset(var(--reveal) var(--reveal) var(--reveal) var(--reveal-line));
+.Tooltip__box[data-corner$="left"] {
+  --reveal-from: inset(-12px -40px -12px calc(100% + 40px));
+  --reveal-to: inset(-12px -40px -12px -12px);
 }
 
 @keyframes tooltip-open {
