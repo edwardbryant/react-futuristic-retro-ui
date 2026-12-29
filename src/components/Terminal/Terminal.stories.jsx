@@ -32,7 +32,7 @@ const meta = {
       control: 'object',
     },
     onCommand: {
-      description: "Called with the text when the user enters a command. Without it, there's no command line. Commands aren't shown in the output unless you add them to `lines`",
+      description: "Called with the text when the user enters a command. Without it, there's no command line. The up and down arrow keys bring back earlier commands. Commands aren't shown in the output unless you add them to `lines`",
       control: false,
     },
     // Not logged in the Actions panel, as an action would show up in the Docs code examples
@@ -123,7 +123,7 @@ const CommandLineDemo = (args) => {
 
 /**
  * Pass `onCommand` to add a command line. Your app decides what each command does, and adds the
- * command and any response to `lines`. Here it's in a `Panel`, with a set height so it scrolls.
+ * command and any response to `lines`. The up and down arrow keys bring back earlier commands. Here it's in a `Panel`, with a set height so it scrolls.
  */
 export const CommandLine = {
   parameters: {

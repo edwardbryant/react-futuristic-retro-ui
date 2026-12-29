@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useReducedMotion } from '../../helpers/useReducedMotion';
 import { useSound } from '../../sounds/useSound';
 import { START, changeLines, finishAll, finishLine, getLine, typeTo } from './terminalProgress';
+import { useCommandHistory } from './useCommandHistory';
 import styles from './Terminal.module.css';
 
 /* Always the same array, as a new one on each render would look like the lines had changed */
@@ -18,7 +19,7 @@ const BOTTOM_SPACE = 8;
  *
  * @param {object} props
  * @param {(string | { text: string, type?: 'message' | 'response' | 'command', pause?: number, id?: string | number })[]} props.lines The output. Add to the end to show more, or pass an empty array to clear it. A 'message', like a plain string, is typed out after a >. A 'response' is dimmer and appears whole. A 'command' is one the user entered, so it appears right away. `pause` replaces `lineDelay` for that line. Give each a unique `id` if you remove old lines from the start, so the rest aren't shown again
- * @param {(command: string) => void} [props.onCommand] Called with the text when the user enters a command. Without it, there's no command line. Commands aren't shown in the output unless you add them to `lines`
+ * @param {(command: string) => void} [props.onCommand] Called with the text when the user enters a command. Without it, there's no command line. The up and down arrow keys bring back earlier commands. Commands aren't shown in the output unless you add them to `lines`
  * @param {() => void} [props.onDone] Called when every line has been shown, and again after any you add
  * @param {number} [props.lineDelay] Wait before each line, in milliseconds
  * @param {number} [props.typeDelay] Wait between the characters of a message, in milliseconds
@@ -51,6 +52,7 @@ const Terminal = ({
   const onDoneRef = useRef(onDone);
   const reducedMotion = useReducedMotion();
   const playSound = useSound(sound);
+  const { addCommand, handleKeyDown } = useCommandHistory();
 
   // Updates while rendering, so old lines never show for a moment after they're replaced
   let progress = storedProgress;
@@ -121,6 +123,7 @@ const Terminal = ({
     const command = input.value.trim();
     if (!command) return;
     input.value = '';
+    addCommand(command);
     isAtBottomRef.current = true;
     onCommand(command);
   };
@@ -163,6 +166,7 @@ const Terminal = ({
               name="command"
               className={styles.Terminal__input}
               aria-label={commandLabel}
+              onKeyDown={handleKeyDown}
               // The CSS uses the placeholder to tell when it's empty
               placeholder=" "
               autoComplete="off"
