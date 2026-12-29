@@ -2,6 +2,12 @@ import { addons } from 'storybook/manager-api';
 import { themes } from 'storybook/theming';
 import { storybookThemes } from './storybookThemes';
 
+const FULL_PAGES = [
+  'welcome--welcome',
+  'design-foundations--design-foundations',
+  'changelog--changelog',
+];
+
 /* Customizes Storybook's own interface. The styles for the name are in manager-head.html. */
 addons.setConfig({
   // Every group in the sidebar starts closed. Add any new group here, in lowercase.
@@ -9,7 +15,7 @@ addons.setConfig({
   layoutCustomisations: {
     // These pages have no controls or actions, so they get the space instead
     showPanel: ({ storyId }, defaultValue) => (
-      ['welcome--welcome', 'changelog--changelog'].includes(storyId) ? false : defaultValue
+      FULL_PAGES.includes(storyId) ? false : defaultValue
     ),
   },
   theme: {

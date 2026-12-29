@@ -3,7 +3,7 @@ import changelog from '../../CHANGELOG.md?raw';
 import { Background } from '../components/Background';
 import { Divider } from '../components/Divider';
 import GetInvolved from './GetInvolved';
-import styles from './Changelog.module.css';
+import styles from './TextPage.module.css';
 
 const meta = {
   title: 'Changelog',
@@ -26,13 +26,13 @@ const intro = html.slice(0, versionsStart);
 const versions = html.slice(versionsStart);
 
 const ChangelogPage = () => (
-  <main className={styles.Changelog}>
+  <main>
     <Background variant="stars">
-      <header className={styles.Changelog__content} dangerouslySetInnerHTML={{ __html: intro }} />
+      <header className={styles.TextPage__content} dangerouslySetInnerHTML={{ __html: intro }} />
     </Background>
     <Divider variant="accent" />
     <div
-      className={`${styles.Changelog__content} ${styles.Changelog__versions}`}
+      className={`${styles.TextPage__content} ${styles.TextPage__versions}`}
       dangerouslySetInnerHTML={{ __html: versions }}
     />
     <GetInvolved />
