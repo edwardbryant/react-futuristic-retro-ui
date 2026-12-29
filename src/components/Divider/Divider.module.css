@@ -24,6 +24,9 @@
   font-size: 1rem;
   letter-spacing: 0.04em;
   text-transform: uppercase;
+
+  /* Stops it picking up the glow of a CrtScreen around it, which makes the darker text hard to read */
+  text-shadow: none;
 }
 
 /* ORIENTATION */
