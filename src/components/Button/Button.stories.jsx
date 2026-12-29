@@ -54,7 +54,14 @@ const meta = {
       description: 'Id of the button, for targeting it in tests, styles or scripts',
       control: 'text',
     },
-    disabled: { control: 'boolean' },
+    href: {
+      description: 'Address to go to. Makes it a link, which also accepts native `<a>` attributes such as `target`. For actions on the page, leave it out and use `onClick`',
+      control: 'text',
+    },
+    disabled: {
+      description: 'Dims the button and stops it being used. Works on links too',
+      control: 'boolean',
+    },
     // Logs clicks in the Actions panel. As an arg, it would show up in the Docs code examples.
     onClick: { action: 'click' },
   },
@@ -94,6 +101,15 @@ export const Focused = {
   play: ({ canvas }) => {
     canvas.getByRole('button').focus();
   },
+};
+
+/* With an `href`, it's a real link, so people can open it in a new tab or copy its address */
+export const Link = {
+  args: {
+    children: 'View the font',
+    href: 'https://fonts.google.com/specimen/VT323',
+    target: '_blank'
+  }
 };
 
 const HotkeyDemo = ({ hotkey, onClick, ...args }) => {
@@ -197,6 +213,8 @@ const states = [
   { label: 'Icon, loading', props: { icon: <AddIcon />, loading: true } },
   { label: 'Hotkey, loading', props: { hotkey: 'F2', loading: true } },
   { label: 'Disabled', props: { disabled: true } },
+  { label: 'Link', props: { href: '#link' } },
+  { label: 'Disabled link', props: { href: '#link', disabled: true } },
 ];
 
 /* Rows come from the variant and size options in argTypes, so new ones appear automatically. */

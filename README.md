@@ -343,6 +343,16 @@ Add a `title` to show a heading above the trace. Screen readers skip the trace u
 `title` or a `label`, which can say more, such as the latest reading. The made-up voice holds still for people who prefer
 reduced motion, but `values` and `analyser` still update.
 
+## Links
+
+To make a `Button` or `IconButton` go to another page, give it an `href`. It looks the same, but is a
+real link, so people can open it in a new tab or copy its address:
+
+```jsx
+<Button href="/crew">View crew</Button>
+<IconButton href="https://example.com" target="_blank" label="Help"><InfoIcon /></IconButton>
+```
+
 ## Terminal
 
 `Terminal` shows output one line at a time, and plays a [sound](#sounds) for each. Add to the end of

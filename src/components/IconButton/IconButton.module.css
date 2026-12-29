@@ -15,6 +15,25 @@
     background-color 150ms ease;
 }
 
+/* Undoes the ways browsers show links differently from buttons */
+.IconButton--link {
+  display: inline-block;
+  align-content: center;
+  box-sizing: border-box;
+
+  /* Unlike hidden, this keeps it level with the text beside it, as a button is */
+  overflow: clip;
+  line-height: normal;
+  text-align: center;
+  text-decoration: none;
+  text-shadow: none;
+}
+
+/* Browsers line up a button with no text by the inside of its border, but a link by the outside */
+.IconButton--link:not(.IconButton--bracket) {
+  vertical-align: calc(-1 * var(--button-border));
+}
+
 .IconButton.IconButton--flicker {
   animation: icon-button-flicker 4s infinite;
 }
@@ -91,12 +110,12 @@
     inset 0 0 12px rgb(from var(--fr-theme-400) r g b / 22%);
 }
 
-.IconButton.IconButton--square:disabled {
+.IconButton.IconButton--square:is(:disabled, .IconButton--disabled) {
   opacity: 0.25;
   cursor: not-allowed;
 }
 
-.IconButton.IconButton--square:hover:not(:disabled) {
+.IconButton.IconButton--square:hover:not(:disabled, .IconButton--disabled) {
   background: var(--fr-theme-300);
   color: var(--fr-theme-black);
 }
@@ -118,12 +137,12 @@
     inset 0 0 12px rgb(from var(--fr-theme-400) r g b / 22%);
 }
 
-.IconButton.IconButton--round:disabled {
+.IconButton.IconButton--round:is(:disabled, .IconButton--disabled) {
   opacity: 0.25;
   cursor: not-allowed;
 }
 
-.IconButton.IconButton--round:hover:not(:disabled) {
+.IconButton.IconButton--round:hover:not(:disabled, .IconButton--disabled) {
   background: var(--fr-theme-300);
   color: var(--fr-theme-black);
 }
@@ -169,12 +188,12 @@
   filter: var(--button-glow);
 }
 
-.IconButton.IconButton--bracket:disabled {
+.IconButton.IconButton--bracket:is(:disabled, .IconButton--disabled) {
   opacity: 0.25;
   cursor: not-allowed;
 }
 
-.IconButton.IconButton--bracket:hover:not(:disabled) {
+.IconButton.IconButton--bracket:hover:not(:disabled, .IconButton--disabled) {
   background: rgb(from var(--fr-theme-300) r g b / 15%);
 }
 

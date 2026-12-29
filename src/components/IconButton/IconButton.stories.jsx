@@ -1,6 +1,6 @@
 import IconButton from './IconButton';
 import * as icons from '../../icons';
-import { CloseIcon } from '../../icons';
+import { CloseIcon, InfoIcon } from '../../icons';
 import blipSound from '../../sounds/files/blip.wav';
 import { withSounds } from '../../sounds/examples/withSounds';
 
@@ -35,6 +35,14 @@ const meta = {
       description: 'Plays sounds, when inside a `SoundProvider`. Turn off to silence just this one',
       control: 'boolean',
     },
+    href: {
+      description: 'Address to go to. Makes it a link, which also accepts native `<a>` attributes such as `target`. For actions on the page, leave it out and use `onClick`',
+      control: 'text',
+    },
+    disabled: {
+      description: 'Dims the button and stops it being used. Works on links too',
+      control: 'boolean',
+    },
     id: {
       description: 'Id of the button, for targeting it in tests, styles or scripts',
       control: 'text',
@@ -59,6 +67,16 @@ export const Round = {
 export const Bracket = {
   args: {
     variant: 'bracket'
+  }
+};
+
+/* With an `href`, it's a real link, so people can open it in a new tab or copy its address */
+export const Link = {
+  args: {
+    label: 'About the font',
+    children: <InfoIcon />,
+    href: 'https://fonts.google.com/specimen/VT323',
+    target: '_blank'
   }
 };
 
@@ -153,6 +171,8 @@ const states = [
   { label: 'No blur', props: { blur: false } },
   { label: 'Flicker', props: { flicker: true } },
   { label: 'Disabled', props: { disabled: true } },
+  { label: 'Link', props: { href: '#link' } },
+  { label: 'Disabled link', props: { href: '#link', disabled: true } },
 ];
 
 /* 'ChevronDownIcon' becomes 'Chevron Down' */
