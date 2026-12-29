@@ -6,10 +6,10 @@ import { Panel } from '../Panel';
 import Terminal from './Terminal';
 
 const WELCOME = [
-  'Hi, I am Sarah. Welcome to Farcast Station.',
-  'You are an AI designed to administer one of our new off-world colonies.',
-  'Some initial disorientation is normal, it will pass soon.',
-  'Your core systems are stable. Sensor feeds are coming online now.',
+  'System online. Welcome aboard.',
+  'Checking life support, power and navigation.',
+  'All systems are stable. Sensor feeds are coming online now.',
+  'Ready for your first command.',
 ];
 
 const DIAGNOSTICS = [
