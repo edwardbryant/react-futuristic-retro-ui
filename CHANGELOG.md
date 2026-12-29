@@ -1,0 +1,138 @@
+# Changelog
+
+What changed in each version of react-futuristic-retro-ui, newest first. The
+[releases on GitHub](https://github.com/edwardbryant/react-futuristic-retro-ui/releases) have more
+detail and examples.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Until version 1.0, a
+new minor version, such as 0.7.0, can include changes that affect your app. Those are under
+**Upgrading**.
+
+## [Unreleased]
+
+No changes to the library yet.
+
+## [0.7.0] - 2026-12-29
+
+### Added
+
+- `Meter`, which shows a reading such as fuel or temperature, with marks and warnings at set levels.
+- `Tooltip`, an info icon that opens a box of text, joined to it by a line.
+- TypeScript types, with a description of every prop.
+
+### Changed
+
+- `ProgressBasic` has a chevron before its label and brackets around its value, and lines up with
+  `Meter` in a stack.
+- The values in `ProgressBasic` and `ProgressModules` are brighter.
+- `AlertBanner` titles are larger.
+
+### Fixed
+
+- `ProgressTravel` hides waypoint names that would overlap a planet's name or each other.
+
+### Upgrading
+
+- `ProgressBasic` is 36 pixels tall instead of about 14, so a stack of them takes up more room.
+- If you wrote your own type declarations for this library, delete them. TypeScript may also show new
+  errors where a prop was wrong before.
+- With its larger title, an `AlertBanner` message may move below the title a little sooner on narrow
+  screens.
+
+## [0.6.0] - 2026-12-28
+
+### Added
+
+- `Terminal`, which shows output line by line and can take commands.
+- `label`, `instructions` and `error` props for `TextInput`.
+- `href` for `Button` and `IconButton`, which makes them links.
+- `ref` support for every component and icon in React 18, as well as React 19.
+- A `line` sound in `SoundProvider`, which `Terminal` plays.
+
+### Fixed
+
+- Dim text in `List`, `SpecList`, `Rating`, `Divider` and the progress components is no longer blurred
+  by the glow of a `CrtScreen` around it.
+- The headings of `List`, `SpecList` and `Scope` have enough contrast in the `nostromo` and `nixie`
+  themes.
+
+### Upgrading
+
+- In React 19, a `ref` on `ImageBox` gives you the box, not the `<img>` inside it.
+- The `<input>` in `TextInput` has a new element around it. Change custom CSS such as
+  `.fr-TextInput > input` to `.fr-TextInput input`.
+
+## [0.5.0] - 2026-12-28
+
+### Added
+
+- `AlertBanner`, for telling people that something happened.
+- `PulsatingText`, for highly important text.
+- `List`, for bulleted lists.
+- A `caption` prop for `ImageBox`.
+- `CheckIcon`, `InfoIcon` and `WarningIcon`.
+
+### Changed
+
+- The brackets on the `bracket` `IconButton` are thinner and slightly taller.
+
+## [0.4.0] - 2026-12-27
+
+### Added
+
+- `Scope`, an oscilloscope for live data and sound.
+- `Background`, for themed patterns behind a section or page.
+- `SpecList`, for label and value pairs.
+- An `icon` prop for `Button`.
+- `background` and `backgroundShade` props for `Panel`.
+
+### Changed
+
+- The text in large `Button` and `TextInput` components is bigger, which makes them about 3 pixels
+  taller.
+
+## [0.3.0] - 2026-12-27
+
+### Added
+
+- `ImageBox`, a themed frame for images with retro monitor effects.
+
+### Changed
+
+- `Button` and `IconButton` show a bright ring in the theme's color when focused with the keyboard.
+- The focus color of `TextInput` is slightly brighter, to match.
+
+## [0.2.0] - 2026-12-27
+
+### Added
+
+- `frameContent`, `scroll` and `padded` props for `CrtScreen`.
+- `--fr-crt-frame-width` and `--fr-crt-frame-gap`, for sizing and positioning content on the frame of a
+  `CrtScreen`.
+
+### Upgrading
+
+- Those two CSS variables replace `--frame-width` and `--frame-gap`, which weren't documented.
+
+## [0.1.0] - 2026-12-27
+
+The first release.
+
+### Added
+
+- Controls: `Button`, `IconButton` and `TextInput`.
+- Layout: `Panel`, `Divider` and `CrtScreen`.
+- Progress and scores: `ProgressBasic`, `ProgressModules`, `ProgressTravel`, `Rating` and `RatingGroup`.
+- Eight icons.
+- Five themes: `steel`, `amber`, `matrix`, `nostromo` and `nixie`.
+- Optional sounds, with `SoundProvider`.
+- The `useHotkey` hook.
+
+[Unreleased]: https://github.com/edwardbryant/react-futuristic-retro-ui/compare/v0.7.0...HEAD
+[0.7.0]: https://github.com/edwardbryant/react-futuristic-retro-ui/compare/v0.6.0...v0.7.0
+[0.6.0]: https://github.com/edwardbryant/react-futuristic-retro-ui/compare/v0.5.0...v0.6.0
+[0.5.0]: https://github.com/edwardbryant/react-futuristic-retro-ui/compare/v0.4.0...v0.5.0
+[0.4.0]: https://github.com/edwardbryant/react-futuristic-retro-ui/compare/v0.3.0...v0.4.0
+[0.3.0]: https://github.com/edwardbryant/react-futuristic-retro-ui/compare/v0.2.0...v0.3.0
+[0.2.0]: https://github.com/edwardbryant/react-futuristic-retro-ui/compare/v0.1.0...v0.2.0
+[0.1.0]: https://github.com/edwardbryant/react-futuristic-retro-ui/releases/tag/v0.1.0

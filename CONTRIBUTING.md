@@ -73,7 +73,8 @@ Create `src/components/MyThing/` with `MyThing.jsx`, `MyThing.module.css`,
 - The build makes the TypeScript types from the JSDoc, so give every prop a type, and put `[]` around
   the optional ones. Say which attributes a component accepts in the same words as the others, such
   as "Also accepts all native `<div>` attributes".
-- If your change affects people using the library, update the README too.
+- If your change affects people using the library, update the README too, and add it to `Unreleased` in
+  the [changelog](CHANGELOG.md).
 
 ### Styles
 
