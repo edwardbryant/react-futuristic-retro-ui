@@ -92,11 +92,13 @@ const TextInput = ({
         )}
       </span>
       {hasMessage && (
-        <span id={errorId} className={styles.TextInput__error} role="alert">
-          <PulsatingText blur={blur} className={styles.TextInput__errorMessage}>
-            <WarningIcon className={styles.TextInput__errorIcon} />
-            <span className={styles.TextInput__errorText}>{error}</span>
-          </PulsatingText>
+        <span className={styles.TextInput__errorSlide}>
+          <span id={errorId} className={styles.TextInput__error} role="alert">
+            <PulsatingText blur={blur} className={styles.TextInput__errorMessage}>
+              <WarningIcon className={styles.TextInput__errorIcon} />
+              <span className={styles.TextInput__errorText}>{error}</span>
+            </PulsatingText>
+          </span>
         </span>
       )}
     </span>

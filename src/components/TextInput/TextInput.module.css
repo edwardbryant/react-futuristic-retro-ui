@@ -1,5 +1,6 @@
 /* Goes around the field and its error message */
 .TextInput {
+  isolation: isolate;
   display: inline-flex;
   flex-direction: column;
   width: 320px;
@@ -10,6 +11,9 @@
 /* Goes around the input, prompt and clear button. The input fills it, whatever width it's given. */
 .TextInput__field {
   position: relative;
+
+  /* In front of the error row, which slides out from behind it */
+  z-index: 1;
   display: flex;
   flex: 1 0 auto;
 }
@@ -168,11 +172,25 @@
   border-color: var(--fr-theme-200);
 }
 
+/*
+ * Slides the row down from behind the input as it appears. This opens from no height to the row's
+ * full height, with the row held at the bottom, so whatever is below moves down smoothly too.
+ */
+.TextInput__errorSlide {
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  animation: text-input-error-slide 200ms ease-out;
+
+  /* Hides the part of the row that's still behind the input, but not the glow around the rest */
+  clip-path: inset(0 -8px -8px);
+}
+
 /* Like a small urgent AlertBanner. It has no top border, as it hangs from the input's bottom one. */
 .TextInput__error {
   --stripe-color: rgb(from var(--fr-theme-300) r g b / 25%);
 
   display: flex;
+  align-self: end;
   padding: var(--fr-space-1);
   border: 2px solid var(--fr-theme-400);
   border-top: 0;
@@ -216,4 +234,16 @@
 /* The icon is an SVG, which text-shadow doesn't affect */
 .TextInput--blur .TextInput__errorIcon {
   filter: drop-shadow(0 0 2px rgb(from var(--fr-theme-300) r g b / 40%));
+}
+
+@keyframes text-input-error-slide {
+  from {
+    grid-template-rows: minmax(0, 0fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .TextInput__errorSlide {
+    animation: none;
+  }
 }
