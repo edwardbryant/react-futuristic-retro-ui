@@ -23,6 +23,12 @@ const createRattle = ({ pitch = 1, level = 1, delay = 0 } = {}) => [
   { type: 'triangle', from: 150 * pitch, to: 80 * pitch, length: 0.05, level: 0.12 * level, sharp: true, delay },
 ];
 
+/* One short click of a drive's heads moving: a sharp tick, then the case knocking */
+const createTick = (delay) => [
+  { type: 'noise', cutoff: 6000, length: 0.01, level: 0.5, sharp: true, delay },
+  { type: 'noise', ring: 650, vary: 0.3, length: 0.035, level: 0.9, delay },
+];
+
 const tones = {
   hover: [
     { type: 'square', from: 1400, to: 1400, length: 0.03, level: 0.15 },
@@ -33,6 +39,8 @@ const tones = {
     { type: 'noise', cutoff: 700, length: 0.04, level: 0.6, sharp: true },
   ],
   progress: createRattle(),
+  // A quick, even run of clicks, like a computer reading from a disk
+  line: Array.from({ length: 7 }, (_, index) => createTick(index * 0.062)).flat(),
   // A computer drive spinning up: a click, the motor and air speeding up, then the heads ticking
   complete: [
     { type: 'noise', ring: 1200, length: 0.04, level: 0.8, sharp: true },

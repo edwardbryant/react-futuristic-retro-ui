@@ -8,7 +8,7 @@ import { playTone } from './tones';
  * Shortest time between two of the same sound, so sweeping across buttons, fast progress or
  * several progress bars finishing together isn't noisy
  */
-const MIN_GAP_MS = { hover: 60, progress: 60, complete: 60 };
+const MIN_GAP_MS = { hover: 60, progress: 60, complete: 60, line: 60 };
 
 /* Progress bars play at this share of the volume, as they repeat a lot. Other sounds play at all of it. */
 const VOLUME_SHARE = { progress: 0.75, complete: 0.75 };
@@ -34,7 +34,7 @@ const pauseFiles = (files) => Object.values(files).forEach((file) => file?.pause
  * @param {object} props
  * @param {number} [props.volume] From 0 (silent) to 1 (loudest)
  * @param {boolean} [props.muted] Turns all sounds off
- * @param {{ click?: string | null, hover?: string | null, progress?: string | null, complete?: string | null }} [props.sounds] URLs of audio files to play instead of the built-in sounds. null turns that sound off
+ * @param {{ click?: string | null, hover?: string | null, progress?: string | null, complete?: string | null, line?: string | null }} [props.sounds] URLs of audio files to play instead of the built-in sounds. null turns that sound off
  * @param {import('react').ReactNode} [props.children]
  */
 const SoundProvider = ({
@@ -43,10 +43,10 @@ const SoundProvider = ({
   sounds = {},
   children,
 }) => {
-  const { click, hover, progress, complete } = sounds;
+  const { click, hover, progress, complete, line } = sounds;
   const urls = useMemo(
-    () => ({ click, hover, progress, complete }),
-    [click, hover, progress, complete],
+    () => ({ click, hover, progress, complete, line }),
+    [click, hover, progress, complete, line],
   );
   const audioRef = useRef(null);
   const lastPlayedRef = useRef({});
