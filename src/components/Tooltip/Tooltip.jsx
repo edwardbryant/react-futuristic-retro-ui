@@ -5,7 +5,7 @@ import styles from './Tooltip.module.css';
 
 /**
  * An info icon that shows a short explanation in a box, joined to it by a line. Clicking or tapping
- * the icon opens and closes it. While it's open, a bright pulse runs along the line every 2 seconds. It also closes with Escape, or when people click or move the focus
+ * the icon opens and closes it. It also closes with Escape, or when people click or move the focus
  * elsewhere. The box can go past the edges of a Panel or CrtScreen, and moves to another corner of
  * the icon if there's no room.
  * Also accepts all native `<span>` attributes.
@@ -14,6 +14,7 @@ import styles from './Tooltip.module.css';
  * @param {import('react').ReactNode} props.children The text in the box
  * @param {string} [props.label] Names the icon for screen readers, which then read the text in the box
  * @param {'top-left' | 'top-right' | 'bottom-left' | 'bottom-right'} [props.placement] Corner of the icon to show the box at, if there's room
+ * @param {boolean} [props.pulse] Runs a bright pulse along the line every 2 seconds, while the box is open
  * @param {boolean} [props.blur] Adds a soft glow to the icon and box
  * @param {string} [props.id] Id of the outermost element, for targeting it in tests, styles or scripts
  */
@@ -21,6 +22,7 @@ const Tooltip = ({
   children,
   label = 'More information',
   placement = 'top-right',
+  pulse = true,
   blur = true,
   className,
   ...rest
@@ -100,7 +102,7 @@ const Tooltip = ({
       >
         <svg className={styles.Tooltip__line} width={LINE_WIDTH} height={LINE_HEIGHT} aria-hidden="true">
           <path d={LINE_PATH} />
-          <path d={LINE_PATH} className={styles.Tooltip__pulse} />
+          {pulse && <path d={LINE_PATH} className={styles.Tooltip__pulse} />}
         </svg>
         {children}
       </span>

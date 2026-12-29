@@ -23,6 +23,10 @@ const meta = {
       control: 'select',
       options: ['top-left', 'top-right', 'bottom-left', 'bottom-right'],
     },
+    pulse: {
+      description: 'Runs a bright pulse along the line every 2 seconds, while the box is open',
+      control: 'boolean',
+    },
     blur: {
       description: 'Adds a soft glow to the icon and box',
       control: 'boolean',
@@ -70,6 +74,13 @@ export const BottomLeft = {
 export const BottomRight = {
   args: {
     placement: 'bottom-right'
+  },
+  play: openBox,
+};
+
+export const NoPulse = {
+  args: {
+    pulse: false
   },
   play: openBox,
 };

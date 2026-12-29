@@ -446,6 +446,8 @@ import { Tooltip } from 'react-futuristic-retro-ui';
   Escape, or when people click or tab elsewhere.
 - `placement` is the corner of the icon that the box opens at: `top-left`, `top-right`, `bottom-left` or
   `bottom-right`. If there's no room there, it uses another corner.
+- A bright pulse runs along the line while the box is open. Set `pulse` to `false` to turn it off. It's
+  always off for people who prefer reduced motion.
 - `label` names the icon for screen readers, which then read the text in the box.
 
 ## Icons
