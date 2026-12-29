@@ -60,7 +60,7 @@
 
 /* Fainter than the values' glow, which would leave this darker text with too little contrast */
 .SpecList.SpecList--blur {
-  text-shadow: 0 0 6px rgb(from var(--fr-theme-300) r g b / 25%);
+  text-shadow: 0 0 6px rgb(from var(--fr-theme-300) r g b / 15%);
 }
 
 .SpecList--blur .SpecList__value {

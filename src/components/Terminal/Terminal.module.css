@@ -92,7 +92,7 @@
 
 /* Faint, as a stronger glow would leave this darker text with too little contrast */
 .Terminal--blur .Terminal__line--response {
-  text-shadow: 0 0 6px rgb(from var(--fr-theme-300) r g b / 20%);
+  text-shadow: 0 0 6px rgb(from var(--fr-theme-300) r g b / 15%);
 }
 
 .Terminal--blur .Terminal__cursor {

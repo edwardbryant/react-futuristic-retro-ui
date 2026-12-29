@@ -91,7 +91,7 @@
 
 /* Fainter than the trace's glow, which would leave this darker text with too little contrast */
 .Scope--blur > .Scope__title {
-  text-shadow: 0 0 6px rgb(from var(--fr-theme-300) r g b / 25%);
+  text-shadow: 0 0 6px rgb(from var(--fr-theme-300) r g b / 15%);
 }
 
 /* On the whole layer rather than the trace, so the glow isn't cut off at the edges */

@@ -55,7 +55,7 @@
 
 /* Faint, as a stronger glow would leave this darker text with too little contrast */
 .List.List--blur {
-  text-shadow: 0 0 6px rgb(from var(--fr-theme-300) r g b / 25%);
+  text-shadow: 0 0 6px rgb(from var(--fr-theme-300) r g b / 15%);
 }
 
 .List--blur .List__item::before {
