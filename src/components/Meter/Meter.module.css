@@ -130,6 +130,10 @@
   color: var(--fr-theme-300);
 }
 
+.Meter--urgent .Meter__track {
+  border-color: var(--fr-theme-300);
+}
+
 /* Keeps each part readable, with the stripes showing between them */
 .Meter--urgent .Meter__label,
 .Meter--urgent .Meter__bar,
