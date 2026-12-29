@@ -66,9 +66,34 @@
 
 /* Keeps the case of units, such as kPa */
 .Meter__value {
+  position: relative;
   justify-content: flex-end;
   min-width: calc(var(--value-length) * (1ch + 0.08em));
+
+  /* Leaves a gap between the text and the brackets */
+  padding-inline: 12px;
   white-space: pre;
+}
+
+/* Brackets, drawn with borders like the bracket IconButton's */
+.Meter__value::before,
+.Meter__value::after {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  box-sizing: border-box;
+  width: 6px;
+  border: 2px solid currentcolor;
+}
+
+.Meter__value::before {
+  left: 0;
+  border-right: 0;
+}
+
+.Meter__value::after {
+  right: 0;
+  border-left: 0;
 }
 
 /* LEVELS */
