@@ -18,6 +18,7 @@ import { Scope } from '../components/Scope';
 import { SpecList } from '../components/SpecList';
 import { Terminal } from '../components/Terminal';
 import { TextInput } from '../components/TextInput';
+import { Tooltip } from '../components/Tooltip';
 import { useHotkey } from '../hotkeys/useHotkey';
 import { CloseIcon, SoundOnIcon } from '../icons';
 
@@ -44,7 +45,10 @@ const CREW_DETAILS = [
 const SHIP_DETAILS = [
   { label: 'Class', value: 'Heavy freighter' },
   { label: 'Length', value: '412 m' },
-  { label: 'Cargo', value: '86 pods' },
+  {
+    label: <>Cargo <Tooltip label="About cargo">Each pod holds one passenger in cryo sleep.</Tooltip></>,
+    value: '86 pods',
+  },
 ];
 
 const ENGINE_CHECKS = ['Coolant flowing', 'Fuel lines sealed', 'Reactor shielded'];
