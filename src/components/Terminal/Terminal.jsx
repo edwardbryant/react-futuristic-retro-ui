@@ -42,12 +42,14 @@ const Terminal = ({
   blur = true,
   sound = true,
   className,
+  onClick,
   ...rest
 }) => {
   const [storedProgress, setProgress] = useState(START);
   const [isScrollable, setIsScrollable] = useState(false);
   const screenRef = useRef(null);
   const contentRef = useRef(null);
+  const inputRef = useRef(null);
   const isAtBottomRef = useRef(true);
   const onDoneRef = useRef(onDone);
   const reducedMotion = useReducedMotion();
@@ -128,6 +130,14 @@ const Terminal = ({
     onCommand(command);
   };
 
+  // Clicking anywhere goes to the command line, unless the click was the end of selecting text
+  const handleClick = (event) => {
+    onClick?.(event);
+    if (event.defaultPrevented || !window.getSelection().isCollapsed) return;
+    // Doesn't scroll, as the user may be reading earlier lines
+    inputRef.current?.focus({ preventScroll: true });
+  };
+
   const classes = [styles.Terminal, blur && styles['Terminal--blur'], className]
     .filter(Boolean)
     .join(' ');
@@ -138,7 +148,7 @@ const Terminal = ({
 
   return (
     // Scrolling with the keyboard needs something to focus, which can be the command line
-    <div tabIndex={isScrollable && !onCommand ? 0 : undefined} {...rest} ref={screenRef} className={classes}>
+    <div tabIndex={isScrollable && !onCommand ? 0 : undefined} {...rest} ref={screenRef} className={classes} onClick={handleClick}>
       <div ref={contentRef}>
         <div className={styles.Terminal__output} role="log" aria-label={label}>
           {lines.slice(0, line).map((item, index) => {
@@ -163,6 +173,7 @@ const Terminal = ({
           <form className={styles.Terminal__form} onSubmit={handleSubmit}>
             <span className={styles.Terminal__prompt} aria-hidden="true">&gt;</span>
             <input
+              ref={inputRef}
               name="command"
               className={styles.Terminal__input}
               aria-label={commandLabel}

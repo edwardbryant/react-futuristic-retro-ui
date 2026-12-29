@@ -351,7 +351,8 @@ const ShipComputer = () => {
 - `response` lines are dimmer, and each appears whole.
 - `command` lines appear right away, as the user has already typed them.
 
-In the command line, the up and down arrow keys bring back earlier commands.
+In the command line, the up and down arrow keys bring back earlier commands. Clicking
+anywhere in the terminal puts the cursor there.
 
 To keep only the latest lines of a long log, give each line a unique `id`. Without them, removing old
 lines makes `Terminal` show the rest again:
