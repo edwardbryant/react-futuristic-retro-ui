@@ -1,6 +1,7 @@
 import { forwardRef, useId, useRef } from 'react';
 import { ChevronRightIcon, CloseIcon, WarningIcon } from '../../icons';
 import { IconButton } from '../IconButton';
+import { PulsatingText } from '../PulsatingText';
 import styles from './TextInput.module.css';
 
 /*
@@ -27,7 +28,7 @@ const getClearButtonProps = (size) =>
  * @param {number | string} [props.width] A fixed width in pixels, such as 300, or a percentage of the space around it, such as '50%'. 320 pixels by default, and never wider than that space
  * @param {boolean} [props.prompt] Shows a > before the text, like a command line
  * @param {boolean} [props.clearable] Adds a button at the right end that clears the text. It's hidden while the field is empty, read-only or disabled
- * @param {import('react').ReactNode} [props.error] Says what's wrong with the text, shown under the field. Screen readers announce it when it appears. Use `true` to mark the field without a message
+ * @param {import('react').ReactNode} [props.error] Says what's wrong with the text, shown in a striped row attached under the field. Screen readers announce it when it appears. Use `true` to mark the field without a message
  * @param {boolean} [props.blur] Adds a soft glow to the text and border
  * @param {boolean} [props.sound] Plays sounds for the clear button, when inside a `SoundProvider`. Set to false to turn them off
  * @param {string} [props.id] Id of the `<input>` itself, for its label's `htmlFor`, tests, styles or scripts
@@ -92,8 +93,10 @@ const TextInput = ({
       </span>
       {hasMessage && (
         <span id={errorId} className={styles.TextInput__error} role="alert">
-          <WarningIcon className={styles.TextInput__errorIcon} />
-          <span>{error}</span>
+          <PulsatingText blur={blur} className={styles.TextInput__errorMessage}>
+            <WarningIcon className={styles.TextInput__errorIcon} />
+            <span className={styles.TextInput__errorText}>{error}</span>
+          </PulsatingText>
         </span>
       )}
     </span>

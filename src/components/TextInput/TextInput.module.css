@@ -159,27 +159,44 @@
 
 /* ERROR */
 
-/* Dashed as well as brighter, so it doesn't rely on color */
-.TextInput.TextInput--error .TextInput__input {
+/* Without a message, the field has to show it. Dashed as well as brighter, so it doesn't rely on color. */
+.TextInput--error:not(:has(.TextInput__error)) .TextInput__input {
   border-style: dashed;
 }
 
-.TextInput.TextInput--error .TextInput__input:not(:focus) {
+.TextInput--error:not(:has(.TextInput__error)) .TextInput__input:not(:focus) {
   border-color: var(--fr-theme-200);
 }
 
+/* Like a small urgent AlertBanner. It has no top border, as it hangs from the input's bottom one. */
 .TextInput__error {
+  --stripe-color: rgb(from var(--fr-theme-300) r g b / 25%);
+
   display: flex;
-  gap: 0.4em;
-  margin-top: var(--fr-space-1);
-  color: var(--fr-theme-200);
+  padding: var(--fr-space-1);
+  border: 2px solid var(--fr-theme-400);
+  border-top: 0;
+  border-radius: 0 0 var(--fr-radius) var(--fr-radius);
+  background:
+    linear-gradient(135deg, var(--stripe-color) 20%, transparent 0 50%, var(--stripe-color) 0 70%, transparent 0) 0 0 / 7px 7px,
+    rgb(from var(--fr-theme-600) r g b / 90%);
+  color: var(--fr-theme-300);
   font-family: var(--fr-font-display);
   font-size: max(14px, 0.875em);
   line-height: 1.2;
   letter-spacing: 0.04em;
 }
 
-.TextInput__error > span {
+/* Keeps the text readable, with the stripes showing around it */
+.TextInput__errorMessage {
+  display: flex;
+  gap: 0.4em;
+  min-width: 0;
+  padding: 2px var(--fr-space-2) 2px var(--fr-space-1);
+  background: var(--fr-theme-black);
+}
+
+.TextInput__errorText {
   min-width: 0;
   overflow-wrap: anywhere;
 }
@@ -188,4 +205,15 @@
   flex-shrink: 0;
   width: 1.2em;
   height: 1.2em;
+}
+
+.TextInput--blur .TextInput__error {
+  box-shadow:
+    0 0 4px rgb(from var(--fr-theme-300) r g b / 45%),
+    inset 0 0 8px rgb(from var(--fr-theme-400) r g b / 18%);
+}
+
+/* The icon is an SVG, which text-shadow doesn't affect */
+.TextInput--blur .TextInput__errorIcon {
+  filter: drop-shadow(0 0 2px rgb(from var(--fr-theme-300) r g b / 40%));
 }

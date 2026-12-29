@@ -24,7 +24,7 @@ const meta = {
       control: 'boolean',
     },
     error: {
-      description: "Says what's wrong with the text, shown under the field. Screen readers announce it when it appears. Use `true` to mark the field without a message",
+      description: "Says what's wrong with the text, shown in a striped row attached under the field. Screen readers announce it when it appears. Use `true` to mark the field without a message",
       control: 'text',
     },
     blur: {
