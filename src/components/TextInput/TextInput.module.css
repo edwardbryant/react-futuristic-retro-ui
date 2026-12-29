@@ -1,4 +1,4 @@
-/* Goes around the field and its error message */
+/* Goes around the label, instructions, field and error */
 .TextInput {
   isolation: isolate;
   display: inline-flex;
@@ -100,6 +100,32 @@
   border-color: var(--fr-theme-300);
 }
 
+/* LABEL */
+
+.TextInput__label,
+.TextInput__instructions {
+  color: var(--fr-theme-300);
+  font-family: var(--fr-font-display);
+  font-size: max(14px, 0.875em);
+  line-height: 1.2;
+  letter-spacing: 0.04em;
+  overflow-wrap: anywhere;
+}
+
+.TextInput .TextInput__label {
+  color: var(--fr-theme-200);
+  font-size: max(14px, 1em);
+}
+
+.TextInput__label + .TextInput__instructions {
+  margin-top: var(--fr-space-1);
+}
+
+.TextInput__label + .TextInput__field,
+.TextInput__instructions + .TextInput__field {
+  margin-top: var(--fr-space-2);
+}
+
 /* PROMPT */
 
 /* On top of the input, but clicks go through to it. The icon has its own empty space at the sides. */
@@ -154,6 +180,10 @@
   box-shadow:
     0 0 10px rgb(from var(--fr-theme-300) r g b / 60%),
     inset 0 0 12px rgb(from var(--fr-theme-400) r g b / 22%);
+}
+
+.TextInput--blur .TextInput__label {
+  text-shadow: 0 0 4px rgb(from var(--fr-theme-300) r g b / 45%);
 }
 
 /* The prompt is an SVG, which text-shadow doesn't affect */

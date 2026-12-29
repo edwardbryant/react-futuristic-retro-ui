@@ -23,10 +23,12 @@ const getClearButtonProps = (size) =>
   size === 'large' ? { variant: 'square' } : { variant: 'bracket', size: 'inline' };
 
 /**
- * A single-line text field. Give it a `<label>`, or an `aria-label` if there's no visible one.
+ * A single-line text field. Give it a `label`, or an `aria-label` if there's no visible one.
  * Also accepts all native `<input>` attributes. `className` and `style` go on the box around it.
  *
  * @param {object} props
+ * @param {import('react').ReactNode} [props.label] Says what the field is for, shown above it. Clicking it goes to the field
+ * @param {import('react').ReactNode} [props.instructions] More help for filling in the field, shown between the label and the field
  * @param {'small' | 'medium' | 'large'} [props.size] Size of the text and field. Each is the same height as a Button of that size
  * @param {number | string} [props.width] A fixed width in pixels, such as 300, or a percentage of the space around it, such as '50%'. 320 pixels by default, and never wider than that space
  * @param {boolean} [props.prompt] Shows a > before the text, like a command line
@@ -34,9 +36,11 @@ const getClearButtonProps = (size) =>
  * @param {import('react').ReactNode} [props.error] Says what's wrong with the text, shown in a striped row attached under the field. Screen readers announce it when it appears. Use `true` to show only the stripes, such as when the message is somewhere else
  * @param {boolean} [props.blur] Adds a soft glow to the text and border
  * @param {boolean} [props.sound] Plays sounds for the clear button, when inside a `SoundProvider`. Set to false to turn them off
- * @param {string} [props.id] Id of the `<input>` itself, for its label's `htmlFor`, tests, styles or scripts
+ * @param {string} [props.id] Id of the `<input>` itself, for its label's `htmlFor`, tests, styles or scripts. Made for you if you don't set one
  */
 const TextInput = ({
+  label,
+  instructions,
   size = 'medium',
   width,
   prompt = true,
@@ -48,10 +52,14 @@ const TextInput = ({
   style,
   type = 'text',
   placeholder,
+  id,
   'aria-describedby': describedBy,
   ...rest
 }, ref) => {
   const fieldRef = useRef(null);
+  const ownId = useId();
+  const inputId = id ?? ownId;
+  const instructionsId = useId();
   const errorId = useId();
   const hasMessage = Boolean(error) && error !== true;
 
@@ -68,6 +76,7 @@ const TextInput = ({
     return () => clearTimeout(timer);
   }, [isClosing]);
 
+  const descriptionIds = [describedBy, instructions && instructionsId, hasMessage && errorId];
   const classes = [
     styles.TextInput,
     styles[`TextInput--${size}`],
@@ -82,6 +91,10 @@ const TextInput = ({
 
   return (
     <span className={classes} style={{ width, ...style }}>
+      {label && <label htmlFor={inputId} className={styles.TextInput__label}>{label}</label>}
+      {instructions && (
+        <span id={instructionsId} className={styles.TextInput__instructions}>{instructions}</span>
+      )}
       <span ref={fieldRef} className={styles.TextInput__field}>
         {prompt && <ChevronRightIcon className={styles.TextInput__prompt} />}
         {/* The CSS uses the placeholder to tell when a clearable field is empty, so it always has one */}
@@ -91,7 +104,8 @@ const TextInput = ({
           aria-invalid={error ? true : undefined}
           {...rest}
           ref={ref}
-          aria-describedby={[describedBy, hasMessage && errorId].filter(Boolean).join(' ') || undefined}
+          id={inputId}
+          aria-describedby={descriptionIds.filter(Boolean).join(' ') || undefined}
           className={styles.TextInput__input}
         />
         {clearable && (

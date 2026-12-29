@@ -7,6 +7,14 @@ const meta = {
   component: TextInput,
   args: { 'aria-label': 'Ship name', placeholder: 'Ship name' },
   argTypes: {
+    label: {
+      description: 'Says what the field is for, shown above it. Clicking it goes to the field',
+      control: 'text',
+    },
+    instructions: {
+      description: 'More help for filling in the field, shown between the label and the field',
+      control: 'text',
+    },
     size: {
       description: 'Size of the text and field. Each is the same height as a Button of that size',
       control: 'select',
@@ -37,7 +45,7 @@ const meta = {
       control: 'boolean',
     },
     id: {
-      description: "Id of the `<input>` itself, for its label's `htmlFor`, tests, styles or scripts",
+      description: "Id of the `<input>` itself, for its label's `htmlFor`, tests, styles or scripts. Made for you if you don't set one",
       control: 'text',
     },
     placeholder: { control: 'text' },
@@ -119,50 +127,22 @@ export const Disabled = {
   }
 };
 
-/* A visible label, and a Button beside it */
 export const WithLabel = {
-  parameters: {
-    docs: {
-      source: {
-        code: `import { useState } from 'react';
-import { Button, TextInput } from 'react-futuristic-retro-ui';
-
-const ShipForm = ({ onSave }) => {
-  const [name, setName] = useState('');
-
-  const handleSubmit = (event) => {
-    event.preventDefault();
-    onSave(name);
-  };
-
-  return (
-    <form onSubmit={handleSubmit}>
-      <label htmlFor="ship-name">Ship name</label>
-      <TextInput
-        id="ship-name"
-        value={name}
-        onChange={(event) => setName(event.target.value)}
-      />
-      <Button type="submit">Save</Button>
-    </form>
-  );
-};`,
-      },
-    },
-  },
   args: {
     'aria-label': undefined,
-    placeholder: undefined
-  },
-  render: (args) => (
-    <div style={{ color: 'var(--fr-theme-300)', fontFamily: 'var(--fr-font-display)' }}>
-      <label htmlFor="ship-name" style={{ display: 'block', marginBottom: 8 }}>Ship name</label>
-      <div style={{ display: 'flex', gap: 8 }}>
-        <TextInput {...args} id="ship-name" />
-        <Button size={args.size}>Save</Button>
-      </div>
-    </div>
-  ),
+    placeholder: undefined,
+    label: 'Ship name'
+  }
+};
+
+/* Screen readers read the instructions after the label */
+export const WithInstructions = {
+  args: {
+    'aria-label': undefined,
+    placeholder: undefined,
+    label: 'Ship name',
+    instructions: 'Shown to other ships in the fleet. You can change it later.'
+  }
 };
 
 const ErrorMessageDemo = (args) => {
@@ -171,36 +151,24 @@ const ErrorMessageDemo = (args) => {
   const handleSubmit = (event) => {
     event.preventDefault();
     const name = event.currentTarget.elements.shipName.value.trim();
-    setError(name.length < 3 ? 'Use at least 3 characters' : undefined);
+    setError(name.length < 3 ? 'That name is too short' : undefined);
   };
 
   return (
-    <form
-      onSubmit={handleSubmit}
-      style={{ color: 'var(--fr-theme-300)', fontFamily: 'var(--fr-font-display)' }}
-    >
-      <label htmlFor="new-ship-name" style={{ display: 'block', marginBottom: 8 }}>Ship name</label>
-      <div style={{ display: 'flex', alignItems: 'flex-start', gap: 8 }}>
-        <TextInput
-          {...args}
-          id="new-ship-name"
-          name="shipName"
-          error={error}
-          onChange={() => setError(undefined)}
-        />
-        <Button type="submit" size={args.size}>Save</Button>
-      </div>
+    <form onSubmit={handleSubmit} style={{ display: 'grid', justifyItems: 'start', gap: 16 }}>
+      <TextInput {...args} name="shipName" error={error} onChange={() => setError(undefined)} />
+      <Button type="submit" size={args.size}>Save</Button>
     </form>
   );
 };
 
 /**
  * Checks the text when the form is submitted. Press Save with fewer than 3 characters to see the
- * message, then type to clear it. `alignItems` stops the button stretching when the message appears.
+ * message, then type to clear it.
  */
 export const ErrorMessage = {
   parameters: {
-    controls: { exclude: ['error', 'id', 'onChange'] },
+    controls: { exclude: ['error', 'onChange'] },
     docs: {
       source: {
         code: `import { useState } from 'react';
@@ -212,21 +180,19 @@ const ShipForm = () => {
   const handleSubmit = (event) => {
     event.preventDefault();
     const name = event.currentTarget.elements.shipName.value.trim();
-    setError(name.length < 3 ? 'Use at least 3 characters' : undefined);
+    setError(name.length < 3 ? 'That name is too short' : undefined);
   };
 
   return (
     <form onSubmit={handleSubmit}>
-      <label htmlFor="ship-name">Ship name</label>
-      <div style={{ display: 'flex', alignItems: 'flex-start', gap: 8 }}>
-        <TextInput
-          id="ship-name"
-          name="shipName"
-          error={error}
-          onChange={() => setError(undefined)}
-        />
-        <Button type="submit">Save</Button>
-      </div>
+      <TextInput
+        label="Ship name"
+        instructions="Use at least 3 characters."
+        name="shipName"
+        error={error}
+        onChange={() => setError(undefined)}
+      />
+      <Button type="submit">Save</Button>
     </form>
   );
 };`,
@@ -236,6 +202,8 @@ const ShipForm = () => {
   args: {
     'aria-label': undefined,
     placeholder: undefined,
+    label: 'Ship name',
+    instructions: 'Use at least 3 characters.',
     defaultValue: 'M'
   },
   render: (args) => <ErrorMessageDemo {...args} />,
@@ -245,6 +213,7 @@ const ShipForm = () => {
 const states = [
   { label: 'Default', props: {} },
   { label: 'Placeholder', props: { defaultValue: undefined, placeholder: 'Ship name' } },
+  { label: 'Instructions', props: { instructions: 'Shown to other ships.' } },
   { label: 'No prompt', props: { prompt: false } },
   { label: 'Clearable', props: { clearable: true } },
   { label: 'Error', props: { error: 'Already in use' } },
@@ -266,19 +235,17 @@ export const AllVariations = {
         gridTemplateColumns: `repeat(${meta.argTypes.size.options.length}, minmax(0, 320px))`,
         alignItems: 'start',
         gap: 16,
-        color: 'var(--fr-theme-300)',
-        fontFamily: 'var(--fr-font-display)',
       }}
     >
       {states.flatMap(({ label, props }) =>
         meta.argTypes.size.options.map((size) => (
-          <label
+          <TextInput
             key={`${label}-${size}`}
-            style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: 8 }}
-          >
-            {label} / {size}
-            <TextInput size={size} defaultValue="Mastodon" {...props} />
-          </label>
+            label={`${label} / ${size}`}
+            size={size}
+            defaultValue="Mastodon"
+            {...props}
+          />
         ))
       )}
     </div>
