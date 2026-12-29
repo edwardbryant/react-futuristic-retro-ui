@@ -47,6 +47,19 @@
   border: 1px solid rgb(from var(--fr-theme-300) r g b / 55%);
 }
 
+/* A line from the bar to the value's bracket, across the bar's padding and the gap after it */
+.Meter__track::after {
+  content: "";
+  position: absolute;
+  top: calc(50% - 1px);
+
+  /* Starts outside the bar's border */
+  left: calc(100% + 1px);
+  width: calc(2 * var(--fr-space-2));
+  height: 2px;
+  background: currentcolor;
+}
+
 .Meter__fill {
   width: var(--level);
   height: 100%;
