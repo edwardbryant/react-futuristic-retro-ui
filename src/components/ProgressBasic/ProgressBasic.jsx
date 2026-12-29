@@ -1,5 +1,6 @@
 import { forwardRef, useId } from 'react';
 import { getFraction, getWholePart } from '../../helpers/progress';
+import { ChevronRightIcon } from '../../icons';
 import { useProgressSound } from '../../sounds/useProgressSound';
 import CharacterRow from './CharacterRow';
 import styles from './ProgressBasic.module.css';
@@ -59,7 +60,10 @@ const ProgressBasic = ({
       className={classes}
       style={{ ...style, '--progress': `${fraction * 100}%` }}
     >
-      <span id={labelId}>{label}</span>
+      <span className={styles.ProgressBasic__label}>
+        <ChevronRightIcon className={styles.ProgressBasic__icon} width={16} height={16} />
+        <span id={labelId}>{label}</span>
+      </span>
       <div className={styles.ProgressBasic__bar} aria-hidden="true">
         <div className={styles.ProgressBasic__track}>
           {characterRow}

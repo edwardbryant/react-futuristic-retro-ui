@@ -1,7 +1,12 @@
+/* The sizes and spacing match Meter, so the two line up in a stack */
 .ProgressBasic {
   display: flex;
-  align-items: center;
   gap: var(--fr-space-2);
+  box-sizing: border-box;
+  min-height: 36px;
+
+  /* The same as Meter's padding and border together */
+  padding: 6px;
   color: var(--fr-theme-400);
   font: 14px/1 var(--fr-font-display);
   letter-spacing: 0.08em;
@@ -12,14 +17,44 @@
   text-shadow: none;
 }
 
+.ProgressBasic__label,
+.ProgressBasic__bar,
+.ProgressBasic__percent {
+  display: flex;
+  align-items: center;
+  padding-inline: var(--fr-space-2);
+}
+
+.ProgressBasic__label {
+  gap: var(--fr-space-1);
+}
+
+.ProgressBasic__icon {
+  flex: none;
+}
+
 .ProgressBasic__bar {
   flex: 1;
   min-width: 0;
 }
 
+/*
+ * A line from the bar to the percentage's bracket. The negative margin takes it across the bar's
+ * padding and the gap after it. It grows to fill any space left by the squares or characters.
+ */
+.ProgressBasic__bar::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  margin-right: calc(-2 * var(--fr-space-2));
+  background: currentcolor;
+}
+
 .ProgressBasic__track {
   position: relative;
+  flex: none;
   box-sizing: border-box;
+  width: 100%;
   height: 12px;
 }
 
@@ -32,15 +67,40 @@
 
 /* Always wide enough for 100%, so the bar doesn't change size as the number grows */
 .ProgressBasic__percent {
-  min-width: calc(4ch + 0.32em);
-  text-align: right;
+  position: relative;
+  justify-content: flex-end;
+  min-width: calc(4 * (1ch + 0.08em));
+
+  /* Leaves a gap between the text and the brackets */
+  padding-inline: 12px;
+}
+
+/* Brackets, drawn with borders like the bracket IconButton's */
+.ProgressBasic__percent::before,
+.ProgressBasic__percent::after {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  box-sizing: border-box;
+  width: 6px;
+  border: 1px solid currentcolor;
+}
+
+.ProgressBasic__percent::before {
+  left: 0;
+  border-right: 0;
+}
+
+.ProgressBasic__percent::after {
+  right: 0;
+  border-left: 0;
 }
 
 /* SOLID AND ACCENT */
 
 .ProgressBasic--solid .ProgressBasic__track,
 .ProgressBasic--accent .ProgressBasic__track {
-  border: 1px solid rgb(from var(--fr-theme-300) r g b / 55%);
+  border: 1px solid currentcolor;
 }
 
 .ProgressBasic--solid .ProgressBasic__fill {
@@ -73,8 +133,13 @@
 /* Each cell is a 12px square and a 2px gap */
 .ProgressBasic--squares {
   --cell: 14px;
-  --square-border: rgb(from var(--fr-theme-300) r g b / 55%);
+  --square-border: currentcolor;
   --square-edge: linear-gradient(90deg, transparent 1px, var(--square-border) 0 11px, transparent 0);
+}
+
+/* Starts the line at the last square, rather than after the gap beside it */
+.ProgressBasic--squares .ProgressBasic__bar::after {
+  margin-left: -2px;
 }
 
 .ProgressBasic--squares .ProgressBasic__track {
