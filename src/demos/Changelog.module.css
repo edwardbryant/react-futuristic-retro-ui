@@ -1,0 +1,70 @@
+/* The content is made from Markdown, so its elements have no class names */
+.Changelog__content {
+  box-sizing: border-box;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 48px var(--fr-space-4);
+  color: var(--fr-theme-300);
+
+  /* Easier to read at length than the display font */
+  font: 1rem/1.6 system-ui, sans-serif;
+}
+
+.Changelog__content h1,
+.Changelog__content h2,
+.Changelog__content h3 {
+  color: var(--fr-theme-200);
+  font-family: var(--fr-font-display);
+  font-weight: normal;
+  line-height: 1.1;
+}
+
+.Changelog__content h1 {
+  margin: 0 0 var(--fr-space-4);
+  font-size: clamp(2.75rem, 8vw, 5rem);
+  text-shadow: 0 0 12px rgb(from var(--fr-theme-300) r g b / 55%);
+}
+
+.Changelog__content h2 {
+  margin: 56px 0 var(--fr-space-3);
+  padding-bottom: var(--fr-space-2);
+  border-bottom: 1px solid var(--fr-theme-500);
+  font-size: 2rem;
+}
+
+.Changelog__content h2:first-child {
+  margin-top: 0;
+}
+
+.Changelog__content h3 {
+  margin: var(--fr-space-4) 0 var(--fr-space-2);
+  font-size: 1.5rem;
+}
+
+.Changelog__content p,
+.Changelog__content ul {
+  max-width: 75ch;
+  margin: 0 0 var(--fr-space-3);
+}
+
+.Changelog__content ul {
+  padding-left: 1.5em;
+}
+
+.Changelog__content li {
+  margin-bottom: var(--fr-space-2);
+}
+
+.Changelog__content a {
+  color: inherit;
+  text-underline-offset: 0.2em;
+}
+
+.Changelog__content a:hover {
+  color: var(--fr-theme-200);
+}
+
+.Changelog__content code {
+  color: var(--fr-theme-200);
+  font-size: 0.9em;
+}

@@ -6,7 +6,7 @@ import GetInvolved from '../src/demos/GetInvolved';
 
 /* Goes around every Docs page, to add a section at the bottom */
 const DocsPage = ({ children, context, ...rest }) => {
-  // Stories set the theme themselves, but this is for pages without any, such as the changelog
+  // Stories set the theme themselves, but not on this page if they're all in frames, like CrtScreen's
   useEffect(() => {
     // Reads this page's own setting, as examples in frames send events with their default theme
     const setTheme = () => {

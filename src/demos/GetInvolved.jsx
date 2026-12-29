@@ -20,7 +20,7 @@ const ITEMS = [
   },
 ];
 
-/* Shown at the bottom of the welcome page, and of every Docs page by .storybook/DocsPage.jsx */
+/* Shown at the bottom of the welcome and changelog pages, and of every Docs page by .storybook/DocsPage.jsx */
 const GetInvolved = () => (
   <>
     <Divider variant="accent" />

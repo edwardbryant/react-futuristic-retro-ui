@@ -7,8 +7,10 @@ addons.setConfig({
   // Every group in the sidebar starts closed. Add any new group here, in lowercase.
   sidebar: { collapsedRoots: ['demos', 'icons', 'sounds', 'themes', 'components'] },
   layoutCustomisations: {
-    // The welcome page has no controls or actions, so it gets the space instead
-    showPanel: ({ storyId }, defaultValue) => (storyId === 'welcome--welcome' ? false : defaultValue),
+    // These pages have no controls or actions, so they get the space instead
+    showPanel: ({ storyId }, defaultValue) => (
+      ['welcome--welcome', 'changelog--changelog'].includes(storyId) ? false : defaultValue
+    ),
   },
   theme: {
     // Light or dark, to match the computer's setting
