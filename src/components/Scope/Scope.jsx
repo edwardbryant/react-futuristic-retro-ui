@@ -1,4 +1,5 @@
 import { forwardRef, useEffect, useId, useRef } from 'react';
+import { isPast } from '../../helpers/thresholds';
 import { useReducedMotion } from '../../helpers/useReducedMotion';
 import {
   FLAT_PATH,
@@ -35,14 +36,6 @@ const animateOnScreen = (element, draw) => {
     observer.disconnect();
     cancelAnimationFrame(frame);
   };
-};
-
-/* Whether the latest reading is past a threshold, on the side it warns about */
-const isPast = (readings, { value, warn }) => {
-  const latest = readings.findLast(Number.isFinite);
-  if (warn === 'above') return latest > value;
-  if (warn === 'below') return latest < value;
-  return false;
 };
 
 /**
@@ -139,7 +132,7 @@ const Scope = ({
   const lines = limits.map((limit) => ({
     y: getThresholdY(limit.value, range),
     label: limit.label,
-    isWarning: isPast(readings, limit),
+    isWarning: isPast(readings.findLast(Number.isFinite), limit),
   }));
   if (mode === 'still') path = getVoicePath(STILL_SECONDS, targetLevel ?? getSpeechLevel(STILL_SECONDS));
 
