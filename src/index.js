@@ -17,6 +17,7 @@ export * from './components/PulsatingText';
 export * from './components/Rating';
 export * from './components/Scope';
 export * from './components/SpecList';
+export * from './components/Terminal';
 export * from './components/TextInput';
 export { useHotkey } from './hotkeys/useHotkey';
 export * from './icons';

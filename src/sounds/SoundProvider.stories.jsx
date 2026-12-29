@@ -19,7 +19,7 @@ const meta = {
       control: 'boolean',
     },
     sounds: {
-      description: 'URLs of audio files to play instead of the built-in sounds, as `click`, `hover`, `progress` and `complete`. `null` turns that sound off',
+      description: 'URLs of audio files to play instead of the built-in sounds, as `click`, `hover`, `progress`, `complete` and `line`. `null` turns that sound off',
       control: false,
     },
     children: {
@@ -36,7 +36,7 @@ const rowStyle = { display: 'flex', alignItems: 'center', gap: 16 };
 /**
  * Plays a sound when a button is clicked, and when a mouse moves onto it. `ProgressBasic`,
  * `ProgressModules` and `ProgressTravel` also have sounds, for `progress` as they go and
- * `complete` when they're done. Browsers block sound until the first click or key press on the page, so hovering is
+ * `complete` when they're done, and `Terminal` has one for each `line`. Browsers block sound until the first click or key press on the page, so hovering is
  * silent before that.
  *
  * It's a separate import, so apps that don't use sounds never load it.
@@ -67,7 +67,7 @@ export const Default = {
 
 /**
  * Pass the URLs of your own audio files in `sounds`. The names are `click`, `hover`,
- * `progress` and `complete`. Leave one out to keep the built-in sound, or set it to `null` to
+ * `progress`, `complete` and `line`. Leave one out to keep the built-in sound, or set it to `null` to
  * turn it off.
  */
 export const CustomSounds = {

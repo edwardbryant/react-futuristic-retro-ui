@@ -31,6 +31,7 @@ See [the live Storybook](https://edwardbryant.github.io/react-futuristic-retro-u
 | `RatingGroup`                | Stacks several `Rating`s so they line up                           |
 | [`Scope`](#scope)            | A glowing oscilloscope trace, for decoration, data or live sound   |
 | `SpecList`                   | A list of labels and their values, such as a ship's specifications |
+| [`Terminal`](#terminal)      | Output that appears line by line, with an optional command line    |
 | `TextInput`                  | A single-line text field with an optional prompt and clear button  |
 
 **Icons**
@@ -321,6 +322,39 @@ Add a `title` to show a heading above the trace. Screen readers skip the trace u
 `title` or a `label`, which can say more, such as the latest reading. The made-up voice holds still for people who prefer
 reduced motion, but `values` and `analyser` still update.
 
+## Terminal
+
+`Terminal` shows output one line at a time, and plays a [sound](#sounds) for each. Add to the end of
+`lines` to show more. For a command line, pass `onCommand`, and add the command and your app's
+response to `lines`:
+
+```jsx
+import { useState } from 'react';
+import { Terminal } from 'react-futuristic-retro-ui';
+
+const ShipComputer = () => {
+  const [lines, setLines] = useState(['Welcome aboard.', 'All systems are stable.']);
+
+  const handleCommand = (command) => {
+    setLines([
+      ...lines,
+      { type: 'command', text: command },
+      { type: 'response', text: `Unknown command: ${command}` },
+    ]);
+  };
+
+  return <Terminal lines={lines} onCommand={handleCommand} style={{ height: 240 }} />;
+};
+```
+
+- A plain string is typed out after a `>`, a character at a time.
+- `response` lines are dimmer, and each appears whole.
+- `command` lines appear right away, as the user has already typed them.
+
+It grows to fit its lines unless you set a height, as here. Then it scrolls to follow the newest one.
+`lineDelay` and `typeDelay` set the speed in milliseconds, and `instant` shows everything at once.
+For people who prefer reduced motion, lines still appear one at a time, but aren't typed out.
+
 ## Icons
 
 Icons match the size and color of the text around them, and accept any `<svg>` attribute:
@@ -355,13 +389,13 @@ import { SoundProvider } from 'react-futuristic-retro-ui/sounds';
 
 Buttons, including `TextInput`'s clear button, then play a sound on hover (mouse only) and on
 click. `ProgressBasic`, `ProgressModules` and `ProgressTravel` play one as they progress, and
-another when they're complete. Browsers block audio until the user first clicks or presses a key, so earlier
+another when they're complete. `Terminal` plays one as each line appears. Browsers block audio until the user first clicks or presses a key, so earlier
 sounds are silent. `ProgressModules` has its own built-in progress sounds, but your own
 files replace them for all three.
 Progress sounds play 25% quieter than the `volume` you set, including your own files.
 
 To use your own audio files, pass their URLs in `sounds`, as `click`, `hover`,
-`progress` or `complete`. Leave one out to keep the built-in sound, or set it to
+`progress`, `complete` or `line`. Leave one out to keep the built-in sound, or set it to
 `null` to turn it off:
 
 ```jsx

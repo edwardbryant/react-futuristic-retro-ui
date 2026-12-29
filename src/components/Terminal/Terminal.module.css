@@ -1,0 +1,112 @@
+.Terminal {
+  box-sizing: border-box;
+  overflow-y: auto;
+  color: var(--fr-theme-200);
+  font-family: var(--fr-font-display);
+  font-size: 18px;
+  line-height: 1.2;
+  letter-spacing: 0.06em;
+  scrollbar-color: var(--fr-theme-500) transparent;
+}
+
+.Terminal:focus-visible {
+  outline: 1px solid var(--fr-theme-100);
+  outline-offset: 2px;
+}
+
+.Terminal__line {
+  margin: 0 0 1px;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.Terminal__line--response {
+  color: var(--fr-theme-400);
+}
+
+/* Keeps each command together with its responses */
+.Terminal__line--response + .Terminal__line:not(.Terminal__line--response) {
+  margin-top: 12px;
+}
+
+.Terminal__prompt {
+  color: var(--fr-theme-300);
+}
+
+.Terminal__cursor {
+  display: inline-block;
+  width: 0.55em;
+  height: 1em;
+  margin-inline-start: 2px;
+  background: var(--fr-theme-300);
+  vertical-align: -0.12em;
+  animation: terminal-blink 1.06s steps(1) infinite;
+}
+
+/* COMMAND LINE */
+
+.Terminal__form {
+  display: flex;
+  gap: 0.5em;
+}
+
+.Terminal__output:has(> :last-child.Terminal__line--response) + .Terminal__form {
+  margin-top: 12px;
+}
+
+.Terminal__input {
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: none;
+  color: inherit;
+  caret-color: var(--fr-theme-300);
+  caret-shape: block;
+  font: inherit;
+  letter-spacing: inherit;
+  text-shadow: inherit;
+}
+
+.Terminal__input::selection {
+  background: var(--fr-theme-300);
+  color: var(--fr-theme-black);
+  text-shadow: none;
+}
+
+/* A dim cursor marks where to type. Once focused, the browser's own cursor replaces it. */
+.Terminal__input:placeholder-shown:not(:focus) {
+  background: linear-gradient(var(--fr-theme-400) 0 0) 0 50% / 0.55em 1em no-repeat;
+}
+
+.Terminal__form:focus-within > .Terminal__prompt {
+  color: var(--fr-theme-100);
+}
+
+/* GLOW */
+
+.Terminal--blur {
+  text-shadow: 0 0 6px rgb(from var(--fr-theme-300) r g b / 60%);
+}
+
+/* Faint, as a stronger glow would leave this darker text with too little contrast */
+.Terminal--blur .Terminal__line--response {
+  text-shadow: 0 0 6px rgb(from var(--fr-theme-300) r g b / 20%);
+}
+
+.Terminal--blur .Terminal__cursor {
+  box-shadow: 0 0 6px rgb(from var(--fr-theme-300) r g b / 80%);
+}
+
+@keyframes terminal-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .Terminal__cursor {
+    animation: none;
+  }
+}
