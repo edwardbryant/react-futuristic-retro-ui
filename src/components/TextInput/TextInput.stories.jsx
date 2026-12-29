@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { Button } from '../Button';
 import TextInput from './TextInput';
 
@@ -154,6 +155,82 @@ const ShipForm = ({ onSave }) => {
       </div>
     </div>
   ),
+};
+
+const ErrorMessageDemo = (args) => {
+  const [error, setError] = useState();
+
+  const handleSubmit = (event) => {
+    event.preventDefault();
+    const name = event.currentTarget.elements.shipName.value.trim();
+    setError(name.length < 3 ? 'Use at least 3 characters' : undefined);
+  };
+
+  return (
+    <form
+      onSubmit={handleSubmit}
+      style={{ color: 'var(--fr-theme-300)', fontFamily: 'var(--fr-font-display)' }}
+    >
+      <label htmlFor="new-ship-name" style={{ display: 'block', marginBottom: 8 }}>Ship name</label>
+      <div style={{ display: 'flex', alignItems: 'flex-start', gap: 8 }}>
+        <TextInput
+          {...args}
+          id="new-ship-name"
+          name="shipName"
+          error={error}
+          onChange={() => setError(undefined)}
+        />
+        <Button type="submit" size={args.size}>Save</Button>
+      </div>
+    </form>
+  );
+};
+
+/**
+ * Checks the text when the form is submitted. Press Save with fewer than 3 characters to see the
+ * message, then type to clear it. `alignItems` stops the button stretching when the message appears.
+ */
+export const ErrorMessage = {
+  parameters: {
+    controls: { exclude: ['error', 'id', 'onChange'] },
+    docs: {
+      source: {
+        code: `import { useState } from 'react';
+import { Button, TextInput } from 'react-futuristic-retro-ui';
+
+const ShipForm = () => {
+  const [error, setError] = useState();
+
+  const handleSubmit = (event) => {
+    event.preventDefault();
+    const name = event.currentTarget.elements.shipName.value.trim();
+    setError(name.length < 3 ? 'Use at least 3 characters' : undefined);
+  };
+
+  return (
+    <form onSubmit={handleSubmit}>
+      <label htmlFor="ship-name">Ship name</label>
+      <div style={{ display: 'flex', alignItems: 'flex-start', gap: 8 }}>
+        <TextInput
+          id="ship-name"
+          name="shipName"
+          error={error}
+          onChange={() => setError(undefined)}
+        />
+        <Button type="submit">Save</Button>
+      </div>
+    </form>
+  );
+};`,
+      },
+    },
+  },
+  args: {
+    'aria-label': undefined,
+    placeholder: undefined,
+    defaultValue: 'M'
+  },
+  render: (args) => <ErrorMessageDemo {...args} />,
 };
 
 /* Columns come from the size options in argTypes. Add an entry here for each new on/off prop. */
