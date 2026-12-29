@@ -75,6 +75,11 @@
   padding-inline: 12px;
 }
 
+/* Brighter than the brackets, which match the line and the bar's border */
+.ProgressBasic__percentText {
+  color: var(--fr-theme-200);
+}
+
 /* Brackets, drawn with borders like the bracket IconButton's */
 .ProgressBasic__percent::before,
 .ProgressBasic__percent::after {

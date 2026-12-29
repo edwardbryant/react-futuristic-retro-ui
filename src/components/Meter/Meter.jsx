@@ -87,7 +87,9 @@ const Meter = ({
             ))}
         </div>
       </div>
-      <span className={styles.Meter__value}>{valueText}</span>
+      <span className={styles.Meter__value}>
+        <span className={styles.Meter__valueText}>{valueText}</span>
+      </span>
     </div>
   );
 };

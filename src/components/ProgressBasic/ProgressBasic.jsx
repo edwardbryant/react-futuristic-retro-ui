@@ -70,7 +70,9 @@ const ProgressBasic = ({
           <div className={styles.ProgressBasic__fill}>{characterRow}</div>
         </div>
       </div>
-      <span className={styles.ProgressBasic__percent}>{percent}%</span>
+      <span className={styles.ProgressBasic__percent}>
+        <span className={styles.ProgressBasic__percentText}>{percent}%</span>
+      </span>
     </div>
   );
 };

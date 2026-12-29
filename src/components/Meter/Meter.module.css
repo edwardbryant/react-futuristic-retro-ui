@@ -88,6 +88,11 @@
   white-space: pre;
 }
 
+/* Brighter than the brackets, which match the line and the bar's border */
+.Meter__valueText {
+  color: var(--fr-theme-200);
+}
+
 /* Brackets, drawn with borders like the bracket IconButton's */
 .Meter__value::before,
 .Meter__value::after {
@@ -113,6 +118,11 @@
 
 .Meter--warning {
   color: var(--fr-theme-200);
+}
+
+/* Everything else is already as bright as the value usually is */
+.Meter--warning .Meter__valueText {
+  color: var(--fr-theme-100);
 }
 
 /* The same stripes as the urgent AlertBanner */
