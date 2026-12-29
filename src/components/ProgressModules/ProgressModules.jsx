@@ -59,7 +59,7 @@ const ProgressModules = ({
     >
       <div className={styles.ProgressModules__header}>
         <span id={labelId}>{label}</span>
-        <span>{percent}%</span>
+        <span className={styles.ProgressModules__percent}>{percent}%</span>
       </div>
       <div className={styles.ProgressModules__squares} style={{ gridTemplateColumns: `repeat(${columns}, 1fr)` }}>
         {fillOrder.map((place, index) => {

@@ -17,6 +17,10 @@
   text-transform: uppercase;
 }
 
+.ProgressModules__percent {
+  color: var(--fr-theme-200);
+}
+
 .ProgressModules__squares {
   display: grid;
   gap: 2px;
