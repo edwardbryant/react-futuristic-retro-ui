@@ -143,6 +143,43 @@ Set these on `:root` to change the whole page, or on any element to change just 
 Most text uses `--fr-theme-300`, and quieter text uses `--fr-theme-400`. The
 [full list](src/styles/tokens.css) has every value.
 
+### Building your own components
+
+Use the same variables in your own components, and they'll match the library's and follow the
+theme:
+
+```css
+.gauge {
+  padding: var(--fr-space-3);
+  color: var(--fr-theme-300);
+  background: var(--fr-theme-600);
+  border: 1px solid var(--fr-theme-400);
+  border-radius: var(--fr-radius);
+  font-family: var(--fr-font-display);
+}
+```
+
+Each color has a role:
+
+| Variable           | Used for                                         |
+| ------------------ | ------------------------------------------------ |
+| `--fr-theme-100`   | Brightest highlights, focused or active text     |
+| `--fr-theme-200`   | Headings, hover text, glows                      |
+| `--fr-theme-300`   | Main text, borders, fills                        |
+| `--fr-theme-400`   | Secondary text, quieter borders                  |
+| `--fr-theme-500`   | Dividers and inactive parts (too dark for text)  |
+| `--fr-theme-600`   | Panel and button backgrounds (too dark for text) |
+| `--fr-theme-black` | Page background                                  |
+
+For a see-through color, use `rgb(from var(--fr-theme-300) r g b / 25%)`.
+
+To use a color in JavaScript, such as for a canvas or chart, read it from an element inside the
+themed part of the page. Read it again if the theme changes:
+
+```js
+const color = getComputedStyle(element).getPropertyValue('--fr-theme-300').trim();
+```
+
 ### Cascade layer
 
 The library's CSS is in a cascade layer called `fr`. Your own CSS always beats it, whatever the
