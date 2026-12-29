@@ -2,6 +2,7 @@ import { createElement } from 'react';
 import { SoundProvider } from '../src/sounds';
 import '../src/styles/fonts.css';
 import '../src/styles/tokens.css';
+import DocsPage from './DocsPage';
 import { storybookThemes } from './storybookThemes';
 import { themes } from './themes';
 
@@ -20,7 +21,7 @@ const preview = {
       },
     },
     // Always dark, to match the components
-    docs: { theme: storybookThemes.dark },
+    docs: { theme: storybookThemes.dark, container: DocsPage },
     controls: {
       matchers: {
         color: /(background|color)$/i,
