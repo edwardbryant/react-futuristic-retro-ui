@@ -25,7 +25,7 @@ const meta = {
       control: 'boolean',
     },
     error: {
-      description: "Says what's wrong with the text, shown in a striped row attached under the field. Screen readers announce it when it appears. Use `true` to mark the field without a message",
+      description: "Says what's wrong with the text, shown in a striped row attached under the field. Screen readers announce it when it appears. Use `true` to show only the stripes, such as when the message is somewhere else",
       control: 'text',
     },
     blur: {
@@ -77,6 +77,14 @@ export const WithError = {
   args: {
     defaultValue: 'M',
     error: 'Use at least 3 characters'
+  }
+};
+
+/* `true` shows only the stripes, for when the message is somewhere else, such as an `AlertBanner` */
+export const WithErrorNoMessage = {
+  args: {
+    defaultValue: 'M',
+    error: true
   }
 };
 

@@ -31,7 +31,7 @@ const getClearButtonProps = (size) =>
  * @param {number | string} [props.width] A fixed width in pixels, such as 300, or a percentage of the space around it, such as '50%'. 320 pixels by default, and never wider than that space
  * @param {boolean} [props.prompt] Shows a > before the text, like a command line
  * @param {boolean} [props.clearable] Adds a button at the right end that clears the text. It's hidden while the field is empty, read-only or disabled
- * @param {import('react').ReactNode} [props.error] Says what's wrong with the text, shown in a striped row attached under the field. Screen readers announce it when it appears. Use `true` to mark the field without a message
+ * @param {import('react').ReactNode} [props.error] Says what's wrong with the text, shown in a striped row attached under the field. Screen readers announce it when it appears. Use `true` to show only the stripes, such as when the message is somewhere else
  * @param {boolean} [props.blur] Adds a soft glow to the text and border
  * @param {boolean} [props.sound] Plays sounds for the clear button, when inside a `SoundProvider`. Set to false to turn them off
  * @param {string} [props.id] Id of the `<input>` itself, for its label's `htmlFor`, tests, styles or scripts
@@ -55,15 +55,16 @@ const TextInput = ({
   const errorId = useId();
   const hasMessage = Boolean(error) && error !== true;
 
-  // Keeps the last message after the error is cleared, to show while it slides away
-  const [message, setMessage] = useState(null);
-  if (hasMessage && message !== error) setMessage(error);
-  const isClosing = !hasMessage && message !== null;
+  // Keeps the last error after it's cleared, to show while it slides away
+  const [lastError, setLastError] = useState(null);
+  if (error && lastError !== error) setLastError(error);
+  const isClosing = !error && lastError !== null;
+  const shownError = error || lastError;
 
   // A timer rather than the transition's end event, which doesn't come if there's no transition
   useEffect(() => {
     if (!isClosing) return undefined;
-    const timer = setTimeout(() => setMessage(null), SLIDE_MS);
+    const timer = setTimeout(() => setLastError(null), SLIDE_MS);
     return () => clearTimeout(timer);
   }, [isClosing]);
 
@@ -107,17 +108,21 @@ const TextInput = ({
           </span>
         )}
       </span>
-      {(hasMessage || isClosing) && (
+      {shownError && (
         <span
           className={`${styles.TextInput__errorSlide} ${isClosing ? styles['TextInput__errorSlide--closing'] : ''}`.trim()}
           aria-hidden={isClosing || undefined}
         >
-          <span id={errorId} className={styles.TextInput__error} role={isClosing ? undefined : 'alert'}>
-            <PulsatingText blur={blur} className={styles.TextInput__errorMessage}>
-              <WarningIcon className={styles.TextInput__errorIcon} />
-              <span className={styles.TextInput__errorText}>{hasMessage ? error : message}</span>
-            </PulsatingText>
-          </span>
+          {shownError === true ? (
+            <span className={`${styles.TextInput__error} ${styles['TextInput__error--empty']}`} />
+          ) : (
+            <span id={errorId} className={styles.TextInput__error} role={isClosing ? undefined : 'alert'}>
+              <PulsatingText blur={blur} className={styles.TextInput__errorMessage}>
+                <WarningIcon className={styles.TextInput__errorIcon} />
+                <span className={styles.TextInput__errorText}>{shownError}</span>
+              </PulsatingText>
+            </span>
+          )}
         </span>
       )}
     </span>

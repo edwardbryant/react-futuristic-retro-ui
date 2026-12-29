@@ -163,15 +163,6 @@
 
 /* ERROR */
 
-/* Without a message, the field has to show it. Dashed as well as brighter, so it doesn't rely on color. */
-.TextInput--error:not(:has(.TextInput__error)) .TextInput__input {
-  border-style: dashed;
-}
-
-.TextInput--error:not(:has(.TextInput__error)) .TextInput__input:not(:focus) {
-  border-color: var(--fr-theme-200);
-}
-
 /*
  * Slides the row down from behind the input as it appears. This opens from no height to the row's
  * full height, with the row held at the bottom, so whatever is below moves down smoothly too.
@@ -212,6 +203,25 @@
   letter-spacing: 0.04em;
 }
 
+/* A slim strip of only stripes, for an error with no message */
+.TextInput__error--empty {
+  position: relative;
+  height: 8px;
+  padding: 0;
+}
+
+/* Brighter stripes on top that fade in and out, at the same pace as PulsatingText */
+.TextInput__error--empty::before {
+  --bright-stripe: rgb(from var(--fr-theme-300) r g b / 75%);
+
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, var(--bright-stripe) 20%, transparent 0 50%, var(--bright-stripe) 0 70%, transparent 0) 0 0 / 7px 7px;
+  opacity: 0;
+  animation: text-input-stripe-pulse 3s ease-in-out infinite;
+}
+
 /* Keeps the text readable, with the stripes showing around it */
 .TextInput__errorMessage {
   display: flex;
@@ -249,6 +259,12 @@
   }
 }
 
+@keyframes text-input-stripe-pulse {
+  50% {
+    opacity: 1;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .TextInput__errorSlide {
     transition: none;
@@ -257,5 +273,11 @@
 
   .TextInput__errorSlide--closing {
     visibility: hidden;
+  }
+
+  /* Stays bright instead */
+  .TextInput__error--empty::before {
+    opacity: 1;
+    animation: none;
   }
 }
