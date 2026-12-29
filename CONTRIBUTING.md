@@ -33,7 +33,7 @@ which is what the Playwright command installs.
 | Command                      | What it does                                      |
 | ---------------------------- | ------------------------------------------------- |
 | `npm run storybook`          | Start Storybook on http://localhost:6006          |
-| `npm run build`              | Build the library into `dist/`                    |
+| `npm run build`              | Build the library and its types into `dist/`      |
 | `npm run build-storybook`    | Build a static Storybook into `storybook-static/` |
 | `npm run test`               | Test that every story renders and is accessible   |
 | `npm run lint`               | Run ESLint and Stylelint                          |
@@ -70,6 +70,9 @@ Create `src/components/MyThing/` with `MyThing.jsx`, `MyThing.module.css`,
   The comment lets apps leave out components they don't use. Don't set `displayName`, which stops
   that working.
 - Document every prop with JSDoc, and add a matching entry to `argTypes` in the stories.
+- The build makes the TypeScript types from the JSDoc, so give every prop a type, and put `[]` around
+  the optional ones. Say which attributes a component accepts in the same words as the others, such
+  as "Also accepts all native `<div>` attributes".
 - If your change affects people using the library, update the README too.
 
 ### Styles

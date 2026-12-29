@@ -81,6 +81,8 @@ Import only the components you need. Bundlers that remove unused code, such as V
 out of your app's production build. The stylesheet is a single file, so it always includes every
 component's styles.
 
+Types for TypeScript are included. Each component's props have a type too, such as `ButtonProps`.
+
 Every component and its props are in the
 [Storybook](https://edwardbryant.github.io/react-futuristic-retro-ui/).
 
