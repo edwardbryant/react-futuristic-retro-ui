@@ -63,23 +63,29 @@ const FEEDBACK = [
   },
 ];
 
-/* Stories are inside a frame, so links to other pages in Storybook have to open in the whole window */
-const getPageProps = (page) => ({ href: `./?path=${page}`, target: '_top' });
+/*
+ * Stories are inside a frame, so links to other pages in Storybook have to open in the whole window.
+ * That reloads the toolbar, so the link passes on what's selected in its Theme and Sound menus.
+ */
+const getPageProps = (page, { theme, sound }) => ({
+  href: `./?path=${page}&globals=theme:${theme};sound:${sound}`,
+  target: '_top',
+});
 
-const Cards = ({ items, variant }) => (
+const Cards = ({ items, variant, globals }) => (
   <div className={styles.Welcome__cards}>
     {items.map(({ title, text, link, page, href }) => (
       <Panel key={title} title={title} headingLevel={3} variant={variant}>
         <div className={styles.Welcome__card}>
           <p>{text}</p>
-          <Button size="small" {...(page ? getPageProps(page) : { href, target: '_blank' })}>{link}</Button>
+          <Button size="small" {...(page ? getPageProps(page, globals) : { href, target: '_blank' })}>{link}</Button>
         </div>
       </Panel>
     ))}
   </div>
 );
 
-const WelcomePage = () => (
+const WelcomePage = ({ globals }) => (
   <main className={styles.Welcome}>
     <Background variant="stars">
       <Background variant="3d-grid">
@@ -87,7 +93,7 @@ const WelcomePage = () => (
           <h1>React Futuristic Retro UI</h1>
           <p>The glowing screens and chunky controls of retro sci-fi computers, as React components.</p>
           <div className={styles.Welcome__links}>
-            <Button size="large" variant="accent" {...getPageProps('/story/demos-spaceship--spaceship')}>See the demo</Button>
+            <Button size="large" variant="accent" {...getPageProps('/story/demos-spaceship--spaceship', globals)}>See the demo</Button>
             <Button size="large" href={REPO} target="_blank">GitHub</Button>
             <Button size="large" href="https://www.npmjs.com/package/react-futuristic-retro-ui" target="_blank">npm</Button>
           </div>
@@ -98,7 +104,7 @@ const WelcomePage = () => (
     <Divider variant="accent" />
     <section className={styles.Welcome__section}>
       <h2>Explore</h2>
-      <Cards items={RESOURCES} />
+      <Cards items={RESOURCES} globals={globals} />
     </section>
     <section className={styles.Welcome__section}>
       <h2>Get involved</h2>
@@ -109,5 +115,5 @@ const WelcomePage = () => (
 
 /* Has the same name as its group, so Storybook shows one item in the sidebar instead of two */
 export const Welcome = {
-  render: () => <WelcomePage />,
+  render: (args, { globals }) => <WelcomePage globals={globals} />,
 };
