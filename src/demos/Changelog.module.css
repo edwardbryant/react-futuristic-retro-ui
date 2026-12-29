@@ -60,6 +60,11 @@
   text-underline-offset: 0.2em;
 }
 
+/* The version number, which is larger than the date after it */
+.Changelog__content h2 a {
+  font-size: 2.5rem;
+}
+
 .Changelog__content a:hover {
   color: var(--fr-theme-200);
 }
