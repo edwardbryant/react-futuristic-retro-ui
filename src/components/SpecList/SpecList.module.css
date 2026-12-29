@@ -4,6 +4,9 @@
   font-size: 1rem;
   letter-spacing: 0.04em;
   text-transform: uppercase;
+
+  /* Stops it picking up the glow of a CrtScreen around it */
+  text-shadow: none;
 }
 
 .SpecList__title {
@@ -56,7 +59,7 @@
 }
 
 /* Fainter than the values' glow, which would leave this darker text with too little contrast */
-.SpecList--blur > .SpecList__title {
+.SpecList.SpecList--blur {
   text-shadow: 0 0 6px rgb(from var(--fr-theme-300) r g b / 25%);
 }
 
