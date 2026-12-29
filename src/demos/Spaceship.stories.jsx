@@ -188,7 +188,7 @@ const SpaceshipDemo = () => {
         <Divider variant="accent" />
         <div style={panelsStyle}>
           <Panel title="Life support" actions={<IconButton label="Close"><CloseIcon /></IconButton>}>
-            <div style={stackStyle}>
+            <div style={{ ...stackStyle, gap: 4 }}>
               <ProgressBasic label="Oxygen" value={98} />
               <ProgressBasic label="Fusion" value={74} variant="accent" />
               <ProgressBasic label="Shield" value={61} variant="squares" />
