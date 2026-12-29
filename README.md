@@ -1,5 +1,10 @@
 # react-futuristic-retro-ui
 
+[![npm version](https://img.shields.io/npm/v/react-futuristic-retro-ui?color=ffb000)](https://www.npmjs.com/package/react-futuristic-retro-ui)
+[![Checks](https://github.com/edwardbryant/react-futuristic-retro-ui/actions/workflows/checks.yml/badge.svg?branch=main)](https://github.com/edwardbryant/react-futuristic-retro-ui/actions/workflows/checks.yml)
+[![Types included](https://img.shields.io/npm/types/react-futuristic-retro-ui?color=ffb000)](https://www.npmjs.com/package/react-futuristic-retro-ui)
+[![License: MIT](https://img.shields.io/npm/l/react-futuristic-retro-ui?color=ffb000)](LICENSE)
+
 ## Intro
 
 **react-futuristic-retro-ui** is a React component library that brings the glowing screens and chunky controls of retro sci-fi computers to modern web apps. It includes an expanding list of components as well as full-page monitor effects and sounds. Every component strives to be accessible and is documented in Storybook with live examples.
