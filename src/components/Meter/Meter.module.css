@@ -2,9 +2,12 @@
   display: flex;
   gap: var(--fr-space-2);
   box-sizing: border-box;
-
-  /* As tall as the urgent frame, so nothing below it moves when the level changes */
   min-height: 36px;
+
+  /* Leaves room for the urgent frame, so nothing moves when the level changes */
+  padding: 4px;
+  border: 2px solid transparent;
+  border-radius: var(--fr-radius);
   color: var(--fr-theme-400);
   font: 14px/1 var(--fr-font-display);
   letter-spacing: 0.08em;
@@ -19,6 +22,7 @@
 .Meter__value {
   display: flex;
   align-items: center;
+  padding-inline: var(--fr-space-2);
 }
 
 .Meter__label {
@@ -81,9 +85,7 @@
 .Meter--urgent {
   --stripe-color: rgb(from var(--fr-theme-300) r g b / 25%);
 
-  padding: 4px;
-  border: 2px solid var(--fr-theme-400);
-  border-radius: var(--fr-radius);
+  border-color: var(--fr-theme-400);
   background:
     linear-gradient(135deg, var(--stripe-color) 20%, transparent 0 50%, var(--stripe-color) 0 70%, transparent 0) 0 0 / 7px 7px,
     rgb(from var(--fr-theme-600) r g b / 90%);
@@ -94,7 +96,6 @@
 .Meter--urgent .Meter__label,
 .Meter--urgent .Meter__bar,
 .Meter--urgent .Meter__value {
-  padding-inline: var(--fr-space-2);
   background: var(--fr-theme-black);
 }
 

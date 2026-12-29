@@ -1,7 +1,7 @@
 import { forwardRef, useId } from 'react';
 import { getFraction } from '../../helpers/progress';
 import { isPast } from '../../helpers/thresholds';
-import { WarningIcon } from '../../icons';
+import { ChevronRightIcon, WarningIcon } from '../../icons';
 import PulsatingText from '../PulsatingText/PulsatingText';
 import styles from './Meter.module.css';
 
@@ -43,6 +43,7 @@ const Meter = ({
   const labelId = useId();
   const limits = thresholds.map((item) => (typeof item === 'number' ? { value: item } : item));
   const level = getLevel(value, limits);
+  const Icon = level ? WarningIcon : ChevronRightIcon;
   const getPosition = (number) => `${getFraction(number - min, max - min) * 100}%`;
   const valueText = `${value}${unit}`;
 
@@ -67,7 +68,7 @@ const Meter = ({
       style={{ ...style, '--level': getPosition(value), '--value-length': valueLength }}
     >
       <span className={styles.Meter__label}>
-        {level && <WarningIcon className={styles.Meter__icon} width={16} height={16} />}
+        <Icon className={styles.Meter__icon} width={16} height={16} />
         <span id={labelId}>
           {level === 'urgent' ? <PulsatingText blur={blur}>{label}</PulsatingText> : label}
         </span>
