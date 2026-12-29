@@ -22,7 +22,7 @@ const DocsPage = ({ children, context, ...rest }) => {
     <DocsContainer context={context} {...rest}>
       {children}
       <Unstyled>
-        <footer style={{ marginTop: 64, background: 'var(--fr-theme-black)' }}>
+        <footer style={{ marginTop: 64 }}>
           <GetInvolved />
         </footer>
       </Unstyled>
