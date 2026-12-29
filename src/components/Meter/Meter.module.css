@@ -85,7 +85,7 @@
 .Meter--urgent {
   --stripe-color: rgb(from var(--fr-theme-300) r g b / 25%);
 
-  border-color: var(--fr-theme-400);
+  border-color: var(--fr-theme-300);
   background:
     linear-gradient(135deg, var(--stripe-color) 20%, transparent 0 50%, var(--stripe-color) 0 70%, transparent 0) 0 0 / 7px 7px,
     rgb(from var(--fr-theme-600) r g b / 90%);
@@ -103,4 +103,8 @@
 
 .Meter--blur .Meter__fill {
   box-shadow: 0 0 6px rgb(from var(--fr-theme-300) r g b / 70%);
+}
+
+.Meter--urgent.Meter--blur {
+  box-shadow: 0 0 6px rgb(from var(--fr-theme-300) r g b / 45%);
 }

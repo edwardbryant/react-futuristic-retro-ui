@@ -44,7 +44,7 @@ const meta = {
       control: 'object',
     },
     blur: {
-      description: "Adds a soft glow to the bar, and to the label when it's urgent",
+      description: "Adds a soft glow to the bar, and to the label and border when it's urgent",
       control: 'boolean',
     },
     id: {

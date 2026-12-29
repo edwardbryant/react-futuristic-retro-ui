@@ -25,7 +25,7 @@ const getLevel = (value, limits) => {
  * @param {string} [props.label] Shown before the bar, and names the meter for screen readers
  * @param {string} [props.unit] Shown right after the value, such as '%'. Start it with a space to leave a gap, such as ' kPa'
  * @param {(number | { value: number, warn?: 'above' | 'below', type?: 'warning' | 'urgent' })[]} [props.thresholds] Marks on the bar at these values. With `warn`, the meter changes while the value is on that side. `type` is how serious that is, and is 'warning' by default
- * @param {boolean} [props.blur] Adds a soft glow to the bar, and to the label when it's urgent
+ * @param {boolean} [props.blur] Adds a soft glow to the bar, and to the label and border when it's urgent
  * @param {string} [props.id] Id of the meter, for targeting it in tests, styles or scripts
  */
 const Meter = ({
