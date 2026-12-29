@@ -4,9 +4,9 @@ const config = {
   // For the project's name in the sidebar
   staticDirs: [{ from: '../src/styles/fonts', to: '/fonts' }],
   addons: ['@storybook/addon-docs', '@storybook/addon-vitest', '@storybook/addon-a11y'],
-  // Sorts the groups, and the components in each, by name, except that Themes and Components are
-  // the last two groups. Stories keep the order in their file.
-  storySorts: [{ method: 'alphabetical', order: ['*', 'Themes', 'Components'] }],
+  // Sorts the groups, and the components in each, by name, except that Welcome is first, and Themes
+  // and Components are the last two groups. Stories keep the order in their file.
+  storySorts: [{ method: 'alphabetical', order: ['Welcome', '*', 'Themes', 'Components'] }],
   framework: {
     name: '@storybook/react-vite',
     options: {},

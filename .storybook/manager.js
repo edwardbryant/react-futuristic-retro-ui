@@ -4,6 +4,10 @@ import { storybookThemes } from './storybookThemes';
 
 /* Customizes Storybook's own interface. The styles for the name are in manager-head.html. */
 addons.setConfig({
+  layoutCustomisations: {
+    // The welcome page has no controls or actions, so it gets the space instead
+    showPanel: ({ storyId }, defaultValue) => (storyId === 'welcome--welcome' ? false : defaultValue),
+  },
   theme: {
     // Light or dark, to match the computer's setting
     ...storybookThemes[themes.normal.base],
