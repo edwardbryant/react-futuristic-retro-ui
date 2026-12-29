@@ -7,6 +7,7 @@ import { Divider } from '../components/Divider';
 import { IconButton } from '../components/IconButton';
 import { ImageBox } from '../components/ImageBox';
 import { List } from '../components/List';
+import { Meter } from '../components/Meter';
 import { Panel } from '../components/Panel';
 import { ProgressBasic } from '../components/ProgressBasic';
 import { ProgressModules } from '../components/ProgressModules';
@@ -47,6 +48,11 @@ const SHIP_DETAILS = [
 ];
 
 const ENGINE_CHECKS = ['Coolant flowing', 'Fuel lines sealed', 'Reactor shielded'];
+
+const CORE_LIMITS = [
+  { value: 750, warn: 'above' },
+  { value: 900, warn: 'above', type: 'urgent' },
+];
 
 const ANTENNA_ALERT = {
   type: 'warning',
@@ -227,6 +233,13 @@ const SpaceshipDemo = () => {
                 title="Output"
                 level={isTravelling ? 0.8 : 0.15}
                 label={`Engine output: ${isTravelling ? 'high' : 'idle'}`}
+              />
+              <Meter
+                label="Core temp"
+                value={isTravelling ? 790 : 540}
+                max={1000}
+                unit="°C"
+                thresholds={CORE_LIMITS}
               />
               <List title="Checks passed" items={ENGINE_CHECKS} blur={false} />
             </div>
