@@ -1,7 +1,8 @@
-import { forwardRef, Fragment } from 'react';
+import { forwardRef, Fragment, useImperativeHandle, useRef } from 'react';
 import { getFraction, getWholePart } from '../../helpers/progress';
 import { useProgressSound } from '../../sounds/useProgressSound';
 import Stars from './Stars';
+import { useCrowdedLabels } from './useCrowdedLabels';
 import styles from './ProgressTravel.module.css';
 
 /**
@@ -16,7 +17,7 @@ import styles from './ProgressTravel.module.css';
  * @param {string} [props.origin] Where the ship set out from, shown on the left
  * @param {string} [props.destination] Where the ship is going, shown on the right
  * @param {number} [props.steps] Number of dots between the planets, at least 2
- * @param {{ name: string, after: number }[]} [props.waypoints] Places along the way, each marked by a line. `after` is the dot it comes after, counting from 1
+ * @param {{ name: string, after: number }[]} [props.waypoints] Places along the way, each marked by a line. `after` is the dot it comes after, counting from 1. Names that don't fit are hidden, leaving the line
  * @param {boolean} [props.stars] Shows dim stars drifting past behind the ship
  * @param {boolean} [props.blur] Adds a soft glow to the ship, planets and dots
  * @param {boolean} [props.sound] Plays sounds, when inside a `SoundProvider`. Set to false to turn them off
@@ -36,12 +37,17 @@ const ProgressTravel = ({
   className,
   ...rest
 }, ref) => {
+  const rootRef = useRef(null);
+  const crowdedLabels = useCrowdedLabels(rootRef, waypoints, steps);
   const lastDot = Math.max(steps - 1, 1);
   const fraction = getFraction(value, max);
   const shipDot = getWholePart(fraction, lastDot);
   const hasArrived = shipDot === lastDot;
 
   useProgressSound(shipDot, lastDot, { enabled: sound, progress: 'tick', complete: 'blip' });
+
+  // Gives the app the same element that's used here
+  useImperativeHandle(ref, () => rootRef.current, []);
 
   const classes = [
     styles.ProgressTravel,
@@ -60,7 +66,7 @@ const ProgressTravel = ({
       aria-valuemax={100}
       aria-valuenow={getWholePart(fraction, 100)}
       {...rest}
-      ref={ref}
+      ref={rootRef}
       className={classes}
     >
       {stars && <Stars />}
@@ -82,7 +88,11 @@ const ProgressTravel = ({
               .filter(({ after }) => after === index + 1)
               .map((waypoint) => (
                 <span key={waypoint.name} className={styles.ProgressTravel__waypoint}>
-                  <span className={styles.ProgressTravel__waypointLabel}>{waypoint.name}</span>
+                  <span
+                    className={`${styles.ProgressTravel__waypointLabel} ${crowdedLabels.includes(waypoint.name) ? styles['ProgressTravel__waypointLabel--crowded'] : ''}`.trim()}
+                  >
+                    {waypoint.name}
+                  </span>
                 </span>
               ))}
           </Fragment>

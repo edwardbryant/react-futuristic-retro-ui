@@ -43,7 +43,7 @@ const meta = {
       control: { type: 'number', min: 2 },
     },
     waypoints: {
-      description: 'Places along the way, each marked by a line. `after` is the dot it comes after, counting from 1',
+      description: "Places along the way, each marked by a line. `after` is the dot it comes after, counting from 1. Names that don't fit are hidden, leaving the line",
       control: 'object',
     },
     stars: {
@@ -88,6 +88,18 @@ export const Waypoints = {
       { name: 'Relay 9', after: 28 },
     ]
   }
+};
+
+/* Names that would overlap are hidden, but their lines stay. They come back when there's room. */
+export const NarrowWaypoints = {
+  args: Waypoints.args,
+  decorators: [
+    (Story) => (
+      <div style={{ maxWidth: 320 }}>
+        <Story />
+      </div>
+    ),
+  ],
 };
 
 const RunningDemo = (args) => {
