@@ -221,7 +221,7 @@ const SpaceshipDemo = () => {
               style={{ height: 240 }}
             />
           </Panel>
-          <Panel title="Engine room" variant="accent" background="grid">
+          <Panel title="Engine room" variant="accent" background="grid" backgroundShade={600}>
             <div style={stackStyle}>
               <Scope
                 title="Output"
