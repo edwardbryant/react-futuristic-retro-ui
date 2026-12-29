@@ -26,8 +26,9 @@
   --button-size: 32px;
   --button-border: 2px;
   --icon-size: 24px;
-  --bracket-size: 32px;
-  --bracket-gap: -4px;
+  --bracket-width: 6px;
+  --bracket-height: 26px;
+  --bracket-padding: 3px;
 }
 
 /* Scales with the surrounding text. The negative margin stops it pushing lines apart. */
@@ -35,8 +36,9 @@
   --button-size: 1.25em;
   --button-border: 1px;
   --icon-size: 1.125em;
-  --bracket-size: 1.5em;
-  --bracket-gap: -0.1875em;
+  --bracket-width: 0.25em;
+  --bracket-height: 1.125em;
+  --bracket-padding: 0.0625em;
 
   margin-block: -0.25em;
   font-size: inherit;
@@ -128,38 +130,39 @@
 
 /* BRACKET ICON BUTTON */
 
-/* Uses characters around the icon, like the small bracket Button: [ X ] */
+/* The brackets are drawn with borders, so they match the other variants' lines and don't depend on a font */
 .IconButton.IconButton--bracket {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   height: var(--button-size);
-  line-height: 1;
+  padding: 0 var(--bracket-padding);
 }
 
 .IconButton.IconButton--bracket::before,
 .IconButton.IconButton--bracket::after {
-  font-size: var(--bracket-size);
+  content: "";
+  flex: none;
+  box-sizing: border-box;
+  width: var(--bracket-width);
+  height: var(--bracket-height);
+  border: var(--button-border) solid currentcolor;
 }
 
-/* The empty text after the slash stops screen readers announcing the brackets */
 .IconButton.IconButton--bracket::before {
-  content: "[" / "";
+  border-right: 0;
 }
 
 .IconButton.IconButton--bracket::after {
-  content: "]" / "";
+  border-left: 0;
 }
 
-/* Icons have empty space at the sides, so this moves the brackets closer */
 .IconButton.IconButton--bracket > svg {
   flex: none;
-  margin: 0 var(--bracket-gap);
+  margin: 0;
 }
 
 .IconButton.IconButton--bracket.IconButton--blur {
-  text-shadow: 0 0 1px var(--fr-theme-200);
-
   /* Follows the shape of the brackets and icon. The flicker reuses it. */
   --button-glow: drop-shadow(0 0 3px rgb(from var(--fr-theme-300) r g b / 25%));
 
