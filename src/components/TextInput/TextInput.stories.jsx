@@ -23,6 +23,10 @@ const meta = {
       description: "Adds a button at the right end that clears the text. It's hidden while the field is empty, read-only or disabled",
       control: 'boolean',
     },
+    error: {
+      description: "Says what's wrong with the text, shown under the field. Screen readers announce it when it appears. Use `true` to mark the field without a message",
+      control: 'text',
+    },
     blur: {
       description: 'Adds a soft glow to the text and border',
       control: 'boolean',
@@ -64,6 +68,14 @@ export const Clearable = {
   args: {
     defaultValue: 'Mastodon',
     clearable: true
+  }
+};
+
+/* Pass the message while the text is wrong, and nothing once it's fixed */
+export const WithError = {
+  args: {
+    defaultValue: 'M',
+    error: 'Use at least 3 characters'
   }
 };
 
@@ -150,6 +162,8 @@ const states = [
   { label: 'Placeholder', props: { defaultValue: undefined, placeholder: 'Ship name' } },
   { label: 'No prompt', props: { prompt: false } },
   { label: 'Clearable', props: { clearable: true } },
+  { label: 'Error', props: { error: 'Already in use' } },
+  { label: 'Error, no message', props: { error: true } },
   { label: 'No blur', props: { blur: false } },
   { label: 'Read only', props: { readOnly: true } },
   { label: 'Disabled', props: { disabled: true } },
@@ -165,7 +179,7 @@ export const AllVariations = {
       style={{
         display: 'grid',
         gridTemplateColumns: `repeat(${meta.argTypes.size.options.length}, minmax(0, 320px))`,
-        alignItems: 'end',
+        alignItems: 'start',
         gap: 16,
         color: 'var(--fr-theme-300)',
         fontFamily: 'var(--fr-font-display)',

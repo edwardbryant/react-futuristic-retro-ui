@@ -1,10 +1,17 @@
-/* Goes around the input, prompt and clear button. The input fills it, whatever width it's given. */
+/* Goes around the field and its error message */
 .TextInput {
-  position: relative;
   display: inline-flex;
+  flex-direction: column;
   width: 320px;
   min-width: 0;
   max-width: 100%;
+}
+
+/* Goes around the input, prompt and clear button. The input fills it, whatever width it's given. */
+.TextInput__field {
+  position: relative;
+  display: flex;
+  flex: 1 0 auto;
 }
 
 /*
@@ -37,7 +44,7 @@
 }
 
 /* Fades the prompt along with the input */
-.TextInput:has(> :disabled) {
+.TextInput__field:has(> :disabled) {
   opacity: 0.25;
 }
 
@@ -103,14 +110,14 @@
 }
 
 /* Keeps the text clear of the prompt */
-.TextInput--hasPrompt > input {
+.TextInput--hasPrompt input {
   padding-inline-start: calc(var(--padding-inline) - 2px + 1.375em);
 }
 
 /* CLEAR BUTTON */
 
 /* Keeps the text clear of the button */
-.TextInput--clearable > input {
+.TextInput--clearable input {
   padding-inline-end: calc(var(--padding-inline) + var(--clear-space));
 }
 
@@ -129,23 +136,56 @@
 
 /* GLOW */
 
-.TextInput--blur > input {
+.TextInput--blur input {
   text-shadow: 0 0 4px rgb(from var(--fr-theme-300) r g b / 35%);
 }
 
-.TextInput--blur > input:not(:autofill) {
+.TextInput--blur input:not(:autofill) {
   box-shadow:
     0 0 6px rgb(from var(--fr-theme-300) r g b / 25%),
     inset 0 0 12px rgb(from var(--fr-theme-400) r g b / 15%);
 }
 
-.TextInput--blur > input:focus:not(:autofill) {
+.TextInput--blur input:focus:not(:autofill) {
   box-shadow:
     0 0 10px rgb(from var(--fr-theme-300) r g b / 60%),
     inset 0 0 12px rgb(from var(--fr-theme-400) r g b / 22%);
 }
 
 /* The prompt is an SVG, which text-shadow doesn't affect */
-.TextInput--blur > .TextInput__prompt {
+.TextInput--blur .TextInput__prompt {
   filter: drop-shadow(0 0 3px rgb(from var(--fr-theme-300) r g b / 45%));
+}
+
+/* ERROR */
+
+/* Dashed as well as brighter, so it doesn't rely on color */
+.TextInput.TextInput--error .TextInput__input {
+  border-style: dashed;
+}
+
+.TextInput.TextInput--error .TextInput__input:not(:focus) {
+  border-color: var(--fr-theme-200);
+}
+
+.TextInput__error {
+  display: flex;
+  gap: 0.4em;
+  margin-top: var(--fr-space-1);
+  color: var(--fr-theme-200);
+  font-family: var(--fr-font-display);
+  font-size: max(14px, 0.875em);
+  line-height: 1.2;
+  letter-spacing: 0.04em;
+}
+
+.TextInput__error > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.TextInput__errorIcon {
+  flex-shrink: 0;
+  width: 1.2em;
+  height: 1.2em;
 }

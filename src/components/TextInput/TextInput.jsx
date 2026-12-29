@@ -1,5 +1,5 @@
-import { forwardRef, useRef } from 'react';
-import { ChevronRightIcon, CloseIcon } from '../../icons';
+import { forwardRef, useId, useRef } from 'react';
+import { ChevronRightIcon, CloseIcon, WarningIcon } from '../../icons';
 import { IconButton } from '../IconButton';
 import styles from './TextInput.module.css';
 
@@ -27,6 +27,7 @@ const getClearButtonProps = (size) =>
  * @param {number | string} [props.width] A fixed width in pixels, such as 300, or a percentage of the space around it, such as '50%'. 320 pixels by default, and never wider than that space
  * @param {boolean} [props.prompt] Shows a > before the text, like a command line
  * @param {boolean} [props.clearable] Adds a button at the right end that clears the text. It's hidden while the field is empty, read-only or disabled
+ * @param {import('react').ReactNode} [props.error] Says what's wrong with the text, shown under the field. Screen readers announce it when it appears. Use `true` to mark the field without a message
  * @param {boolean} [props.blur] Adds a soft glow to the text and border
  * @param {boolean} [props.sound] Plays sounds for the clear button, when inside a `SoundProvider`. Set to false to turn them off
  * @param {string} [props.id] Id of the `<input>` itself, for its label's `htmlFor`, tests, styles or scripts
@@ -36,20 +37,25 @@ const TextInput = ({
   width,
   prompt = true,
   clearable = false,
+  error,
   blur = true,
   sound = true,
   className,
   style,
   type = 'text',
   placeholder,
+  'aria-describedby': describedBy,
   ...rest
 }, ref) => {
-  const wrapperRef = useRef(null);
+  const fieldRef = useRef(null);
+  const errorId = useId();
+  const hasMessage = Boolean(error) && error !== true;
   const classes = [
     styles.TextInput,
     styles[`TextInput--${size}`],
     prompt && styles['TextInput--hasPrompt'],
     clearable && styles['TextInput--clearable'],
+    Boolean(error) && styles['TextInput--error'],
     blur && styles['TextInput--blur'],
     className,
   ]
@@ -57,27 +63,37 @@ const TextInput = ({
     .join(' ');
 
   return (
-    <span ref={wrapperRef} className={classes} style={{ width, ...style }}>
-      {prompt && <ChevronRightIcon className={styles.TextInput__prompt} />}
-      {/* The CSS uses the placeholder to tell when a clearable field is empty, so it always has one */}
-      <input
-        type={type}
-        placeholder={clearable ? placeholder || ' ' : placeholder}
-        {...rest}
-        ref={ref}
-        className={styles.TextInput__input}
-      />
-      {clearable && (
-        <span className={styles.TextInput__clear}>
-          <IconButton
-            {...getClearButtonProps(size)}
-            label="Clear"
-            blur={blur}
-            sound={sound}
-            onClick={() => clearInput(wrapperRef.current.querySelector('input'))}
-          >
-            <CloseIcon />
-          </IconButton>
+    <span className={classes} style={{ width, ...style }}>
+      <span ref={fieldRef} className={styles.TextInput__field}>
+        {prompt && <ChevronRightIcon className={styles.TextInput__prompt} />}
+        {/* The CSS uses the placeholder to tell when a clearable field is empty, so it always has one */}
+        <input
+          type={type}
+          placeholder={clearable ? placeholder || ' ' : placeholder}
+          aria-invalid={error ? true : undefined}
+          {...rest}
+          ref={ref}
+          aria-describedby={[describedBy, hasMessage && errorId].filter(Boolean).join(' ') || undefined}
+          className={styles.TextInput__input}
+        />
+        {clearable && (
+          <span className={styles.TextInput__clear}>
+            <IconButton
+              {...getClearButtonProps(size)}
+              label="Clear"
+              blur={blur}
+              sound={sound}
+              onClick={() => clearInput(fieldRef.current.querySelector('input'))}
+            >
+              <CloseIcon />
+            </IconButton>
+          </span>
+        )}
+      </span>
+      {hasMessage && (
+        <span id={errorId} className={styles.TextInput__error} role="alert">
+          <WarningIcon className={styles.TextInput__errorIcon} />
+          <span>{error}</span>
         </span>
       )}
     </span>

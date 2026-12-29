@@ -32,7 +32,7 @@ See [the live Storybook](https://edwardbryant.github.io/react-futuristic-retro-u
 | [`Scope`](#scope)            | A glowing oscilloscope trace, for decoration, data or live sound   |
 | `SpecList`                   | A list of labels and their values, such as a ship's specifications |
 | [`Terminal`](#terminal)      | Output that appears line by line, with an optional command line    |
-| `TextInput`                  | A single-line text field with an optional prompt and clear button  |
+| `TextInput`                  | A single-line text field with an optional prompt and error message |
 
 **Icons**
 
