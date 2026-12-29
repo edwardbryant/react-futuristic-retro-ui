@@ -351,6 +351,13 @@ const ShipComputer = () => {
 - `response` lines are dimmer, and each appears whole.
 - `command` lines appear right away, as the user has already typed them.
 
+To keep only the latest lines of a long log, give each line a unique `id`. Without them, removing old
+lines makes `Terminal` show the rest again:
+
+```jsx
+setLines((current) => [...current, { id: nextId, text }].slice(-200));
+```
+
 It grows to fit its lines unless you set a height, as here. Then it scrolls to follow the newest one.
 `lineDelay` and `typeDelay` set the speed in milliseconds, and `instant` shows everything at once.
 For people who prefer reduced motion, lines still appear one at a time, but aren't typed out.

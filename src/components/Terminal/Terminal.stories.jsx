@@ -28,7 +28,7 @@ const meta = {
   args: { lines: WELCOME, lineDelay: 700, typeDelay: 38 },
   argTypes: {
     lines: {
-      description: "The output, as strings or `{ text, type, pause }`. Add to the end to show more, or pass an empty array to clear it. A `'message'`, like a plain string, is typed out after a >. A `'response'` is dimmer and appears whole. A `'command'` is one the user entered, so it appears right away. `pause` replaces `lineDelay` for that line",
+      description: "The output, as strings or `{ text, type, pause, id }`. Add to the end to show more, or pass an empty array to clear it. A `'message'`, like a plain string, is typed out after a >. A `'response'` is dimmer and appears whole. A `'command'` is one the user entered, so it appears right away. `pause` replaces `lineDelay` for that line. Give each a unique `id` if you remove old lines from the start, so the rest aren't shown again",
       control: 'object',
     },
     onCommand: {

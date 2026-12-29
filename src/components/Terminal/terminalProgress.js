@@ -11,7 +11,7 @@ export const getLine = (line) =>
 const isSame = (a, b) => {
   if (a === undefined || b === undefined) return false;
   const [lineA, lineB] = [getLine(a), getLine(b)];
-  return lineA.text === lineB.text && lineA.type === lineB.type;
+  return lineA.id === lineB.id && lineA.text === lineB.text && lineA.type === lineB.type;
 };
 
 /* The user has already typed their commands, so those are shown without waiting */
@@ -21,11 +21,31 @@ const skipCommands = (progress) => {
   return line === progress.line ? progress : { ...progress, line, char: 0 };
 };
 
-/* Carries on after the lines change, from the first one that's different */
+/*
+ * Finds the latest line shown so far, or being typed, that has an id and is still in the new
+ * lines. Returns where it was and where it is now, or undefined if there isn't one.
+ */
+const findAnchor = (progress, lines) => {
+  const places = new Map(lines.map((line, index) => [getLine(line).id, index]));
+  for (let from = Math.min(progress.line, progress.lines.length - 1); from >= 0; from -= 1) {
+    const { id } = getLine(progress.lines[from]);
+    if (id !== undefined && places.has(id)) return { from, to: places.get(id) };
+  }
+  return undefined;
+};
+
+/*
+ * Carries on after the lines change, from the first one that's different. With ids, it can tell
+ * where it was even if earlier lines have been removed.
+ */
 export const changeLines = (progress, lines) => {
-  let line = 0;
-  while (line < progress.line && isSame(progress.lines[line], lines[line])) line += 1;
-  const isStillTyping = line === progress.line && isSame(progress.lines[line], lines[line]);
+  const anchor = findAnchor(progress, lines);
+  const moved = anchor ? anchor.to - anchor.from : 0;
+  let old = anchor ? Math.min(anchor.from + 1, progress.line) : 0;
+  while (old < progress.line && isSame(progress.lines[old], lines[old + moved])) old += 1;
+
+  const line = old + moved;
+  const isStillTyping = old === progress.line && isSame(progress.lines[old], lines[line]);
   return skipCommands({ lines, line, char: isStillTyping ? progress.char : 0 });
 };
 

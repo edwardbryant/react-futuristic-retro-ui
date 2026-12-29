@@ -17,7 +17,7 @@ const BOTTOM_SPACE = 8;
  * Also accepts all native `<div>` attributes.
  *
  * @param {object} props
- * @param {(string | { text: string, type?: 'message' | 'response' | 'command', pause?: number })[]} props.lines The output. Add to the end to show more, or pass an empty array to clear it. A 'message', like a plain string, is typed out after a >. A 'response' is dimmer and appears whole. A 'command' is one the user entered, so it appears right away. `pause` replaces `lineDelay` for that line
+ * @param {(string | { text: string, type?: 'message' | 'response' | 'command', pause?: number, id?: string | number })[]} props.lines The output. Add to the end to show more, or pass an empty array to clear it. A 'message', like a plain string, is typed out after a >. A 'response' is dimmer and appears whole. A 'command' is one the user entered, so it appears right away. `pause` replaces `lineDelay` for that line. Give each a unique `id` if you remove old lines from the start, so the rest aren't shown again
  * @param {(command: string) => void} [props.onCommand] Called with the text when the user enters a command. Without it, there's no command line. Commands aren't shown in the output unless you add them to `lines`
  * @param {() => void} [props.onDone] Called when every line has been shown, and again after any you add
  * @param {number} [props.lineDelay] Wait before each line, in milliseconds
@@ -62,6 +62,7 @@ const Terminal = ({
   const isDone = progress.line >= lineCount;
   const { type, text, pause } = isDone ? {} : getLine(lines[progress.line]);
   const { line, char } = progress;
+  const lastId = lineCount > 0 ? getLine(lines[lineCount - 1]).id : undefined;
 
   useEffect(() => {
     onDoneRef.current = onDone;
@@ -88,7 +89,8 @@ const Terminal = ({
 
   useEffect(() => {
     if (isDone && lineCount > 0) onDoneRef.current?.();
-  }, [isDone, lineCount]);
+    // The id also changes when a line is added as an old one is removed, which leaves the same number
+  }, [isDone, lineCount, lastId]);
 
   // Follows the newest line, unless the user has scrolled up to read
   useEffect(() => {
@@ -139,7 +141,7 @@ const Terminal = ({
           {lines.slice(0, line).map((item, index) => {
             const shown = getLine(item);
             return (
-              <p key={index} className={`${styles.Terminal__line} ${styles[`Terminal__line--${shown.type}`]}`}>
+              <p key={shown.id === undefined ? index : `id-${shown.id}`} className={`${styles.Terminal__line} ${styles[`Terminal__line--${shown.type}`]}`}>
                 {shown.type !== 'response' && prompt}
                 {shown.text}
               </p>
