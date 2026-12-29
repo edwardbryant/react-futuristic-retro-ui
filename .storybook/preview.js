@@ -2,6 +2,7 @@ import { createElement } from 'react';
 import { SoundProvider } from '../src/sounds';
 import '../src/styles/fonts.css';
 import '../src/styles/tokens.css';
+import { storybookThemes } from './storybookThemes';
 import { themes } from './themes';
 
 /** @type {import('@storybook/react-vite').Preview} */
@@ -18,6 +19,8 @@ const preview = {
         light: { name: 'Light', value: '#ffffff' },
       },
     },
+    // Always dark, to match the components
+    docs: { theme: storybookThemes.dark },
     controls: {
       matchers: {
         color: /(background|color)$/i,
