@@ -22,6 +22,7 @@ const limit = (value) => Math.max(0, Math.min(1, value || 0));
  * @param {1 | 2 | 3 | 4 | 5 | 6} [props.headingLevel] Level of the title's heading, to fit the page's outline. Doesn't change its size
  * @param {number} [props.speed] How fast it flies. 2 is twice as fast, and 0 holds still. Eases to a new speed when it changes
  * @param {number} [props.hills] Height of the hills, from 0 (flat) to 1
+ * @param {boolean} [props.stars] Adds stars to the sky, behind the hills
  * @param {boolean} [props.rangeFinder] Adds a scale of short lines down the right side, like a cockpit display
  * @param {string} [props.label] Describes the terrain to screen readers, which otherwise skip it. Isn't shown on screen
  * @param {boolean} [props.blur] Adds a soft glow to the lines and border
@@ -32,6 +33,7 @@ const Terrain = ({
   headingLevel = 3,
   speed = 1,
   hills = 0.5,
+  stars = false,
   rangeFinder = false,
   label,
   blur = true,
@@ -53,6 +55,7 @@ const Terrain = ({
     const draw = () => drawTerrain(canvas, {
       distance: distanceRef.current,
       hills: shownHills,
+      stars,
       color: getComputedStyle(canvas).color,
     });
 
@@ -92,7 +95,7 @@ const Terrain = ({
       observer.disconnect();
       canvas.removeEventListener('transitionend', draw);
     };
-  }, [reducedMotion, targetSpeed, shownHills]);
+  }, [reducedMotion, targetSpeed, shownHills, stars]);
 
   const classes = [styles.Terrain, blur && styles['Terrain--blur'], className]
     .filter(Boolean)

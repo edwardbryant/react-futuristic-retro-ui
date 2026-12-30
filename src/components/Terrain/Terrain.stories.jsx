@@ -24,6 +24,10 @@ const meta = {
       description: 'Height of the hills, from 0 (flat) to 1',
       control: { type: 'range', min: 0, max: 1, step: 0.05 },
     },
+    stars: {
+      description: 'Adds stars to the sky, behind the hills',
+      control: 'boolean',
+    },
     rangeFinder: {
       description: 'Adds a scale of short lines down the right side, like a cockpit display',
       control: 'boolean',
@@ -73,6 +77,13 @@ export const RangeFinder = {
   args: {
     title: 'Forward camera',
     rangeFinder: true
+  }
+};
+
+/** The stars stay behind the hills. */
+export const Stars = {
+  args: {
+    stars: true
   }
 };
 

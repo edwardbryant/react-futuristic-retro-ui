@@ -38,8 +38,18 @@ const getGroundHeight = (column, row, hills) => {
   return shape * valley * hills * MAX_HILL;
 };
 
+/* Stars keep the same places in the sky, and there are more of them in a bigger one */
+const drawStars = (context, width, skyHeight) => {
+  const count = Math.round((width * skyHeight) / 700);
+  for (let star = 0; star < count; star += 1) {
+    const size = getRandom(star, 3) > 0.85 ? 2 : 1;
+    context.globalAlpha = 0.25 + 0.75 * getRandom(star, 4);
+    context.fillRect(getRandom(star, 1) * width, getRandom(star, 2) * skyHeight, size, size);
+  }
+};
+
 /* Draws the ground as seen after flying a distance, from the farthest row to the nearest */
-export const drawTerrain = (canvas, { distance, hills, color }) => {
+export const drawTerrain = (canvas, { distance, hills, stars, color }) => {
   const context = canvas.getContext('2d');
   const scale = window.devicePixelRatio || 1;
   const width = canvas.width / scale;
@@ -71,6 +81,12 @@ export const drawTerrain = (canvas, { distance, hills, color }) => {
     }
     return points;
   };
+
+  // First, so the hills cover them
+  if (stars) {
+    context.fillStyle = color;
+    drawStars(context, width, horizon);
+  }
 
   context.strokeStyle = color;
   context.lineWidth = 1;
