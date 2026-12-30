@@ -26,6 +26,10 @@ const meta = {
       description: 'Adds stars behind the planet',
       control: 'boolean',
     },
+    crosshair: {
+      description: 'Adds a targeting mark in the center',
+      control: 'boolean',
+    },
     grayscale: {
       description: 'Shows everything inside the box in grayscale. The border keeps the theme color',
       control: 'boolean',
@@ -78,6 +82,13 @@ export const WithTitle = {
 export const Stars = {
   args: {
     stars: true
+  }
+};
+
+export const Crosshair = {
+  args: {
+    stars: true,
+    crosshair: true
   }
 };
 

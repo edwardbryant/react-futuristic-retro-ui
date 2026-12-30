@@ -1,0 +1,16 @@
+.Crosshair {
+  position: absolute;
+  top: calc(50% - 30px);
+  left: calc(50% - 30px);
+  width: 60px;
+  height: 60px;
+  fill: none;
+  stroke: var(--fr-theme-200);
+  stroke-width: 2px;
+  pointer-events: none;
+}
+
+.Crosshair__outline {
+  stroke: var(--fr-theme-black);
+  stroke-width: 4px;
+}

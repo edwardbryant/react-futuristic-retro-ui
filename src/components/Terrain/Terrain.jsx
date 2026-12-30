@@ -1,13 +1,11 @@
 import { forwardRef, useCallback, useId } from 'react';
 import { useAnimatedCanvas } from '../../helpers/useAnimatedCanvas';
+import Crosshair from '../Crosshair/Crosshair';
 import { drawTerrain } from './drawTerrain';
 import styles from './Terrain.module.css';
 
 /* Grid squares flown over each second, when `speed` is 1 */
 const SQUARES_PER_SECOND = 3;
-
-/* Four corners, and a line from the middle of each side toward the center */
-const CROSSHAIR_PATH = 'M10 20V10H20M40 10H50V20M50 40V50H40M20 50H10V40M30 4V22M30 38V56M4 30H22M38 30H56';
 
 const limit = (value) => Math.max(0, Math.min(1, value || 0));
 
@@ -83,13 +81,7 @@ const Terrain = ({
         aria-labelledby={title && !label ? titleId : undefined}
         aria-hidden={isNamed ? undefined : true}
       />
-      {crosshair && (
-        <svg className={styles.Terrain__crosshair} viewBox="0 0 60 60" aria-hidden="true">
-          {/* The first is a dark outline, so the mark stands out from the terrain */}
-          <path className={styles.Terrain__crosshairOutline} d={CROSSHAIR_PATH} />
-          <path d={CROSSHAIR_PATH} />
-        </svg>
-      )}
+      {crosshair && <Crosshair />}
       {(rangeFinder || hasReading) && (
         <div className={styles.Terrain__rangeFinder} aria-hidden="true">
           {hasReading && (

@@ -1,5 +1,6 @@
 import { forwardRef, useCallback, useId } from 'react';
 import { useAnimatedCanvas } from '../../helpers/useAnimatedCanvas';
+import Crosshair from '../Crosshair/Crosshair';
 import { drawPlanet } from './drawPlanet';
 import styles from './Planet.module.css';
 
@@ -17,6 +18,7 @@ const SECONDS_PER_TURN = 16;
  * @param {number} [props.speed] How fast it spins. 2 is twice as fast, 0 holds still, and less than 0 spins the other way. Eases to a new speed when it changes
  * @param {number} [props.scale] Size of the planet compared to the box. 1 reaches the edges, and more goes past them
  * @param {boolean} [props.stars] Adds stars behind the planet
+ * @param {boolean} [props.crosshair] Adds a targeting mark in the center
  * @param {boolean} [props.grayscale] Shows everything inside the box in grayscale. The border keeps the theme color
  * @param {string} [props.label] Describes the planet to screen readers, which otherwise skip it. Isn't shown on screen
  * @param {boolean} [props.border] Puts it in a dark box with a border. Set to false to show whatever is behind it
@@ -29,6 +31,7 @@ const Planet = ({
   speed = 1,
   scale = 0.75,
   stars = false,
+  crosshair = false,
   grayscale = false,
   label,
   border = true,
@@ -67,6 +70,7 @@ const Planet = ({
         aria-labelledby={title && !label ? titleId : undefined}
         aria-hidden={isNamed ? undefined : true}
       />
+      {crosshair && <Crosshair />}
       {title && <Heading id={titleId} className={styles.Planet__title}>{title}</Heading>}
     </div>
   );

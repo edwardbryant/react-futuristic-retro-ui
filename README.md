@@ -470,6 +470,7 @@ import { Planet } from 'react-futuristic-retro-ui';
   spins the other way. It eases to a new speed when you change it.
 - `scale` compares the planet to the box. `1` reaches the edges, and more goes past them.
 - `stars` adds stars behind it.
+- `crosshair` adds a targeting mark in the center.
 - `grayscale` shows everything inside the box in gray, while the border keeps the theme color.
 
 `title`, `label` and `border`, its height, and how it treats reduced motion are the same as for
