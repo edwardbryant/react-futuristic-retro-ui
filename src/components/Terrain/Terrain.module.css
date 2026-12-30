@@ -92,30 +92,7 @@
   clip-path: polygon(0 0, 100% 50%, 0 100%);
 }
 
-/* FLICKER */
-
-.Terrain__flicker {
-  position: absolute;
-  inset: 0;
-  background: #000;
-  opacity: 0;
-  animation: terrain-flicker 4s infinite;
-  pointer-events: none;
-}
-
-@keyframes terrain-flicker {
-  0%, 42% { opacity: 0.03; }
-  43% { opacity: 0.22; }
-  44% { opacity: 0; }
-  71% { opacity: 0.14; }
-  72%, 100% { opacity: 0.03; }
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .Terrain__flicker {
-    animation: none;
-  }
-
   .Terrain__reading {
     transition: none;
   }

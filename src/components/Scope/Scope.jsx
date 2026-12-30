@@ -13,6 +13,7 @@ import {
   getValuesPath,
   getVoicePath,
 } from './scopePaths';
+import Flicker from '../Flicker/Flicker';
 import styles from './Scope.module.css';
 
 /* The moment shown when the made-up voice holds still */
@@ -37,6 +38,7 @@ const LABEL_SPACE = 20;
  * @param {(number | { value: number, label?: string, warn?: 'above' | 'below' })[]} [props.thresholds] Dashed lines at these values. Without `values`, the scale is from -1 (bottom) to 1 (top). `label` is shown beside the line, but not read by screen readers. With `warn`, the line and trace brighten while the latest value, or the `level`, is on that side
  * @param {AnalyserNode} [props.analyser] Web Audio node to draw live sound from
  * @param {boolean} [props.grid] Adds faint measuring lines, which split the scale into quarters
+ * @param {boolean} [props.flicker] Adds a brightness flicker, like an old monitor
  * @param {string} [props.label] Describes the trace to screen readers, which otherwise skip it
  * @param {boolean} [props.border] Puts it in a dark box with a border. Set to false to show whatever is behind it
  * @param {boolean} [props.blur] Adds a soft glow to the trace and border
@@ -52,6 +54,7 @@ const Scope = ({
   thresholds = [],
   analyser,
   grid = false,
+  flicker = false,
   label,
   border = true,
   blur = true,
@@ -191,6 +194,7 @@ const Scope = ({
           </span>
         ))}
       </div>
+      {flicker && <Flicker />}
     </div>
   );
 };

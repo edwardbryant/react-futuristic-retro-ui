@@ -44,6 +44,10 @@ const meta = {
       description: 'Adds faint measuring lines, which split the scale into quarters',
       control: 'boolean',
     },
+    flicker: {
+      description: 'Adds a brightness flicker, like an old monitor',
+      control: 'boolean',
+    },
     label: {
       description: 'Describes the trace to screen readers, which otherwise skip it',
       control: 'text',
@@ -81,6 +85,13 @@ export const Default = {};
 export const WithTitle = {
   args: {
     title: 'Incoming signal'
+  }
+};
+
+/** Doesn't flicker for people who prefer reduced motion. */
+export const Flicker = {
+  args: {
+    flicker: true
   }
 };
 

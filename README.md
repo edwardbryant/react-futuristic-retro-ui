@@ -377,6 +377,7 @@ import { Scope } from 'react-futuristic-retro-ui';
   while the latest value, or the `level`, is past that line. Add a `label`, such as
   `{ value: 80, label: 'Max' }`, to show what a line means.
 - `grid` adds faint measuring lines that split the scale into quarters.
+- `flicker` adds a brightness flicker, like an old monitor.
 - `analyser` draws live sound from a Web Audio
   [`AnalyserNode`](https://developer.mozilla.org/en-US/docs/Web/API/AnalyserNode). Your app sets up
   the audio, and asks for permission if it uses the microphone.
@@ -472,6 +473,7 @@ import { Planet } from 'react-futuristic-retro-ui';
 - `stars` adds stars behind it.
 - `crosshair` adds a targeting mark in the center.
 - `grayscale` shows everything inside the box in gray, while the border keeps the theme color.
+- `flicker` adds a brightness flicker, like an old monitor.
 
 `title`, `label` and `border`, its height, and how it treats reduced motion are the same as for
 [`Terrain`](#terrain).

@@ -1,6 +1,7 @@
 import { forwardRef, useCallback, useId } from 'react';
 import { useAnimatedCanvas } from '../../helpers/useAnimatedCanvas';
 import Crosshair from '../Crosshair/Crosshair';
+import Flicker from '../Flicker/Flicker';
 import { drawPlanet } from './drawPlanet';
 import styles from './Planet.module.css';
 
@@ -20,6 +21,7 @@ const SECONDS_PER_TURN = 16;
  * @param {boolean} [props.stars] Adds stars behind the planet
  * @param {boolean} [props.crosshair] Adds a targeting mark in the center
  * @param {boolean} [props.grayscale] Shows everything inside the box in grayscale. The border keeps the theme color
+ * @param {boolean} [props.flicker] Adds a brightness flicker, like an old monitor
  * @param {string} [props.label] Describes the planet to screen readers, which otherwise skip it. Isn't shown on screen
  * @param {boolean} [props.border] Puts it in a dark box with a border. Set to false to show whatever is behind it
  * @param {boolean} [props.blur] Adds a soft glow to the lines and border
@@ -33,6 +35,7 @@ const Planet = ({
   stars = false,
   crosshair = false,
   grayscale = false,
+  flicker = false,
   label,
   border = true,
   blur = true,
@@ -72,6 +75,7 @@ const Planet = ({
       />
       {crosshair && <Crosshair />}
       {title && <Heading id={titleId} className={styles.Planet__title}>{title}</Heading>}
+      {flicker && <Flicker />}
     </div>
   );
 };

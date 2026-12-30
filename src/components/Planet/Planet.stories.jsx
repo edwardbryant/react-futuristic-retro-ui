@@ -34,6 +34,10 @@ const meta = {
       description: 'Shows everything inside the box in grayscale. The border keeps the theme color',
       control: 'boolean',
     },
+    flicker: {
+      description: 'Adds a brightness flicker, like an old monitor',
+      control: 'boolean',
+    },
     label: {
       description: "Describes the planet to screen readers, which otherwise skip it. Isn't shown on screen",
       control: 'text',
@@ -89,6 +93,13 @@ export const Crosshair = {
   args: {
     stars: true,
     crosshair: true
+  }
+};
+
+/** Doesn't flicker for people who prefer reduced motion. */
+export const Flicker = {
+  args: {
+    flicker: true
   }
 };
 

@@ -1,6 +1,7 @@
 import { forwardRef, useCallback, useId } from 'react';
 import { useAnimatedCanvas } from '../../helpers/useAnimatedCanvas';
 import Crosshair from '../Crosshair/Crosshair';
+import Flicker from '../Flicker/Flicker';
 import { drawTerrain } from './drawTerrain';
 import styles from './Terrain.module.css';
 
@@ -92,7 +93,7 @@ const Terrain = ({
         </div>
       )}
       {title && <Heading id={titleId} className={styles.Terrain__title}>{title}</Heading>}
-      {flicker && <div className={styles.Terrain__flicker} />}
+      {flicker && <Flicker />}
     </div>
   );
 };

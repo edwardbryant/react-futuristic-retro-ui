@@ -1,0 +1,22 @@
+.Flicker {
+  position: absolute;
+  inset: 0;
+  background: #000;
+  opacity: 0;
+  animation: screen-flicker 4s infinite;
+  pointer-events: none;
+}
+
+@keyframes screen-flicker {
+  0%, 42% { opacity: 0.03; }
+  43% { opacity: 0.22; }
+  44% { opacity: 0; }
+  71% { opacity: 0.14; }
+  72%, 100% { opacity: 0.03; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .Flicker {
+    animation: none;
+  }
+}
