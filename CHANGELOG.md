@@ -16,7 +16,7 @@ new minor version, such as 0.7.0, can include changes that affect your app. Thos
 - `Knob`, a round dial that turns by scrolling, dragging or the arrow keys.
 - `Planet`, a bordered box with a spinning wireframe planet.
 - `Terrain`, a bordered box with an endless flight over wireframe hills.
-- `border` and `flicker` props for `Scope`.
+- `border`, `grayscale` and `flicker` props for `Scope`.
 
 ### Changed
 

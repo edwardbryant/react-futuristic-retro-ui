@@ -110,3 +110,15 @@
 .Scope--blur .Scope__layer--trace {
   filter: drop-shadow(0 0 3px rgb(from var(--fr-theme-300) r g b / 70%));
 }
+
+/* GRAYSCALE */
+
+/* On each part rather than the whole box, so the border keeps its color */
+.Scope--grayscale > * {
+  filter: grayscale(1);
+}
+
+/* The theme's black has a slight tint */
+.Scope--grayscale.Scope--bordered {
+  background: oklch(from var(--fr-theme-black) l 0 h);
+}

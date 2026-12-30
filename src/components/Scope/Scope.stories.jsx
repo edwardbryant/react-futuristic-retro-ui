@@ -44,6 +44,10 @@ const meta = {
       description: 'Adds faint measuring lines, which split the scale into quarters',
       control: 'boolean',
     },
+    grayscale: {
+      description: 'Shows everything inside the box in grayscale. The border keeps the theme color',
+      control: 'boolean',
+    },
     flicker: {
       description: 'Adds a brightness flicker, like an old monitor',
       control: 'boolean',
@@ -85,6 +89,15 @@ export const Default = {};
 export const WithTitle = {
   args: {
     title: 'Incoming signal'
+  }
+};
+
+/** Everything inside is gray, but the border keeps the theme color. */
+export const Grayscale = {
+  args: {
+    title: 'Incoming signal',
+    grid: true,
+    grayscale: true
   }
 };
 
