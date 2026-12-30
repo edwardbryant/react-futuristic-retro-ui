@@ -398,6 +398,8 @@ import { Terrain } from 'react-futuristic-retro-ui';
 - `stars` adds a starry sky behind the hills.
 - `crosshair` adds a targeting mark in the center.
 - `rangeFinder` adds a scale of short lines down the right side, like a cockpit display.
+- `reading` points to a value on that scale, from `0` (the bottom) to `1` (the top). To show text beside
+  it, use `{ value: 0.62, label: '1,240 m' }`.
 
 Add a `title` to show a heading in the upper-left corner. Screen readers skip the terrain unless it
 has a `title` or a `label`, which isn't shown on screen. It fills the width it's given, and is 200

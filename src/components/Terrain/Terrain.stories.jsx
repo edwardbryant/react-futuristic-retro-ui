@@ -36,6 +36,10 @@ const meta = {
       description: 'Adds a scale of short lines down the right side, like a cockpit display',
       control: 'boolean',
     },
+    reading: {
+      description: 'Points to a value on the range finder, from 0 (bottom) to 1 (top), and shows the range finder too. A number, or `{ value, label }`. `label` is shown beside it, but not read by screen readers',
+      control: 'object',
+    },
     label: {
       description: 'Describes the terrain to screen readers, which otherwise skip it. Isn\'t shown on screen',
       control: 'text',
@@ -81,6 +85,18 @@ export const RangeFinder = {
   args: {
     title: 'Forward camera',
     rangeFinder: true
+  }
+};
+
+/**
+ * `reading` points to a value from 0 to 1 on the range finder. Its `label` isn't read by screen
+ * readers, so if it matters, put it in the terrain's `label` too.
+ */
+export const Reading = {
+  args: {
+    title: 'Forward camera',
+    reading: { value: 0.62, label: '1,240 m' },
+    label: 'Forward camera, altitude 1,240 meters'
   }
 };
 

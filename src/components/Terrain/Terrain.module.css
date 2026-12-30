@@ -63,6 +63,31 @@
   max-width: calc(100% - 3 * var(--fr-space-2) - 20px);
 }
 
+/* The point of the arrow touches the longest lines */
+.Terrain__reading {
+  position: absolute;
+  right: 100%;
+  display: flex;
+  align-items: center;
+  gap: var(--fr-space-1);
+  padding-left: var(--fr-space-1);
+  background: var(--fr-theme-black);
+  color: var(--fr-theme-100);
+  font: 14px/1 var(--fr-font-display);
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  transform: translateY(50%);
+  transition: bottom 300ms;
+}
+
+.Terrain__reading::after {
+  content: "";
+  width: 8px;
+  height: 10px;
+  background: currentcolor;
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+
 /* CROSSHAIR */
 
 .Terrain__crosshair {
@@ -80,6 +105,12 @@
 .Terrain__crosshairOutline {
   stroke: var(--fr-theme-black);
   stroke-width: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .Terrain__reading {
+    transition: none;
+  }
 }
 
 /* GLOW */

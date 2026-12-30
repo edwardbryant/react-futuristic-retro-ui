@@ -28,6 +28,7 @@ const limit = (value) => Math.max(0, Math.min(1, value || 0));
  * @param {boolean} [props.stars] Adds stars to the sky, behind the hills
  * @param {boolean} [props.crosshair] Adds a targeting mark in the center
  * @param {boolean} [props.rangeFinder] Adds a scale of short lines down the right side, like a cockpit display
+ * @param {number | { value: number, label?: string }} [props.reading] Points to a value on the range finder, from 0 (bottom) to 1 (top), and shows the range finder too. `label` is shown beside it, but not read by screen readers
  * @param {string} [props.label] Describes the terrain to screen readers, which otherwise skip it. Isn't shown on screen
  * @param {boolean} [props.blur] Adds a soft glow to the lines and border
  * @param {string} [props.id] Id of the box, for targeting it in tests, styles or scripts
@@ -40,6 +41,7 @@ const Terrain = ({
   stars = false,
   crosshair = false,
   rangeFinder = false,
+  reading,
   label,
   blur = true,
   className,
@@ -106,6 +108,8 @@ const Terrain = ({
     .filter(Boolean)
     .join(' ');
 
+  const hasReading = reading !== undefined && reading !== null;
+  const { value, label: readingLabel } = typeof reading === 'object' && hasReading ? reading : { value: reading };
   const isNamed = Boolean(label || title);
 
   return (
@@ -125,7 +129,15 @@ const Terrain = ({
           <path d={CROSSHAIR_PATH} />
         </svg>
       )}
-      {rangeFinder && <div className={styles.Terrain__rangeFinder} />}
+      {(rangeFinder || hasReading) && (
+        <div className={styles.Terrain__rangeFinder} aria-hidden="true">
+          {hasReading && (
+            <div className={styles.Terrain__reading} style={{ bottom: `${limit(value) * 100}%` }}>
+              {readingLabel}
+            </div>
+          )}
+        </div>
+      )}
       {title && <Heading id={titleId} className={styles.Terrain__title}>{title}</Heading>}
     </div>
   );
