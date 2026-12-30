@@ -24,6 +24,8 @@ See [the live Storybook](https://edwardbryant.github.io/react-futuristic-retro-u
 | `Button`                     | A text button with an optional icon, hotkey label and loader       |
 | [`CrtScreen`](#crt-screen)   | A full-window CRT monitor with a frame and screen effects          |
 | `Divider`                    | A line between sections, with an optional label                    |
+| [`FaderHorizontal`](#faders) | A slider that moves left and right, such as for panning sound      |
+| [`FaderVertical`](#faders)   | A slider that moves up and down, such as for volume                |
 | `IconButton`                 | A compact button that shows only an icon                           |
 | `ImageBox`                   | A framed image with an optional caption and screen effects         |
 | `List`                       | A list with square bullets and an optional heading                 |
@@ -380,6 +382,32 @@ import { Scope } from 'react-futuristic-retro-ui';
 Add a `title` to show a heading above the trace. Screen readers skip the trace unless it has a
 `title` or a `label`, which can say more, such as the latest reading. The made-up voice holds still for people who prefer
 reduced motion, but `values` and `analyser` still update.
+
+## Faders
+
+`FaderVertical` and `FaderHorizontal` are sliders, like the ones on a mixing desk. People can drag
+them, click the track or use the arrow keys:
+
+```jsx
+import { FaderHorizontal, FaderVertical } from 'react-futuristic-retro-ui';
+
+<FaderVertical label="Volume" defaultValue={72} unit="%" />
+<FaderHorizontal
+  label="Crossfade"
+  value={mix}
+  onChange={(event) => setMix(event.target.valueAsNumber)}
+/>
+```
+
+- `min` and `max` set the scale, which is from `0` to `100` unless you change it. `step` is the smallest
+  change, which is `1` by default.
+- `unit` is shown right after the value. For anything else, `formatValue` returns the text to show, such
+  as `(value) => (value === 0 ? 'Off' : `${value} dB`)`.
+- `FaderVertical`'s track is 130 pixels long unless you set a height. `FaderHorizontal` fills the width
+  it's given.
+
+They're `<input type="range">` elements underneath, so they also accept attributes such as `name` and
+`disabled`, and work in forms.
 
 ## Terrain
 

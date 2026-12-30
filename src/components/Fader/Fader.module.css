@@ -1,0 +1,146 @@
+.Fader {
+  /* Size of the handle along the track, then across it */
+  --handle-length: 12px;
+  --handle-width: 24px;
+
+  /* The middle of the handle, which stops half its length short of each end */
+  --fill: calc(var(--handle-length) / 2 + (100% - var(--handle-length)) * var(--level));
+
+  color: var(--fr-theme-200);
+  font: 1rem/1.2 var(--fr-font-display);
+  letter-spacing: 0.04em;
+}
+
+.Fader__label {
+  overflow-wrap: anywhere;
+  text-transform: uppercase;
+}
+
+.Fader__value {
+  min-width: calc(var(--value-length) * (1ch + 0.04em));
+  color: var(--fr-theme-100);
+  white-space: nowrap;
+}
+
+/* The track is its background, which every browser draws the same way */
+.Fader__input {
+  appearance: none;
+  box-sizing: border-box;
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  background:
+    linear-gradient(
+      var(--direction),
+      var(--fr-theme-400),
+      var(--fr-theme-200) var(--fill),
+      rgb(from var(--fr-theme-500) r g b / 60%) 0
+    )
+    center / var(--track-size) no-repeat;
+  cursor: pointer;
+}
+
+/* HANDLE */
+
+/* Browsers ignore a whole rule if they don't know one of its selectors, so each needs its own */
+.Fader__input::-webkit-slider-thumb {
+  appearance: none;
+  box-sizing: border-box;
+  inline-size: var(--handle-length);
+  block-size: var(--handle-width);
+  border: 2px solid var(--fr-theme-300);
+  border-radius: 0;
+  background: var(--fr-theme-100);
+}
+
+.Fader__input::-moz-range-thumb {
+  box-sizing: border-box;
+  inline-size: var(--handle-length);
+  block-size: var(--handle-width);
+  border: 2px solid var(--fr-theme-300);
+  border-radius: 0;
+  background: var(--fr-theme-100);
+}
+
+.Fader__input:focus-visible {
+  outline: none;
+}
+
+.Fader__input:focus-visible::-webkit-slider-thumb {
+  outline: 2px solid var(--fr-theme-100);
+  outline-offset: 2px;
+}
+
+.Fader__input:focus-visible::-moz-range-thumb {
+  outline: 2px solid var(--fr-theme-100);
+  outline-offset: 2px;
+}
+
+.Fader__input:disabled {
+  opacity: 0.25;
+  cursor: not-allowed;
+}
+
+/* VERTICAL */
+
+.Fader--vertical {
+  --direction: to top;
+  --track-size: 5px 100%;
+
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+/* Right to left makes the lowest value the bottom one */
+.Fader--vertical > .Fader__input {
+  flex: 1 1 130px;
+  order: -1;
+  width: var(--handle-width);
+  margin-bottom: var(--fr-space-2);
+  writing-mode: vertical-lr;
+  direction: rtl;
+  touch-action: none;
+}
+
+.Fader--vertical > .Fader__label {
+  order: 1;
+}
+
+/* HORIZONTAL */
+
+.Fader--horizontal {
+  --direction: to right;
+  --track-size: 100% 5px;
+
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  column-gap: var(--fr-space-3);
+}
+
+.Fader--horizontal > .Fader__label {
+  flex: 1;
+}
+
+.Fader--horizontal > .Fader__value {
+  margin-left: auto;
+  text-align: right;
+}
+
+.Fader--horizontal > .Fader__input {
+  flex: 0 0 100%;
+  height: var(--handle-width);
+  touch-action: pan-y;
+}
+
+/* GLOW */
+
+.Fader--blur > .Fader__input {
+  filter: drop-shadow(0 0 3px rgb(from var(--fr-theme-300) r g b / 60%));
+}
+
+.Fader--blur > .Fader__value {
+  text-shadow: 0 0 6px rgb(from var(--fr-theme-300) r g b / 60%);
+}
