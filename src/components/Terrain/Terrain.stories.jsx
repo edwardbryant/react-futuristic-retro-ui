@@ -6,7 +6,7 @@ const meta = {
   component: Terrain,
   argTypes: {
     title: {
-      description: 'Heading shown above the box. Also names the terrain for screen readers, if there\'s no `label`',
+      description: 'Heading shown in the upper-left corner. Also names the terrain for screen readers, if there\'s no `label`',
       control: 'text',
     },
     headingLevel: {
@@ -31,7 +31,7 @@ const meta = {
       control: 'boolean',
     },
     id: {
-      description: 'Id of the terrain, for targeting it in tests, styles or scripts',
+      description: 'Id of the box, for targeting it in tests, styles or scripts',
       control: 'text',
     },
   },
