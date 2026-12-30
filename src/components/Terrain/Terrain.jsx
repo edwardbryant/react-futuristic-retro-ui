@@ -31,6 +31,7 @@ const limit = (value) => Math.max(0, Math.min(1, value || 0));
  * @param {number | { value: number, label?: string }} [props.reading] Points to a value on the range finder, from 0 (bottom) to 1 (top), and shows the range finder too. `label` is shown beside it, but not read by screen readers
  * @param {boolean} [props.flicker] Adds a brightness flicker, like an old monitor
  * @param {string} [props.label] Describes the terrain to screen readers, which otherwise skip it. Isn't shown on screen
+ * @param {boolean} [props.border] Puts it in a dark box with a border. Set to false to show whatever is behind it
  * @param {boolean} [props.blur] Adds a soft glow to the lines and border
  * @param {string} [props.id] Id of the box, for targeting it in tests, styles or scripts
  */
@@ -45,6 +46,7 @@ const Terrain = ({
   reading,
   flicker = false,
   label,
+  border = true,
   blur = true,
   className,
   ...rest
@@ -106,7 +108,12 @@ const Terrain = ({
     };
   }, [reducedMotion, targetSpeed, shownHills, stars]);
 
-  const classes = [styles.Terrain, blur && styles['Terrain--blur'], className]
+  const classes = [
+    styles.Terrain,
+    border && styles['Terrain--bordered'],
+    blur && styles['Terrain--blur'],
+    className,
+  ]
     .filter(Boolean)
     .join(' ');
 

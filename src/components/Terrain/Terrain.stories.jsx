@@ -48,6 +48,10 @@ const meta = {
       description: 'Describes the terrain to screen readers, which otherwise skip it. Isn\'t shown on screen',
       control: 'text',
     },
+    border: {
+      description: 'Puts it in a dark box with a border. Set to false to show whatever is behind it',
+      control: 'boolean',
+    },
     blur: {
       description: 'Adds a soft glow to the lines and border',
       control: 'boolean',
@@ -230,6 +234,14 @@ export const Size = {
 export const ScreenReaderLabel = {
   args: {
     label: 'View from the lander'
+  }
+};
+
+/** Without the border, whatever is behind it shows through. */
+export const NoBorder = {
+  args: {
+    title: 'Forward camera',
+    border: false
   }
 };
 

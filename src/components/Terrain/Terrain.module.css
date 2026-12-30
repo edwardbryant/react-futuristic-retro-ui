@@ -2,9 +2,13 @@
   position: relative;
   box-sizing: border-box;
   height: 200px;
+  overflow: hidden;
+}
+
+/* Scope's matches this */
+.Terrain--bordered {
   border: 2px solid var(--fr-theme-300);
   border-radius: var(--fr-radius);
-  overflow: hidden;
   background: var(--fr-theme-black);
 }
 
@@ -143,7 +147,7 @@
   text-shadow: 0 0 6px rgb(from var(--fr-theme-300) r g b / 15%);
 }
 
-.Terrain--blur {
+.Terrain--bordered.Terrain--blur {
   box-shadow: 0 0 6px rgb(from var(--fr-theme-300) r g b / 50%);
 }
 
