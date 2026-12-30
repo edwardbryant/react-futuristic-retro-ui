@@ -5,6 +5,15 @@ const meta = {
   title: 'Components/Terrain',
   component: Terrain,
   argTypes: {
+    title: {
+      description: 'Heading shown above the box. Also names the terrain for screen readers, if there\'s no `label`',
+      control: 'text',
+    },
+    headingLevel: {
+      description: 'Level of the title\'s heading, to fit the page\'s outline. Doesn\'t change its size',
+      control: 'select',
+      options: [1, 2, 3, 4, 5, 6],
+    },
     speed: {
       description: 'How fast it flies. 2 is twice as fast, and 0 holds still',
       control: { type: 'range', min: 0, max: 5, step: 0.25 },
@@ -14,7 +23,7 @@ const meta = {
       control: { type: 'range', min: 0, max: 1, step: 0.05 },
     },
     label: {
-      description: 'Describes the terrain to screen readers, which otherwise skip it',
+      description: 'Describes the terrain to screen readers, which otherwise skip it. Isn\'t shown on screen',
       control: 'text',
     },
     blur: {
@@ -22,7 +31,7 @@ const meta = {
       control: 'boolean',
     },
     id: {
-      description: 'Id of the box, for targeting it in tests, styles or scripts',
+      description: 'Id of the terrain, for targeting it in tests, styles or scripts',
       control: 'text',
     },
   },
@@ -45,6 +54,12 @@ export const Default = {
     const start = getPicture(canvasElement);
     await waitFor(() => expect(getPicture(canvasElement)).not.toBe(start));
   },
+};
+
+export const WithTitle = {
+  args: {
+    title: 'Forward camera'
+  }
 };
 
 export const Fast = {
@@ -79,8 +94,11 @@ export const Size = {
   }
 };
 
-/** Add a `label` if the terrain means something, rather than being decoration. */
-export const Label = {
+/**
+ * `label` isn't shown on screen. Screen readers read it aloud, so add one if the terrain means
+ * something, rather than being decoration. To show text, use `title`.
+ */
+export const ScreenReaderLabel = {
   args: {
     label: 'View from the lander'
   }

@@ -395,8 +395,9 @@ import { Terrain } from 'react-futuristic-retro-ui';
 - `speed` is `1` by default. `2` is twice as fast, and `0` holds still.
 - `hills` sets their height, from `0` (flat) to `1`.
 
-It fills the width it's given, and is 200 pixels tall unless you set a height. Screen readers skip it
-unless it has a `label`. It holds still for people who prefer reduced motion.
+Add a `title` to show a heading above the box. Screen readers skip the terrain unless it has a `title`
+or a `label`, which isn't shown on screen. It fills the width it's given, and the box is 200 pixels
+tall unless you set a height. It holds still for people who prefer reduced motion.
 
 ## Links
 

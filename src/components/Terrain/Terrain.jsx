@@ -1,4 +1,4 @@
-import { forwardRef, useEffect, useRef } from 'react';
+import { forwardRef, useEffect, useId, useRef } from 'react';
 import { animateOnScreen } from '../../helpers/animateOnScreen';
 import { useReducedMotion } from '../../helpers/useReducedMotion';
 import { drawTerrain } from './drawTerrain';
@@ -8,18 +8,22 @@ import styles from './Terrain.module.css';
 const SQUARES_PER_SECOND = 3;
 
 /**
- * A bordered box with an endless flight over wireframe hills. Fills the width it's given, and is 200
- * pixels tall unless `style` or `className` sets a height. Holds still for people who prefer reduced
- * motion. Also accepts all native `<div>` attributes.
+ * A bordered box with an endless flight over wireframe hills. Fills the width it's given, and the box
+ * is 200 pixels tall unless `style` or `className` sets a height. Holds still for people who prefer
+ * reduced motion. Also accepts all native `<div>` attributes.
  *
  * @param {object} props
+ * @param {import('react').ReactNode} [props.title] Heading shown above the box. Also names the terrain for screen readers, if there's no `label`
+ * @param {1 | 2 | 3 | 4 | 5 | 6} [props.headingLevel] Level of the title's heading, to fit the page's outline. Doesn't change its size
  * @param {number} [props.speed] How fast it flies. 2 is twice as fast, and 0 holds still
  * @param {number} [props.hills] Height of the hills, from 0 (flat) to 1
- * @param {string} [props.label] Describes the terrain to screen readers, which otherwise skip it
+ * @param {string} [props.label] Describes the terrain to screen readers, which otherwise skip it. Isn't shown on screen
  * @param {boolean} [props.blur] Adds a soft glow to the lines and border
- * @param {string} [props.id] Id of the box, for targeting it in tests, styles or scripts
+ * @param {string} [props.id] Id of the terrain, for targeting it in tests, styles or scripts
  */
 const Terrain = ({
+  title,
+  headingLevel = 3,
   speed = 1,
   hills = 0.5,
   label,
@@ -27,6 +31,8 @@ const Terrain = ({
   className,
   ...rest
 }, ref) => {
+  const titleId = useId();
+  const Heading = `h${headingLevel}`;
   const canvasRef = useRef(null);
   const distanceRef = useRef(0);
   const reducedMotion = useReducedMotion();
@@ -76,15 +82,21 @@ const Terrain = ({
     .filter(Boolean)
     .join(' ');
 
+  const isNamed = Boolean(label || title);
+
   return (
     <div {...rest} ref={ref} className={classes}>
-      <canvas
-        ref={canvasRef}
-        className={styles.Terrain__canvas}
-        role={label ? 'img' : undefined}
-        aria-label={label}
-        aria-hidden={label ? undefined : true}
-      />
+      {title && <Heading id={titleId} className={styles.Terrain__title}>{title}</Heading>}
+      <div className={styles.Terrain__box}>
+        <canvas
+          ref={canvasRef}
+          className={styles.Terrain__canvas}
+          role={isNamed ? 'img' : undefined}
+          aria-label={label}
+          aria-labelledby={title && !label ? titleId : undefined}
+          aria-hidden={isNamed ? undefined : true}
+        />
+      </div>
     </div>
   );
 };
