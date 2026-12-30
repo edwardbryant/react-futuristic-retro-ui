@@ -28,6 +28,7 @@ See [the live Storybook](https://edwardbryant.github.io/react-futuristic-retro-u
 | [`FaderVertical`](#faders)   | A slider that moves up and down, such as for volume                |
 | `IconButton`                 | A compact button that shows only an icon                           |
 | `ImageBox`                   | A framed image with an optional caption and screen effects         |
+| [`Knob`](#knob)              | A round dial that turns by scrolling or dragging, such as for gain |
 | `List`                       | A list with square bullets and an optional heading                 |
 | [`Meter`](#meter)            | A reading such as fuel, with marks and warnings at set levels      |
 | `Panel`                      | A bordered box with an optional header, actions and footer         |
@@ -408,6 +409,22 @@ import { FaderHorizontal, FaderVertical } from 'react-futuristic-retro-ui';
 
 They're `<input type="range">` elements underneath, so they also accept attributes such as `name` and
 `disabled`, and work in forms.
+
+## Knob
+
+`Knob` is a round dial, like the volume knob on an amplifier. People can scroll over it, drag it up or
+down, or use the arrow keys:
+
+```jsx
+import { Knob } from 'react-futuristic-retro-ui';
+
+<Knob label="Drive" defaultValue={62} unit="%" />
+<Knob label="Gain" min={-60} max={6} value={gain} onChange={(event) => setGain(event.target.valueAsNumber)} />
+```
+
+It takes the same `min`, `max`, `step`, `unit` and `formatValue` as the [faders](#faders), and a `size`
+of `small`, `medium` or `large`. The page doesn't scroll while someone turns the knob that way. If
+people might do that by mistake, set `scroll={false}`.
 
 ## Terrain
 

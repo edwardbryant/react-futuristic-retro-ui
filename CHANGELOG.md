@@ -13,6 +13,7 @@ new minor version, such as 0.7.0, can include changes that affect your app. Thos
 ### Added
 
 - `FaderVertical` and `FaderHorizontal`, sliders like the ones on a mixing desk.
+- `Knob`, a round dial that turns by scrolling, dragging or the arrow keys.
 - `Terrain`, a bordered box with an endless flight over wireframe hills.
 
 ## [0.7.0] - 2026-12-29

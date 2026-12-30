@@ -1,0 +1,109 @@
+.Knob {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  color: var(--fr-theme-200);
+  font: 1rem/1.2 var(--fr-font-display);
+  letter-spacing: 0.04em;
+  text-align: center;
+}
+
+.Knob--small {
+  --dial-size: 44px;
+
+  font-size: 14px;
+}
+
+.Knob--medium {
+  --dial-size: 64px;
+}
+
+.Knob--large {
+  --dial-size: 104px;
+
+  font-size: 1.4rem;
+}
+
+.Knob__dial {
+  position: relative;
+  width: var(--dial-size);
+  height: var(--dial-size);
+  cursor: grab;
+  touch-action: none;
+}
+
+.Knob__dial:active {
+  cursor: grabbing;
+}
+
+/* The dial handles the mouse instead, as this would jump to wherever it's pressed */
+.Knob__input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.Knob__drawing {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.Knob__ring {
+  fill: none;
+  stroke: rgb(from var(--fr-theme-500) r g b / 60%);
+  stroke-width: 4px;
+}
+
+.Knob__ring--filled {
+  stroke: var(--fr-theme-300);
+}
+
+.Knob__cap {
+  fill: var(--fr-theme-600);
+  stroke: var(--fr-theme-400);
+  stroke-width: 1px;
+}
+
+.Knob__pointer {
+  stroke: var(--fr-theme-100);
+  stroke-width: 3px;
+}
+
+.Knob__label {
+  overflow-wrap: anywhere;
+  text-transform: uppercase;
+}
+
+.Knob__value {
+  min-width: calc(var(--value-length) * (1ch + 0.04em));
+  color: var(--fr-theme-100);
+  white-space: nowrap;
+}
+
+/* STATES */
+
+.Knob__input:focus-visible + .Knob__drawing > .Knob__cap {
+  stroke: var(--fr-theme-100);
+  stroke-width: 3px;
+}
+
+.Knob__dial:has(> :disabled) {
+  opacity: 0.25;
+  cursor: not-allowed;
+}
+
+/* GLOW */
+
+.Knob--blur .Knob__ring--filled {
+  filter: drop-shadow(0 0 3px rgb(from var(--fr-theme-300) r g b / 70%));
+}
+
+.Knob--blur > .Knob__value {
+  text-shadow: 0 0 6px rgb(from var(--fr-theme-300) r g b / 60%);
+}
