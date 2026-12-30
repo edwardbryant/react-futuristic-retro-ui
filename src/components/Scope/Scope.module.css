@@ -1,16 +1,23 @@
 .Scope {
   display: flex;
   flex-direction: column;
+  box-sizing: border-box;
   color: var(--fr-theme-400);
   font-family: var(--fr-font-display);
 }
 
+/* Matches Terrain's */
+.Scope--bordered {
+  border: 2px solid var(--fr-theme-300);
+  border-radius: var(--fr-radius);
+  background: var(--fr-theme-black);
+}
+
+/* In the same place as Terrain's, but above the trace rather than over it, so it can't hide any data */
 .Scope__title {
-  margin: 0 0 var(--fr-space-2);
-  padding-bottom: var(--fr-space-1);
-  border-bottom: 1px solid var(--fr-theme-500);
-  font: inherit;
-  font-size: 1rem;
+  margin: var(--fr-space-2) var(--fr-space-2) 0;
+  padding: 0 var(--fr-space-1);
+  font: 1rem/1.2 var(--fr-font-display);
   letter-spacing: 0.04em;
   overflow-wrap: anywhere;
   text-transform: uppercase;
@@ -92,6 +99,10 @@
 /* Fainter than the trace's glow, which would leave this darker text with too little contrast */
 .Scope--blur > .Scope__title {
   text-shadow: 0 0 6px rgb(from var(--fr-theme-300) r g b / 15%);
+}
+
+.Scope--bordered.Scope--blur {
+  box-shadow: 0 0 6px rgb(from var(--fr-theme-300) r g b / 50%);
 }
 
 /* On the whole layer rather than the trace, so the glow isn't cut off at the edges */

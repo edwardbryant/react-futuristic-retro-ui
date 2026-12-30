@@ -24,11 +24,11 @@ const LABEL_SPACE = 20;
 /**
  * A glowing trace, like an oscilloscope. It draws live sound from `analyser`, your own numbers from
  * `values`, or a made-up voice, whose height `level` can set. If you pass more than one, it uses
- * the first of those. Fills the width it's given, and the trace is 120 pixels tall unless `style` or
- * `className` sets a height. Also accepts all native `<div>` attributes.
+ * the first of those. It's in a bordered box that fills the width it's given, and the trace is 120
+ * pixels tall unless `style` or `className` sets a height. Also accepts all native `<div>` attributes.
  *
  * @param {object} props
- * @param {import('react').ReactNode} [props.title] Heading shown above the trace. Also names the trace for screen readers, if there's no `label`
+ * @param {import('react').ReactNode} [props.title] Heading shown in the upper-left corner, above the trace. Also names the trace for screen readers, if there's no `label`
  * @param {1 | 2 | 3 | 4 | 5 | 6} [props.headingLevel] Level of the title's heading, to fit the page's outline. Doesn't change its size
  * @param {number} [props.level] Height of the made-up voice, from 0 (flat) to 1. Without it, the voice rises and falls like speech
  * @param {(number | null)[]} [props.values] Numbers to draw as a line, oldest first. `null` leaves a gap
@@ -38,7 +38,8 @@ const LABEL_SPACE = 20;
  * @param {AnalyserNode} [props.analyser] Web Audio node to draw live sound from
  * @param {boolean} [props.grid] Adds faint measuring lines, which split the scale into quarters
  * @param {string} [props.label] Describes the trace to screen readers, which otherwise skip it
- * @param {boolean} [props.blur] Adds a soft glow to the trace
+ * @param {boolean} [props.border] Puts it in a dark box with a border. Set to false to show whatever is behind it
+ * @param {boolean} [props.blur] Adds a soft glow to the trace and border
  * @param {string} [props.id] Id of the scope, for targeting it in tests, styles or scripts
  */
 const Scope = ({
@@ -52,6 +53,7 @@ const Scope = ({
   analyser,
   grid = false,
   label,
+  border = true,
   blur = true,
   className,
   ...rest
@@ -121,6 +123,7 @@ const Scope = ({
 
   const classes = [
     styles.Scope,
+    border && styles['Scope--bordered'],
     lines.some(({ isWarning }) => isWarning) && styles['Scope--warning'],
     blur && styles['Scope--blur'],
     className,

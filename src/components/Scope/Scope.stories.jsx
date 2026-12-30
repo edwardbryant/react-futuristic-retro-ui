@@ -8,7 +8,7 @@ const meta = {
   component: Scope,
   argTypes: {
     title: {
-      description: 'Heading shown above the trace. Also names the trace for screen readers, if there\'s no `label`',
+      description: 'Heading shown in the upper-left corner, above the trace. Also names the trace for screen readers, if there\'s no `label`',
       control: 'text',
     },
     headingLevel: {
@@ -48,8 +48,12 @@ const meta = {
       description: 'Describes the trace to screen readers, which otherwise skip it',
       control: 'text',
     },
+    border: {
+      description: 'Puts it in a dark box with a border. Set to false to show whatever is behind it',
+      control: 'boolean',
+    },
     blur: {
-      description: 'Adds a soft glow to the trace',
+      description: 'Adds a soft glow to the trace and border',
       control: 'boolean',
     },
     id: {
@@ -77,6 +81,14 @@ export const Default = {};
 export const WithTitle = {
   args: {
     title: 'Incoming signal'
+  }
+};
+
+/** Without the border, whatever is behind it shows through. */
+export const NoBorder = {
+  args: {
+    title: 'Incoming signal',
+    border: false
   }
 };
 

@@ -380,7 +380,8 @@ import { Scope } from 'react-futuristic-retro-ui';
   [`AnalyserNode`](https://developer.mozilla.org/en-US/docs/Web/API/AnalyserNode). Your app sets up
   the audio, and asks for permission if it uses the microphone.
 
-Add a `title` to show a heading above the trace. Screen readers skip the trace unless it has a
+Add a `title` to show a heading in the upper-left corner. It's in a bordered box, unless you set
+`border={false}`. Screen readers skip the trace unless it has a
 `title` or a `label`, which can say more, such as the latest reading. The made-up voice holds still for people who prefer
 reduced motion, but `values` and `analyser` still update.
 
@@ -449,7 +450,8 @@ import { Terrain } from 'react-futuristic-retro-ui';
 
 Add a `title` to show a heading in the upper-left corner. Screen readers skip the terrain unless it
 has a `title` or a `label`, which isn't shown on screen. It fills the width it's given, and is 200
-pixels tall unless you set a height. It holds still for people who prefer reduced motion.
+pixels tall unless you set a height. To remove the border, set `border={false}`. It holds still for
+people who prefer reduced motion.
 
 ## Links
 
