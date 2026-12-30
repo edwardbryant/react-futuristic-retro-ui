@@ -40,6 +40,10 @@ const meta = {
       description: 'Points to a value on the range finder, from 0 (bottom) to 1 (top), and shows the range finder too. A number, or `{ value, label }`. `label` is shown beside it, but not read by screen readers',
       control: 'object',
     },
+    grayscale: {
+      description: 'Shows everything inside the box in grayscale. The border keeps the theme color',
+      control: 'boolean',
+    },
     flicker: {
       description: 'Adds a brightness flicker, like an old monitor',
       control: 'boolean',
@@ -118,6 +122,17 @@ export const Stars = {
 export const Crosshair = {
   args: {
     crosshair: true
+  }
+};
+
+/** Everything inside is gray, but the border keeps the theme color. */
+export const Grayscale = {
+  args: {
+    title: 'Forward camera',
+    stars: true,
+    crosshair: true,
+    rangeFinder: true,
+    grayscale: true
   }
 };
 

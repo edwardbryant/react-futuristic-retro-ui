@@ -446,6 +446,7 @@ import { Terrain } from 'react-futuristic-retro-ui';
 - `rangeFinder` adds a scale of short lines down the right side, like a cockpit display.
 - `reading` points to a value on that scale, from `0` (the bottom) to `1` (the top). To show text beside
   it, use `{ value: 0.62, label: '1,240 m' }`.
+- `grayscale` shows everything inside the box in gray, while the border keeps the theme color.
 - `flicker` adds a brightness flicker, like an old monitor.
 
 Add a `title` to show a heading in the upper-left corner. Screen readers skip the terrain unless it
