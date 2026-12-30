@@ -18,7 +18,7 @@ const meta = {
       description: 'How fast it spins. 2 is twice as fast, 0 holds still, and less than 0 spins the other way. Eases to a new speed when it changes',
       control: { type: 'range', min: -5, max: 5, step: 0.25 },
     },
-    size: {
+    scale: {
       description: 'Size of the planet compared to the box. 1 reaches the edges, and more goes past them',
       control: { type: 'range', min: 0, max: 2, step: 0.05 },
     },
@@ -94,10 +94,10 @@ export const Still = {
   }
 };
 
-/** `size` compares the planet to the box. */
+/** `scale` compares the planet to the box. */
 export const Small = {
   args: {
-    size: 0.35,
+    scale: 0.35,
     stars: true
   }
 };
@@ -105,7 +105,7 @@ export const Small = {
 /** Above 1, the planet goes past the edges of the box. */
 export const Close = {
   args: {
-    size: 1.8,
+    scale: 1.8,
     stars: true
   }
 };

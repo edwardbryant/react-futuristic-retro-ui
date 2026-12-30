@@ -36,9 +36,9 @@ const getLines = (turned) => {
 };
 
 /* Draws the planet after a number of turns */
-export const drawPlanet = (canvas, { distance: turned, size, stars, color }) => {
+export const drawPlanet = (canvas, { distance: turned, scale, stars, color }) => {
   const { context, width, height } = startDrawing(canvas);
-  const radius = (Math.min(width, height) / 2) * size;
+  const radius = (Math.min(width, height) / 2) * scale;
   if (stars) drawStars(context, width, height, color);
   if (radius <= 0) return;
 

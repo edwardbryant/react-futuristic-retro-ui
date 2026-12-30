@@ -15,7 +15,7 @@ const SECONDS_PER_TURN = 16;
  * @param {import('react').ReactNode} [props.title] Heading shown in the upper-left corner. Also names the planet for screen readers, if there's no `label`
  * @param {1 | 2 | 3 | 4 | 5 | 6} [props.headingLevel] Level of the title's heading, to fit the page's outline. Doesn't change its size
  * @param {number} [props.speed] How fast it spins. 2 is twice as fast, 0 holds still, and less than 0 spins the other way. Eases to a new speed when it changes
- * @param {number} [props.size] Size of the planet compared to the box. 1 reaches the edges, and more goes past them
+ * @param {number} [props.scale] Size of the planet compared to the box. 1 reaches the edges, and more goes past them
  * @param {boolean} [props.stars] Adds stars behind the planet
  * @param {boolean} [props.grayscale] Shows everything inside the box in grayscale. The border keeps the theme color
  * @param {string} [props.label] Describes the planet to screen readers, which otherwise skip it. Isn't shown on screen
@@ -27,7 +27,7 @@ const Planet = ({
   title,
   headingLevel = 3,
   speed = 1,
-  size = 0.75,
+  scale = 0.75,
   stars = false,
   grayscale = false,
   label,
@@ -40,8 +40,8 @@ const Planet = ({
   const Heading = `h${headingLevel}`;
 
   const draw = useCallback(
-    (canvas, motion) => drawPlanet(canvas, { ...motion, size, stars }),
-    [size, stars],
+    (canvas, motion) => drawPlanet(canvas, { ...motion, scale, stars }),
+    [scale, stars],
   );
   const canvasRef = useAnimatedCanvas(draw, speed / SECONDS_PER_TURN);
 

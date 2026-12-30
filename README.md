@@ -463,12 +463,12 @@ people who prefer reduced motion.
 import { Planet } from 'react-futuristic-retro-ui';
 
 <Planet />
-<Planet title="Destination" stars size={0.5} speed={2} />
+<Planet title="Destination" stars scale={0.5} speed={2} />
 ```
 
 - `speed` is `1` by default, which takes 16 seconds to turn once. `0` holds still, and a negative speed
   spins the other way. It eases to a new speed when you change it.
-- `size` compares the planet to the box. `1` reaches the edges, and more goes past them.
+- `scale` compares the planet to the box. `1` reaches the edges, and more goes past them.
 - `stars` adds stars behind it.
 - `grayscale` shows everything inside the box in gray, while the border keeps the theme color.
 
