@@ -19,6 +19,7 @@ export * from './components/Rating';
 export * from './components/Scope';
 export * from './components/SpecList';
 export * from './components/Terminal';
+export * from './components/Terrain';
 export * from './components/TextInput';
 export * from './components/Tooltip';
 export { useHotkey } from './hotkeys/useHotkey';

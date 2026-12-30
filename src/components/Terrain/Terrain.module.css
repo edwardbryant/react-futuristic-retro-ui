@@ -1,0 +1,28 @@
+.Terrain {
+  position: relative;
+  box-sizing: border-box;
+  height: 200px;
+  border: 2px solid var(--fr-theme-300);
+  border-radius: var(--fr-radius);
+  overflow: hidden;
+  background: var(--fr-theme-black);
+}
+
+.Terrain__canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  color: var(--fr-theme-300);
+
+  /* Too short to see. The end of it tells the component to redraw in the new color. */
+  transition: color 1ms;
+}
+
+.Terrain--blur {
+  box-shadow: 0 0 6px rgb(from var(--fr-theme-300) r g b / 50%);
+}
+
+.Terrain--blur > .Terrain__canvas {
+  filter: drop-shadow(0 0 3px rgb(from var(--fr-theme-300) r g b / 70%));
+}

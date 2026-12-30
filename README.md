@@ -38,6 +38,7 @@ See [the live Storybook](https://edwardbryant.github.io/react-futuristic-retro-u
 | [`Scope`](#scope)            | A glowing oscilloscope trace, for decoration, data or live sound   |
 | `SpecList`                   | A list of labels and their values, such as a ship's specifications |
 | [`Terminal`](#terminal)      | Output that appears line by line, with an optional command line    |
+| [`Terrain`](#terrain)        | A box with an endless flight over wireframe hills, for decoration  |
 | `TextInput`                  | A single-line text field with an optional label and error message  |
 | [`Tooltip`](#tooltip)        | An info icon that opens a box of text when clicked                 |
 
@@ -379,6 +380,23 @@ import { Scope } from 'react-futuristic-retro-ui';
 Add a `title` to show a heading above the trace. Screen readers skip the trace unless it has a
 `title` or a `label`, which can say more, such as the latest reading. The made-up voice holds still for people who prefer
 reduced motion, but `values` and `analyser` still update.
+
+## Terrain
+
+`Terrain` is a bordered box with an endless flight over wireframe hills:
+
+```jsx
+import { Terrain } from 'react-futuristic-retro-ui';
+
+<Terrain />
+<Terrain speed={2} hills={0.8} style={{ height: 300 }} />
+```
+
+- `speed` is `1` by default. `2` is twice as fast, and `0` holds still.
+- `hills` sets their height, from `0` (flat) to `1`.
+
+It fills the width it's given, and is 200 pixels tall unless you set a height. Screen readers skip it
+unless it has a `label`. It holds still for people who prefer reduced motion.
 
 ## Links
 

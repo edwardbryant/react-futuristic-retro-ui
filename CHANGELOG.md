@@ -10,7 +10,9 @@ new minor version, such as 0.7.0, can include changes that affect your app. Thos
 
 ## [Unreleased]
 
-No changes to the library yet.
+### Added
+
+- `Terrain`, a bordered box with an endless flight over wireframe hills.
 
 ## [0.7.0] - 2026-12-29
 
