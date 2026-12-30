@@ -1,4 +1,5 @@
 import { forwardRef, useEffect, useId, useRef } from 'react';
+import { animateOnScreen } from '../../helpers/animateOnScreen';
 import { isPast } from '../../helpers/thresholds';
 import { useReducedMotion } from '../../helpers/useReducedMotion';
 import {
@@ -19,24 +20,6 @@ const STILL_SECONDS = 1.3;
 
 /* Lines closer to the top than this, as a percentage, have their label underneath instead of above */
 const LABEL_SPACE = 20;
-
-/* Runs a function on every frame while an element is on screen, until it returns false */
-const animateOnScreen = (element, draw) => {
-  let frame = 0;
-  const tick = (now) => {
-    frame = draw(now) === false ? 0 : requestAnimationFrame(tick);
-  };
-  const observer = new IntersectionObserver((entries) => {
-    cancelAnimationFrame(frame);
-    if (entries.at(-1).isIntersecting) frame = requestAnimationFrame(tick);
-  });
-  observer.observe(element);
-
-  return () => {
-    observer.disconnect();
-    cancelAnimationFrame(frame);
-  };
-};
 
 /**
  * A glowing trace, like an oscilloscope. It draws live sound from `analyser`, your own numbers from
