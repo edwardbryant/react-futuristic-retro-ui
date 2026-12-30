@@ -32,6 +32,7 @@ See [the live Storybook](https://edwardbryant.github.io/react-futuristic-retro-u
 | `List`                       | A list with square bullets and an optional heading                 |
 | [`Meter`](#meter)            | A reading such as fuel, with marks and warnings at set levels      |
 | `Panel`                      | A bordered box with an optional header, actions and footer         |
+| [`Planet`](#planet)          | A box with a spinning wireframe planet, for decoration             |
 | `ProgressBasic`              | A progress bar in a single row, with a label and percentage        |
 | `ProgressModules`            | Progress as a grid of squares that fill in a scattered order       |
 | `ProgressTravel`             | Progress as a ship traveling between two planets                   |
@@ -453,6 +454,26 @@ Add a `title` to show a heading in the upper-left corner. Screen readers skip th
 has a `title` or a `label`, which isn't shown on screen. It fills the width it's given, and is 200
 pixels tall unless you set a height. To remove the border, set `border={false}`. It holds still for
 people who prefer reduced motion.
+
+## Planet
+
+`Planet` is a bordered box with a spinning wireframe planet:
+
+```jsx
+import { Planet } from 'react-futuristic-retro-ui';
+
+<Planet />
+<Planet title="Destination" stars size={0.5} speed={2} />
+```
+
+- `speed` is `1` by default, which takes 16 seconds to turn once. `0` holds still, and a negative speed
+  spins the other way. It eases to a new speed when you change it.
+- `size` compares the planet to the box. `1` reaches the edges, and more goes past them.
+- `stars` adds stars behind it.
+- `grayscale` shows everything inside the box in gray, while the border keeps the theme color.
+
+`title`, `label` and `border`, its height, and how it treats reduced motion are the same as for
+[`Terrain`](#terrain).
 
 ## Links
 

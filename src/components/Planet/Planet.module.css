@@ -1,0 +1,73 @@
+.Planet {
+  position: relative;
+  box-sizing: border-box;
+  height: 200px;
+  overflow: hidden;
+}
+
+/* Matches Terrain's and Scope's */
+.Planet--bordered {
+  border: 2px solid var(--fr-theme-300);
+  border-radius: var(--fr-radius);
+  background: var(--fr-theme-black);
+}
+
+.Planet__canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  color: var(--fr-theme-300);
+
+  /* Too short to see. The end of it tells useAnimatedCanvas to redraw in the new color. */
+  transition: color 1ms;
+}
+
+/* Has a background, so it's readable over a big planet */
+.Planet__title {
+  position: absolute;
+  top: var(--fr-space-2);
+  left: var(--fr-space-2);
+  box-sizing: border-box;
+  max-width: calc(100% - 2 * var(--fr-space-2));
+  margin: 0;
+  padding: 0 var(--fr-space-1);
+  background: var(--fr-theme-black);
+  color: var(--fr-theme-400);
+  font: 1rem/1.2 var(--fr-font-display);
+  letter-spacing: 0.04em;
+  overflow-wrap: anywhere;
+  text-transform: uppercase;
+}
+
+/* GLOW */
+
+/* Fainter than the lines' glow, which would leave this darker text with too little contrast */
+.Planet--blur > .Planet__title {
+  text-shadow: 0 0 6px rgb(from var(--fr-theme-300) r g b / 15%);
+}
+
+.Planet--bordered.Planet--blur {
+  box-shadow: 0 0 6px rgb(from var(--fr-theme-300) r g b / 50%);
+}
+
+.Planet--blur > .Planet__canvas {
+  filter: drop-shadow(0 0 3px rgb(from var(--fr-theme-300) r g b / 70%));
+}
+
+/* GRAYSCALE */
+
+/* On each part rather than the whole box, so the border keeps its color */
+.Planet--grayscale > * {
+  filter: grayscale(1);
+}
+
+/* An element's filters are all in one property, so this includes the glow */
+.Planet--grayscale.Planet--blur > .Planet__canvas {
+  filter: drop-shadow(0 0 3px rgb(from var(--fr-theme-300) r g b / 70%)) grayscale(1);
+}
+
+/* The theme's black has a slight tint */
+.Planet--grayscale.Planet--bordered {
+  background: oklch(from var(--fr-theme-black) l 0 h);
+}
