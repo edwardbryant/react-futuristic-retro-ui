@@ -22,6 +22,10 @@ const meta = {
       description: 'Height of the hills, from 0 (flat) to 1',
       control: { type: 'range', min: 0, max: 1, step: 0.05 },
     },
+    rangeFinder: {
+      description: 'Adds a scale of short lines down the right side, like a cockpit display',
+      control: 'boolean',
+    },
     label: {
       description: 'Describes the terrain to screen readers, which otherwise skip it. Isn\'t shown on screen',
       control: 'text',
@@ -59,6 +63,14 @@ export const Default = {
 export const WithTitle = {
   args: {
     title: 'Forward camera'
+  }
+};
+
+/** Adds a scale of short lines down the right side. It's only for decoration. */
+export const RangeFinder = {
+  args: {
+    title: 'Forward camera',
+    rangeFinder: true
   }
 };
 

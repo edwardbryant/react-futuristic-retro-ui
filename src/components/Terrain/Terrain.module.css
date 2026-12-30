@@ -36,6 +36,35 @@
   text-transform: uppercase;
 }
 
+/* RANGE FINDER */
+
+/*
+ * A line every 8 pixels, a longer one every 40, and one down the edge. They're brighter than the
+ * terrain, on a dark strip, so they stand out from it.
+ */
+.Terrain__rangeFinder {
+  --line-color: var(--fr-theme-200);
+
+  position: absolute;
+  top: var(--fr-space-2);
+  right: var(--fr-space-2);
+  bottom: var(--fr-space-2);
+  width: 20px;
+  background:
+    linear-gradient(var(--line-color) 1px, transparent 0) right top / 16px 40px repeat-y,
+    linear-gradient(var(--line-color) 1px, transparent 0) right top / 8px 8px repeat-y,
+    linear-gradient(var(--line-color), var(--line-color)) right top / 1px 100% no-repeat,
+    rgb(from var(--fr-theme-black) r g b / 75%);
+  pointer-events: none;
+}
+
+/* Leaves room for it */
+.Terrain__rangeFinder + .Terrain__title {
+  max-width: calc(100% - 3 * var(--fr-space-2) - 20px);
+}
+
+/* GLOW */
+
 /* Fainter than the lines' glow, which would leave this darker text with too little contrast */
 .Terrain--blur > .Terrain__title {
   text-shadow: 0 0 6px rgb(from var(--fr-theme-300) r g b / 15%);
