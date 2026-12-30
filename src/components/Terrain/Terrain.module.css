@@ -19,7 +19,7 @@
   height: 100%;
   color: var(--fr-theme-300);
 
-  /* Too short to see. The end of it tells the component to redraw in the new color. */
+  /* Too short to see. The end of it tells useAnimatedCanvas to redraw in the new color. */
   transition: color 1ms;
 }
 

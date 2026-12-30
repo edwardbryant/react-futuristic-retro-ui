@@ -1,3 +1,5 @@
+import { drawStars, getRandom, startDrawing } from '../../helpers/canvas';
+
 /* Distances are in grid squares. The viewer looks straight ahead, from this far above the ground. */
 const VIEW_HEIGHT = 3;
 
@@ -7,13 +9,6 @@ const HORIZON = 0.36;
 
 /* Height of the tallest hills, when `hills` is 1 */
 const MAX_HILL = 6;
-
-/* A random-looking number from 0 to 1, which is always the same for the same point */
-const getRandom = (x, y) => {
-  let hash = Math.imul(x, 374761393) + Math.imul(y, 668265263);
-  hash = Math.imul(hash ^ (hash >>> 13), 1274126177);
-  return ((hash ^ (hash >>> 16)) >>> 0) / 4294967295;
-};
 
 const mix = (from, to, amount) => from + (to - from) * amount;
 const smooth = (amount) => amount * amount * (3 - 2 * amount);
@@ -38,24 +33,9 @@ const getGroundHeight = (column, row, hills) => {
   return shape * valley * hills * MAX_HILL;
 };
 
-/* Stars keep the same places in the sky, and there are more of them in a bigger one */
-const drawStars = (context, width, skyHeight) => {
-  const count = Math.round((width * skyHeight) / 700);
-  for (let star = 0; star < count; star += 1) {
-    const size = getRandom(star, 3) > 0.85 ? 2 : 1;
-    context.globalAlpha = 0.25 + 0.75 * getRandom(star, 4);
-    context.fillRect(getRandom(star, 1) * width, getRandom(star, 2) * skyHeight, size, size);
-  }
-};
-
 /* Draws the ground as seen after flying a distance, from the farthest row to the nearest */
 export const drawTerrain = (canvas, { distance, hills, stars, color }) => {
-  const context = canvas.getContext('2d');
-  const scale = window.devicePixelRatio || 1;
-  const width = canvas.width / scale;
-  const height = canvas.height / scale;
-  context.setTransform(scale, 0, 0, scale, 0, 0);
-  context.clearRect(0, 0, width, height);
+  const { context, width, height } = startDrawing(canvas);
   if (!width || !height) return;
 
   const zoom = width / 2;
@@ -83,10 +63,7 @@ export const drawTerrain = (canvas, { distance, hills, stars, color }) => {
   };
 
   // First, so the hills cover them
-  if (stars) {
-    context.fillStyle = color;
-    drawStars(context, width, horizon);
-  }
+  if (stars) drawStars(context, width, horizon, color);
 
   context.strokeStyle = color;
   context.lineWidth = 1;

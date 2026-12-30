@@ -1,14 +1,10 @@
-import { forwardRef, useEffect, useId, useRef } from 'react';
-import { animateOnScreen } from '../../helpers/animateOnScreen';
-import { useReducedMotion } from '../../helpers/useReducedMotion';
+import { forwardRef, useCallback, useId } from 'react';
+import { useAnimatedCanvas } from '../../helpers/useAnimatedCanvas';
 import { drawTerrain } from './drawTerrain';
 import styles from './Terrain.module.css';
 
 /* Grid squares flown over each second, when `speed` is 1 */
 const SQUARES_PER_SECOND = 3;
-
-/* How quickly it eases to a new speed. At 2, it's nearly there after 2 seconds. */
-const EASING = 2;
 
 /* Four corners, and a line from the middle of each side toward the center */
 const CROSSHAIR_PATH = 'M10 20V10H20M40 10H50V20M50 40V50H40M20 50H10V40M30 4V22M30 38V56M4 30H22M38 30H56';
@@ -55,60 +51,13 @@ const Terrain = ({
 }, ref) => {
   const titleId = useId();
   const Heading = `h${headingLevel}`;
-  const canvasRef = useRef(null);
-  const distanceRef = useRef(0);
-  const shownSpeedRef = useRef(null);
-  const reducedMotion = useReducedMotion();
-
-  const targetSpeed = speed || 0;
   const shownHills = limit(hills);
 
-  useEffect(() => {
-    const canvas = canvasRef.current;
-    const draw = () => drawTerrain(canvas, {
-      distance: distanceRef.current,
-      hills: shownHills,
-      stars,
-      color: getComputedStyle(canvas).color,
-    });
-
-    // Matches the drawing to the size of the box, so the lines stay sharp
-    const observer = new ResizeObserver(() => {
-      const scale = window.devicePixelRatio || 1;
-      canvas.width = Math.round(canvas.clientWidth * scale);
-      canvas.height = Math.round(canvas.clientHeight * scale);
-      draw();
-    });
-    observer.observe(canvas);
-
-    // The CSS gives the color a tiny transition, so this runs when the theme changes
-    canvas.addEventListener('transitionend', draw);
-
-    let previous;
-    const stop = reducedMotion
-      ? undefined
-      : animateOnScreen(canvas, (now) => {
-        // Carries on from the same place after a pause, such as being off screen
-        const elapsed = previous === undefined ? 0 : Math.min(0.1, (now - previous) / 1000);
-        previous = now;
-
-        // Starts at full speed, then eases to any new one
-        const shown = shownSpeedRef.current ?? targetSpeed;
-        const eased = shown + (targetSpeed - shown) * Math.min(1, elapsed * EASING);
-        shownSpeedRef.current = Math.abs(targetSpeed - eased) < 0.01 ? targetSpeed : eased;
-        distanceRef.current += elapsed * shownSpeedRef.current * SQUARES_PER_SECOND;
-        draw();
-
-        // Once it's stopped, there's nothing to draw until something changes
-        return targetSpeed !== 0 || shownSpeedRef.current !== 0;
-      });
-
-    return () => {
-      stop?.();
-      observer.disconnect();
-      canvas.removeEventListener('transitionend', draw);
-    };
-  }, [reducedMotion, targetSpeed, shownHills, stars]);
+  const draw = useCallback(
+    (canvas, motion) => drawTerrain(canvas, { ...motion, hills: shownHills, stars }),
+    [shownHills, stars],
+  );
+  const canvasRef = useAnimatedCanvas(draw, speed * SQUARES_PER_SECOND);
 
   const classes = [
     styles.Terrain,
