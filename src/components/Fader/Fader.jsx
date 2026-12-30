@@ -1,5 +1,5 @@
-import { forwardRef, useId, useState } from 'react';
-import { getFraction } from '../../helpers/progress';
+import { forwardRef, useId } from 'react';
+import { useRangeValue } from '../../helpers/useRangeValue';
 import styles from './Fader.module.css';
 
 /* Shared by FaderVertical and FaderHorizontal, which describe its props. Isn't exported by itself. */
@@ -10,8 +10,8 @@ const Fader = ({
   defaultValue,
   min = 0,
   max = 100,
-  unit = '',
-  formatValue = (number) => `${number}${unit}`,
+  unit,
+  formatValue,
   blur = true,
   id,
   className,
@@ -21,18 +21,9 @@ const Fader = ({
 }, ref) => {
   const ownId = useId();
   const inputId = id ?? ownId;
-  const [ownValue, setOwnValue] = useState(defaultValue ?? min);
-
-  const shownValue = Math.min(Math.max(value ?? ownValue, min), max);
-  const valueText = formatValue(shownValue);
-
-  // Wide enough for either end of the scale, so nothing moves as the value changes
-  const valueLength = Math.max(...[min, max, shownValue].map((number) => String(formatValue(number)).length));
-
-  const handleChange = (event) => {
-    setOwnValue(event.target.valueAsNumber);
-    onChange?.(event);
-  };
+  const { shownValue, level, valueText, valueLength, handleChange } = useRangeValue({
+    value, defaultValue, min, max, unit, formatValue, onChange,
+  });
 
   const classes = [styles.Fader, styles[`Fader--${orientation}`], blur && styles['Fader--blur'], className]
     .filter(Boolean)
@@ -41,7 +32,7 @@ const Fader = ({
   return (
     <div
       className={classes}
-      style={{ ...style, '--level': getFraction(shownValue - min, max - min), '--value-length': valueLength }}
+      style={{ ...style, '--level': level, '--value-length': valueLength }}
     >
       {label && <label htmlFor={inputId} className={styles.Fader__label}>{label}</label>}
       {/* Screen readers get this from the input instead */}
