@@ -28,6 +28,10 @@ const meta = {
       description: 'Adds stars to the sky, behind the hills',
       control: 'boolean',
     },
+    crosshair: {
+      description: 'Adds a targeting mark in the center',
+      control: 'boolean',
+    },
     rangeFinder: {
       description: 'Adds a scale of short lines down the right side, like a cockpit display',
       control: 'boolean',
@@ -84,6 +88,12 @@ export const RangeFinder = {
 export const Stars = {
   args: {
     stars: true
+  }
+};
+
+export const Crosshair = {
+  args: {
+    crosshair: true
   }
 };
 

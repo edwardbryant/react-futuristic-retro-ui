@@ -396,6 +396,7 @@ import { Terrain } from 'react-futuristic-retro-ui';
   change it.
 - `hills` sets their height, from `0` (flat) to `1`.
 - `stars` adds a starry sky behind the hills.
+- `crosshair` adds a targeting mark in the center.
 - `rangeFinder` adds a scale of short lines down the right side, like a cockpit display.
 
 Add a `title` to show a heading in the upper-left corner. Screen readers skip the terrain unless it

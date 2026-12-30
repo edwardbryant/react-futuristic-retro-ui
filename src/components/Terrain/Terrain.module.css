@@ -63,6 +63,25 @@
   max-width: calc(100% - 3 * var(--fr-space-2) - 20px);
 }
 
+/* CROSSHAIR */
+
+.Terrain__crosshair {
+  position: absolute;
+  top: calc(50% - 30px);
+  left: calc(50% - 30px);
+  width: 60px;
+  height: 60px;
+  fill: none;
+  stroke: var(--fr-theme-200);
+  stroke-width: 2px;
+  pointer-events: none;
+}
+
+.Terrain__crosshairOutline {
+  stroke: var(--fr-theme-black);
+  stroke-width: 4px;
+}
+
 /* GLOW */
 
 /* Fainter than the lines' glow, which would leave this darker text with too little contrast */

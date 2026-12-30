@@ -10,6 +10,9 @@ const SQUARES_PER_SECOND = 3;
 /* How quickly it eases to a new speed. At 2, it's nearly there after 2 seconds. */
 const EASING = 2;
 
+/* Four corners, and a line from the middle of each side toward the center */
+const CROSSHAIR_PATH = 'M10 20V10H20M40 10H50V20M50 40V50H40M20 50H10V40M30 4V22M30 38V56M4 30H22M38 30H56';
+
 const limit = (value) => Math.max(0, Math.min(1, value || 0));
 
 /**
@@ -23,6 +26,7 @@ const limit = (value) => Math.max(0, Math.min(1, value || 0));
  * @param {number} [props.speed] How fast it flies. 2 is twice as fast, and 0 holds still. Eases to a new speed when it changes
  * @param {number} [props.hills] Height of the hills, from 0 (flat) to 1
  * @param {boolean} [props.stars] Adds stars to the sky, behind the hills
+ * @param {boolean} [props.crosshair] Adds a targeting mark in the center
  * @param {boolean} [props.rangeFinder] Adds a scale of short lines down the right side, like a cockpit display
  * @param {string} [props.label] Describes the terrain to screen readers, which otherwise skip it. Isn't shown on screen
  * @param {boolean} [props.blur] Adds a soft glow to the lines and border
@@ -34,6 +38,7 @@ const Terrain = ({
   speed = 1,
   hills = 0.5,
   stars = false,
+  crosshair = false,
   rangeFinder = false,
   label,
   blur = true,
@@ -113,6 +118,13 @@ const Terrain = ({
         aria-labelledby={title && !label ? titleId : undefined}
         aria-hidden={isNamed ? undefined : true}
       />
+      {crosshair && (
+        <svg className={styles.Terrain__crosshair} viewBox="0 0 60 60" aria-hidden="true">
+          {/* The first is a dark outline, so the mark stands out from the terrain */}
+          <path className={styles.Terrain__crosshairOutline} d={CROSSHAIR_PATH} />
+          <path d={CROSSHAIR_PATH} />
+        </svg>
+      )}
       {rangeFinder && <div className={styles.Terrain__rangeFinder} />}
       {title && <Heading id={titleId} className={styles.Terrain__title}>{title}</Heading>}
     </div>
