@@ -7,6 +7,11 @@ import styles from './Terrain.module.css';
 /* Grid squares flown over each second, when `speed` is 1 */
 const SQUARES_PER_SECOND = 3;
 
+/* How quickly it eases to a new speed. At 2, it's nearly there after 2 seconds. */
+const EASING = 2;
+
+const limit = (value) => Math.max(0, Math.min(1, value || 0));
+
 /**
  * A bordered box with an endless flight over wireframe hills. Fills the width it's given, and is 200
  * pixels tall unless `style` or `className` sets a height. Holds still for people who prefer reduced
@@ -15,7 +20,7 @@ const SQUARES_PER_SECOND = 3;
  * @param {object} props
  * @param {import('react').ReactNode} [props.title] Heading shown in the upper-left corner. Also names the terrain for screen readers, if there's no `label`
  * @param {1 | 2 | 3 | 4 | 5 | 6} [props.headingLevel] Level of the title's heading, to fit the page's outline. Doesn't change its size
- * @param {number} [props.speed] How fast it flies. 2 is twice as fast, and 0 holds still
+ * @param {number} [props.speed] How fast it flies. 2 is twice as fast, and 0 holds still. Eases to a new speed when it changes
  * @param {number} [props.hills] Height of the hills, from 0 (flat) to 1
  * @param {boolean} [props.rangeFinder] Adds a scale of short lines down the right side, like a cockpit display
  * @param {string} [props.label] Describes the terrain to screen readers, which otherwise skip it. Isn't shown on screen
@@ -37,10 +42,11 @@ const Terrain = ({
   const Heading = `h${headingLevel}`;
   const canvasRef = useRef(null);
   const distanceRef = useRef(0);
+  const shownSpeedRef = useRef(null);
   const reducedMotion = useReducedMotion();
 
-  const shownSpeed = reducedMotion ? 0 : speed;
-  const shownHills = Math.max(0, Math.min(1, hills || 0));
+  const targetSpeed = speed || 0;
+  const shownHills = limit(hills);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -63,22 +69,30 @@ const Terrain = ({
     canvas.addEventListener('transitionend', draw);
 
     let previous;
-    const stop = shownSpeed
-      ? animateOnScreen(canvas, (now) => {
+    const stop = reducedMotion
+      ? undefined
+      : animateOnScreen(canvas, (now) => {
         // Carries on from the same place after a pause, such as being off screen
         const elapsed = previous === undefined ? 0 : Math.min(0.1, (now - previous) / 1000);
         previous = now;
-        distanceRef.current += elapsed * shownSpeed * SQUARES_PER_SECOND;
+
+        // Starts at full speed, then eases to any new one
+        const shown = shownSpeedRef.current ?? targetSpeed;
+        const eased = shown + (targetSpeed - shown) * Math.min(1, elapsed * EASING);
+        shownSpeedRef.current = Math.abs(targetSpeed - eased) < 0.01 ? targetSpeed : eased;
+        distanceRef.current += elapsed * shownSpeedRef.current * SQUARES_PER_SECOND;
         draw();
-      })
-      : undefined;
+
+        // Once it's stopped, there's nothing to draw until something changes
+        return targetSpeed !== 0 || shownSpeedRef.current !== 0;
+      });
 
     return () => {
       stop?.();
       observer.disconnect();
       canvas.removeEventListener('transitionend', draw);
     };
-  }, [shownSpeed, shownHills]);
+  }, [reducedMotion, targetSpeed, shownHills]);
 
   const classes = [styles.Terrain, blur && styles['Terrain--blur'], className]
     .filter(Boolean)

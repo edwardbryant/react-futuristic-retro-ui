@@ -392,7 +392,8 @@ import { Terrain } from 'react-futuristic-retro-ui';
 <Terrain speed={2} hills={0.8} style={{ height: 300 }} />
 ```
 
-- `speed` is `1` by default. `2` is twice as fast, and `0` holds still.
+- `speed` is `1` by default. `2` is twice as fast, and `0` holds still. It eases to a new speed when you
+  change it.
 - `hills` sets their height, from `0` (flat) to `1`.
 - `rangeFinder` adds a scale of short lines down the right side, like a cockpit display.
 

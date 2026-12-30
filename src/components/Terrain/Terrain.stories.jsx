@@ -1,4 +1,6 @@
+import { useState } from 'react';
 import { expect, waitFor } from 'storybook/test';
+import Button from '../Button/Button';
 import Terrain from './Terrain';
 
 const meta = {
@@ -15,7 +17,7 @@ const meta = {
       options: [1, 2, 3, 4, 5, 6],
     },
     speed: {
-      description: 'How fast it flies. 2 is twice as fast, and 0 holds still',
+      description: 'How fast it flies. 2 is twice as fast, and 0 holds still. Eases to a new speed when it changes',
       control: { type: 'range', min: 0, max: 5, step: 0.25 },
     },
     hills: {
@@ -72,6 +74,60 @@ export const RangeFinder = {
     title: 'Forward camera',
     rangeFinder: true
   }
+};
+
+const SpeedDemo = (args) => {
+  const [speed, setSpeed] = useState(1);
+
+  return (
+    <>
+      <Terrain {...args} speed={speed} />
+      <div style={{ display: 'flex', gap: 8, marginTop: 16 }}>
+        <Button onClick={() => setSpeed(0)}>Stop</Button>
+        <Button onClick={() => setSpeed(1)}>Cruise</Button>
+        <Button onClick={() => setSpeed(5)}>Full speed</Button>
+      </div>
+    </>
+  );
+};
+
+/** It eases to a new `speed`, rather than jumping. */
+export const ChangingSpeed = {
+  parameters: {
+    docs: {
+      source: {
+        code: `import { useState } from 'react';
+import { Button, Terrain } from 'react-futuristic-retro-ui';
+
+const Flight = () => {
+  const [speed, setSpeed] = useState(1);
+
+  return (
+    <>
+      <Terrain speed={speed} />
+      <Button onClick={() => setSpeed(0)}>Stop</Button>
+      <Button onClick={() => setSpeed(1)}>Cruise</Button>
+      <Button onClick={() => setSpeed(5)}>Full speed</Button>
+    </>
+  );
+};`,
+      },
+    },
+  },
+  render: (args) => <SpeedDemo {...args} />,
+  play: async ({ canvas, canvasElement, userEvent }) => {
+    const isMoving = async () => {
+      const start = getPicture(canvasElement);
+      await new Promise((resolve) => { setTimeout(resolve, 100); });
+      return getPicture(canvasElement) !== start;
+    };
+
+    // It has to start again after coming to a complete stop
+    await userEvent.click(canvas.getByRole('button', { name: 'Stop' }));
+    await waitFor(async () => expect(await isMoving()).toBe(false), { timeout: 6000 });
+    await userEvent.click(canvas.getByRole('button', { name: 'Cruise' }));
+    await waitFor(async () => expect(await isMoving()).toBe(true));
+  },
 };
 
 export const Fast = {
