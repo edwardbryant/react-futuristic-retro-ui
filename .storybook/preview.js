@@ -20,15 +20,8 @@ const preview = {
         light: { name: 'Light', value: '#ffffff' },
       },
     },
-    docs: {
-      // Always dark, to match the components, on the selected theme's black
-      theme: {
-        ...storybookThemes.dark,
-        appContentBg: 'var(--fr-theme-black)',
-        barBg: 'var(--fr-theme-black)',
-      },
-      container: DocsPage,
-    },
+    // Always dark, to match the components. DocsPage changes the background to the theme's black.
+    docs: { theme: storybookThemes.dark, container: DocsPage },
     controls: {
       matchers: {
         color: /(background|color)$/i,
