@@ -40,6 +40,10 @@ const meta = {
       description: 'Points to a value on the range finder, from 0 (bottom) to 1 (top), and shows the range finder too. A number, or `{ value, label }`. `label` is shown beside it, but not read by screen readers',
       control: 'object',
     },
+    flicker: {
+      description: 'Adds a brightness flicker, like an old monitor',
+      control: 'boolean',
+    },
     label: {
       description: 'Describes the terrain to screen readers, which otherwise skip it. Isn\'t shown on screen',
       control: 'text',
@@ -110,6 +114,26 @@ export const Stars = {
 export const Crosshair = {
   args: {
     crosshair: true
+  }
+};
+
+/** Doesn't flicker for people who prefer reduced motion. */
+export const Flicker = {
+  args: {
+    flicker: true
+  }
+};
+
+/** Everything at once, for a cockpit. */
+export const Cockpit = {
+  args: {
+    title: 'Forward camera',
+    stars: true,
+    crosshair: true,
+    reading: { value: 0.62, label: '1,240 m' },
+    flicker: true,
+    label: 'Forward camera, altitude 1,240 meters',
+    style: { height: 300 }
   }
 };
 
