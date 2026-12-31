@@ -56,6 +56,8 @@ See [the live Storybook](https://edwardbryant.github.io/react-futuristic-retro-u
 **Hooks**
 
 - [`useHotkey`](#hotkeys) runs a function when a key is pressed.
+- [`useReducedMotion`](#building-your-own-components) says whether someone prefers less movement.
+- [`useSound`](#building-your-own-components) plays the library's sounds from your own components.
 
 **Sounds**
 
@@ -199,6 +201,76 @@ themed part of the page. Read it again if the theme changes:
 ```js
 const color = getComputedStyle(element).getPropertyValue('--fr-theme-300').trim();
 ```
+
+Two hooks help your components sound and move like the library's:
+
+- `useSound()` returns a function that plays a sound: `click`, `hover`, `progress`, `complete` or
+  `line`. It follows the app's [`SoundProvider`](#sounds), and is silent without one. Pass `false` to
+  turn it off, such as from your component's own `sound` prop.
+- `useReducedMotion()` returns `true` for people who prefer reduced motion. Use it for movement made
+  with JavaScript. For CSS animations, use `@media (prefers-reduced-motion: reduce)` instead.
+
+This one makes a new access code, rolling the digits before it stops on one:
+
+```jsx
+import { useEffect, useState } from 'react';
+import { Button, useReducedMotion, useSound } from 'react-futuristic-retro-ui';
+import './access-code.css';
+
+const createCode = () => String(Math.floor(Math.random() * 10000)).padStart(4, '0');
+
+const AccessCode = ({ accessibleLabel = 'Access code', sound = true }) => {
+  const [code, setCode] = useState('4071');
+  const [rollsLeft, setRollsLeft] = useState(0);
+  const playSound = useSound(sound);
+  const reducedMotion = useReducedMotion();
+
+  useEffect(() => {
+    if (rollsLeft === 0) return undefined;
+    const timer = setTimeout(() => {
+      setCode(createCode());
+      setRollsLeft(rollsLeft - 1);
+      playSound(rollsLeft === 1 ? 'complete' : 'progress');
+    }, 80);
+    return () => clearTimeout(timer);
+  }, [rollsLeft, playSound]);
+
+  // Goes straight to the new code for people who prefer reduced motion
+  const handleClick = () => setRollsLeft(reducedMotion ? 1 : 12);
+
+  return (
+    <div className="access-code" role="group" aria-label={accessibleLabel}>
+      {/* Screen readers wait until it isn't busy, then read the new code */}
+      <output className="access-code-digits" aria-busy={rollsLeft > 0}>{code}</output>
+      <Button sound={sound} onClick={handleClick}>New code</Button>
+    </div>
+  );
+};
+```
+
+```css
+/* access-code.css */
+.access-code {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--fr-space-3);
+  padding: var(--fr-space-3);
+  border: 1px solid var(--fr-theme-400);
+  border-radius: var(--fr-radius);
+  background: var(--fr-theme-600);
+  font-family: var(--fr-font-display);
+}
+
+.access-code-digits {
+  color: var(--fr-theme-200);
+  font-size: 2rem;
+  letter-spacing: 0.1em;
+}
+```
+
+Try it in Storybook, under Demos / Custom Component. `Button` already has its own click and hover
+sounds. In a button of your own, play `click` from `onClick`, and `hover` from `onPointerEnter` when
+`event.pointerType` is `'mouse'`, as touch screens report a tap as a hover too.
 
 ### Cascade layer
 

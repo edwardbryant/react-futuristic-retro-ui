@@ -26,5 +26,7 @@ export * from './components/Terminal';
 export * from './components/Terrain';
 export * from './components/TextInput';
 export * from './components/Tooltip';
+export { useReducedMotion } from './helpers/useReducedMotion';
 export { useHotkey } from './hotkeys/useHotkey';
+export { useSound } from './sounds/useSound';
 export * from './icons';

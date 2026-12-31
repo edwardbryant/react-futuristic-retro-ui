@@ -17,6 +17,8 @@ import {
   Terminal,
   TextInput,
   useHotkey,
+  useReducedMotion,
+  useSound,
 } from 'react-futuristic-retro-ui';
 import type { ButtonProps, MeterProps } from 'react-futuristic-retro-ui';
 import { SoundProvider } from 'react-futuristic-retro-ui/sounds';
@@ -34,6 +36,12 @@ export const CorrectUses = () => {
 
   useHotkey('F2', (event) => event.preventDefault());
   useHotkey('CTRL+S', () => {}, { enabled: false });
+
+  const reducedMotion: boolean = useReducedMotion();
+  const playSound = useSound();
+  const playQuietly = useSound(!reducedMotion);
+  playSound('click');
+  playQuietly('complete');
 
   return (
     <SoundProvider volume={0.3} sounds={{ click: null, hover: '/hover.wav' }}>
@@ -66,6 +74,10 @@ export const Mistakes = () => {
 
   // @ts-expect-error The handler is missing
   useHotkey('F2');
+
+  const playSound = useSound();
+  // @ts-expect-error Not a sound
+  playSound('beep');
 
   return (
     <>

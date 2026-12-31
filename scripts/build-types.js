@@ -3,6 +3,7 @@
  * They're made from the JSDoc comments, which stay the only place that props are described:
  *   - Each `@param {type} [props.name] Description` becomes a prop. The [] make it optional.
  *   - "native `<div>` attributes" in the description adds every attribute that element accepts.
+ *   - `@returns {type}` is what a hook returns. Without one, it returns nothing.
  *   - "Needed if there's no `title`", at the end of accessibleLabel's description, makes TypeScript
  *     ask for one or the other.
  * Stops the build if a comment is missing something, or the finished types have errors or fail the
@@ -58,7 +59,8 @@ const readDocs = ({ name, path }) => {
     type: tag.typeExpression?.type.getText(),
     description: getText(tag.comment),
   }));
-  return { file, description: getText(docs.comment), params };
+  const returns = docs.tags?.find(ts.isJSDocReturnTag)?.typeExpression?.type.getText();
+  return { file, description: getText(docs.comment), params, returns };
 };
 
 /* The () around a function stop the `undefined` joining its return type */
@@ -134,10 +136,10 @@ export type IconProps = Omit<ComponentPropsWithoutRef<'svg'>, 'children'>;
 ${names.map((name) => `export declare const ${name}: ForwardRefExoticComponent<IconProps & RefAttributes<SVGSVGElement>>;\n`).join('')}`;
 
 const writeHook = (item) => {
-  const { description, params } = readDocs(item);
+  const { description, params, returns = 'void' } = readDocs(item);
   const list = params.map(({ name, isOptional, type, children }) =>
     `${name}${isOptional ? '?' : ''}: ${children ? `{\n${toMembers(children)}}` : type}`);
-  return `${toComment(description)}export declare const ${item.name}: (${list.join(', ')}) => void;\n`;
+  return `${toComment(description)}export declare const ${item.name}: (${list.join(', ')}) => ${returns};\n`;
 };
 
 const writeProvider = (item) => {

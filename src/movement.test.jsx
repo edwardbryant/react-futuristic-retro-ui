@@ -13,6 +13,7 @@ import {
   Terrain,
   TextInput,
   Tooltip,
+  useReducedMotion,
 } from './index';
 import { renderForTest } from './helpers/renderForTest';
 import './styles/tokens.css';
@@ -57,6 +58,12 @@ test('Tooltip pulse', async () => {
   document.querySelector('.fr-Tooltip__button').click();
   await expect.poll(() => document.querySelector('.fr-Tooltip__box').checkVisibility()).toBe(true);
   expect(getEndless().length > 0).toBe(!isReduced);
+});
+
+test('useReducedMotion', () => {
+  const Setting = () => <p id="setting">{String(useReducedMotion())}</p>;
+  renderForTest(<Setting />);
+  expect(document.querySelector('#setting').textContent).toBe(String(isReduced));
 });
 
 const getCanvas = () => document.querySelector('canvas').toDataURL();

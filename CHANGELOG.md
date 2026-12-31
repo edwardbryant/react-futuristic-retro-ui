@@ -13,6 +13,7 @@ new minor version, such as 0.7.0, can include changes that affect your app. Thos
 ### Added
 
 - `SlideSwitch`, an on/off switch with a sliding tab and an indicator light.
+- `useSound` and `useReducedMotion` hooks, for building your own components.
 - `titleWidth` prop for `Meter` and `ProgressBasic`, to line up the bars in a stack.
 
 ### Changed

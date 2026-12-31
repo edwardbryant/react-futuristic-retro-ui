@@ -8,6 +8,11 @@ const subscribe = (onChange) => {
   return () => media.removeEventListener('change', onChange);
 };
 
-/* True for people who prefer reduced motion, and on a server, where nothing can move yet */
+/**
+ * Returns true for people who prefer reduced motion, and updates if they change that setting. Also true
+ * on a server, where nothing can move yet.
+ *
+ * @returns {boolean}
+ */
 export const useReducedMotion = () =>
   useSyncExternalStore(subscribe, () => window.matchMedia(QUERY).matches, () => true);
