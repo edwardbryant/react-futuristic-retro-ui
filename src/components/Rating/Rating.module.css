@@ -1,4 +1,4 @@
-/* Label, boxes and score, each only as wide as it needs to be */
+/* Title, boxes and score, each only as wide as it needs to be */
 .Rating {
   display: grid;
   grid-template-columns: repeat(3, auto);
@@ -19,7 +19,7 @@
   gap: var(--fr-space-2) var(--fr-space-3);
 }
 
-/* Shares the group's columns, so each is as wide as the widest label, boxes or score in the group */
+/* Shares the group's columns, so each is as wide as the widest title, boxes or score in the group */
 .RatingGroup > .Rating {
   grid-column: 1 / -1;
   grid-template-columns: subgrid;
@@ -30,6 +30,11 @@
   display: flex;
   gap: 3px;
   min-width: calc(var(--box-count) * 7px - 3px);
+}
+
+/* With no title, its boxes still line up with the others */
+.RatingGroup > .Rating > .Rating__boxes:first-child {
+  grid-column: 2;
 }
 
 .Rating__box {

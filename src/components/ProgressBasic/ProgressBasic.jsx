@@ -1,5 +1,6 @@
 import { forwardRef, useId } from 'react';
 import { getFraction, getWholePart } from '../../helpers/progress';
+import { useNameWarning } from '../../helpers/useNameWarning';
 import { ChevronRightIcon } from '../../icons';
 import { useProgressSound } from '../../sounds/useProgressSound';
 import CharacterRow from './CharacterRow';
@@ -8,14 +9,15 @@ import styles from './ProgressBasic.module.css';
 const DEFAULT_CHARACTER = '|';
 
 /**
- * Shows progress in a single row: a label, a bar that fills from left to right, and a percentage.
+ * Shows progress in a single row: a title, a bar that fills from left to right, and a percentage.
  * Also accepts all native `<div>` attributes.
  *
  * @param {object} props
  * @param {number} [props.value] Progress so far, from 0 to `max`
  * @param {number} [props.max] The value that counts as complete
- * @param {string} [props.label] Shown before the bar, and names the progress bar for screen readers
- * @param {number | string} [props.labelWidth] Width of the label including its icon, in pixels or as a CSS length. Set the same width on each one in a stack to line up their bars. Grows to fit a longer label. The label's own width by default
+ * @param {string} [props.title] Shown before the bar
+ * @param {string} [props.accessibleLabel] Names it for screen readers, instead of the `title`. Isn't shown on screen. Needed if there's no `title`
+ * @param {number | string} [props.titleWidth] Width of the title including its icon, in pixels or as a CSS length. Set the same width on each one in a stack to line up their bars. Grows to fit a longer title. The title's own width by default
  * @param {'solid' | 'accent' | 'squares' | 'characters'} [props.variant] Visual style of the bar
  * @param {string} [props.character] The single character that fills the bar, such as '*'. Only for the `characters` variant
  * @param {boolean} [props.blur] Adds a soft glow to the bar
@@ -25,8 +27,9 @@ const DEFAULT_CHARACTER = '|';
 const ProgressBasic = ({
   value = 0,
   max = 100,
-  label = 'Progress',
-  labelWidth,
+  title,
+  accessibleLabel,
+  titleWidth,
   variant = 'solid',
   character = DEFAULT_CHARACTER,
   blur = true,
@@ -35,11 +38,13 @@ const ProgressBasic = ({
   style,
   ...rest
 }, ref) => {
-  const labelId = useId();
+  const titleId = useId();
   const fraction = getFraction(value, max);
   const percent = getWholePart(fraction, 100);
 
   useProgressSound(percent, 100, { enabled: sound, progress: 'tick', complete: 'blip' });
+
+  useNameWarning('ProgressBasic', { title, accessibleLabel }, rest);
 
   const classes = [styles.ProgressBasic, styles[`ProgressBasic--${variant}`], blur && styles['ProgressBasic--blur'], className]
     .filter(Boolean)
@@ -53,7 +58,8 @@ const ProgressBasic = ({
   return (
     <div
       role="progressbar"
-      aria-labelledby={labelId}
+      aria-label={accessibleLabel}
+      aria-labelledby={title && !accessibleLabel ? titleId : undefined}
       aria-valuemin={0}
       aria-valuemax={100}
       aria-valuenow={percent}
@@ -62,9 +68,9 @@ const ProgressBasic = ({
       className={classes}
       style={{ ...style, '--progress': `${fraction * 100}%` }}
     >
-      <span className={styles.ProgressBasic__label} style={{ flexBasis: labelWidth }}>
+      <span className={styles.ProgressBasic__label} style={{ flexBasis: titleWidth }}>
         <ChevronRightIcon className={styles.ProgressBasic__icon} width={16} height={16} />
-        <span id={labelId}>{label}</span>
+        {title && <span id={titleId}>{title}</span>}
       </span>
       <div className={styles.ProgressBasic__bar} aria-hidden="true">
         <div className={styles.ProgressBasic__track}>

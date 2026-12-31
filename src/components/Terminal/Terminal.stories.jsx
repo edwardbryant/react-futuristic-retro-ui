@@ -52,11 +52,11 @@ const meta = {
       description: 'Shows every line at once, with no typing or sounds. Can be turned on partway, such as for a skip button',
       control: 'boolean',
     },
-    label: {
+    accessibleLabel: {
       description: 'Names the output for screen readers',
       control: 'text',
     },
-    commandLabel: {
+    accessibleCommandLabel: {
       description: 'Names the command line for screen readers',
       control: 'text',
     },
@@ -245,7 +245,7 @@ export const AllVariations = {
     <div style={{ display: 'grid', gap: 24 }}>
       {states.map(({ label, props }) => (
         <Panel key={label} title={label}>
-          <Terminal label={label} lines={DIAGNOSTICS} instant {...props} />
+          <Terminal accessibleLabel={label} lines={DIAGNOSTICS} instant {...props} />
         </Panel>
       ))}
     </div>

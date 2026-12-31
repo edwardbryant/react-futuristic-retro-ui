@@ -5,14 +5,18 @@ import TextInput from './TextInput';
 const meta = {
   title: 'Components/TextInput',
   component: TextInput,
-  args: { 'aria-label': 'Ship name', placeholder: 'Ship name' },
+  args: { accessibleLabel: 'Ship name', placeholder: 'Ship name' },
   argTypes: {
-    label: {
+    title: {
       description: 'Says what the field is for, shown above it. Clicking it goes to the field',
       control: 'text',
     },
+    accessibleLabel: {
+      description: "Names it for screen readers, instead of the `title`. Isn't shown on screen. Needed if there's no `title` or `<label>`",
+      control: 'text',
+    },
     instructions: {
-      description: 'More help for filling in the field, shown between the label and the field',
+      description: 'More help for filling in the field, shown between the title and the field',
       control: 'text',
     },
     size: {
@@ -45,7 +49,7 @@ const meta = {
       control: 'boolean',
     },
     id: {
-      description: "Id of the `<input>` itself, for its label's `htmlFor`, tests, styles or scripts. Made for you if you don't set one",
+      description: "Id of the `<input>` itself, for a `<label htmlFor>`, tests, styles or scripts. Made for you if you don't set one",
       control: 'text',
     },
     placeholder: { control: 'text' },
@@ -127,20 +131,20 @@ export const Disabled = {
   }
 };
 
-export const WithLabel = {
+export const WithTitle = {
   args: {
-    'aria-label': undefined,
+    accessibleLabel: undefined,
     placeholder: undefined,
-    label: 'Ship name'
+    title: 'Ship name'
   }
 };
 
-/* Screen readers read the instructions after the label */
+/* Screen readers read the instructions after the title */
 export const WithInstructions = {
   args: {
-    'aria-label': undefined,
+    accessibleLabel: undefined,
     placeholder: undefined,
-    label: 'Ship name',
+    title: 'Ship name',
     instructions: 'Shown to other ships in the fleet. You can change it later.'
   }
 };
@@ -186,7 +190,7 @@ const ShipForm = () => {
   return (
     <form onSubmit={handleSubmit}>
       <TextInput
-        label="Ship name"
+        title="Ship name"
         instructions="Use at least 3 characters."
         name="shipName"
         error={error}
@@ -200,9 +204,9 @@ const ShipForm = () => {
     },
   },
   args: {
-    'aria-label': undefined,
+    accessibleLabel: undefined,
     placeholder: undefined,
-    label: 'Ship name',
+    title: 'Ship name',
     instructions: 'Use at least 3 characters.',
     defaultValue: 'M'
   },
@@ -241,7 +245,7 @@ export const AllVariations = {
         meta.argTypes.size.options.map((size) => (
           <TextInput
             key={`${label}-${size}`}
-            label={`${label} / ${size}`}
+            title={`${label} / ${size}`}
             size={size}
             defaultValue="Mastodon"
             {...props}

@@ -1,5 +1,6 @@
 import { forwardRef } from 'react';
 import { getLinkProps } from '../../helpers/linkProps';
+import { useNameWarning } from '../../helpers/useNameWarning';
 import { useSound } from '../../sounds/useSound';
 import styles from './IconButton.module.css';
 
@@ -9,7 +10,7 @@ import styles from './IconButton.module.css';
  * Also accepts all native `<button>` attributes.
  *
  * @param {object} props
- * @param {string} props.label Describes the button to screen readers, such as 'Close'. Not shown on screen
+ * @param {string} props.accessibleLabel Describes the button to screen readers, such as 'Close'. Not shown on screen
  * @param {'square' | 'round' | 'bracket'} [props.variant] Visual style of the button
  * @param {'normal' | 'inline'} [props.size] 'inline' scales with the text around it, to sit within a line of text
  * @param {string} [props.href] Address to go to. Makes it a link, which also accepts native `<a>` attributes such as `target`. For actions on the page, leave it out and use `onClick`
@@ -20,7 +21,7 @@ import styles from './IconButton.module.css';
  * @param {string} [props.id] Id of the button, for targeting it in tests, styles or scripts
  */
 const IconButton = ({
-  label,
+  accessibleLabel,
   variant = 'square',
   size = 'normal',
   blur = true,
@@ -37,6 +38,8 @@ const IconButton = ({
   const playSound = useSound(sound);
   const isLink = href !== undefined && href !== null;
   const Element = isLink ? 'a' : 'button';
+
+  useNameWarning('IconButton', { accessibleLabel }, rest);
 
   const classes = [
     styles.IconButton,
@@ -70,7 +73,7 @@ const IconButton = ({
     <Element
       {...(isLink ? getLinkProps({ href, disabled }) : { type, disabled })}
       className={classes}
-      aria-label={label}
+      aria-label={accessibleLabel}
       {...rest}
       ref={ref}
       onClick={handleClick}

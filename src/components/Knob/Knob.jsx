@@ -1,4 +1,5 @@
 import { forwardRef, useEffect, useId, useRef } from 'react';
+import { useNameWarning } from '../../helpers/useNameWarning';
 import { useRangeValue } from '../../helpers/useRangeValue';
 import { listenForScroll, startDrag } from './turnKnob';
 import styles from './Knob.module.css';
@@ -9,12 +10,13 @@ const TURN_DEGREES = 270;
 
 /**
  * A round control, like a volume knob on an amplifier. Scroll over it, drag up or down, or use the
- * arrow keys. The `label` and value are under it. Give it a `label`, or an `aria-label` if there's no
- * visible one. Also accepts all native `<input>` attributes, such as `disabled` and `name`.
+ * arrow keys. The `title` and value are under it. Give it a `title`, or an `accessibleLabel` if
+ * there's no visible text. Also accepts all native `<input>` attributes, such as `disabled` and `name`.
  * `className` and `style` go on the box around it.
  *
  * @param {object} props
- * @param {import('react').ReactNode} [props.label] Says what the knob is for, shown under it
+ * @param {import('react').ReactNode} [props.title] Says what the knob is for, shown under it
+ * @param {string} [props.accessibleLabel] Names it for screen readers, instead of the `title`. Isn't shown on screen. Needed if there's no `title`
  * @param {number} [props.value] The value, if your app keeps track of it. Update it in `onChange`
  * @param {number} [props.defaultValue] The starting value, if the knob keeps track of it. The same as `min` by default
  * @param {number} [props.min] Value when it's turned all the way left
@@ -26,10 +28,11 @@ const TURN_DEGREES = 270;
  * @param {'small' | 'medium' | 'large'} [props.size] Size of the knob
  * @param {boolean} [props.scroll] Lets people turn it by scrolling over it. The page doesn't scroll while they do
  * @param {boolean} [props.blur] Adds a soft glow to the ring and value
- * @param {string} [props.id] Id of the `<input>` itself, for its label's `htmlFor`, tests, styles or scripts. Made for you if you don't set one
+ * @param {string} [props.id] Id of the `<input>` itself, for tests, styles or scripts. Made for you if you don't set one
  */
 const Knob = ({
-  label,
+  title,
+  accessibleLabel,
   value,
   defaultValue,
   min = 0,
@@ -54,6 +57,8 @@ const Knob = ({
 
   useEffect(() => (scroll ? listenForScroll(dialRef.current) : undefined), [scroll]);
 
+  useNameWarning('Knob', { title, accessibleLabel }, rest, inputId);
+
   const classes = [styles.Knob, styles[`Knob--${size}`], blur && styles['Knob--blur'], className]
     .filter(Boolean)
     .join(' ');
@@ -69,6 +74,7 @@ const Knob = ({
       >
         {/* Can't be seen, but handles the keyboard, forms and screen readers */}
         <input
+          aria-label={accessibleLabel}
           aria-valuetext={valueText}
           {...rest}
           ref={ref}
@@ -98,7 +104,7 @@ const Knob = ({
           />
         </svg>
       </div>
-      {label && <label htmlFor={inputId} className={styles.Knob__label}>{label}</label>}
+      {title && <label htmlFor={inputId} className={styles.Knob__label}>{title}</label>}
       {/* Screen readers get this from the input instead */}
       <span className={styles.Knob__value} aria-hidden="true">{valueText}</span>
     </div>

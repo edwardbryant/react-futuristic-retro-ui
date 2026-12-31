@@ -9,7 +9,7 @@ const meta = {
   title: 'Components/ProgressModules',
   component: ProgressModules,
   // Number controls without a value here start at 0 instead of the component's default
-  args: { value: 60, max: 100, columns: 32, rows: 4 },
+  args: { title: 'Modules', value: 60, max: 100, columns: 32, rows: 4 },
   argTypes: {
     value: {
       description: 'Progress so far, from 0 to max',
@@ -19,8 +19,12 @@ const meta = {
       description: 'The value that counts as complete',
       control: 'number',
     },
-    label: {
-      description: 'Shown above the squares, and names the progress bar for screen readers',
+    title: {
+      description: 'Shown above the squares',
+      control: 'text',
+    },
+    accessibleLabel: {
+      description: "Names it for screen readers, instead of the `title`. Isn't shown on screen. Needed if there's no `title`",
       control: 'text',
     },
     columns: {
@@ -61,6 +65,14 @@ export default meta;
 
 export const Default = {};
 
+/** With no visible title, name it for screen readers with an `accessibleLabel`. */
+export const NoTitle = {
+  args: {
+    title: undefined,
+    accessibleLabel: 'Fuel cells'
+  }
+};
+
 export const Empty = {
   args: {
     value: 0
@@ -75,7 +87,7 @@ export const Complete = {
 
 export const CustomGrid = {
   args: {
-    label: 'Fuel cells',
+    title: 'Fuel cells',
     columns: 16,
     rows: 2
   }
@@ -112,7 +124,7 @@ const Loading = () => {
     return () => clearTimeout(timer);
   }, [value]);
 
-  return <ProgressModules value={value} max={100} />;
+  return <ProgressModules title="Modules" value={value} max={100} />;
 };`,
       },
     },
@@ -133,7 +145,7 @@ export const WithSounds = {
 import { SoundProvider } from 'react-futuristic-retro-ui/sounds';
 
 <SoundProvider volume={0.3}>
-  <ProgressModules value={loaded} max={total} />
+  <ProgressModules title="Modules" value={loaded} max={total} />
 </SoundProvider>`,
       },
     },
@@ -156,7 +168,7 @@ import progressSound from './progress.wav';
 import completeSound from './complete.wav';
 
 <SoundProvider sounds={{ progress: progressSound, complete: completeSound }}>
-  <ProgressModules value={loaded} max={total} />
+  <ProgressModules title="Modules" value={loaded} max={total} />
 </SoundProvider>`,
       },
     },
@@ -185,7 +197,7 @@ export const AllVariations = {
   render: ({ value, max }) => (
     <div style={{ display: 'grid', gap: 24 }}>
       {states.map(({ label, props }) => (
-        <ProgressModules key={label} label={label} value={value} max={max} {...props} />
+        <ProgressModules key={label} title={label} value={value} max={max} {...props} />
       ))}
     </div>
   ),

@@ -1,16 +1,17 @@
 import { forwardRef, useId } from 'react';
+import { useNameWarning } from '../../helpers/useNameWarning';
 import { useSound } from '../../sounds/useSound';
 import styles from './SlideSwitch.module.css';
 
 /**
  * An on/off switch with a tab that slides along a short track, and a light in the tab that shows when
- * it's on. Matches FaderHorizontal. The `title` is to the left of it. Give it a `title`, or a `label` if
- * there's no visible text. Also accepts all native `<input>` attributes, such as `disabled` and `name`.
- * `className` and `style` go on the box around it.
+ * it's on. Matches FaderHorizontal. The `title` is to the left of it. Give it a `title`, or an
+ * `accessibleLabel` if there's no visible text. Also accepts all native `<input>` attributes, such
+ * as `disabled` and `name`. `className` and `style` go on the box around it.
  *
  * @param {object} props
- * @param {import('react').ReactNode} [props.title] Says what the switch is for, shown to the left of it. Clicking it flips the switch. Also names the switch for screen readers, if there's no `label`
- * @param {string} [props.label] Describes the switch to screen readers. Isn't shown on screen. Needed if there's no `title`
+ * @param {import('react').ReactNode} [props.title] Says what the switch is for, shown to the left of it. Clicking it flips the switch
+ * @param {string} [props.accessibleLabel] Names it for screen readers, instead of the `title`. Isn't shown on screen. Needed if there's no `title`
  * @param {boolean} [props.checked] Whether it's on, if your app keeps track of it. Update it in `onChange`
  * @param {boolean} [props.defaultChecked] Whether it starts on, if the switch keeps track of it. Off by default
  * @param {import('react').ChangeEventHandler<HTMLInputElement>} [props.onChange] Runs when it's flipped. Whether it's now on is `event.target.checked`
@@ -22,7 +23,7 @@ import styles from './SlideSwitch.module.css';
  */
 const SlideSwitch = ({
   title,
-  label,
+  accessibleLabel,
   variant = 'default',
   size = 'small',
   blur = true,
@@ -37,6 +38,8 @@ const SlideSwitch = ({
   const playSound = useSound(sound);
   const ownId = useId();
   const inputId = id ?? ownId;
+
+  useNameWarning('SlideSwitch', { title, accessibleLabel }, rest, inputId);
 
   const classes = [
     styles.SlideSwitch,
@@ -63,7 +66,7 @@ const SlideSwitch = ({
     <span className={classes} style={style}>
       {title && <label htmlFor={inputId} className={styles.SlideSwitch__title}>{title}</label>}
       <input
-        aria-label={label}
+        aria-label={accessibleLabel}
         {...rest}
         ref={ref}
         type="checkbox"

@@ -8,7 +8,7 @@ const meta = {
   component: Scope,
   argTypes: {
     title: {
-      description: 'Heading shown in the upper-left corner, above the trace. Also names the trace for screen readers, if there\'s no `label`',
+      description: "Heading shown in the upper-left corner, above the trace. Also names the trace for screen readers, if there's no `accessibleLabel`",
       control: 'text',
     },
     headingLevel: {
@@ -52,7 +52,7 @@ const meta = {
       description: 'Adds a brightness flicker, like an old monitor',
       control: 'boolean',
     },
-    label: {
+    accessibleLabel: {
       description: 'Describes the trace to screen readers, which otherwise skip it',
       control: 'text',
     },
@@ -120,7 +120,7 @@ export const NoBorder = {
 export const Level = {
   args: {
     level: 0.6,
-    label: 'Engine load: 60%'
+    accessibleLabel: 'Engine load: 60%'
   }
 };
 
@@ -128,7 +128,7 @@ export const Level = {
 export const Flat = {
   args: {
     level: 0,
-    label: 'No signal'
+    accessibleLabel: 'No signal'
   },
   play: async ({ canvasElement }) => {
     await waitFor(() => expect(getTrace(canvasElement)).toBe('M0 50H100'));
@@ -139,7 +139,7 @@ export const Flat = {
 export const Values = {
   args: {
     values: [12, 14, 13, 17, 22, 19, 24, 31, 28, 33, 30, 36],
-    label: 'Hull temperature rising from 12 to 36 degrees'
+    accessibleLabel: 'Hull temperature rising from 12 to 36 degrees'
   }
 };
 
@@ -149,7 +149,7 @@ export const FixedRange = {
     values: [97, 98, 97, 98, 98, 97, 96, 97, 98, 98],
     min: 0,
     max: 100,
-    label: 'Oxygen steady at about 98%'
+    accessibleLabel: 'Oxygen steady at about 98%'
   }
 };
 
@@ -161,7 +161,7 @@ export const Thresholds = {
     thresholds: [{ value: 30, label: 'Min' }, { value: 70, label: 'Max' }],
     min: 0,
     max: 100,
-    label: 'Cabin pressure steady at about 50, between its limits of 30 and 70'
+    accessibleLabel: 'Cabin pressure steady at about 50, between its limits of 30 and 70'
   }
 };
 
@@ -173,7 +173,7 @@ export const Grid = {
     min: 0,
     max: 100,
     grid: true,
-    label: 'Cabin pressure steady at about 50'
+    accessibleLabel: 'Cabin pressure steady at about 50'
   }
 };
 
@@ -193,7 +193,7 @@ export const Warning = {
     thresholds: [{ value: 80, label: 'Limit 80', warn: 'above' }],
     min: 0,
     max: 100,
-    label: 'Reactor temperature at 91, above its limit of 80'
+    accessibleLabel: 'Reactor temperature at 91, above its limit of 80'
   }
 };
 
@@ -201,7 +201,7 @@ export const Warning = {
 export const MissingValues = {
   args: {
     values: [3, 5, 4, 6, null, 5, null, 7, 6, 8],
-    label: 'Sensor readings, with two missing'
+    accessibleLabel: 'Sensor readings, with two missing'
   }
 };
 
@@ -238,7 +238,7 @@ const HeartMonitor = () => {
     [],
   );
 
-  return <Scope values={values} min={-10} max={15} label="Heart rate" />;
+  return <Scope values={values} min={-10} max={15} accessibleLabel="Heart rate" />;
 };`,
       },
     },
@@ -246,7 +246,7 @@ const HeartMonitor = () => {
   args: {
     min: -10,
     max: 15,
-    label: 'Heart rate'
+    accessibleLabel: 'Heart rate'
   },
   render: (args) => <LiveDemo {...args} />,
   play: async ({ canvasElement }) => {
@@ -319,7 +319,7 @@ const Microphone = () => {
   // The level keeps it flat until there's something to listen to
   return (
     <>
-      <Scope analyser={analyser} level={0} label="Microphone" />
+      <Scope analyser={analyser} level={0} accessibleLabel="Microphone" />
       <Button onClick={handleListen}>Listen</Button>
     </>
   );
@@ -328,7 +328,7 @@ const Microphone = () => {
     },
   },
   args: {
-    label: 'Sound'
+    accessibleLabel: 'Sound'
   },
   render: (args) => <SoundDemo {...args} />,
 };

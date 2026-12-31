@@ -157,7 +157,7 @@ const PlanetarySurveyDemo = () => {
         <Terrain
           title="Probe camera"
           headingLevel={2}
-          label={`Probe camera over ${world.name}`}
+          accessibleLabel={`Probe camera over ${world.name}`}
           speed={isSurveying ? 1.5 : 0}
           hills={world.hills}
           reading={{ value: altitude, label: `${Math.round(altitude * MAX_ALTITUDE)} m` }}
@@ -170,7 +170,7 @@ const PlanetarySurveyDemo = () => {
           <Planet
             title={world.name}
             headingLevel={2}
-            label={`${world.name} from orbit`}
+            accessibleLabel={`${world.name} from orbit`}
             speed={world.spin}
             scale={world.scale}
             stars
@@ -178,7 +178,7 @@ const PlanetarySurveyDemo = () => {
           />
           <Panel title="Survey" headingLevel={2} background="3d-grid">
             <div style={stackStyle}>
-              <ProgressModules label="Area mapped" value={mapped} rows={5} />
+              <ProgressModules title="Area mapped" value={mapped} rows={5} />
               <Button onClick={handleSurvey}>{getAction()}</Button>
             </div>
           </Panel>

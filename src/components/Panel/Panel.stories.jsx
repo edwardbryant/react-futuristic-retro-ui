@@ -69,7 +69,7 @@ const meta = {
 export default meta;
 
 const closeButton = (
-  <IconButton label="Close">
+  <IconButton accessibleLabel="Close">
     <CloseIcon />
   </IconButton>
 );

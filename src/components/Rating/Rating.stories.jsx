@@ -6,7 +6,7 @@ const meta = {
   component: Rating,
   subcomponents: { RatingGroup },
   // Number controls without a value here start at 0 instead of the component's default
-  args: { value: 6, max: 10, label: 'Research' },
+  args: { value: 6, max: 10, title: 'Research' },
   argTypes: {
     value: {
       description: 'The score, from 0 to max, in halves such as 3.5. Rounds down to the nearest half',
@@ -16,12 +16,16 @@ const meta = {
       description: 'The highest score, which is also the number of boxes',
       control: { type: 'number', min: 1 },
     },
-    label: {
-      description: 'Shown on the left, and names the rating for screen readers',
+    title: {
+      description: 'Shown on the left',
+      control: 'text',
+    },
+    accessibleLabel: {
+      description: "Names it for screen readers, instead of the `title`. Isn't shown on screen. Needed if there's no `title`",
       control: 'text',
     },
     blur: {
-      description: 'Adds a soft glow to the label and full boxes',
+      description: 'Adds a soft glow to the title and full boxes',
       control: 'boolean',
     },
     id: {
@@ -41,6 +45,14 @@ const meta = {
 export default meta;
 
 export const Default = {};
+
+/** With no visible title, name it for screen readers with an `accessibleLabel`. */
+export const NoTitle = {
+  args: {
+    title: undefined,
+    accessibleLabel: 'Research'
+  }
+};
 
 export const Empty = {
   args: {
@@ -70,8 +82,8 @@ export const FiveBoxes = {
 };
 
 /**
- * Put ratings in a `RatingGroup` to line up their labels, boxes and scores in columns, even when
- * some have shorter labels or fewer boxes. Each column is just wide enough for its longest item.
+ * Put ratings in a `RatingGroup` to line up their titles, boxes and scores in columns, even when
+ * some have shorter titles or fewer boxes. Each column is just wide enough for its longest item.
  */
 export const Stacked = {
   parameters: {
@@ -81,20 +93,20 @@ export const Stacked = {
         code: `import { Rating, RatingGroup } from 'react-futuristic-retro-ui';
 
 <RatingGroup>
-  <Rating label="Xeno-Biology" value={4} />
-  <Rating label="Field Biosurveys" value={3} />
-  <Rating label="Chemistry" value={2} max={5} />
-  <Rating label="Research" value={3} />
+  <Rating title="Xeno-Biology" value={4} />
+  <Rating title="Field Biosurveys" value={3} />
+  <Rating title="Chemistry" value={2} max={5} />
+  <Rating title="Research" value={3} />
 </RatingGroup>`,
       },
     },
   },
   render: () => (
     <RatingGroup>
-      <Rating label="Xeno-Biology" value={4} />
-      <Rating label="Field Biosurveys" value={3} />
-      <Rating label="Chemistry" value={2} max={5} />
-      <Rating label="Research" value={3} />
+      <Rating title="Xeno-Biology" value={4} />
+      <Rating title="Field Biosurveys" value={3} />
+      <Rating title="Chemistry" value={2} max={5} />
+      <Rating title="Research" value={3} />
     </RatingGroup>
   ),
 };
@@ -116,7 +128,7 @@ export const AllVariations = {
   render: () => (
     <RatingGroup>
       {states.map(({ label, props }) => (
-        <Rating key={label} label={label} value={6} {...props} />
+        <Rating key={label} title={label} value={6} {...props} />
       ))}
     </RatingGroup>
   ),

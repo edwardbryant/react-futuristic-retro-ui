@@ -33,7 +33,7 @@ See [the live Storybook](https://edwardbryant.github.io/react-futuristic-retro-u
 | [`Meter`](#meter)            | A reading such as fuel, with marks and warnings at set levels      |
 | `Panel`                      | A bordered box with an optional header, actions and footer         |
 | [`Planet`](#planet)          | A box with a spinning wireframe planet, for decoration             |
-| `ProgressBasic`              | A progress bar in a single row, with a label and percentage        |
+| `ProgressBasic`              | A progress bar in a single row, with a title and percentage        |
 | `ProgressModules`            | Progress as a grid of squares that fill in a scattered order       |
 | `ProgressTravel`             | Progress as a ship traveling between two planets                   |
 | `PulsatingText`              | Text that slowly pulses, for highly important messages             |
@@ -44,7 +44,7 @@ See [the live Storybook](https://edwardbryant.github.io/react-futuristic-retro-u
 | `SpecList`                   | A list of labels and their values, such as a ship's specifications |
 | [`Terminal`](#terminal)      | Output that appears line by line, with an optional command line    |
 | [`Terrain`](#terrain)        | A box with an endless flight over wireframe hills, for decoration  |
-| `TextInput`                  | A single-line text field with an optional label and error message  |
+| `TextInput`                  | A single-line text field with an optional title and error message  |
 | [`Tooltip`](#tooltip)        | An info icon that opens a box of text when clicked                 |
 
 **Icons**
@@ -213,6 +213,23 @@ that, put the reset in a layer before `fr`, in CSS that loads before the library
 @import url("./reset.css") layer(reset);
 ```
 
+## Titles and accessible labels
+
+These two props mean the same thing on every component that has them:
+
+- `title` is text that people see. Screen readers use it as the component's name too.
+- `accessibleLabel` is only for screen readers, and isn't shown on screen. Use it when there's no title,
+  or to say more than the title does.
+
+```jsx
+<Knob title="Volume" />
+<Knob accessibleLabel="Volume" />
+```
+
+Controls and readings, such as `Knob` and `Meter`, need one or the other. If both are missing, there's a
+warning in the console during development. TypeScript catches it too, except for `TextInput`, which can
+have its own `<label htmlFor>` instead.
+
 ## Ids
 
 Every component and icon accepts an `id`, to target it in tests, styles or scripts:
@@ -238,7 +255,7 @@ const Search = () => {
 
   return (
     <>
-      <TextInput ref={inputRef} aria-label="Search" />
+      <TextInput ref={inputRef} accessibleLabel="Search" />
       <Button onClick={() => inputRef.current.focus()}>Search again</Button>
     </>
   );
@@ -338,7 +355,7 @@ use `ProgressBasic` instead.
 import { Meter } from 'react-futuristic-retro-ui';
 
 <Meter
-  label="Oxygen"
+  title="Oxygen"
   value={18}
   unit="%"
   thresholds={[
@@ -350,11 +367,11 @@ import { Meter } from 'react-futuristic-retro-ui';
 
 - `thresholds` marks each value on the bar. With `warn: 'below'` (or `'above'`), the meter gets
   brighter and shows a warning icon while the value is past it. `type: 'urgent'` adds a striped frame
-  and a pulsing label. A plain number, such as `50`, only adds a mark.
+  and a pulsing title. A plain number, such as `50`, only adds a mark.
 - `min` and `max` set the scale, which is from `0` to `100` unless you change it.
 - `unit` is shown right after the value. Start it with a space to leave a gap, such as `" kPa"`.
-- `labelWidth` lines up the bars in a stack. Set the same width on each one, such as `150`, with room for
-  the longest label. `ProgressBasic` has it too.
+- `titleWidth` lines up the bars in a stack. Set the same width on each one, such as `150`, with room for
+  the longest title. `ProgressBasic` has it too.
 
 Screen readers can read the value and its level, but don't announce when it changes. If people need to
 act right away, show an `AlertBanner` too.
@@ -368,9 +385,9 @@ decoration, but it can also show real data:
 import { Scope } from 'react-futuristic-retro-ui';
 
 <Scope />
-<Scope level={0.6} label="Engine load: 60%" />
-<Scope values={[96, 97, 95, 98]} min={0} max={100} label="Oxygen: 98%" />
-<Scope analyser={analyserNode} label="Microphone" />
+<Scope level={0.6} accessibleLabel="Engine load: 60%" />
+<Scope values={[96, 97, 95, 98]} min={0} max={100} accessibleLabel="Oxygen: 98%" />
+<Scope analyser={analyserNode} accessibleLabel="Microphone" />
 ```
 
 - `level` sets the height of the voice, from `0` (flat) to `1`.
@@ -387,9 +404,9 @@ import { Scope } from 'react-futuristic-retro-ui';
   the audio, and asks for permission if it uses the microphone.
 
 Add a `title` to show a heading in the upper-left corner. It's in a bordered box, unless you set
-`border={false}`. Screen readers skip the trace unless it has a
-`title` or a `label`, which can say more, such as the latest reading. The made-up voice holds still for people who prefer
-reduced motion, but `values` and `analyser` still update.
+`border={false}`. Screen readers skip the trace unless it has a `title` or an `accessibleLabel`, which can
+say more, such as the latest reading. The made-up voice holds still for people who prefer reduced
+motion, but `values` and `analyser` still update.
 
 ## Faders
 
@@ -399,9 +416,9 @@ them, click the track or use the arrow keys:
 ```jsx
 import { FaderHorizontal, FaderVertical } from 'react-futuristic-retro-ui';
 
-<FaderVertical label="Volume" defaultValue={72} unit="%" />
+<FaderVertical title="Volume" defaultValue={72} unit="%" />
 <FaderHorizontal
-  label="Crossfade"
+  title="Crossfade"
   value={mix}
   onChange={(event) => setMix(event.target.valueAsNumber)}
 />
@@ -425,8 +442,8 @@ down, or use the arrow keys:
 ```jsx
 import { Knob } from 'react-futuristic-retro-ui';
 
-<Knob label="Drive" defaultValue={62} unit="%" />
-<Knob label="Gain" min={-60} max={6} value={gain} onChange={(event) => setGain(event.target.valueAsNumber)} />
+<Knob title="Drive" defaultValue={62} unit="%" />
+<Knob title="Gain" min={-60} max={6} value={gain} onChange={(event) => setGain(event.target.valueAsNumber)} />
 ```
 
 It takes the same `min`, `max`, `step`, `unit` and `formatValue` as the [faders](#faders), and a `size`
@@ -456,8 +473,8 @@ import { Terrain } from 'react-futuristic-retro-ui';
 - `flicker` adds a brightness flicker, like an old monitor.
 
 Add a `title` to show a heading in the upper-left corner. Screen readers skip the terrain unless it
-has a `title` or a `label`, which isn't shown on screen. It fills the width it's given, and is 200
-pixels tall unless you set a height. To remove the border, set `border={false}`. It holds still for
+has a `title` or an `accessibleLabel`. It fills the width it's given, and is 200 pixels tall unless you
+set a height. To remove the border, set `border={false}`. It holds still for
 people who prefer reduced motion.
 
 ## Planet
@@ -479,7 +496,7 @@ import { Planet } from 'react-futuristic-retro-ui';
 - `grayscale` shows everything inside the box in gray, while the border keeps the theme color.
 - `flicker` adds a brightness flicker, like an old monitor.
 
-`title`, `label` and `border`, its height, and how it treats reduced motion are the same as for
+`title`, `accessibleLabel` and `border`, its height, and how it treats reduced motion are the same as for
 [`Terrain`](#terrain).
 
 ## Links
@@ -489,7 +506,7 @@ real link, so people can open it in a new tab or copy its address:
 
 ```jsx
 <Button href="/crew">View crew</Button>
-<IconButton href="https://example.com" target="_blank" label="Help"><InfoIcon /></IconButton>
+<IconButton href="https://example.com" target="_blank" accessibleLabel="Help"><InfoIcon /></IconButton>
 ```
 
 ## Terminal
@@ -545,7 +562,7 @@ import { Tooltip } from 'react-futuristic-retro-ui';
 
 <p>
   Oxygen: 82%{' '}
-  <Tooltip label="About oxygen">The share of breathable air left in the tanks.</Tooltip>
+  <Tooltip accessibleLabel="About oxygen">The share of breathable air left in the tanks.</Tooltip>
 </p>
 ```
 
@@ -555,7 +572,7 @@ import { Tooltip } from 'react-futuristic-retro-ui';
   `bottom-right`. If there's no room there, it uses another corner.
 - A bright pulse runs along the line while the box is open. Set `pulse` to `false` to turn it off. It's
   always off for people who prefer reduced motion.
-- `label` names the icon for screen readers, which then read the text in the box.
+- `accessibleLabel` names the icon for screen readers, which then read the text in the box.
 
 ## Icons
 

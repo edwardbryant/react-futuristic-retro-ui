@@ -29,7 +29,7 @@ const LABEL_SPACE = 20;
  * pixels tall unless `style` or `className` sets a height. Also accepts all native `<div>` attributes.
  *
  * @param {object} props
- * @param {import('react').ReactNode} [props.title] Heading shown in the upper-left corner, above the trace. Also names the trace for screen readers, if there's no `label`
+ * @param {import('react').ReactNode} [props.title] Heading shown in the upper-left corner, above the trace. Also names the trace for screen readers, if there's no `accessibleLabel`
  * @param {1 | 2 | 3 | 4 | 5 | 6} [props.headingLevel] Level of the title's heading, to fit the page's outline. Doesn't change its size
  * @param {number} [props.level] Height of the made-up voice, from 0 (flat) to 1. Without it, the voice rises and falls like speech
  * @param {(number | null)[]} [props.values] Numbers to draw as a line, oldest first. `null` leaves a gap
@@ -40,7 +40,7 @@ const LABEL_SPACE = 20;
  * @param {boolean} [props.grid] Adds faint measuring lines, which split the scale into quarters
  * @param {boolean} [props.grayscale] Shows everything inside the box in grayscale. The border keeps the theme color
  * @param {boolean} [props.flicker] Adds a brightness flicker, like an old monitor
- * @param {string} [props.label] Describes the trace to screen readers, which otherwise skip it
+ * @param {string} [props.accessibleLabel] Describes the trace to screen readers, which otherwise skip it
  * @param {boolean} [props.border] Puts it in a dark box with a border. Set to false to show whatever is behind it
  * @param {boolean} [props.blur] Adds a soft glow to the trace and border
  * @param {string} [props.id] Id of the scope, for targeting it in tests, styles or scripts
@@ -57,7 +57,7 @@ const Scope = ({
   grid = false,
   grayscale = false,
   flicker = false,
-  label,
+  accessibleLabel,
   border = true,
   blur = true,
   className,
@@ -137,7 +137,7 @@ const Scope = ({
     .filter(Boolean)
     .join(' ');
 
-  const isNamed = Boolean(label || title);
+  const isNamed = Boolean(accessibleLabel || title);
 
   return (
     <div {...rest} ref={ref} className={classes}>
@@ -155,8 +155,8 @@ const Scope = ({
           viewBox="0 0 100 100"
           preserveAspectRatio="none"
           role={isNamed ? 'img' : undefined}
-          aria-label={label}
-          aria-labelledby={title && !label ? titleId : undefined}
+          aria-label={accessibleLabel}
+          aria-labelledby={title && !accessibleLabel ? titleId : undefined}
           aria-hidden={isNamed ? undefined : true}
         >
           {mode !== 'values' && (

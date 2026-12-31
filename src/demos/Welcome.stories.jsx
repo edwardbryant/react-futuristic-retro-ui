@@ -70,7 +70,7 @@ const WelcomePage = ({ globals }) => (
             <Button size="large" href={REPO} target="_blank">GitHub</Button>
             <Button size="large" href="https://www.npmjs.com/package/react-futuristic-retro-ui" target="_blank">npm</Button>
           </div>
-          <Terminal className={styles.Welcome__install} label="How to install" lines={INSTALL_LINES} />
+          <Terminal className={styles.Welcome__install} accessibleLabel="How to install" lines={INSTALL_LINES} />
         </header>
       </Background>
     </Background>

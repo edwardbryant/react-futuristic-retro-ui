@@ -73,7 +73,7 @@ const AlertBanner = ({
         <IconButton
           className={styles.AlertBanner__close}
           variant="bracket"
-          label="Close"
+          accessibleLabel="Close"
           blur={blur}
           sound={sound}
           onClick={() => onClose()}

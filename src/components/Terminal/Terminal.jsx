@@ -24,8 +24,8 @@ const BOTTOM_SPACE = 8;
  * @param {number} [props.lineDelay] Wait before each line, in milliseconds
  * @param {number} [props.typeDelay] Wait between the characters of a message, in milliseconds
  * @param {boolean} [props.instant] Shows every line at once, with no typing or sounds. Can be turned on partway, such as for a skip button
- * @param {string} [props.label] Names the output for screen readers
- * @param {string} [props.commandLabel] Names the command line for screen readers
+ * @param {string} [props.accessibleLabel] Names the output for screen readers
+ * @param {string} [props.accessibleCommandLabel] Names the command line for screen readers
  * @param {boolean} [props.blur] Adds a soft glow to the text and cursor
  * @param {boolean} [props.sound] Plays a sound as each line appears, when inside a `SoundProvider`. Set to false to turn it off
  * @param {string} [props.id] Id of the terminal, for targeting it in tests, styles or scripts
@@ -37,8 +37,8 @@ const Terminal = ({
   lineDelay = 700,
   typeDelay = 38,
   instant = false,
-  label = 'Terminal',
-  commandLabel = 'Command',
+  accessibleLabel = 'Terminal',
+  accessibleCommandLabel = 'Command',
   blur = true,
   sound = true,
   className,
@@ -153,7 +153,7 @@ const Terminal = ({
     // Scrolling with the keyboard needs something to focus, which can be the command line
     <div tabIndex={isScrollable && !onCommand ? 0 : undefined} {...rest} ref={screenRef} className={classes} onClick={handleClick}>
       <div ref={contentRef}>
-        <div className={styles.Terminal__output} role="log" aria-label={label}>
+        <div className={styles.Terminal__output} role="log" aria-label={accessibleLabel}>
           {lines.slice(0, line).map((item, index) => {
             const shown = getLine(item);
             return (
@@ -179,7 +179,7 @@ const Terminal = ({
               ref={inputRef}
               name="command"
               className={styles.Terminal__input}
-              aria-label={commandLabel}
+              aria-label={accessibleCommandLabel}
               onKeyDown={handleKeyDown}
               // The CSS uses the placeholder to tell when it's empty
               placeholder=" "

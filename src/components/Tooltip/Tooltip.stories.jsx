@@ -7,14 +7,14 @@ const meta = {
   component: Tooltip,
   args: {
     children: 'The share of breathable air left in the tanks. Refill below 25%.',
-    label: 'About oxygen',
+    accessibleLabel: 'About oxygen',
   },
   argTypes: {
     children: {
       description: 'The text in the box',
       control: 'text',
     },
-    label: {
+    accessibleLabel: {
       description: 'Names the icon for screen readers, which then read the text in the box',
       control: 'text',
     },
@@ -96,7 +96,7 @@ export const NoBlur = {
 export const WithText = {
   render: (args) => (
     <Panel
-      title={<>Life support <Tooltip label="About life support">Checked every 2 minutes.</Tooltip></>}
+      title={<>Life support <Tooltip accessibleLabel="About life support">Checked every 2 minutes.</Tooltip></>}
       variant="accent"
     >
       <p>Oxygen: 82% <Tooltip {...args} /></p>

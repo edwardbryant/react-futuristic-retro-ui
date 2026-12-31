@@ -18,6 +18,7 @@
 }
 
 .ProgressModules__percent {
+  margin-left: auto;
   color: var(--fr-theme-200);
 }
 

@@ -125,7 +125,7 @@ const CommunicationsDemo = () => {
           <Scope
             title="Incoming"
             level={station ? (signal / 100) * (volume / 100) : 0}
-            label={station ? `Incoming voice from ${station.name}` : 'Incoming: silent'}
+            accessibleLabel={station ? `Incoming voice from ${station.name}` : 'Incoming: silent'}
             grid
           />
           <Scope
@@ -134,7 +134,7 @@ const CommunicationsDemo = () => {
             min={0}
             max={100}
             thresholds={[{ value: squelch, label: 'Squelch' }]}
-            label={`Signals near ${formatFrequency(frequency)}`}
+            accessibleLabel={`Signals near ${formatFrequency(frequency)}`}
             grid
           />
         </div>
@@ -144,13 +144,13 @@ const CommunicationsDemo = () => {
             <div style={stackStyle}>
               <div style={{ ...rowStyle, alignItems: 'end' }}>
                 <Knob
-                  label="Gain"
+                  title="Gain"
                   value={gain}
                   unit="%"
                   onChange={(event) => setGain(event.target.valueAsNumber)}
                 />
                 <Knob
-                  label="Frequency"
+                  title="Frequency"
                   size="large"
                   value={frequency}
                   min={410}
@@ -160,14 +160,14 @@ const CommunicationsDemo = () => {
                   onChange={(event) => setFrequency(event.target.valueAsNumber)}
                 />
                 <Knob
-                  label="Squelch"
+                  title="Squelch"
                   value={squelch}
                   unit="%"
                   onChange={(event) => setSquelch(event.target.valueAsNumber)}
                 />
               </div>
               <FaderHorizontal
-                label="Antenna bearing"
+                title="Antenna bearing"
                 value={bearing}
                 min={-90}
                 max={90}
@@ -180,9 +180,9 @@ const CommunicationsDemo = () => {
             <div style={stackStyle}>
               {/* No sounds, as these go up and down all the time */}
               <div style={{ ...stackStyle, gap: 4 }}>
-                <ProgressBasic label="Tuning" value={tuning} variant="squares" labelWidth={LABEL_WIDTH} sound={false} />
-                <ProgressBasic label="Antenna" value={alignment} variant="squares" labelWidth={LABEL_WIDTH} sound={false} />
-                <ProgressBasic label="Signal" value={signal} labelWidth={LABEL_WIDTH} sound={false} />
+                <ProgressBasic title="Tuning" value={tuning} variant="squares" titleWidth={LABEL_WIDTH} sound={false} />
+                <ProgressBasic title="Antenna" value={alignment} variant="squares" titleWidth={LABEL_WIDTH} sound={false} />
+                <ProgressBasic title="Signal" value={signal} titleWidth={LABEL_WIDTH} sound={false} />
               </div>
               <Divider variant="dashed">Stations</Divider>
               <div style={{ ...rowStyle, gap: 12 }}>
@@ -204,7 +204,7 @@ const CommunicationsDemo = () => {
             {/* The key starts a new message for each station, instead of adding to the last one */}
             <Terminal
               key={station?.name}
-              label="Messages"
+              accessibleLabel="Messages"
               lines={station?.lines ?? NO_SIGNAL_LINES}
               style={{ height: 200 }}
             />
@@ -212,19 +212,19 @@ const CommunicationsDemo = () => {
           <Panel title="Mixer" background="dots">
             <div style={{ ...rowStyle, alignItems: 'center' }}>
               <FaderVertical
-                label="Volume"
+                title="Volume"
                 value={volume}
                 unit="%"
                 onChange={(event) => setVolume(event.target.valueAsNumber)}
               />
               <FaderVertical
-                label="Mic"
+                title="Mic"
                 value={microphone}
                 unit="%"
                 onChange={(event) => setMicrophone(event.target.valueAsNumber)}
               />
               <FaderVertical
-                label="Power"
+                title="Power"
                 value={power}
                 unit="%"
                 onChange={(event) => setPower(event.target.valueAsNumber)}
@@ -233,7 +233,7 @@ const CommunicationsDemo = () => {
                 <Scope
                   title="Outgoing"
                   level={isTransmitting ? (microphone / 100) * (power / 100) : 0}
-                  label={`Outgoing: ${isTransmitting ? 'transmitting' : 'silent'}`}
+                  accessibleLabel={`Outgoing: ${isTransmitting ? 'transmitting' : 'silent'}`}
                   style={{ height: 80 }}
                 />
                 <Button

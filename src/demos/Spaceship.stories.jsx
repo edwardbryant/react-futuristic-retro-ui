@@ -46,7 +46,7 @@ const SHIP_DETAILS = [
   { label: 'Class', value: 'Heavy freighter' },
   { label: 'Length', value: '412 m' },
   {
-    label: <>Cargo <Tooltip label="About cargo">Each pod holds one passenger in cryo sleep.</Tooltip></>,
+    label: <>Cargo <Tooltip accessibleLabel="About cargo">Each pod holds one passenger in cryo sleep.</Tooltip></>,
     value: '86 pods',
   },
 ];
@@ -191,20 +191,20 @@ const SpaceshipDemo = () => {
         />
         <Divider variant="accent" />
         <div style={panelsStyle}>
-          <Panel title="Life support" actions={<IconButton label="Close"><CloseIcon /></IconButton>}>
+          <Panel title="Life support" actions={<IconButton accessibleLabel="Close"><CloseIcon /></IconButton>}>
             <div style={{ ...stackStyle, gap: 4 }}>
-              <ProgressBasic label="Oxygen" value={98} />
-              <ProgressBasic label="Fusion" value={74} variant="accent" />
-              <ProgressBasic label="Shield" value={61} variant="squares" />
-              <ProgressBasic label="Engine" value={86} variant="characters" />
+              <ProgressBasic title="Oxygen" value={98} />
+              <ProgressBasic title="Fusion" value={74} variant="accent" />
+              <ProgressBasic title="Shield" value={61} variant="squares" />
+              <ProgressBasic title="Engine" value={86} variant="characters" />
             </div>
           </Panel>
           <Panel
             title="Cryo bay"
             variant="accent"
-            actions={<IconButton label="Sound"><SoundOnIcon /></IconButton>}
+            actions={<IconButton accessibleLabel="Sound"><SoundOnIcon /></IconButton>}
           >
-            <ProgressModules label="Pods online" rows={6} value={68} />
+            <ProgressModules title="Pods online" rows={6} value={68} />
           </Panel>
         </div>
         <Divider>
@@ -225,7 +225,7 @@ const SpaceshipDemo = () => {
         <div style={panelsStyle}>
           <Panel title="Ship's computer">
             <Terminal
-              label="Ship's computer"
+              accessibleLabel="Ship's computer"
               lines={lines}
               onCommand={handleCommand}
               style={{ height: 240 }}
@@ -236,10 +236,10 @@ const SpaceshipDemo = () => {
               <Scope
                 title="Output"
                 level={isTravelling ? 0.8 : 0.15}
-                label={`Engine output: ${isTravelling ? 'high' : 'idle'}`}
+                accessibleLabel={`Engine output: ${isTravelling ? 'high' : 'idle'}`}
               />
               <Meter
-                label="Core temp"
+                title="Core temp"
                 value={isTravelling ? 790 : 540}
                 max={1000}
                 unit="°C"
@@ -260,9 +260,9 @@ const SpaceshipDemo = () => {
               <div style={{ ...stackStyle, flex: '1 1 200px' }}>
                 <SpecList items={CREW_DETAILS} />
                 <RatingGroup>
-                  <Rating label="Repairs" value={9} />
-                  <Rating label="Piloting" value={4.5} />
-                  <Rating label="Morale" value={7} />
+                  <Rating title="Repairs" value={9} />
+                  <Rating title="Piloting" value={4.5} />
+                  <Rating title="Morale" value={7} />
                 </RatingGroup>
               </div>
             </div>
@@ -271,7 +271,7 @@ const SpaceshipDemo = () => {
             <div style={stackStyle}>
               <form onSubmit={handleDestinationSubmit} style={{ ...stackStyle, justifyItems: 'start', gap: 12 }}>
                 <TextInput
-                  label="Destination"
+                  title="Destination"
                   instructions="Can't be changed in transit."
                   name="destination"
                   defaultValue={destination}

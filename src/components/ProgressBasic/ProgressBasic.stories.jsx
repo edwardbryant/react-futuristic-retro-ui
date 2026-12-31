@@ -9,7 +9,7 @@ const meta = {
   title: 'Components/ProgressBasic',
   component: ProgressBasic,
   // Number controls without a value here start at 0 instead of the component's default
-  args: { value: 60, max: 100 },
+  args: { title: 'Loading', value: 60, max: 100 },
   argTypes: {
     value: {
       description: 'Progress so far, from 0 to max',
@@ -19,12 +19,16 @@ const meta = {
       description: 'The value that counts as complete',
       control: 'number',
     },
-    label: {
-      description: 'Shown before the bar, and names the progress bar for screen readers',
+    title: {
+      description: 'Shown before the bar',
       control: 'text',
     },
-    labelWidth: {
-      description: 'Width of the label including its icon, in pixels or as a CSS length. Set the same width on each one in a stack to line up their bars. Grows to fit a longer label',
+    accessibleLabel: {
+      description: "Names it for screen readers, instead of the `title`. Isn't shown on screen. Needed if there's no `title`",
+      control: 'text',
+    },
+    titleWidth: {
+      description: "Width of the title including its icon, in pixels or as a CSS length. Set the same width on each one in a stack to line up their bars. Grows to fit a longer title. The title's own width by default",
       control: 'number',
     },
     variant: {
@@ -62,6 +66,14 @@ export default meta;
 
 export const Default = {};
 
+/** With no visible title, name it for screen readers with an `accessibleLabel`. */
+export const NoTitle = {
+  args: {
+    title: undefined,
+    accessibleLabel: 'Loading'
+  }
+};
+
 export const Accent = {
   args: {
     variant: 'accent'
@@ -88,28 +100,28 @@ export const CustomCharacter = {
   }
 };
 
-/* The same `labelWidth` on each one lines up their bars. It works with Meter too. */
+/* The same `titleWidth` on each one lines up their bars. It works with Meter too. */
 export const Stacked = {
   args: {
-    labelWidth: 150
+    titleWidth: 150
   },
   parameters: {
-    controls: { exclude: ['value', 'max', 'label'] },
+    controls: { exclude: ['value', 'max', 'title'] },
     docs: {
       source: {
         code: `import { ProgressBasic } from 'react-futuristic-retro-ui';
 
-<ProgressBasic label="Fuel" value={80} labelWidth={150} />
-<ProgressBasic label="Navigation data" value={45} labelWidth={150} />
-<ProgressBasic label="Cargo" value={100} labelWidth={150} />`,
+<ProgressBasic title="Fuel" value={80} titleWidth={150} />
+<ProgressBasic title="Navigation data" value={45} titleWidth={150} />
+<ProgressBasic title="Cargo" value={100} titleWidth={150} />`,
       },
     },
   },
   render: (args) => (
     <div style={{ display: 'grid', gap: 8 }}>
-      <ProgressBasic {...args} label="Fuel" value={80} />
-      <ProgressBasic {...args} label="Navigation data" value={45} />
-      <ProgressBasic {...args} label="Cargo" value={100} />
+      <ProgressBasic {...args} title="Fuel" value={80} />
+      <ProgressBasic {...args} title="Navigation data" value={45} />
+      <ProgressBasic {...args} title="Cargo" value={100} />
     </div>
   ),
 };
@@ -145,7 +157,7 @@ const Loading = () => {
     return () => clearTimeout(timer);
   }, [value]);
 
-  return <ProgressBasic value={value} max={100} />;
+  return <ProgressBasic title="Loading" value={value} max={100} />;
 };`,
       },
     },
@@ -166,7 +178,7 @@ export const WithSounds = {
 import { SoundProvider } from 'react-futuristic-retro-ui/sounds';
 
 <SoundProvider volume={0.3}>
-  <ProgressBasic value={loaded} max={total} />
+  <ProgressBasic title="Loading" value={loaded} max={total} />
 </SoundProvider>`,
       },
     },
@@ -189,7 +201,7 @@ import progressSound from './progress.wav';
 import completeSound from './complete.wav';
 
 <SoundProvider sounds={{ progress: progressSound, complete: completeSound }}>
-  <ProgressBasic value={loaded} max={total} />
+  <ProgressBasic title="Loading" value={loaded} max={total} />
 </SoundProvider>`,
       },
     },
@@ -219,7 +231,7 @@ export const AllVariations = {
         states.map(({ label, props }) => (
           <ProgressBasic
             key={`${variant}-${label}`}
-            label={`${variant}, ${label}`}
+            title={`${variant}, ${label}`}
             variant={variant}
             value={value}
             max={max}

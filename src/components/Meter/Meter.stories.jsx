@@ -15,7 +15,7 @@ const meta = {
     value: 82,
     min: 0,
     max: 100,
-    label: 'Oxygen',
+    title: 'Oxygen',
     unit: '%',
     thresholds: LOW_OXYGEN,
   },
@@ -32,12 +32,16 @@ const meta = {
       description: 'Value at the right end of the bar',
       control: 'number',
     },
-    label: {
-      description: 'Shown before the bar, and names the meter for screen readers',
+    title: {
+      description: 'Shown before the bar',
       control: 'text',
     },
-    labelWidth: {
-      description: 'Width of the label including its icon, in pixels or as a CSS length. Set the same width on each one in a stack to line up their bars. Grows to fit a longer label',
+    accessibleLabel: {
+      description: "Names it for screen readers, instead of the `title`. Isn't shown on screen. Needed if there's no `title`",
+      control: 'text',
+    },
+    titleWidth: {
+      description: "Width of the title including its icon, in pixels or as a CSS length. Set the same width on each one in a stack to line up their bars. Grows to fit a longer title. The title's own width by default",
       control: 'number',
     },
     unit: {
@@ -49,7 +53,7 @@ const meta = {
       control: 'object',
     },
     blur: {
-      description: "Adds a soft glow to the bar, and to the label and border when it's urgent",
+      description: "Adds a soft glow to the bar, and to the title and border when it's urgent",
       control: 'boolean',
     },
     id: {
@@ -70,6 +74,14 @@ export default meta;
 
 export const Default = {};
 
+/** With no visible title, name it for screen readers with an `accessibleLabel`. */
+export const NoTitle = {
+  args: {
+    title: undefined,
+    accessibleLabel: 'Oxygen'
+  }
+};
+
 export const Warning = {
   args: {
     value: 18
@@ -85,7 +97,7 @@ export const Urgent = {
 /* Use `warn: 'above'` for a reading that shouldn't get too high */
 export const HighLimits = {
   args: {
-    label: 'Core temp',
+    title: 'Core temp',
     value: 790,
     max: 1000,
     unit: '°C',
@@ -104,7 +116,7 @@ export const HighLimits = {
 /* For a reading that should stay in the middle. The scale doesn't have to start at 0. */
 export const LimitsAtBothEnds = {
   args: {
-    label: 'Cabin pressure',
+    title: 'Cabin pressure',
     value: 101,
     min: 60,
     max: 140,
@@ -126,7 +138,7 @@ export const LimitsAtBothEnds = {
 /* A plain number only marks a place on the bar */
 export const MarksOnly = {
   args: {
-    label: 'Water',
+    title: 'Water',
     value: 210,
     max: 300,
     unit: ' L',
@@ -139,28 +151,28 @@ export const MarksOnly = {
   },
 };
 
-/* The same `labelWidth` on each one lines up their bars. It works with ProgressBasic too. */
+/* The same `titleWidth` on each one lines up their bars. It works with ProgressBasic too. */
 export const Stacked = {
   args: {
-    labelWidth: 150
+    titleWidth: 150
   },
   parameters: {
-    controls: { include: ['labelWidth', 'blur'] },
+    controls: { include: ['titleWidth', 'blur'] },
     docs: {
       source: {
         code: `import { Meter, ProgressBasic } from 'react-futuristic-retro-ui';
 
-<Meter label="Oxygen" value={82} unit="%" labelWidth={150} />
-<Meter label="Cabin humidity" value={45} unit="%" labelWidth={150} />
-<ProgressBasic label="Refueling" value={60} labelWidth={150} />`,
+<Meter title="Oxygen" value={82} unit="%" titleWidth={150} />
+<Meter title="Cabin humidity" value={45} unit="%" titleWidth={150} />
+<ProgressBasic title="Refueling" value={60} titleWidth={150} />`,
       },
     },
   },
-  render: ({ labelWidth, blur }) => (
+  render: ({ titleWidth, blur }) => (
     <div style={{ display: 'grid', gap: 8 }}>
-      <Meter label="Oxygen" value={82} unit="%" labelWidth={labelWidth} blur={blur} />
-      <Meter label="Cabin humidity" value={45} unit="%" labelWidth={labelWidth} blur={blur} />
-      <ProgressBasic label="Refueling" value={60} labelWidth={labelWidth} blur={blur} />
+      <Meter title="Oxygen" value={82} unit="%" titleWidth={titleWidth} blur={blur} />
+      <Meter title="Cabin humidity" value={45} unit="%" titleWidth={titleWidth} blur={blur} />
+      <ProgressBasic title="Refueling" value={60} titleWidth={titleWidth} blur={blur} />
     </div>
   ),
 };
@@ -194,7 +206,7 @@ const thresholds = [
   { value: 10, warn: 'below', type: 'urgent' },
 ];
 
-<Meter label="Oxygen" value={oxygen} unit="%" thresholds={thresholds} />`,
+<Meter title="Oxygen" value={oxygen} unit="%" thresholds={thresholds} />`,
       },
     },
   },
@@ -218,7 +230,7 @@ export const AllVariations = {
         [82, 18, 6].map((value) => (
           <Meter
             key={`${name}-${value}`}
-            label={name}
+            title={name}
             value={value}
             unit={unit}
             thresholds={thresholds}

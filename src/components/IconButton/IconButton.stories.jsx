@@ -7,10 +7,10 @@ import { withSounds } from '../../sounds/examples/withSounds';
 const meta = {
   title: 'Components/IconButton',
   component: IconButton,
-  args: { label: 'Close', children: <CloseIcon /> },
+  args: { accessibleLabel: 'Close', children: <CloseIcon /> },
   argTypes: {
-    label: {
-      description: 'Describes the button to screen readers. Not shown on screen',
+    accessibleLabel: {
+      description: "Describes the button to screen readers, such as 'Close'. Not shown on screen",
       control: 'text',
     },
     variant: {
@@ -73,7 +73,7 @@ export const Bracket = {
 /* With an `href`, it's a real link, so people can open it in a new tab or copy its address */
 export const Link = {
   args: {
-    label: 'About the font',
+    accessibleLabel: 'About the font',
     children: <InfoIcon />,
     href: 'https://fonts.google.com/specimen/VT323',
     target: '_blank'
@@ -96,7 +96,7 @@ export const Inline = {
 
 <p style={{ fontSize: '1.5rem' }}>
   Press{' '}
-  <IconButton size="inline" label="Close">
+  <IconButton size="inline" accessibleLabel="Close">
     <CloseIcon />
   </IconButton>{' '}
   to close the panel.
@@ -132,7 +132,7 @@ export const WithSounds = {
 import { SoundProvider } from 'react-futuristic-retro-ui/sounds';
 
 <SoundProvider volume={0.3}>
-  <IconButton label="Close" onClick={handleClose}>
+  <IconButton accessibleLabel="Close" onClick={handleClose}>
     <CloseIcon />
   </IconButton>
 </SoundProvider>`,
@@ -155,7 +155,7 @@ import { SoundProvider } from 'react-futuristic-retro-ui/sounds';
 import clickSound from './click.wav';
 
 <SoundProvider sounds={{ click: clickSound, hover: null }}>
-  <IconButton label="Close" onClick={handleClose}>
+  <IconButton accessibleLabel="Close" onClick={handleClose}>
     <CloseIcon />
   </IconButton>
 </SoundProvider>`,
@@ -187,7 +187,7 @@ export const AllVariations = {
     controls: { disable: true },
     docs: { canvas: { sourceState: 'none' } }
   },
-  render: ({ label: buttonLabel, children }) => (
+  render: ({ accessibleLabel: buttonLabel, children }) => (
     <table
       style={{
         color: 'var(--fr-theme-300)',
@@ -211,7 +211,7 @@ export const AllVariations = {
               <th scope="row">{variant} / {size}</th>
               {states.map(({ label, props }) => (
                 <td key={label}>
-                  <IconButton variant={variant} size={size} label={buttonLabel} {...props}>
+                  <IconButton variant={variant} size={size} accessibleLabel={buttonLabel} {...props}>
                     {children}
                   </IconButton>
                 </td>
@@ -224,7 +224,7 @@ export const AllVariations = {
           <td colSpan={states.length}>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: 16 }}>
               {Object.entries(icons).map(([name, Icon]) => (
-                <IconButton key={name} label={getIconLabel(name)} title={getIconLabel(name)}>
+                <IconButton key={name} accessibleLabel={getIconLabel(name)} title={getIconLabel(name)}>
                   <Icon />
                 </IconButton>
               ))}

@@ -11,11 +11,11 @@ const meta = {
   args: { title: 'Autopilot' },
   argTypes: {
     title: {
-      description: "Says what the switch is for, shown to the left of it. Clicking it flips the switch. Also names the switch for screen readers, if there's no `label`",
+      description: 'Says what the switch is for, shown to the left of it. Clicking it flips the switch',
       control: 'text',
     },
-    label: {
-      description: "Describes the switch to screen readers. Isn't shown on screen. Needed if there's no `title`",
+    accessibleLabel: {
+      description: "Names it for screen readers, instead of the `title`. Isn't shown on screen. Needed if there's no `title`",
       control: 'text',
     },
     checked: {
@@ -167,23 +167,23 @@ export const WithFaderAndProgress = {
       source: {
         code: `import { FaderHorizontal, ProgressBasic, SlideSwitch } from 'react-futuristic-retro-ui';
 
-<FaderHorizontal label="Echo" defaultValue={60} unit="%" />
+<FaderHorizontal title="Echo" defaultValue={60} unit="%" />
 <SlideSwitch title="Loop" defaultChecked />
 
 <div style={{ display: 'flex', alignItems: 'center' }}>
-  <SlideSwitch label="Coolant pump" />
-  <ProgressBasic label="Coolant" value={60} style={{ flex: 1 }} />
+  <SlideSwitch accessibleLabel="Coolant pump" />
+  <ProgressBasic title="Coolant" value={60} style={{ flex: 1 }} />
 </div>`,
       },
     },
   },
   render: (args) => (
     <div style={{ display: 'grid', justifyItems: 'start', gap: 16, maxWidth: 320 }}>
-      <FaderHorizontal label="Echo" defaultValue={60} unit="%" style={{ width: '100%' }} />
+      <FaderHorizontal title="Echo" defaultValue={60} unit="%" style={{ width: '100%' }} />
       <SlideSwitch {...args} title="Loop" defaultChecked />
       <div style={{ display: 'flex', alignItems: 'center', width: '100%' }}>
-        <SlideSwitch {...args} title={undefined} label="Coolant pump" />
-        <ProgressBasic label="Coolant" value={60} style={{ flex: 1 }} />
+        <SlideSwitch {...args} title={undefined} accessibleLabel="Coolant pump" />
+        <ProgressBasic title="Coolant" value={60} style={{ flex: 1 }} />
       </div>
     </div>
   ),
@@ -202,11 +202,11 @@ export const DisabledOn = {
   }
 };
 
-/** With no visible title, describe it to screen readers with a `label`. */
+/** With no visible title, name it for screen readers with an `accessibleLabel`. */
 export const NoTitle = {
   args: {
     title: undefined,
-    label: 'Autopilot'
+    accessibleLabel: 'Autopilot'
   },
   play: async ({ canvas }) => {
     await expect(canvas.getByRole('switch', { name: 'Autopilot' })).toBeVisible();

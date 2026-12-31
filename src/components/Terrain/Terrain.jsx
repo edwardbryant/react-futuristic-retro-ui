@@ -16,7 +16,7 @@ const limit = (value) => Math.max(0, Math.min(1, value || 0));
  * motion. Also accepts all native `<div>` attributes.
  *
  * @param {object} props
- * @param {import('react').ReactNode} [props.title] Heading shown in the upper-left corner. Also names the terrain for screen readers, if there's no `label`
+ * @param {import('react').ReactNode} [props.title] Heading shown in the upper-left corner. Also names the terrain for screen readers, if there's no `accessibleLabel`
  * @param {1 | 2 | 3 | 4 | 5 | 6} [props.headingLevel] Level of the title's heading, to fit the page's outline. Doesn't change its size
  * @param {number} [props.speed] How fast it flies. 2 is twice as fast, and 0 holds still. Eases to a new speed when it changes
  * @param {number} [props.hills] Height of the hills, from 0 (flat) to 1
@@ -26,7 +26,7 @@ const limit = (value) => Math.max(0, Math.min(1, value || 0));
  * @param {number | { value: number, label?: string }} [props.reading] Points to a value on the range finder, from 0 (bottom) to 1 (top), and shows the range finder too. `label` is shown beside it, but not read by screen readers
  * @param {boolean} [props.grayscale] Shows everything inside the box in grayscale. The border keeps the theme color
  * @param {boolean} [props.flicker] Adds a brightness flicker, like an old monitor
- * @param {string} [props.label] Describes the terrain to screen readers, which otherwise skip it. Isn't shown on screen
+ * @param {string} [props.accessibleLabel] Describes the terrain to screen readers, which otherwise skip it. Isn't shown on screen
  * @param {boolean} [props.border] Puts it in a dark box with a border. Set to false to show whatever is behind it
  * @param {boolean} [props.blur] Adds a soft glow to the lines and border
  * @param {string} [props.id] Id of the box, for targeting it in tests, styles or scripts
@@ -42,7 +42,7 @@ const Terrain = ({
   reading,
   grayscale = false,
   flicker = false,
-  label,
+  accessibleLabel,
   border = true,
   blur = true,
   className,
@@ -70,7 +70,7 @@ const Terrain = ({
 
   const hasReading = reading !== undefined && reading !== null;
   const { value, label: readingLabel } = typeof reading === 'object' && hasReading ? reading : { value: reading };
-  const isNamed = Boolean(label || title);
+  const isNamed = Boolean(accessibleLabel || title);
 
   return (
     <div {...rest} ref={ref} className={classes}>
@@ -78,8 +78,8 @@ const Terrain = ({
         ref={canvasRef}
         className={styles.Terrain__canvas}
         role={isNamed ? 'img' : undefined}
-        aria-label={label}
-        aria-labelledby={title && !label ? titleId : undefined}
+        aria-label={accessibleLabel}
+        aria-labelledby={title && !accessibleLabel ? titleId : undefined}
         aria-hidden={isNamed ? undefined : true}
       />
       {crosshair && <Crosshair />}

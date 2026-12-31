@@ -9,6 +9,7 @@ import {
   Button,
   IconButton,
   ImageBox,
+  Knob,
   List,
   Meter,
   Panel,
@@ -39,16 +40,21 @@ export const CorrectUses = () => {
       {/* Native attributes, and events with the right element */}
       <Button ref={button} type="submit" variant="accent" onClick={(event) => event.currentTarget.form}>Save</Button>
       <Panel className="wide" style={{ margin: 0 }} aria-label="Cargo" data-testid="cargo">Ore</Panel>
-      <TextInput ref={input} label="Name" onChange={(event) => event.target.value.trim()} />
+      <TextInput ref={input} title="Name" onChange={(event) => event.target.value.trim()} />
 
       {/* With an href, it's a link */}
       <Button ref={link} href="/docs" target="_blank" onClick={(event) => event.currentTarget.href}>Docs</Button>
-      <IconButton ref={link} href="/add" label="Add"><AddIcon aria-label="Add" width={16} /></IconButton>
+      <IconButton ref={link} href="/add" accessibleLabel="Add"><AddIcon aria-label="Add" width={16} /></IconButton>
 
       <ImageBox ref={figure} src="/cat.png" alt="Jones" width="50%" />
       <List items={['Ore', <b key="fuel">Fuel</b>]} />
-      <Meter value={18} labelWidth={150} thresholds={[50, { value: 25, warn: 'below', type: 'urgent' }]} />
-      <ProgressBasic value={undefined} labelWidth="10em" />
+      <Meter title="Oxygen" value={18} titleWidth={150} thresholds={[50, { value: 25, warn: 'below', type: 'urgent' }]} />
+      <ProgressBasic title="Loading" value={undefined} titleWidth="10em" />
+      {/* Something other than a title can name it */}
+      <Knob accessibleLabel="Volume" />
+      <Knob aria-labelledby="volume-heading" />
+      <TextInput id="ship" />
+
       {/* A handler can return something, which is ignored */}
       <Terminal lines={['Ready', { text: 'OK', type: 'response' }]} onCommand={(command) => command.trim()} />
     </SoundProvider>
@@ -71,16 +77,22 @@ export const Mistakes = () => {
       <Button target="_blank" />
       {/* @ts-expect-error Without an href, the ref is a button */}
       <Button ref={link} />
-      {/* @ts-expect-error The label is required */}
+      {/* @ts-expect-error The accessible label is required */}
       <IconButton><AddIcon /></IconButton>
       {/* @ts-expect-error The alt text is required */}
       <ImageBox src="/cat.png" />
       {/* @ts-expect-error The items are required */}
       <List />
       {/* @ts-expect-error Not a number */}
-      <Meter value="18" />
+      <Meter title="Oxygen" value="18" />
       {/* @ts-expect-error Not a side to warn on */}
-      <Meter thresholds={[{ value: 25, warn: 'under' }]} />
+      <Meter title="Oxygen" thresholds={[{ value: 25, warn: 'under' }]} />
+      {/* @ts-expect-error Needs a title or an accessible label */}
+      <Meter value={18} />
+      {/* @ts-expect-error An empty title isn't enough */}
+      <Knob title={undefined} />
+      {/* @ts-expect-error Now called title */}
+      <Knob label="Volume" />
       {/* @ts-expect-error Not a sound */}
       <SoundProvider sounds={{ beep: null }} />
     </>

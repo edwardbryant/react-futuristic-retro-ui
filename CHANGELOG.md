@@ -13,11 +13,30 @@ new minor version, such as 0.7.0, can include changes that affect your app. Thos
 ### Added
 
 - `SlideSwitch`, an on/off switch with a sliding tab and an indicator light.
-- `labelWidth` prop for `Meter` and `ProgressBasic`, to line up the bars in a stack.
+- `titleWidth` prop for `Meter` and `ProgressBasic`, to line up the bars in a stack.
+
+### Changed
+
+- `title` is now always visible text, and `accessibleLabel` is always text only for screen readers. See
+  **Upgrading** for what to rename.
+- Controls and readings with neither a `title` nor an `accessibleLabel` show a warning in the console
+  during development, and most are an error in TypeScript.
 
 ### Fixed
 
 - TypeScript no longer rejects an `onCommand`, `onClose` or other handler that returns a value.
+
+### Upgrading
+
+- Rename `label` to `title` on `FaderHorizontal`, `FaderVertical`, `Knob`, `Meter`, `ProgressBasic`,
+  `ProgressModules`, `Rating` and `TextInput`. `title` was a native tooltip on these before.
+- Rename `label` to `accessibleLabel` on `IconButton`, `Planet`, `Scope`, `Terminal`, `Terrain` and
+  `Tooltip`. Rename `Terminal`'s `commandLabel` to `accessibleCommandLabel`.
+- Leave `label` as it is inside `SpecList`'s `items`, `Scope`'s `thresholds` and `Terrain`'s `reading`.
+- `Meter`, `ProgressBasic`, `ProgressModules` and `Rating` no longer have a default title, such as
+  "Progress". Give each one a `title` or an `accessibleLabel`.
+- In TypeScript, an `interface` can't extend the props of a component that needs a name, such as
+  `MeterProps`. Use `type MyProps = MeterProps & { … }` instead.
 
 ## [0.8.0] - 2026-12-30
 

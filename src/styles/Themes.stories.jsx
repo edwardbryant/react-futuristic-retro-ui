@@ -79,16 +79,16 @@ export const AllThemes = {
             title={title}
             variant="accent"
             actions={
-              <IconButton label={`${title} sound`}>
+              <IconButton accessibleLabel={`${title} sound`}>
                 <SoundOnIcon />
               </IconButton>
             }
           >
             <div style={{ display: 'grid', gap: 16 }}>
               <Swatches />
-              <ProgressModules value={60} rows={3} />
-              <ProgressBasic label="Solid" value={75} />
-              <ProgressBasic label="Accent" variant="accent" value={45} />
+              <ProgressModules title="Modules" value={60} rows={3} />
+              <ProgressBasic title="Solid" value={75} />
+              <ProgressBasic title="Accent" variant="accent" value={45} />
               <Divider>Controls</Divider>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
                 <Button size="small" hotkey="F1">Launch</Button>

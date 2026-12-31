@@ -12,7 +12,7 @@ import styles from './Tooltip.module.css';
  *
  * @param {object} props
  * @param {import('react').ReactNode} props.children The text in the box
- * @param {string} [props.label] Names the icon for screen readers, which then read the text in the box
+ * @param {string} [props.accessibleLabel] Names the icon for screen readers, which then read the text in the box
  * @param {'top-left' | 'top-right' | 'bottom-left' | 'bottom-right'} [props.placement] Corner of the icon to show the box at, if there's room
  * @param {boolean} [props.pulse] Runs a bright pulse along the line every 2 seconds, while the box is open
  * @param {boolean} [props.blur] Adds a soft glow to the icon and box
@@ -20,7 +20,7 @@ import styles from './Tooltip.module.css';
  */
 const Tooltip = ({
   children,
-  label = 'More information',
+  accessibleLabel = 'More information',
   placement = 'top-right',
   pulse = true,
   blur = true,
@@ -87,7 +87,7 @@ const Tooltip = ({
         ref={buttonRef}
         type="button"
         className={styles.Tooltip__button}
-        aria-label={label}
+        aria-label={accessibleLabel}
         aria-describedby={boxId}
         aria-expanded={isOpen}
         onClick={() => setIsOpen((current) => !current)}

@@ -8,7 +8,7 @@ const meta = {
   component: Terrain,
   argTypes: {
     title: {
-      description: 'Heading shown in the upper-left corner. Also names the terrain for screen readers, if there\'s no `label`',
+      description: "Heading shown in the upper-left corner. Also names the terrain for screen readers, if there's no `accessibleLabel`",
       control: 'text',
     },
     headingLevel: {
@@ -48,8 +48,8 @@ const meta = {
       description: 'Adds a brightness flicker, like an old monitor',
       control: 'boolean',
     },
-    label: {
-      description: 'Describes the terrain to screen readers, which otherwise skip it. Isn\'t shown on screen',
+    accessibleLabel: {
+      description: "Describes the terrain to screen readers, which otherwise skip it. Isn't shown on screen",
       control: 'text',
     },
     border: {
@@ -102,13 +102,13 @@ export const RangeFinder = {
 
 /**
  * `reading` points to a value from 0 to 1 on the range finder. Its `label` isn't read by screen
- * readers, so if it matters, put it in the terrain's `label` too.
+ * readers, so if it matters, put it in the terrain's `accessibleLabel` too.
  */
 export const Reading = {
   args: {
     title: 'Forward camera',
     reading: { value: 0.62, label: '1,240 m' },
-    label: 'Forward camera, altitude 1,240 meters'
+    accessibleLabel: 'Forward camera, altitude 1,240 meters'
   }
 };
 
@@ -151,7 +151,7 @@ export const Cockpit = {
     crosshair: true,
     reading: { value: 0.62, label: '1,240 m' },
     flicker: true,
-    label: 'Forward camera, altitude 1,240 meters',
+    accessibleLabel: 'Forward camera, altitude 1,240 meters',
     style: { height: 300 }
   }
 };
@@ -243,12 +243,12 @@ export const Size = {
 };
 
 /**
- * `label` isn't shown on screen. Screen readers read it aloud, so add one if the terrain means
+ * `accessibleLabel` isn't shown on screen. Screen readers read it aloud, so add one if the terrain means
  * something, rather than being decoration. To show text, use `title`.
  */
-export const ScreenReaderLabel = {
+export const AccessibleLabel = {
   args: {
-    label: 'View from the lander'
+    accessibleLabel: 'View from the lander'
   }
 };
 

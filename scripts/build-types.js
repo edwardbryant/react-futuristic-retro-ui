@@ -3,6 +3,8 @@
  * They're made from the JSDoc comments, which stay the only place that props are described:
  *   - Each `@param {type} [props.name] Description` becomes a prop. The [] make it optional.
  *   - "native `<div>` attributes" in the description adds every attribute that element accepts.
+ *   - "Needed if there's no `title`", at the end of accessibleLabel's description, makes TypeScript
+ *     ask for one or the other.
  * Stops the build if a comment is missing something, or the finished types have errors or fail the
  * test in types-test.tsx.
  */
@@ -70,6 +72,15 @@ const toMembers = (props) =>
 
 const getElementType = (tag) => (tag === 'svg' ? 'SVGSVGElement' : `HTMLElementTagNameMap['${tag}']`);
 
+/* Native attributes can name a component too. The title can't be something that shows nothing. */
+const NEEDS_NAME = `/** Needs a \`title\`, or an \`accessibleLabel\` if there's no visible text */
+type NeedsName =
+  | { title: Exclude<import('react').ReactNode, null | undefined | boolean> }
+  | { accessibleLabel: string }
+  | { 'aria-label': string }
+  | { 'aria-labelledby': string };
+`;
+
 const writeComponent = ({ name, path }) => {
   const { file, description, params } = readDocs({ name, path });
   const props = params.find((param) => param.name === 'props')?.children;
@@ -108,7 +119,10 @@ ${toComment(description)}export declare const ${name}: {
 `;
   }
 
-  return `${start}export type ${name}Props = ${own} & ${withNative(tag)};
+  const needsName = props.some((prop) =>
+    prop.name === 'accessibleLabel' && prop.description.endsWith("Needed if there's no `title`"));
+
+  return `${start}export type ${name}Props = ${own} & ${withNative(tag)}${needsName ? ' & NeedsName' : ''};
 
 ${toComment(description)}export declare const ${name}: ForwardRefExoticComponent<${name}Props & ${withRef(tag)}>;
 `;
@@ -170,6 +184,7 @@ const isIcon = ({ path }) => path.startsWith(join(src, 'icons'));
 const isHook = ({ name }) => name.startsWith('use');
 
 write('index', [
+  NEEDS_NAME,
   ...main.filter((item) => !isIcon(item) && !isHook(item)).map(writeComponent),
   ...main.filter(isHook).map(writeHook),
   writeIcons(main.filter(isIcon).map(({ name }) => name)),

@@ -6,7 +6,7 @@ const meta = {
   component: Planet,
   argTypes: {
     title: {
-      description: "Heading shown in the upper-left corner. Also names the planet for screen readers, if there's no `label`",
+      description: "Heading shown in the upper-left corner. Also names the planet for screen readers, if there's no `accessibleLabel`",
       control: 'text',
     },
     headingLevel: {
@@ -38,7 +38,7 @@ const meta = {
       description: 'Adds a brightness flicker, like an old monitor',
       control: 'boolean',
     },
-    label: {
+    accessibleLabel: {
       description: "Describes the planet to screen readers, which otherwise skip it. Isn't shown on screen",
       control: 'text',
     },
@@ -155,10 +155,10 @@ export const NoBorder = {
   }
 };
 
-/** `label` isn't shown on screen. Add one if the planet means something, rather than being decoration. */
-export const ScreenReaderLabel = {
+/** `accessibleLabel` isn't shown on screen. Add one if the planet means something, rather than being decoration. */
+export const AccessibleLabel = {
   args: {
-    label: 'Planet LV-426'
+    accessibleLabel: 'Planet LV-426'
   }
 };
 

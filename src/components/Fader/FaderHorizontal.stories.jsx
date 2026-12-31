@@ -5,10 +5,14 @@ import FaderHorizontal from './FaderHorizontal';
 const meta = {
   title: 'Components/FaderHorizontal',
   component: FaderHorizontal,
-  args: { label: 'Crossfade', defaultValue: 72, unit: '%' },
+  args: { title: 'Crossfade', defaultValue: 72, unit: '%' },
   argTypes: {
-    label: {
+    title: {
       description: 'Says what the fader is for, shown above it',
+      control: 'text',
+    },
+    accessibleLabel: {
+      description: "Names it for screen readers, instead of the `title`. Isn't shown on screen. Needed if there's no `title`",
       control: 'text',
     },
     value: {
@@ -48,7 +52,7 @@ const meta = {
       control: 'boolean',
     },
     id: {
-      description: "Id of the `<input>` itself, for its label's `htmlFor`, tests, styles or scripts. Made for you if you don't set one",
+      description: "Id of the `<input>` itself, for tests, styles or scripts. Made for you if you don't set one",
       control: 'text',
     },
   },
@@ -93,7 +97,7 @@ const formatPan = (value) => {
 /** `formatValue` returns the text to show, such as left, center or right. */
 export const FormattedValue = {
   args: {
-    label: 'Pan',
+    title: 'Pan',
     min: -50,
     max: 50,
     defaultValue: 0,
@@ -104,7 +108,7 @@ export const FormattedValue = {
 /** A small `step` allows finer control. */
 export const Step = {
   args: {
-    label: 'Rate',
+    title: 'Rate',
     min: 0,
     max: 2,
     step: 0.05,
@@ -135,7 +139,7 @@ const Volume = () => {
 
   return (
     <FaderHorizontal
-      label="Crossfade"
+      title="Crossfade"
       unit="%"
       value={value}
       onChange={(event) => setValue(event.target.valueAsNumber)}
@@ -154,11 +158,11 @@ export const Disabled = {
   }
 };
 
-/** With no visible label, describe it to screen readers with an `aria-label`. */
-export const NoLabel = {
+/** With no visible title, name it for screen readers with an `accessibleLabel`. */
+export const NoTitle = {
   args: {
-    label: undefined,
-    'aria-label': 'Crossfade'
+    title: undefined,
+    accessibleLabel: 'Crossfade'
   }
 };
 

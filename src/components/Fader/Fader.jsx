@@ -1,11 +1,13 @@
 import { forwardRef, useId } from 'react';
+import { useNameWarning } from '../../helpers/useNameWarning';
 import { useRangeValue } from '../../helpers/useRangeValue';
 import styles from './Fader.module.css';
 
 /* Shared by FaderVertical and FaderHorizontal, which describe its props. Isn't exported by itself. */
 const Fader = ({
   orientation,
-  label,
+  title,
+  accessibleLabel,
   value,
   defaultValue,
   min = 0,
@@ -25,6 +27,8 @@ const Fader = ({
     value, defaultValue, min, max, unit, formatValue, onChange,
   });
 
+  useNameWarning(orientation === 'vertical' ? 'FaderVertical' : 'FaderHorizontal', { title, accessibleLabel }, rest, inputId);
+
   const classes = [styles.Fader, styles[`Fader--${orientation}`], blur && styles['Fader--blur'], className]
     .filter(Boolean)
     .join(' ');
@@ -34,10 +38,11 @@ const Fader = ({
       className={classes}
       style={{ ...style, '--level': level, '--value-length': valueLength }}
     >
-      {label && <label htmlFor={inputId} className={styles.Fader__label}>{label}</label>}
+      {title && <label htmlFor={inputId} className={styles.Fader__label}>{title}</label>}
       {/* Screen readers get this from the input instead */}
       <span className={styles.Fader__value} aria-hidden="true">{valueText}</span>
       <input
+        aria-label={accessibleLabel}
         aria-valuetext={valueText}
         {...rest}
         ref={ref}

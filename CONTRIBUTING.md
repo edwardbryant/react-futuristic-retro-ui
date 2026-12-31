@@ -71,6 +71,9 @@ Create `src/components/MyThing/` with `MyThing.jsx`, `MyThing.module.css`,
   The comment lets apps leave out components they don't use. Don't set `displayName`, which stops
   that working.
 - Document every prop with JSDoc, and add a matching entry to `argTypes` in the stories.
+- Call visible text `title`, and text only for screen readers `accessibleLabel`. If a component needs
+  one or the other, call `useNameWarning`, and end `accessibleLabel`'s description with "Needed if
+  there's no `title`", which makes the types ask for it too.
 - The build makes the TypeScript types from the JSDoc, so give every prop a type, and put `[]` around
   the optional ones. Say which attributes a component accepts in the same words as the others, such
   as "Also accepts all native `<div>` attributes". The build also checks the types against

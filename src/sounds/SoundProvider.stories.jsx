@@ -57,7 +57,7 @@ export const Default = {
     <SoundProvider {...args}>
       <div style={rowStyle}>
         <Button>Launch</Button>
-        <IconButton label="Close">
+        <IconButton accessibleLabel="Close">
           <CloseIcon />
         </IconButton>
       </div>
