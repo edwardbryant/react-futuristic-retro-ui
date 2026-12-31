@@ -1,0 +1,131 @@
+/* Matches Fader, so the two look right side by side. The tab is darker, so its light stands out. */
+.SlideSwitch {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--fr-space-2);
+  color: var(--fr-theme-200);
+  font: 1rem/1.2 var(--fr-font-display);
+  letter-spacing: 0.04em;
+}
+
+/* SIZES */
+
+/* Small is as tall as a fader's handle and the end of a ProgressBasic. The others match Button's sizes. */
+.SlideSwitch--small {
+  --height: 24px;
+  --tab-length: 32px;
+  --track-length: 56px;
+  --track-width: 5px;
+  --light-radius: 6px;
+}
+
+.SlideSwitch--medium {
+  --height: 36px;
+  --tab-length: 48px;
+  --track-length: 84px;
+  --track-width: 7px;
+  --light-radius: 9px;
+}
+
+.SlideSwitch--large {
+  --height: 58px;
+  --tab-length: 76px;
+  --track-length: 134px;
+  --track-width: 11px;
+  --light-radius: 14px;
+
+  font-size: 1.4rem;
+}
+
+.SlideSwitch__label {
+  overflow-wrap: anywhere;
+  text-transform: uppercase;
+}
+
+/* The track is its background. It stays dim, as the light in the tab shows when it's on. */
+.SlideSwitch__input {
+  appearance: none;
+  flex: none;
+  width: var(--track-length);
+  height: var(--height);
+  margin: 0;
+  background: linear-gradient(rgb(from var(--fr-theme-500) r g b / 60%) 0 0) center / 100% var(--track-width) no-repeat;
+  cursor: pointer;
+}
+
+/* VARIANTS */
+
+.SlideSwitch--default {
+  --tab-shadow: var(--fr-theme-600);
+  --tab-background: linear-gradient(var(--fr-theme-500) 0 0);
+}
+
+/* The same stripes as the accent button. See Button.module.css for how they're drawn. */
+.SlideSwitch--accent {
+  --stripe-color: rgb(from var(--fr-theme-300) r g b / 25%);
+  --tab-shadow: var(--fr-theme-500);
+  --tab-background:
+    linear-gradient(135deg, var(--stripe-color) 20%, transparent 0 50%, var(--stripe-color) 0 70%, transparent 0) 0 0 / 7px 7px,
+    radial-gradient(ellipse at 30% 20%, var(--fr-theme-500), var(--fr-theme-600));
+}
+
+/* TAB */
+
+/* The light is round, in a dark socket. It fades toward its edge, like a lamp. */
+.SlideSwitch__input::before {
+  --light-center: var(--fr-theme-500);
+  --light-edge: var(--fr-theme-600);
+
+  content: "";
+  display: block;
+  box-sizing: border-box;
+  width: var(--tab-length);
+  height: 100%;
+
+  /* Lit from above: a highlight on top, and a shadow at the bottom */
+  border: 2px solid;
+  border-color: var(--fr-theme-300) var(--fr-theme-400) var(--tab-shadow);
+  background:
+    radial-gradient(
+      circle,
+      var(--light-center) 1px,
+      var(--light-edge) calc(var(--light-radius) - 0.5px),
+      var(--fr-theme-black) var(--light-radius) calc(var(--light-radius) + 0.5px),
+      transparent calc(var(--light-radius) + 1px)
+    ),
+    var(--tab-background);
+  transition: transform 150ms;
+}
+
+.SlideSwitch__input:checked::before {
+  --light-center: var(--fr-theme-100);
+  --light-edge: var(--fr-theme-300);
+
+  transform: translateX(calc(var(--track-length) - var(--tab-length)));
+}
+
+.SlideSwitch__input:focus-visible {
+  outline: none;
+}
+
+.SlideSwitch__input:focus-visible::before {
+  outline: 2px solid var(--fr-theme-100);
+  outline-offset: 2px;
+}
+
+.SlideSwitch__input:disabled {
+  opacity: 0.25;
+  cursor: not-allowed;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .SlideSwitch__input::before {
+    transition: none;
+  }
+}
+
+/* GLOW */
+
+.SlideSwitch--blur > .SlideSwitch__input {
+  filter: drop-shadow(0 0 3px rgb(from var(--fr-theme-300) r g b / 60%));
+}

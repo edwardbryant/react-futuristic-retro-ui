@@ -40,6 +40,7 @@ See [the live Storybook](https://edwardbryant.github.io/react-futuristic-retro-u
 | `Rating`                     | A score as a row of boxes, such as 6/10                            |
 | `RatingGroup`                | Stacks several `Rating`s so they line up                           |
 | [`Scope`](#scope)            | A glowing oscilloscope trace, for decoration, data or live sound   |
+| `SlideSwitch`                | An on/off switch with a sliding tab and an indicator light         |
 | `SpecList`                   | A list of labels and their values, such as a ship's specifications |
 | [`Terminal`](#terminal)      | Output that appears line by line, with an optional command line    |
 | [`Terrain`](#terrain)        | A box with an endless flight over wireframe hills, for decoration  |
