@@ -62,17 +62,6 @@ export const Default = {
   args: {
     onChange: fn()
   },
-  play: async ({ args, canvas }) => {
-    const input = canvas.getByRole('switch', { name: 'Autopilot' });
-    await expect(input).not.toBeChecked();
-    await userEvent.click(input);
-    await expect(input).toBeChecked();
-    await userEvent.click(canvas.getByText('Autopilot'));
-    await expect(input).not.toBeChecked();
-    await userEvent.keyboard(' ');
-    await expect(input).toBeChecked();
-    await expect(args.onChange).toHaveBeenCalledTimes(3);
-  },
 };
 
 /** Set `defaultChecked` to start with it on. */
@@ -237,5 +226,24 @@ export const InForm = {
     await userEvent.click(canvas.getByRole('button', { name: 'Reset' }));
     await expect(getValue()).toBe(null);
     await expect(input).not.toBeChecked();
+  },
+};
+
+/* Only a test, so it isn't shown in Storybook. Its clicks would make sounds each time the story opened. */
+export const Flipping = {
+  tags: ['!dev', '!autodocs'],
+  args: {
+    onChange: fn()
+  },
+  play: async ({ args, canvas }) => {
+    const input = canvas.getByRole('switch', { name: 'Autopilot' });
+    await expect(input).not.toBeChecked();
+    await userEvent.click(input);
+    await expect(input).toBeChecked();
+    await userEvent.click(canvas.getByText('Autopilot'));
+    await expect(input).not.toBeChecked();
+    await userEvent.keyboard(' ');
+    await expect(input).toBeChecked();
+    await expect(args.onChange).toHaveBeenCalledTimes(3);
   },
 };

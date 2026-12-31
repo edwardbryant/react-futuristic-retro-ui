@@ -117,6 +117,11 @@ const AccessCode = ({ accessibleLabel = 'Access code', sound = true }) => {
       },
     },
   },
+};
+
+/* Only a test, so it isn't shown in Storybook. Its clicks would make sounds each time the story opened. */
+export const RollingCode = {
+  tags: ['!dev', '!autodocs'],
   play: async ({ canvas, userEvent }) => {
     const code = canvas.getByRole('status');
     await userEvent.click(canvas.getByRole('button', { name: 'New code' }));

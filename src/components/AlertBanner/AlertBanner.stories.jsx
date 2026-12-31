@@ -131,6 +131,12 @@ const FuelWarning = () => {
     },
   },
   render: (args) => <ClosableDemo {...args} />,
+};
+
+/* Only a test, so it isn't shown in Storybook. Its clicks would make sounds each time the story opened. */
+export const ClosingAndReopening = {
+  tags: ['!dev', '!autodocs'],
+  render: Closable.render,
   play: async ({ canvas, userEvent }) => {
     await userEvent.click(canvas.getAllByRole('button', { name: 'Close' })[0]);
     await expect(canvas.queryByText('Docking complete')).not.toBeInTheDocument();

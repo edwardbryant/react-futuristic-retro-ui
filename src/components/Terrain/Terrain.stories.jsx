@@ -195,19 +195,6 @@ const Flight = () => {
     },
   },
   render: (args) => <SpeedDemo {...args} />,
-  play: async ({ canvas, canvasElement, userEvent }) => {
-    const isMoving = async () => {
-      const start = getPicture(canvasElement);
-      await new Promise((resolve) => { setTimeout(resolve, 100); });
-      return getPicture(canvasElement) !== start;
-    };
-
-    // It has to start again after coming to a complete stop
-    await userEvent.click(canvas.getByRole('button', { name: 'Stop' }));
-    await waitFor(async () => expect(await isMoving()).toBe(false), { timeout: 6000 });
-    await userEvent.click(canvas.getByRole('button', { name: 'Cruise' }));
-    await waitFor(async () => expect(await isMoving()).toBe(true));
-  },
 };
 
 export const Fast = {
@@ -264,4 +251,23 @@ export const NoBlur = {
   args: {
     blur: false
   }
+};
+
+/* Only a test, so it isn't shown in Storybook. Its clicks would make sounds each time the story opened. */
+export const StoppingAndStarting = {
+  tags: ['!dev', '!autodocs'],
+  render: ChangingSpeed.render,
+  play: async ({ canvas, canvasElement, userEvent }) => {
+    const isMoving = async () => {
+      const start = getPicture(canvasElement);
+      await new Promise((resolve) => { setTimeout(resolve, 100); });
+      return getPicture(canvasElement) !== start;
+    };
+
+    // It has to start again after coming to a complete stop
+    await userEvent.click(canvas.getByRole('button', { name: 'Stop' }));
+    await waitFor(async () => expect(await isMoving()).toBe(false), { timeout: 6000 });
+    await userEvent.click(canvas.getByRole('button', { name: 'Cruise' }));
+    await waitFor(async () => expect(await isMoving()).toBe(true));
+  },
 };

@@ -109,7 +109,8 @@ Add one for each new variant or state. Spread `args` over multiple lines, with a
 between stories.
 
 To test what a component does, such as when it's clicked, add a `play` function to a story. If the
-story is only useful as a test, hide it from Storybook with `tags: ['!dev', '!autodocs']`.
+story is only useful as a test, hide it from Storybook with `tags: ['!dev', '!autodocs']`. Hide any
+that click something with a sound too, as it would play each time someone opened the story.
 
 The `title` in the stories file sets its group in Storybook, such as
 `Components/Button`. Components go in `Components`, which Storybook sorts by name. The other
