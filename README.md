@@ -352,6 +352,8 @@ import { Meter } from 'react-futuristic-retro-ui';
   and a pulsing label. A plain number, such as `50`, only adds a mark.
 - `min` and `max` set the scale, which is from `0` to `100` unless you change it.
 - `unit` is shown right after the value. Start it with a space to leave a gap, such as `" kPa"`.
+- `labelWidth` lines up the bars in a stack. Set the same width on each one, such as `150`, with room for
+  the longest label. `ProgressBasic` has it too.
 
 Screen readers can read the value and its level, but don't announce when it changes. If people need to
 act right away, show an `AlertBanner` too.

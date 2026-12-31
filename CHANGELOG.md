@@ -10,6 +10,10 @@ new minor version, such as 0.7.0, can include changes that affect your app. Thos
 
 ## [Unreleased]
 
+### Added
+
+- `labelWidth` prop for `Meter` and `ProgressBasic`, to line up the bars in a stack.
+
 ## [0.8.0] - 2026-12-30
 
 ### Added

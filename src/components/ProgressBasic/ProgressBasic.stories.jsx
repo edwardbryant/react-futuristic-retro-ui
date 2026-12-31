@@ -23,6 +23,10 @@ const meta = {
       description: 'Shown before the bar, and names the progress bar for screen readers',
       control: 'text',
     },
+    labelWidth: {
+      description: 'Width of the label including its icon, in pixels or as a CSS length. Set the same width on each one in a stack to line up their bars. Grows to fit a longer label',
+      control: 'number',
+    },
     variant: {
       description: 'Visual style of the bar',
       control: 'select',
@@ -82,6 +86,32 @@ export const CustomCharacter = {
     variant: 'characters',
     character: '*'
   }
+};
+
+/* The same `labelWidth` on each one lines up their bars. It works with Meter too. */
+export const Stacked = {
+  args: {
+    labelWidth: 150
+  },
+  parameters: {
+    controls: { exclude: ['value', 'max', 'label'] },
+    docs: {
+      source: {
+        code: `import { ProgressBasic } from 'react-futuristic-retro-ui';
+
+<ProgressBasic label="Fuel" value={80} labelWidth={150} />
+<ProgressBasic label="Navigation data" value={45} labelWidth={150} />
+<ProgressBasic label="Cargo" value={100} labelWidth={150} />`,
+      },
+    },
+  },
+  render: (args) => (
+    <div style={{ display: 'grid', gap: 8 }}>
+      <ProgressBasic {...args} label="Fuel" value={80} />
+      <ProgressBasic {...args} label="Navigation data" value={45} />
+      <ProgressBasic {...args} label="Cargo" value={100} />
+    </div>
+  ),
 };
 
 const RunningDemo = (args) => {

@@ -26,6 +26,8 @@
 }
 
 .ProgressBasic__label {
+  flex-shrink: 0;
+  box-sizing: border-box;
   gap: var(--fr-space-1);
 }
 

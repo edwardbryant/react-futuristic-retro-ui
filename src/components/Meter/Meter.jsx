@@ -23,6 +23,7 @@ const getLevel = (value, limits) => {
  * @param {number} [props.min] Value at the left end of the bar
  * @param {number} [props.max] Value at the right end of the bar
  * @param {string} [props.label] Shown before the bar, and names the meter for screen readers
+ * @param {number | string} [props.labelWidth] Width of the label including its icon, in pixels or as a CSS length. Set the same width on each one in a stack to line up their bars. Grows to fit a longer label. The label's own width by default
  * @param {string} [props.unit] Shown right after the value, such as '%'. Start it with a space to leave a gap, such as ' kPa'
  * @param {(number | { value: number, warn?: 'above' | 'below', type?: 'warning' | 'urgent' })[]} [props.thresholds] Marks on the bar at these values. With `warn`, the meter changes while the value is on that side. `type` is how serious that is, and is 'warning' by default
  * @param {boolean} [props.blur] Adds a soft glow to the bar, and to the label and border when it's urgent
@@ -33,6 +34,7 @@ const Meter = ({
   min = 0,
   max = 100,
   label = 'Level',
+  labelWidth,
   unit = '',
   thresholds = [],
   blur = true,
@@ -67,7 +69,7 @@ const Meter = ({
       className={classes}
       style={{ ...style, '--level': getPosition(value), '--value-length': valueLength }}
     >
-      <span className={styles.Meter__label}>
+      <span className={styles.Meter__label} style={{ flexBasis: labelWidth }}>
         <Icon className={styles.Meter__icon} width={16} height={16} />
         <span id={labelId}>
           {level === 'urgent' ? <PulsatingText blur={blur}>{label}</PulsatingText> : label}

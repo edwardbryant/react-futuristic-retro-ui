@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import ProgressBasic from '../ProgressBasic/ProgressBasic';
 import Meter from './Meter';
 
 const LOW_OXYGEN = [
@@ -34,6 +35,10 @@ const meta = {
     label: {
       description: 'Shown before the bar, and names the meter for screen readers',
       control: 'text',
+    },
+    labelWidth: {
+      description: 'Width of the label including its icon, in pixels or as a CSS length. Set the same width on each one in a stack to line up their bars. Grows to fit a longer label',
+      control: 'number',
     },
     unit: {
       description: "Shown right after the value, such as '%'. Start it with a space to leave a gap, such as ' kPa'",
@@ -132,6 +137,32 @@ export const MarksOnly = {
       control: { type: 'range', min: 0, max: 300 },
     },
   },
+};
+
+/* The same `labelWidth` on each one lines up their bars. It works with ProgressBasic too. */
+export const Stacked = {
+  args: {
+    labelWidth: 150
+  },
+  parameters: {
+    controls: { include: ['labelWidth', 'blur'] },
+    docs: {
+      source: {
+        code: `import { Meter, ProgressBasic } from 'react-futuristic-retro-ui';
+
+<Meter label="Oxygen" value={82} unit="%" labelWidth={150} />
+<Meter label="Cabin humidity" value={45} unit="%" labelWidth={150} />
+<ProgressBasic label="Refueling" value={60} labelWidth={150} />`,
+      },
+    },
+  },
+  render: ({ labelWidth, blur }) => (
+    <div style={{ display: 'grid', gap: 8 }}>
+      <Meter label="Oxygen" value={82} unit="%" labelWidth={labelWidth} blur={blur} />
+      <Meter label="Cabin humidity" value={45} unit="%" labelWidth={labelWidth} blur={blur} />
+      <ProgressBasic label="Refueling" value={60} labelWidth={labelWidth} blur={blur} />
+    </div>
+  ),
 };
 
 const ChangingDemo = (args) => {
