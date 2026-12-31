@@ -1,5 +1,5 @@
-import { useEffect, useRef, useState } from 'react';
-import { expect, waitFor } from 'storybook/test';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { expect, userEvent, waitFor } from 'storybook/test';
 import Button from '../Button/Button';
 import Scope from './Scope';
 
@@ -331,4 +331,43 @@ const Microphone = () => {
     accessibleLabel: 'Sound'
   },
   render: (args) => <SoundDemo {...args} />,
+};
+
+/* Only a test, so it isn't shown in Storybook */
+export const DrawsSound = {
+  tags: ['!dev', '!autodocs'],
+  args: {
+    accessibleLabel: 'Sound'
+  },
+  render: function Render(args) {
+    const [height, setHeight] = useState(0);
+    const analyser = useMemo(() => ({
+      fftSize: 512,
+      getFloatTimeDomainData: (samples) => samples.forEach((_, index) => {
+        samples[index] = height * Math.sin(index / 8);
+      }),
+    }), [height]);
+
+    return (
+      <>
+        <Scope {...args} analyser={analyser} />
+        <button type="button" onClick={() => setHeight(0.25)}>Quiet</button>
+        <button type="button" onClick={() => setHeight(0.5)}>Loud</button>
+      </>
+    );
+  },
+  play: async ({ canvas, canvasElement }) => {
+    // How far the trace goes from top to bottom
+    const getHeight = () => {
+      const heights = getTrace(canvasElement).slice(1).split(/[L ]/).filter((_, index) => index % 2);
+      return Math.max(...heights) - Math.min(...heights);
+    };
+    await waitFor(() => expect(getTrace(canvasElement).length).toBeGreaterThan(100));
+    await expect(getHeight()).toBe(0);
+    await userEvent.click(canvas.getByRole('button', { name: 'Quiet' }));
+    await waitFor(() => expect(getHeight()).toBeGreaterThan(0));
+    const quiet = getHeight();
+    await userEvent.click(canvas.getByRole('button', { name: 'Loud' }));
+    await waitFor(() => expect(getHeight()).toBeGreaterThan(quiet * 1.5));
+  },
 };

@@ -218,3 +218,24 @@ export const NoBlur = {
     blur: false
   }
 };
+
+/* Only a test, so it isn't shown in Storybook */
+export const InForm = {
+  tags: ['!dev', '!autodocs'],
+  render: (args) => (
+    <form>
+      <SlideSwitch {...args} name="field" value="autopilot" />
+      <button type="reset">Reset</button>
+    </form>
+  ),
+  play: async ({ canvas, canvasElement }) => {
+    const input = canvas.getByRole('switch');
+    const getValue = () => new FormData(canvasElement.querySelector('form')).get('field');
+    await expect(getValue()).toBe(null);
+    await userEvent.click(input);
+    await expect(getValue()).toBe('autopilot');
+    await userEvent.click(canvas.getByRole('button', { name: 'Reset' }));
+    await expect(getValue()).toBe(null);
+    await expect(input).not.toBeChecked();
+  },
+};

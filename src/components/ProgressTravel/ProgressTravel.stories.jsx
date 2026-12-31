@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { expect } from 'storybook/test';
 import blipSound from '../../sounds/files/blip.wav';
 import tickSound from '../../sounds/files/tick.wav';
 import { withSounds } from '../../sounds/examples/withSounds';
@@ -239,4 +240,40 @@ export const AllVariations = {
       ))}
     </div>
   ),
+};
+
+/* Only a test, so it isn't shown in Storybook */
+export const Positions = {
+  tags: ['!dev', '!autodocs'],
+  render: () => (
+    <>
+      <ProgressTravel name="Leaving" value={0} steps={5} />
+      <ProgressTravel name="Halfway" value={6} max={12} steps={5} />
+      <ProgressTravel name="Nearly there" value={99.9} steps={5} />
+      <ProgressTravel name="Past the end" value={150} steps={5} />
+      <ProgressTravel name="Below zero" value={-5} steps={5} />
+      <ProgressTravel name="Nowhere to go" value={5} max={0} steps={5} />
+      <ProgressTravel name="Too few steps" value={100} steps={0} />
+    </>
+  ),
+  play: async ({ canvas }) => {
+    // How many dots are behind the ship, and ahead of it
+    const positions = [
+      ['Leaving', '0', 0, 4],
+      ['Halfway', '50', 2, 2],
+      ['Nearly there', '99', 3, 1],
+      ['Past the end', '100', 4, 0],
+      ['Below zero', '0', 0, 4],
+      ['Nowhere to go', '0', 0, 4],
+      ['Too few steps', '100', 1, 0],
+    ];
+    for (const [name, percent, behind, ahead] of positions) {
+      const bar = canvas.getByRole('progressbar', { name: `${name}, Origin to Destination` });
+      const passed = bar.querySelectorAll('.fr-ProgressTravel__dot--passed').length;
+      await expect(bar).toHaveAttribute('aria-valuenow', percent);
+      await expect(passed).toBe(behind);
+      await expect(bar.querySelectorAll('.fr-ProgressTravel__dot')).toHaveLength(behind + ahead);
+      await expect(bar.classList.contains('fr-ProgressTravel--arrived')).toBe(ahead === 0);
+    }
+  },
 };

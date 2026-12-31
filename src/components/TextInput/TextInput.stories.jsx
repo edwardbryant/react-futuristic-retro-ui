@@ -293,3 +293,24 @@ export const ErrorMessageTest = {
     await waitFor(() => expect(canvas.queryByText('That name is too short')).not.toBeInTheDocument());
   },
 };
+
+/* Only a test, so it isn't shown in Storybook */
+export const InForm = {
+  tags: ['!dev', '!autodocs'],
+  render: (args) => (
+    <form>
+      <TextInput {...args} name="field" defaultValue="Mastodon" clearable />
+      <button type="reset">Reset</button>
+    </form>
+  ),
+  play: async ({ canvas, canvasElement }) => {
+    const input = canvas.getByRole('textbox');
+    const getValue = () => new FormData(canvasElement.querySelector('form')).get('field');
+    await expect(getValue()).toBe('Mastodon');
+    await userEvent.type(input, ' II');
+    await expect(getValue()).toBe('Mastodon II');
+    await userEvent.click(canvas.getByRole('button', { name: 'Reset' }));
+    await expect(getValue()).toBe('Mastodon');
+    await expect(input).toHaveValue('Mastodon');
+  },
+};
