@@ -35,7 +35,7 @@ which is what the Playwright command installs.
 | `npm run storybook`          | Start Storybook on http://localhost:6006          |
 | `npm run build`              | Build the library and its types into `dist/`      |
 | `npm run build-storybook`    | Build a static Storybook into `storybook-static/` |
-| `npm run test`               | Test that every story renders and is accessible   |
+| `npm run test`               | Test every story, and the logic behind them       |
 | `npm run lint`               | Run ESLint and Stylelint                          |
 | `npm run lint:eslint`        | Run ESLint only                                   |
 | `npm run lint:stylelint`     | Run Stylelint only                                |
@@ -107,6 +107,9 @@ Every story is also a test: it has to render without errors and pass the accessi
 Add one for each new variant or state. Spread `args` over multiple lines, with a blank line
 between stories.
 
+To test what a component does, such as when it's clicked, add a `play` function to a story. If the
+story is only useful as a test, hide it from Storybook with `tags: ['!dev', '!autodocs']`.
+
 The `title` in the stories file sets its group in Storybook, such as
 `Components/Button`. Components go in `Components`, which Storybook sorts by name. The other
 groups are `Demos`, `Icons`, `Sounds` and `Themes`.
@@ -114,6 +117,11 @@ groups are `Demos`, `Icons`, `Sounds` and `Themes`.
 Each story on a Docs page has a "Show code" button. If a story uses a demo component or
 other story-only code, write the example yourself in `parameters.docs.source.code`, or hide
 the button with `parameters.docs.canvas.sourceState: 'none'`.
+
+### Other tests
+
+Test logic that a story can't easily show, such as a hook or a calculation, in a `.test.js` or
+`.test.jsx` file next to it. `src/helpers/renderForTest.js` puts a component on the page for these.
 
 ## Checking your changes
 

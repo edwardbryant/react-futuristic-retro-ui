@@ -21,6 +21,15 @@ const cascadeLayer = {
   },
 };
 
+// Both sets of tests run in a real browser. Vitest changes the settings it's given, so each needs its own.
+const getBrowser = () => ({
+  enabled: true,
+  headless: true,
+  screenshotFailures: false,
+  provider: playwright({}),
+  instances: [{ browser: 'chromium' }],
+});
+
 export default defineConfig({
   plugins: [react()],
   css: {
@@ -58,12 +67,16 @@ export default defineConfig({
         test: {
           name: 'storybook',
           setupFiles: ['.storybook/vitest.setup.js'],
-          browser: {
-            enabled: true,
-            headless: true,
-            provider: playwright({}),
-            instances: [{ browser: 'chromium' }],
-          },
+          browser: getBrowser(),
+        },
+      },
+      {
+        extends: true,
+        // Tests the logic that stories can't easily show
+        test: {
+          name: 'unit',
+          include: ['src/**/*.test.{js,jsx}'],
+          browser: getBrowser(),
         },
       },
     ],
