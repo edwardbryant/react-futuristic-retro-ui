@@ -49,13 +49,15 @@
   text-transform: uppercase;
 }
 
-.TextPage__content p,
-.TextPage__content ul {
+.TextPage__content p {
   max-width: 75ch;
   margin: 0 0 var(--fr-space-3);
 }
 
-.TextPage__content ul {
+/* Only lists without a class, so these don't affect the List component. :where() lets the indent below still apply. */
+.TextPage__content ul:where(:not([class])) {
+  max-width: 75ch;
+  margin: 0 0 var(--fr-space-3);
   padding-left: 1.5em;
 }
 
@@ -64,8 +66,13 @@
   margin-left: var(--fr-space-4);
 }
 
-.TextPage__content li {
+.TextPage__content ul:where(:not([class])) > li {
   margin-bottom: var(--fr-space-2);
+}
+
+/* List's bullets are placed for its usual line height, not the taller one of the page's text */
+.TextPage__list {
+  line-height: normal;
 }
 
 .TextPage__content a {
@@ -80,6 +87,13 @@
 
 .TextPage__content a:hover {
   color: var(--fr-theme-200);
+}
+
+/* Inverted, like the h3. Only for design foundations, so bold text in the changelog stays plain. */
+.TextPage__invertedStrong strong {
+  padding: 0 0.3em;
+  background: var(--fr-theme-300);
+  color: var(--fr-theme-black);
 }
 
 .TextPage__content code {
