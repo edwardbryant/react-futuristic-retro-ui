@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { expect, fireEvent, fn } from 'storybook/test';
+import { expect, fireEvent, fn, userEvent } from 'storybook/test';
 import Knob from './Knob';
 
 const meta = {
@@ -194,4 +194,24 @@ export const NoBlur = {
   args: {
     blur: false
   }
+};
+
+/* Only a test, so it isn't shown in Storybook */
+export const FormReset = {
+  tags: ['!dev', '!autodocs'],
+  render: (args) => (
+    <form>
+      <Knob {...args} name="amount" defaultValue={20} />
+      <button type="reset">Reset</button>
+    </form>
+  ),
+  play: async ({ canvas, canvasElement }) => {
+    const input = canvas.getByRole('slider', { name: 'Volume' });
+    const getAmount = () => new FormData(canvasElement.querySelector('form')).get('amount');
+    await fireEvent.change(input, { target: { value: 70 } });
+    await expect(getAmount()).toBe('70');
+    await userEvent.click(canvas.getByRole('button', { name: 'Reset' }));
+    await expect(await canvas.findByText('20%')).toBeVisible();
+    await expect(getAmount()).toBe('20');
+  },
 };

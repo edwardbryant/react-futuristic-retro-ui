@@ -52,7 +52,7 @@ const Knob = ({
   const ownId = useId();
   const inputId = id ?? ownId;
   const { shownValue, level, valueText, valueLength, handleChange } = useRangeValue({
-    value, defaultValue, min, max, unit, formatValue, onChange,
+    inputId, value, defaultValue, min, max, unit, formatValue, onChange,
   });
 
   useEffect(() => (scroll ? listenForScroll(dialRef.current) : undefined), [scroll]);

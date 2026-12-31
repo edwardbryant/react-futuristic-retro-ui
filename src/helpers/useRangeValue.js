@@ -1,8 +1,9 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { getFraction } from './progress';
 
 /* Keeps track of a range input's value, unless the app does, and works out how to show it */
 export const useRangeValue = ({
+  inputId,
   value,
   defaultValue,
   min,
@@ -11,8 +12,20 @@ export const useRangeValue = ({
   formatValue = (number) => `${number}${unit}`,
   onChange,
 }) => {
-  const [ownValue, setOwnValue] = useState(defaultValue ?? min);
+  const startValue = defaultValue ?? min;
+  const [ownValue, setOwnValue] = useState(startValue);
   const shownValue = Math.min(Math.max(value ?? ownValue, min), max);
+
+  // Resetting a form doesn't run onChange, so this goes back to the start along with the other fields
+  useEffect(() => {
+    const handleReset = (event) => {
+      if (event.defaultPrevented || document.getElementById(inputId)?.form !== event.target) return;
+      setOwnValue(startValue);
+    };
+    // On the document, so it runs after the app's own onReset, which can cancel the reset
+    document.addEventListener('reset', handleReset);
+    return () => document.removeEventListener('reset', handleReset);
+  }, [inputId, startValue]);
 
   return {
     shownValue,

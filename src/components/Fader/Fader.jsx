@@ -24,7 +24,7 @@ const Fader = ({
   const ownId = useId();
   const inputId = id ?? ownId;
   const { shownValue, level, valueText, valueLength, handleChange } = useRangeValue({
-    value, defaultValue, min, max, unit, formatValue, onChange,
+    inputId, value, defaultValue, min, max, unit, formatValue, onChange,
   });
 
   useNameWarning(orientation === 'vertical' ? 'FaderVertical' : 'FaderHorizontal', { title, accessibleLabel }, rest, inputId);

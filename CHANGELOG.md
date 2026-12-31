@@ -24,6 +24,7 @@ new minor version, such as 0.7.0, can include changes that affect your app. Thos
 
 ### Fixed
 
+- `FaderHorizontal`, `FaderVertical` and `Knob` go back to their `defaultValue` when their form is reset.
 - TypeScript no longer rejects an `onCommand`, `onClose` or other handler that returns a value.
 
 ### Upgrading
