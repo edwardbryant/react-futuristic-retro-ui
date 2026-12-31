@@ -10,6 +10,8 @@ new minor version, such as 0.7.0, can include changes that affect your app. Thos
 
 ## [Unreleased]
 
+## [0.9.0] - 2026-12-31
+
 ### Added
 
 - `SlideSwitch`, an on/off switch with a sliding tab and an indicator light.
@@ -179,7 +181,8 @@ The first release.
 - Optional sounds, with `SoundProvider`.
 - The `useHotkey` hook.
 
-[Unreleased]: https://github.com/edwardbryant/react-futuristic-retro-ui/compare/v0.8.0...HEAD
+[Unreleased]: https://github.com/edwardbryant/react-futuristic-retro-ui/compare/v0.9.0...HEAD
+[0.9.0]: https://github.com/edwardbryant/react-futuristic-retro-ui/compare/v0.8.0...v0.9.0
 [0.8.0]: https://github.com/edwardbryant/react-futuristic-retro-ui/compare/v0.7.0...v0.8.0
 [0.7.0]: https://github.com/edwardbryant/react-futuristic-retro-ui/compare/v0.6.0...v0.7.0
 [0.6.0]: https://github.com/edwardbryant/react-futuristic-retro-ui/compare/v0.5.0...v0.6.0
