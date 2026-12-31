@@ -1,4 +1,4 @@
-import { userEvent, within } from 'storybook/test';
+import { expect, fireEvent, userEvent, waitFor, within } from 'storybook/test';
 import { Panel } from '../Panel';
 import Tooltip from './Tooltip';
 
@@ -102,4 +102,72 @@ export const WithText = {
       <p>Oxygen: 82% <Tooltip {...args} /></p>
     </Panel>
   ),
+};
+
+/* Only a test, so it isn't shown in Storybook */
+export const Closing = {
+  tags: ['!dev', '!autodocs'],
+  render: (args) => (
+    <div>
+      <Tooltip {...args}><a href="#oxygen">Read more</a></Tooltip>
+      <button type="button">Next</button>
+    </div>
+  ),
+  play: async ({ canvas }) => {
+    const icon = canvas.getByRole('button', { name: 'About oxygen' });
+    const box = canvas.getByText('Read more').parentElement;
+    const open = async () => {
+      await userEvent.click(icon);
+      await expect(icon).toHaveAttribute('aria-expanded', 'true');
+      await expect(box).toBeVisible();
+    };
+    const expectClosed = async () => {
+      await waitFor(() => expect(icon).toHaveAttribute('aria-expanded', 'false'));
+      await expect(box).not.toBeVisible();
+    };
+    await expectClosed();
+
+    await open();
+    await userEvent.click(icon);
+    await expectClosed();
+
+    // Clicking inside doesn't close it. Escape does, and the focus goes back to the icon.
+    await open();
+    canvas.getByRole('link').focus();
+    await fireEvent.pointerDown(box);
+    await expect(box).toBeVisible();
+    await userEvent.keyboard('{Escape}');
+    await expectClosed();
+    await expect(icon).toHaveFocus();
+
+    await open();
+    await userEvent.click(document.body);
+    await expectClosed();
+
+    await open();
+    canvas.getByRole('button', { name: 'Next' }).focus();
+    await expectClosed();
+  },
+};
+
+/* Only a test, so it isn't shown in Storybook */
+export const NoRoom = {
+  tags: ['!dev', '!autodocs'],
+  args: {
+    placement: 'top-left'
+  },
+  render: (args) => (
+    <div style={{ position: 'fixed', top: 0, left: 0 }}>
+      <Tooltip {...args} />
+    </div>
+  ),
+  play: async ({ args, canvas }) => {
+    await userEvent.click(canvas.getByRole('button'));
+    const box = canvas.getByText(args.children);
+    await expect(box).toHaveAttribute('data-corner', 'bottom-right');
+    const { left, top, right, bottom } = box.getBoundingClientRect();
+    await expect(Math.min(left, top)).toBeGreaterThanOrEqual(0);
+    await expect(right).toBeLessThanOrEqual(window.innerWidth);
+    await expect(bottom).toBeLessThanOrEqual(window.innerHeight);
+  },
 };

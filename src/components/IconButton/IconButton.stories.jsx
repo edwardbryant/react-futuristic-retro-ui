@@ -1,3 +1,4 @@
+import { expect, fn, userEvent } from 'storybook/test';
 import IconButton from './IconButton';
 import * as icons from '../../icons';
 import { CloseIcon, InfoIcon } from '../../icons';
@@ -234,4 +235,50 @@ export const AllVariations = {
       </tbody>
     </table>
   ),
+};
+
+/* Only a test, so it isn't shown in Storybook */
+export const Clicks = {
+  tags: ['!dev', '!autodocs'],
+  args: {
+    onClick: fn((event) => event.preventDefault())
+  },
+  render: ({ onClick }) => (
+    <>
+      <IconButton accessibleLabel="Launch" onClick={onClick}><CloseIcon /></IconButton>
+      <IconButton accessibleLabel="Launch" onClick={onClick} href="#launch"><CloseIcon /></IconButton>
+    </>
+  ),
+  play: async ({ args, canvas }) => {
+    await userEvent.click(canvas.getByRole('button'));
+    await expect(args.onClick).toHaveBeenCalledTimes(1);
+    await userEvent.click(canvas.getByRole('link'));
+    await expect(args.onClick).toHaveBeenCalledTimes(2);
+    canvas.getByRole('button').focus();
+    await userEvent.keyboard('{Enter}');
+    await expect(args.onClick).toHaveBeenCalledTimes(3);
+  },
+};
+
+/* Only a test, so it isn't shown in Storybook */
+export const NoClicksWhileDisabled = {
+  tags: ['!dev', '!autodocs'],
+  args: {
+    onClick: fn(),
+    onSubmit: fn((event) => event.preventDefault())
+  },
+  render: ({ onClick, onSubmit }) => (
+    <form onSubmit={onSubmit}>
+      <IconButton accessibleLabel="Launch" type="submit" onClick={onClick} disabled><CloseIcon /></IconButton>
+      <IconButton accessibleLabel="Launch" href="#launch" onClick={onClick} disabled><CloseIcon /></IconButton>
+    </form>
+  ),
+  play: async ({ args, canvas }) => {
+    // Clicks them directly, as the CSS can also stop the mouse
+    canvas.getByRole('button').click();
+    canvas.getByRole('link').click();
+    await expect(args.onClick).not.toHaveBeenCalled();
+    await expect(args.onSubmit).not.toHaveBeenCalled();
+    await expect(canvas.getByRole('link')).not.toHaveAttribute('href');
+  },
 };

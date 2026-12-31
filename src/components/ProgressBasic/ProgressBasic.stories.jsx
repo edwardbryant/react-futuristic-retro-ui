@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { expect } from 'storybook/test';
 import blipSound from '../../sounds/files/blip.wav';
 import tickSound from '../../sounds/files/tick.wav';
 import { withSounds } from '../../sounds/examples/withSounds';
@@ -241,4 +242,32 @@ export const AllVariations = {
       )}
     </div>
   ),
+};
+
+/* Only a test, so it isn't shown in Storybook */
+export const Percentages = {
+  tags: ['!dev', '!autodocs'],
+  render: () => (
+    <>
+      <ProgressBasic title="Nearly done" value={99.9} />
+      <ProgressBasic title="Past the end" value={150} />
+      <ProgressBasic title="Below zero" value={-5} />
+      <ProgressBasic title="Own scale" value={3} max={12} />
+      <ProgressBasic title="Nothing to do" value={5} max={0} />
+    </>
+  ),
+  play: async ({ canvas }) => {
+    const percentages = [
+      ['Nearly done', '99'],
+      ['Past the end', '100'],
+      ['Below zero', '0'],
+      ['Own scale', '25'],
+      ['Nothing to do', '0'],
+    ];
+    for (const [name, percent] of percentages) {
+      const bar = canvas.getByRole('progressbar', { name });
+      await expect(bar).toHaveAttribute('aria-valuenow', percent);
+      await expect(bar).toHaveTextContent(`${percent}%`);
+    }
+  },
 };

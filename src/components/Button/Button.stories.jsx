@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { expect, fn, userEvent } from 'storybook/test';
 import * as icons from '../../icons';
 import { AddIcon } from '../../icons';
 import { useHotkey } from '../../hotkeys/useHotkey';
@@ -258,4 +259,56 @@ export const AllVariations = {
       </tbody>
     </table>
   ),
+};
+
+/* Only a test, so it isn't shown in Storybook */
+export const Clicks = {
+  tags: ['!dev', '!autodocs'],
+  args: {
+    onClick: fn((event) => event.preventDefault())
+  },
+  render: ({ onClick }) => (
+    <>
+      <Button onClick={onClick}>Launch</Button>
+      <Button onClick={onClick} href="#launch">Launch</Button>
+    </>
+  ),
+  play: async ({ args, canvas }) => {
+    await userEvent.click(canvas.getByRole('button'));
+    await expect(args.onClick).toHaveBeenCalledTimes(1);
+    await userEvent.click(canvas.getByRole('link'));
+    await expect(args.onClick).toHaveBeenCalledTimes(2);
+    canvas.getByRole('button').focus();
+    await userEvent.keyboard('{Enter}');
+    await expect(args.onClick).toHaveBeenCalledTimes(3);
+  },
+};
+
+/* Only a test, so it isn't shown in Storybook */
+export const NoClicksWhileOff = {
+  tags: ['!dev', '!autodocs'],
+  args: {
+    onClick: fn(),
+    onSubmit: fn((event) => event.preventDefault())
+  },
+  render: ({ onClick, onSubmit }) => (
+    <form onSubmit={onSubmit}>
+      <Button type="submit" onClick={onClick} loading>Launch</Button>
+      <Button type="submit" onClick={onClick} disabled>Launch</Button>
+      <Button href="#launch" onClick={onClick} loading>Launch</Button>
+      <Button href="#launch" onClick={onClick} disabled>Launch</Button>
+    </form>
+  ),
+  play: async ({ args, canvas }) => {
+    const controls = [...canvas.getAllByRole('button'), ...canvas.getAllByRole('link')];
+    await expect(controls).toHaveLength(4);
+    // Clicks them directly, as the CSS can also stop the mouse
+    controls.forEach((control) => control.click());
+    await expect(args.onClick).not.toHaveBeenCalled();
+    await expect(args.onSubmit).not.toHaveBeenCalled();
+    canvas.getAllByRole('link').forEach((link) => expect(link).not.toHaveAttribute('href'));
+    // Stays focusable while loading, so keyboard users don't lose their place
+    controls[0].focus();
+    await expect(controls[0]).toHaveFocus();
+  },
 };

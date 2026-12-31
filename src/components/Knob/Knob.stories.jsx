@@ -215,3 +215,56 @@ export const FormReset = {
     await expect(getAmount()).toBe('20');
   },
 };
+
+/* Only a test, so it isn't shown in Storybook */
+export const Dragging = {
+  tags: ['!dev', '!autodocs'],
+  args: {
+    defaultValue: 50,
+    onChange: fn()
+  },
+  play: async ({ args, canvas }) => {
+    const input = canvas.getByRole('slider', { name: 'Volume' });
+    const dial = input.parentElement;
+    // Browsers only allow this for a real pointer
+    dial.setPointerCapture = fn();
+    const point = { button: 0, pointerId: 1, clientX: 100, clientY: 100 };
+
+    await fireEvent.pointerDown(dial, point);
+    await expect(input).toHaveFocus();
+    // It takes 160 pixels to turn it all the way, so this is a quarter
+    await fireEvent.pointerMove(dial, { ...point, clientY: 60 });
+    await expect(input).toHaveValue('75');
+    await fireEvent.pointerMove(dial, { ...point, clientX: 60 });
+    await expect(input).toHaveValue('25');
+    await fireEvent.pointerMove(dial, { ...point, clientY: -900 });
+    await expect(input).toHaveValue('100');
+    await expect(args.onChange).toHaveBeenCalledTimes(3);
+
+    await fireEvent.lostPointerCapture(dial, point);
+    await fireEvent.pointerMove(dial, point);
+    await expect(input).toHaveValue('100');
+
+    // Only the main mouse button turns it
+    await fireEvent.pointerDown(dial, { ...point, button: 2 });
+    await fireEvent.pointerMove(dial, { ...point, clientY: 140 });
+    await expect(input).toHaveValue('100');
+  },
+};
+
+/* Only a test, so it isn't shown in Storybook */
+export const DisabledDragging = {
+  tags: ['!dev', '!autodocs'],
+  args: {
+    disabled: true
+  },
+  play: async ({ canvas }) => {
+    const input = canvas.getByRole('slider', { name: 'Volume' });
+    const dial = input.parentElement;
+    dial.setPointerCapture = fn();
+    await fireEvent.pointerDown(dial, { button: 0, pointerId: 1, clientX: 100, clientY: 100 });
+    await fireEvent.pointerMove(dial, { pointerId: 1, clientX: 100, clientY: 60 });
+    await fireEvent.wheel(input, { deltaY: -200 });
+    await expect(input).toHaveValue('62');
+  },
+};

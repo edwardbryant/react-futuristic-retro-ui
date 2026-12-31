@@ -1,3 +1,4 @@
+import { expect } from 'storybook/test';
 import Rating from './Rating';
 import RatingGroup from './RatingGroup';
 
@@ -132,4 +133,32 @@ export const AllVariations = {
       ))}
     </RatingGroup>
   ),
+};
+
+/* Only a test, so it isn't shown in Storybook */
+export const Scores = {
+  tags: ['!dev', '!autodocs'],
+  render: () => (
+    <>
+      <Rating title="Between halves" value={3.9} />
+      <Rating title="High" value={12} />
+      <Rating title="Low" value={-2} />
+      <Rating title="Five" value={2} max={5} />
+      <Rating title="No boxes" value={2} max={0} />
+    </>
+  ),
+  play: async ({ canvas }) => {
+    const scores = [
+      ['Between halves', '3.5 out of 10', '3.5/10'],
+      ['High', '10 out of 10', '10/10'],
+      ['Low', '0 out of 10', '0/10'],
+      ['Five', '2 out of 5', '2/5'],
+      ['No boxes', '1 out of 1', '1/1'],
+    ];
+    for (const [name, spoken, shown] of scores) {
+      const rating = canvas.getByRole('meter', { name });
+      await expect(rating).toHaveAttribute('aria-valuetext', spoken);
+      await expect(rating).toHaveTextContent(shown);
+    }
+  },
 };

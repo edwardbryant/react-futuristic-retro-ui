@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { expect, fn, userEvent, waitFor } from 'storybook/test';
 import { Button } from '../Button';
 import TextInput from './TextInput';
 
@@ -254,4 +255,41 @@ export const AllVariations = {
       )}
     </div>
   ),
+};
+
+/* Only a test, so it isn't shown in Storybook */
+export const Clearing = {
+  tags: ['!dev', '!autodocs'],
+  args: {
+    clearable: true,
+    defaultValue: 'Mastodon',
+    onChange: fn()
+  },
+  play: async ({ args, canvas }) => {
+    const input = canvas.getByRole('textbox', { name: 'Ship name' });
+    await userEvent.click(canvas.getByRole('button', { name: 'Clear' }));
+    await expect(input).toHaveValue('');
+    await expect(input).toHaveFocus();
+    await expect(args.onChange).toHaveBeenCalledOnce();
+    await expect(canvas.queryByRole('button', { name: 'Clear' })).not.toBeInTheDocument();
+    await userEvent.type(input, 'M');
+    await expect(canvas.getByRole('button', { name: 'Clear' })).toBeVisible();
+  },
+};
+
+/* Only a test, so it isn't shown in Storybook */
+export const ErrorMessageTest = {
+  tags: ['!dev', '!autodocs'],
+  render: ErrorMessage.render,
+  play: async ({ canvas }) => {
+    const input = canvas.getByRole('textbox');
+    await userEvent.type(input, 'M');
+    await userEvent.click(canvas.getByRole('button', { name: 'Save' }));
+    await expect(await canvas.findByRole('alert')).toHaveTextContent('That name is too short');
+    await expect(input).toBeInvalid();
+    await expect(input).toHaveAccessibleDescription('That name is too short');
+    await userEvent.type(input, 'a');
+    await expect(input).toBeValid();
+    await waitFor(() => expect(canvas.queryByText('That name is too short')).not.toBeInTheDocument());
+  },
 };

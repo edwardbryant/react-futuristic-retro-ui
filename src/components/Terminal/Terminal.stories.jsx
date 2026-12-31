@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { expect, fn, userEvent, waitFor } from 'storybook/test';
 import blipSound from '../../sounds/files/blip.wav';
 import { withSounds } from '../../sounds/examples/withSounds';
 import { Button } from '../Button';
@@ -250,4 +251,54 @@ export const AllVariations = {
       ))}
     </div>
   ),
+};
+
+/* Only a test, so it isn't shown in Storybook */
+export const CommandHistory = {
+  tags: ['!dev', '!autodocs'],
+  args: {
+    lines: [],
+    onCommand: fn()
+  },
+  play: async ({ args, canvas }) => {
+    const input = canvas.getByRole('textbox', { name: 'Command' });
+    // Leaves out the spaces around a command, and does nothing without one
+    await userEvent.type(input, ' help {Enter}status{Enter}status{Enter}   {Enter}');
+    await expect(args.onCommand.mock.calls).toEqual([['help'], ['status'], ['status']]);
+
+    await userEvent.clear(input);
+    await userEvent.type(input, 'dra');
+    const steps = [
+      ['{ArrowUp}', 'status'],
+      // The same command twice in a row is only remembered once
+      ['{ArrowUp}', 'help'],
+      ['{ArrowUp}', 'help'],
+      ['{ArrowDown}', 'status'],
+      ['{ArrowDown}', 'dra'],
+      ['{ArrowDown}', 'dra'],
+      ['{Shift>}{ArrowUp}{/Shift}', 'dra'],
+    ];
+    for (const [key, text] of steps) {
+      await userEvent.keyboard(key);
+      await expect(input).toHaveValue(text);
+    }
+  },
+};
+
+/* Only a test, so it isn't shown in Storybook */
+export const Done = {
+  tags: ['!dev', '!autodocs'],
+  args: {
+    lines: ['Docked.', { type: 'response', text: 'Airlock sealed.' }],
+    lineDelay: 20,
+    typeDelay: 5,
+    onDone: fn()
+  },
+  play: async ({ args, canvas }) => {
+    const log = canvas.getByRole('log');
+    await waitFor(() => expect(args.onDone).toHaveBeenCalled());
+    await expect(log).toHaveTextContent('Docked.');
+    await expect(log).toHaveTextContent('Airlock sealed.');
+    await expect(args.onDone).toHaveBeenCalledOnce();
+  },
 };

@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { expect } from 'storybook/test';
 import ProgressBasic from '../ProgressBasic/ProgressBasic';
 import Meter from './Meter';
 
@@ -240,4 +241,35 @@ export const AllVariations = {
       )}
     </div>
   ),
+};
+
+/* Only a test, so it isn't shown in Storybook */
+export const Readings = {
+  tags: ['!dev', '!autodocs'],
+  render: () => (
+    <>
+      <Meter title="High" value={150} unit="%" />
+      <Meter title="Low" value={-20} unit="%" />
+      <Meter title="At the limit" value={25} thresholds={LOW_OXYGEN} />
+      <Meter title="Past one" value={24} thresholds={LOW_OXYGEN} />
+      <Meter title="Past both" value={5} thresholds={LOW_OXYGEN} />
+      <Meter title="Unordered" value={5} thresholds={LOW_OXYGEN.toReversed()} />
+    </>
+  ),
+  play: async ({ canvas }) => {
+    const readings = [
+      // The bar stops at the end, but the text still says the real value
+      ['High', '100', '150%'],
+      ['Low', '0', '-20%'],
+      ['At the limit', '25', '25'],
+      ['Past one', '24', '24, warning'],
+      ['Past both', '5', '5, urgent'],
+      ['Unordered', '5', '5, urgent'],
+    ];
+    for (const [name, now, text] of readings) {
+      const meter = canvas.getByRole('meter', { name });
+      await expect(meter).toHaveAttribute('aria-valuenow', now);
+      await expect(meter).toHaveAttribute('aria-valuetext', text);
+    }
+  },
 };
