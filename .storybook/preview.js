@@ -55,7 +55,8 @@ const preview = {
   initialGlobals: {
     sound: 'off',
     backgrounds: { value: 'dark' },
-    theme: 'steel',
+    // The tests also run in the other themes. See vite.config.js.
+    theme: import.meta.env.STORYBOOK_THEME ?? 'steel',
   },
   decorators: [
     (Story, { globals }) => {

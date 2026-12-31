@@ -103,7 +103,8 @@ Class names start with the component's name. Parts and modifiers are in camelCas
 
 ### Stories
 
-Every story is also a test: it has to render without errors and pass the accessibility checks.
+Every story is also a test: it has to render without errors and pass the accessibility checks, in
+every theme.
 Add one for each new variant or state. Spread `args` over multiple lines, with a blank line
 between stories.
 
@@ -122,6 +123,9 @@ the button with `parameters.docs.canvas.sourceState: 'none'`.
 
 Test logic that a story can't easily show, such as a hook or a calculation, in a `.test.js` or
 `.test.jsx` file next to it. `src/helpers/renderForTest.js` puts a component on the page for these.
+
+`src/movement.test.jsx` checks that everything that keeps moving stops for people who prefer reduced
+motion. Add to it if your component moves by itself.
 
 ## Checking your changes
 

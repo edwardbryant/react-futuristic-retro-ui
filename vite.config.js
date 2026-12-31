@@ -1,9 +1,11 @@
 /// <reference types="vitest/config" />
 import { resolve } from 'node:path';
+import process from 'node:process';
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import { storybookTest } from '@storybook/addon-vitest/vitest-plugin';
 import { playwright } from '@vitest/browser-playwright';
+import { themes } from './.storybook/themes.js';
 
 const srcDir = resolve(import.meta.dirname, 'src');
 
@@ -21,14 +23,18 @@ const cascadeLayer = {
   },
 };
 
-// Both sets of tests run in a real browser. Vitest changes the settings it's given, so each needs its own.
-const getBrowser = () => ({
+// All the tests run in a real browser. Vitest changes the settings it's given, so each needs its own.
+const getBrowser = (options = {}) => ({
   enabled: true,
   headless: true,
   screenshotFailures: false,
-  provider: playwright({}),
+  provider: playwright(options),
   instances: [{ browser: 'chromium' }],
 });
+
+// The stories run in every theme, to check the color contrast in each. Storybook's own test panel only
+// needs one.
+const testedThemes = process.env.VITEST_STORYBOOK === 'true' ? themes.slice(0, 1) : themes;
 
 export default defineConfig({
   plugins: [react()],
@@ -58,18 +64,19 @@ export default defineConfig({
   },
   test: {
     projects: [
-      {
+      ...testedThemes.map(({ value: theme }) => ({
         extends: true,
         plugins: [
           // Runs every story as a test
           storybookTest({ configDir: resolve(import.meta.dirname, '.storybook') }),
         ],
         test: {
-          name: 'storybook',
+          name: `stories-${theme}`,
+          env: { STORYBOOK_THEME: theme },
           setupFiles: ['.storybook/vitest.setup.js'],
           browser: getBrowser(),
         },
-      },
+      })),
       {
         extends: true,
         // Tests the logic that stories can't easily show
@@ -77,6 +84,15 @@ export default defineConfig({
           name: 'unit',
           include: ['src/**/*.test.{js,jsx}'],
           browser: getBrowser(),
+        },
+      },
+      {
+        extends: true,
+        // The same movement tests as in unit, but in a browser set to prefer reduced motion
+        test: {
+          name: 'reduced-motion',
+          include: ['src/movement.test.jsx'],
+          browser: getBrowser({ contextOptions: { reducedMotion: 'reduce' } }),
         },
       },
     ],
