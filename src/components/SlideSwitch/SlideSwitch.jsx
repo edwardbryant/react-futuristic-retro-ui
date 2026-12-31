@@ -4,12 +4,13 @@ import styles from './SlideSwitch.module.css';
 
 /**
  * An on/off switch with a tab that slides along a short track, and a light in the tab that shows when
- * it's on. Matches FaderHorizontal. The `label` is beside it. Give it a `label`, or an `aria-label` if
- * there's no visible one. Also accepts all native `<input>` attributes, such as `disabled` and `name`.
+ * it's on. Matches FaderHorizontal. The `title` is to the left of it. Give it a `title`, or a `label` if
+ * there's no visible text. Also accepts all native `<input>` attributes, such as `disabled` and `name`.
  * `className` and `style` go on the box around it.
  *
  * @param {object} props
- * @param {import('react').ReactNode} [props.label] Says what the switch is for, shown to the right of it. Clicking it flips the switch
+ * @param {import('react').ReactNode} [props.title] Says what the switch is for, shown to the left of it. Clicking it flips the switch. Also names the switch for screen readers, if there's no `label`
+ * @param {string} [props.label] Describes the switch to screen readers. Isn't shown on screen. Needed if there's no `title`
  * @param {boolean} [props.checked] Whether it's on, if your app keeps track of it. Update it in `onChange`
  * @param {boolean} [props.defaultChecked] Whether it starts on, if the switch keeps track of it. Off by default
  * @param {import('react').ChangeEventHandler<HTMLInputElement>} [props.onChange] Runs when it's flipped. Whether it's now on is `event.target.checked`
@@ -17,9 +18,10 @@ import styles from './SlideSwitch.module.css';
  * @param {'small' | 'medium' | 'large'} [props.size] 'small' is as tall as a fader's handle, and lines up with ProgressBasic too. 'medium' and 'large' are the same height as a Button of that size
  * @param {boolean} [props.blur] Adds a soft glow to the track and tab
  * @param {boolean} [props.sound] Plays sounds, when inside a `SoundProvider`. Set to false to turn them off
- * @param {string} [props.id] Id of the `<input>` itself, for its label's `htmlFor`, tests, styles or scripts. Made for you if you don't set one
+ * @param {string} [props.id] Id of the `<input>` itself, for tests, styles or scripts. Made for you if you don't set one
  */
 const SlideSwitch = ({
+  title,
   label,
   variant = 'default',
   size = 'small',
@@ -59,7 +61,9 @@ const SlideSwitch = ({
 
   return (
     <span className={classes} style={style}>
+      {title && <label htmlFor={inputId} className={styles.SlideSwitch__title}>{title}</label>}
       <input
+        aria-label={label}
         {...rest}
         ref={ref}
         type="checkbox"
@@ -69,7 +73,6 @@ const SlideSwitch = ({
         onPointerEnter={handlePointerEnter}
         className={styles.SlideSwitch__input}
       />
-      {label && <label htmlFor={inputId} className={styles.SlideSwitch__label}>{label}</label>}
     </span>
   );
 };

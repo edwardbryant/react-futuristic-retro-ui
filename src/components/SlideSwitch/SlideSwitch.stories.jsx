@@ -8,10 +8,14 @@ import SlideSwitch from './SlideSwitch';
 const meta = {
   title: 'Components/SlideSwitch',
   component: SlideSwitch,
-  args: { label: 'Autopilot' },
+  args: { title: 'Autopilot' },
   argTypes: {
+    title: {
+      description: "Says what the switch is for, shown to the left of it. Clicking it flips the switch. Also names the switch for screen readers, if there's no `label`",
+      control: 'text',
+    },
     label: {
-      description: 'Says what the switch is for, shown to the right of it. Clicking it flips the switch',
+      description: "Describes the switch to screen readers. Isn't shown on screen. Needed if there's no `title`",
       control: 'text',
     },
     checked: {
@@ -45,7 +49,7 @@ const meta = {
       control: 'boolean',
     },
     id: {
-      description: "Id of the `<input>` itself, for its label's `htmlFor`, tests, styles or scripts. Made for you if you don't set one",
+      description: "Id of the `<input>` itself, for tests, styles or scripts. Made for you if you don't set one",
       control: 'text',
     },
   },
@@ -53,7 +57,7 @@ const meta = {
 
 export default meta;
 
-/** Click the switch or its label, or press Space. */
+/** Click the switch or its title, or press Space. */
 export const Default = {
   args: {
     onChange: fn()
@@ -89,27 +93,27 @@ export const Accent = {
 /** `medium` and `large` are the same height as a `Button` of that size. */
 export const Sizes = {
   parameters: {
-    controls: { exclude: ['label', 'size'] },
+    controls: { exclude: ['title', 'size'] },
     docs: {
       source: {
         code: `import { Button, SlideSwitch } from 'react-futuristic-retro-ui';
 
-<SlideSwitch label="Small" size="small" />
+<SlideSwitch title="Small" size="small" />
 
-<SlideSwitch label="Medium" size="medium" />
+<SlideSwitch title="Medium" size="medium" />
 <Button size="medium">Engage</Button>
 
-<SlideSwitch label="Large" size="large" />
+<SlideSwitch title="Large" size="large" />
 <Button size="large">Engage</Button>`,
       },
     },
   },
   render: (args) => (
     <div style={{ display: 'grid', gap: 24 }}>
-      <SlideSwitch {...args} label="Small" size="small" />
+      <SlideSwitch {...args} title="Small" size="small" />
       {['medium', 'large'].map((size) => (
         <div key={size} style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 16 }}>
-          <SlideSwitch {...args} label={size} size={size} defaultChecked />
+          <SlideSwitch {...args} title={size} size={size} defaultChecked />
           <Button size={size}>Engage</Button>
         </div>
       ))}
@@ -123,7 +127,7 @@ const ControlledDemo = (args) => {
   return (
     <SlideSwitch
       {...args}
-      label={`Shields ${isOn ? 'up' : 'down'}`}
+      title={`Shields ${isOn ? 'up' : 'down'}`}
       checked={isOn}
       onChange={(event) => setIsOn(event.target.checked)}
     />
@@ -133,7 +137,7 @@ const ControlledDemo = (args) => {
 /** Pass `checked` and `onChange` if your app keeps track of whether it's on. */
 export const Controlled = {
   parameters: {
-    controls: { exclude: ['label'] },
+    controls: { exclude: ['title'] },
     docs: {
       source: {
         code: `import { useState } from 'react';
@@ -144,7 +148,7 @@ const Shields = () => {
 
   return (
     <SlideSwitch
-      label={\`Shields \${isOn ? 'up' : 'down'}\`}
+      title={\`Shields \${isOn ? 'up' : 'down'}\`}
       checked={isOn}
       onChange={(event) => setIsOn(event.target.checked)}
     />
@@ -164,10 +168,10 @@ export const WithFaderAndProgress = {
         code: `import { FaderHorizontal, ProgressBasic, SlideSwitch } from 'react-futuristic-retro-ui';
 
 <FaderHorizontal label="Echo" defaultValue={60} unit="%" />
-<SlideSwitch label="Loop" defaultChecked />
+<SlideSwitch title="Loop" defaultChecked />
 
 <div style={{ display: 'flex', alignItems: 'center' }}>
-  <SlideSwitch aria-label="Coolant pump" />
+  <SlideSwitch label="Coolant pump" />
   <ProgressBasic label="Coolant" value={60} style={{ flex: 1 }} />
 </div>`,
       },
@@ -176,9 +180,9 @@ export const WithFaderAndProgress = {
   render: (args) => (
     <div style={{ display: 'grid', justifyItems: 'start', gap: 16, maxWidth: 320 }}>
       <FaderHorizontal label="Echo" defaultValue={60} unit="%" style={{ width: '100%' }} />
-      <SlideSwitch {...args} label="Loop" defaultChecked />
+      <SlideSwitch {...args} title="Loop" defaultChecked />
       <div style={{ display: 'flex', alignItems: 'center', width: '100%' }}>
-        <SlideSwitch {...args} label={undefined} aria-label="Coolant pump" />
+        <SlideSwitch {...args} title={undefined} label="Coolant pump" />
         <ProgressBasic label="Coolant" value={60} style={{ flex: 1 }} />
       </div>
     </div>
@@ -198,12 +202,15 @@ export const DisabledOn = {
   }
 };
 
-/** With no visible label, describe it to screen readers with an `aria-label`. */
-export const NoLabel = {
+/** With no visible title, describe it to screen readers with a `label`. */
+export const NoTitle = {
   args: {
-    label: undefined,
-    'aria-label': 'Autopilot'
-  }
+    title: undefined,
+    label: 'Autopilot'
+  },
+  play: async ({ canvas }) => {
+    await expect(canvas.getByRole('switch', { name: 'Autopilot' })).toBeVisible();
+  },
 };
 
 export const NoBlur = {

@@ -2,7 +2,7 @@
 .SlideSwitch {
   display: inline-flex;
   align-items: center;
-  gap: var(--fr-space-2);
+  gap: 12px;
   color: var(--fr-theme-200);
   font: 1rem/1.2 var(--fr-font-display);
   letter-spacing: 0.04em;
@@ -37,7 +37,7 @@
   font-size: 1.4rem;
 }
 
-.SlideSwitch__label {
+.SlideSwitch__title {
   overflow-wrap: anywhere;
   text-transform: uppercase;
 }
