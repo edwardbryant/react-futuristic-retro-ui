@@ -66,7 +66,7 @@ const WelcomePage = ({ globals }) => (
           <h1>React Futuristic Retro UI</h1>
           <p>The glowing screens and chunky controls of retro sci-fi computers, as React components.</p>
           <div className={styles.Welcome__links}>
-            <Button size="large" variant="accent" {...getPageProps('/story/demos-spaceship--spaceship', globals)}>See the demo</Button>
+            <Button size="large" variant="accent" {...getPageProps('/story/demos-spaceship--spaceship', globals)}>See the demos</Button>
             <Button size="large" href={REPO} target="_blank">GitHub</Button>
             <Button size="large" href="https://www.npmjs.com/package/react-futuristic-retro-ui" target="_blank">npm</Button>
           </div>
