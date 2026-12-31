@@ -1,6 +1,7 @@
 import { marked } from 'marked';
 import changelog from '../../CHANGELOG.md?raw';
 import { Background } from '../components/Background';
+import { Content } from '../components/Content';
 import { Divider } from '../components/Divider';
 import GetInvolved from './GetInvolved';
 import styles from './TextPage.module.css';
@@ -28,10 +29,17 @@ const versions = html.slice(versionsStart);
 const ChangelogPage = () => (
   <main>
     <Background variant="stars">
-      <header className={styles.TextPage__content} dangerouslySetInnerHTML={{ __html: intro }} />
+      <header>
+        <Content
+          font="readable"
+          className={styles.TextPage__content}
+          dangerouslySetInnerHTML={{ __html: intro }}
+        />
+      </header>
     </Background>
     <Divider variant="accent" />
-    <div
+    <Content
+      font="readable"
       className={`${styles.TextPage__content} ${styles.TextPage__versions}`}
       dangerouslySetInnerHTML={{ __html: versions }}
     />

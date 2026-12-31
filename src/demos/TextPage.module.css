@@ -1,34 +1,19 @@
-/* For the changelog and design foundations pages. The changelog is made from Markdown, so its elements have no class names. */
+/* For the changelog and design foundations pages. Content styles the text, and this lays out the page. */
 .TextPage__content {
   box-sizing: border-box;
   max-width: 1080px;
   margin: 0 auto;
   padding: 48px var(--fr-space-4);
-  color: var(--fr-theme-300);
-
-  /* Easier to read at length than the display font */
-  font: 1rem/1.6 system-ui, sans-serif;
 }
 
-.TextPage__content h1,
-.TextPage__content h2,
-.TextPage__content h3 {
-  color: var(--fr-theme-200);
-  font-family: var(--fr-font-display);
-  font-weight: normal;
-  line-height: 1.1;
-}
-
+/* Larger than Content's usual headings, as these are for a whole page */
 .TextPage__content h1 {
-  margin: 0 0 var(--fr-space-4);
+  margin-bottom: var(--fr-space-4);
   font-size: clamp(2.75rem, 8vw, 5rem);
-  text-shadow: 0 0 12px rgb(from var(--fr-theme-300) r g b / 55%);
 }
 
 .TextPage__content h2 {
-  margin: 56px 0 var(--fr-space-3);
-  padding-bottom: var(--fr-space-2);
-  border-bottom: 1px solid var(--fr-theme-500);
+  margin-top: 56px;
   font-size: 2rem;
 }
 
@@ -36,29 +21,9 @@
   margin-top: 0;
 }
 
-/* Looks like the title of a Panel */
-.TextPage__content h3 {
-  width: fit-content;
-  margin: var(--fr-space-4) 0 var(--fr-space-3);
-  padding: 0 var(--fr-space-2);
-  background: var(--fr-theme-300);
-  color: var(--fr-theme-black);
-  font-size: 1.3rem;
-  letter-spacing: 0.04em;
-  line-height: 1.4;
-  text-transform: uppercase;
-}
-
-.TextPage__content p {
-  max-width: 75ch;
-  margin: 0 0 var(--fr-space-3);
-}
-
-/* Only lists without a class, so these don't affect the List component. :where() lets the indent below still apply. */
-.TextPage__content ul:where(:not([class])) {
-  max-width: 75ch;
-  margin: 0 0 var(--fr-space-3);
-  padding-left: 1.5em;
+/* The version number, which is larger than the date after it */
+.TextPage__content h2 a {
+  font-size: 2.5rem;
 }
 
 /* Indents everything under each version number */
@@ -66,39 +31,11 @@
   margin-left: var(--fr-space-4);
 }
 
-.TextPage__content ul:where(:not([class])) > li {
-  margin-bottom: var(--fr-space-2);
-}
-
-/* List's bullets are placed for its usual line height, not the taller one of the page's text */
-.TextPage__list {
-  line-height: normal;
-}
-
-.TextPage__content a {
-  color: inherit;
-  text-underline-offset: 0.2em;
-}
-
-/* The version number, which is larger than the date after it */
-.TextPage__content h2 a {
-  font-size: 2.5rem;
-}
-
-.TextPage__content a:hover {
-  color: var(--fr-theme-200);
-}
-
 /* Inverted, like the h3. Only for design foundations, so bold text in the changelog stays plain. */
 .TextPage__invertedStrong strong {
   padding: 0 0.3em;
   background: var(--fr-theme-300);
   color: var(--fr-theme-black);
-}
-
-.TextPage__content code {
-  color: var(--fr-theme-200);
-  font-size: 0.9em;
 }
 
 .TextPage__comingSoon {
