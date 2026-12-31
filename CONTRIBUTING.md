@@ -60,7 +60,8 @@ Create `src/components/MyThing/` with `MyThing.jsx`, `MyThing.module.css`,
 
 ### Code style
 
-- Use plain JavaScript (`.js` and `.jsx`), not TypeScript.
+- Use plain JavaScript (`.js` and `.jsx`), not TypeScript. The only exception is
+  `scripts/types-test.tsx`, which tests the types.
 - Write components as arrow functions, with a default export at the bottom of the file.
 - Re-export each component by name from its `index.js`:
   `export { default as Button } from './Button';`
@@ -72,7 +73,8 @@ Create `src/components/MyThing/` with `MyThing.jsx`, `MyThing.module.css`,
 - Document every prop with JSDoc, and add a matching entry to `argTypes` in the stories.
 - The build makes the TypeScript types from the JSDoc, so give every prop a type, and put `[]` around
   the optional ones. Say which attributes a component accepts in the same words as the others, such
-  as "Also accepts all native `<div>` attributes".
+  as "Also accepts all native `<div>` attributes". The build also checks the types against
+  `scripts/types-test.tsx`. Add to it if a prop has an unusual type.
 - If your change affects people using the library, update the README too, and add it to `Unreleased` in
   the [changelog](CHANGELOG.md).
 

@@ -1,0 +1,88 @@
+/*
+ * Uses the library as a TypeScript app would, to test the types that build-types.js makes. The build
+ * checks this file but never runs it, and it isn't published. It's the project's only TypeScript.
+ * Each `@ts-expect-error` marks a mistake that the types should catch, and fails the build if they don't.
+ */
+import { useRef } from 'react';
+import {
+  AddIcon,
+  Button,
+  IconButton,
+  ImageBox,
+  List,
+  Meter,
+  Panel,
+  ProgressBasic,
+  Terminal,
+  TextInput,
+  useHotkey,
+} from 'react-futuristic-retro-ui';
+import type { ButtonProps, MeterProps } from 'react-futuristic-retro-ui';
+import { SoundProvider } from 'react-futuristic-retro-ui/sounds';
+import 'react-futuristic-retro-ui/style.css';
+
+/* Fails if a type has turned into `any`, which would accept everything */
+type IsAny<Type> = 0 extends 1 & Type ? true : false;
+export const areAny: [IsAny<ButtonProps>, IsAny<MeterProps>, IsAny<MeterProps['value']>] = [false, false, false];
+
+export const CorrectUses = () => {
+  const button = useRef<HTMLButtonElement>(null);
+  const link = useRef<HTMLAnchorElement>(null);
+  const input = useRef<HTMLInputElement>(null);
+  const figure = useRef<HTMLElement>(null);
+
+  useHotkey('F2', (event) => event.preventDefault());
+  useHotkey('CTRL+S', () => {}, { enabled: false });
+
+  return (
+    <SoundProvider volume={0.3} sounds={{ click: null, hover: '/hover.wav' }}>
+      {/* Native attributes, and events with the right element */}
+      <Button ref={button} type="submit" variant="accent" onClick={(event) => event.currentTarget.form}>Save</Button>
+      <Panel className="wide" style={{ margin: 0 }} aria-label="Cargo" data-testid="cargo">Ore</Panel>
+      <TextInput ref={input} label="Name" onChange={(event) => event.target.value.trim()} />
+
+      {/* With an href, it's a link */}
+      <Button ref={link} href="/docs" target="_blank" onClick={(event) => event.currentTarget.href}>Docs</Button>
+      <IconButton ref={link} href="/add" label="Add"><AddIcon aria-label="Add" width={16} /></IconButton>
+
+      <ImageBox ref={figure} src="/cat.png" alt="Jones" width="50%" />
+      <List items={['Ore', <b key="fuel">Fuel</b>]} />
+      <Meter value={18} labelWidth={150} thresholds={[50, { value: 25, warn: 'below', type: 'urgent' }]} />
+      <ProgressBasic value={undefined} labelWidth="10em" />
+      {/* A handler can return something, which is ignored */}
+      <Terminal lines={['Ready', { text: 'OK', type: 'response' }]} onCommand={(command) => command.trim()} />
+    </SoundProvider>
+  );
+};
+
+export const Mistakes = () => {
+  const link = useRef<HTMLAnchorElement>(null);
+
+  // @ts-expect-error The handler is missing
+  useHotkey('F2');
+
+  return (
+    <>
+      {/* @ts-expect-error Not one of the variants */}
+      <Button variant="fancy" />
+      {/* @ts-expect-error No such prop */}
+      <Button colour="red" />
+      {/* @ts-expect-error Only links have a target */}
+      <Button target="_blank" />
+      {/* @ts-expect-error Without an href, the ref is a button */}
+      <Button ref={link} />
+      {/* @ts-expect-error The label is required */}
+      <IconButton><AddIcon /></IconButton>
+      {/* @ts-expect-error The alt text is required */}
+      <ImageBox src="/cat.png" />
+      {/* @ts-expect-error The items are required */}
+      <List />
+      {/* @ts-expect-error Not a number */}
+      <Meter value="18" />
+      {/* @ts-expect-error Not a side to warn on */}
+      <Meter thresholds={[{ value: 25, warn: 'under' }]} />
+      {/* @ts-expect-error Not a sound */}
+      <SoundProvider sounds={{ beep: null }} />
+    </>
+  );
+};

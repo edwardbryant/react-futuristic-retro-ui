@@ -14,6 +14,10 @@ new minor version, such as 0.7.0, can include changes that affect your app. Thos
 
 - `labelWidth` prop for `Meter` and `ProgressBasic`, to line up the bars in a stack.
 
+### Fixed
+
+- TypeScript no longer rejects an `onCommand`, `onClose` or other handler that returns a value.
+
 ## [0.8.0] - 2026-12-30
 
 ### Added

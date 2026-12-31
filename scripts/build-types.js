@@ -3,7 +3,8 @@
  * They're made from the JSDoc comments, which stay the only place that props are described:
  *   - Each `@param {type} [props.name] Description` becomes a prop. The [] make it optional.
  *   - "native `<div>` attributes" in the description adds every attribute that element accepts.
- * Stops the build if a comment is missing something, or the finished types have errors.
+ * Stops the build if a comment is missing something, or the finished types have errors or fail the
+ * test in types-test.tsx.
  */
 import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
@@ -58,10 +59,13 @@ const readDocs = ({ name, path }) => {
   return { file, description: getText(docs.comment), params };
 };
 
+/* The () around a function stop the `undefined` joining its return type */
+const toOptional = (type) => `${type.includes('=>') ? `(${type})` : type} | undefined`;
+
 const toMembers = (props) =>
   props
     .map(({ name, isOptional, type, description }) =>
-      `${toComment(description, '  ')}  ${name}${isOptional ? '?' : ''}: ${type}${isOptional ? ' | undefined' : ''};\n`)
+      `${toComment(description, '  ')}  ${name}${isOptional ? '?' : ''}: ${isOptional ? toOptional(type) : type};\n`)
     .join('');
 
 const getElementType = (tag) => (tag === 'svg' ? 'SVGSVGElement' : `HTMLElementTagNameMap['${tag}']`);
@@ -141,9 +145,10 @@ const write = (name, sections) => {
   writeFileSync(join(dist, `${name}.d.cts`), content);
 };
 
-/* Checks the finished types, such as for a typo in a comment */
+/* Checks the finished types, such as for a typo in a comment, and that they work in types-test.tsx */
 const check = (files) => {
   const program = ts.createProgram(files, {
+    jsx: ts.JsxEmit.ReactJSX,
     module: ts.ModuleKind.NodeNext,
     moduleResolution: ts.ModuleResolutionKind.NodeNext,
     noEmit: true,
@@ -173,4 +178,7 @@ write('sounds', getExports(join(src, 'sounds/index.js')).map(writeProvider));
 // Lets TypeScript accept importing the stylesheet
 writeFileSync(join(dist, 'style.d.ts'), 'export {};\n');
 
-check(['index.d.ts', 'index.d.cts', 'sounds.d.ts', 'sounds.d.cts', 'style.d.ts'].map((file) => join(dist, file)));
+check([
+  ...['index.d.ts', 'index.d.cts', 'sounds.d.ts', 'sounds.d.cts', 'style.d.ts'].map((file) => join(dist, file)),
+  join(import.meta.dirname, 'types-test.tsx'),
+]);
