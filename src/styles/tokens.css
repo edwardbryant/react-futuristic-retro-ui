@@ -77,6 +77,9 @@
    * OTHER
    */
   --fr-font-display: "VT323", consolas, "Courier New", monospace;
+
+  /* For long text, in Content */
+  --fr-font-readable: system-ui, sans-serif;
   --fr-radius: 1px;
 }
 

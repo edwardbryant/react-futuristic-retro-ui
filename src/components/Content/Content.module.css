@@ -1,0 +1,234 @@
+/*
+ * :where() gives these selectors no specificity, so a single class or even `a { … }` in a component's
+ * styles beats them. Everything with an fr- class is part of the library, and keeps its own look.
+ */
+.Content {
+  color: var(--fr-theme-300);
+  font-family: var(--fr-font-display);
+  line-height: 1.3;
+  overflow-wrap: break-word;
+}
+
+.Content--readable {
+  font-family: var(--fr-font-readable);
+  letter-spacing: normal;
+  line-height: 1.6;
+
+  /* The glow of a CrtScreen around it makes small text harder to read */
+  text-shadow: none;
+}
+
+/* HEADINGS */
+
+:where(.Content h1:not([class*="fr-"])),
+:where(.Content h2:not([class*="fr-"])),
+:where(.Content h3:not([class*="fr-"])),
+:where(.Content h4:not([class*="fr-"])),
+:where(.Content h5:not([class*="fr-"])),
+:where(.Content h6:not([class*="fr-"])) {
+  margin: var(--fr-space-4) 0 var(--fr-space-2);
+  color: var(--fr-theme-200);
+  font-family: var(--fr-font-display);
+  font-size: 1em;
+  font-weight: normal;
+  line-height: 1.1;
+}
+
+:where(.Content h1:not([class*="fr-"])) {
+  margin-bottom: var(--fr-space-3);
+  font-size: 2.5em;
+}
+
+:where(.Content h2:not([class*="fr-"])) {
+  margin: calc(1.5 * var(--fr-space-4)) 0 var(--fr-space-3);
+  padding-bottom: var(--fr-space-2);
+  border-bottom: 1px solid var(--fr-theme-500);
+  font-size: 1.75em;
+}
+
+/* Looks like the title of a Panel */
+:where(.Content h3:not([class*="fr-"])) {
+  width: fit-content;
+  margin-bottom: var(--fr-space-3);
+  padding: 0 var(--fr-space-2);
+  background: var(--fr-theme-300);
+  color: var(--fr-theme-black);
+  font-size: 1.3em;
+  letter-spacing: 0.04em;
+  line-height: 1.4;
+  text-shadow: none;
+  text-transform: uppercase;
+}
+
+:where(.Content h4:not([class*="fr-"])) {
+  font-size: 1.2em;
+}
+
+:where(.Content--blur) :where(h1, h2, h4, h5, h6):where(:not([class*="fr-"])) {
+  text-shadow: 0 0 0.25em rgb(from var(--fr-theme-300) r g b / 55%);
+}
+
+/* TEXT */
+
+/* The longest that lines can be and still be easy to read */
+:where(.Content p:not([class*="fr-"])),
+:where(.Content ul:not([class*="fr-"])),
+:where(.Content ol:not([class*="fr-"])),
+:where(.Content dl:not([class*="fr-"])),
+:where(.Content blockquote:not([class*="fr-"])) {
+  max-width: 75ch;
+}
+
+:where(.Content p:not([class*="fr-"])),
+:where(.Content ul:not([class*="fr-"])),
+:where(.Content ol:not([class*="fr-"])),
+:where(.Content dl:not([class*="fr-"])),
+:where(.Content blockquote:not([class*="fr-"])),
+:where(.Content pre:not([class*="fr-"])),
+:where(.Content table:not([class*="fr-"])),
+:where(.Content hr:not([class*="fr-"])) {
+  margin: 0 0 var(--fr-space-3);
+}
+
+:where(.Content a:not([class*="fr-"])) {
+  color: inherit;
+  text-underline-offset: 0.2em;
+}
+
+:where(.Content a:not([class*="fr-"])):hover {
+  color: var(--fr-theme-200);
+}
+
+:where(.Content a:not([class*="fr-"])):focus-visible {
+  outline: 2px solid var(--fr-theme-100);
+  outline-offset: 3px;
+}
+
+:where(.Content strong:not([class*="fr-"])),
+:where(.Content b:not([class*="fr-"])) {
+  color: var(--fr-theme-200);
+}
+
+:where(.Content small:not([class*="fr-"])),
+:where(.Content figcaption:not([class*="fr-"])) {
+  color: var(--fr-theme-400);
+}
+
+/* The same as a Button's hotkey */
+:where(.Content kbd:not([class*="fr-"])),
+:where(.Content mark:not([class*="fr-"])) {
+  padding: 0 4px;
+  background: var(--fr-theme-300);
+  color: var(--fr-theme-black);
+  font-family: var(--fr-font-display);
+  text-shadow: none;
+}
+
+:where(.Content blockquote:not([class*="fr-"])) {
+  padding-inline-start: var(--fr-space-3);
+  border-inline-start: 2px solid var(--fr-theme-400);
+}
+
+:where(.Content hr:not([class*="fr-"])) {
+  border: 0;
+  border-top: 1px solid var(--fr-theme-500);
+}
+
+:where(.Content img:not([class*="fr-"])) {
+  max-width: 100%;
+  height: auto;
+}
+
+/* CODE */
+
+:where(.Content code:not([class*="fr-"])),
+:where(.Content samp:not([class*="fr-"])),
+:where(.Content pre:not([class*="fr-"])) {
+  color: var(--fr-theme-200);
+  font-family: var(--fr-font-display);
+}
+
+/* A plain font looks larger than the display font at the same size, so this evens them out */
+:where(.Content--readable) :where(code, samp, kbd):where(:not([class*="fr-"])) {
+  font-size: 1.1em;
+}
+
+/* Wraps rather than scrolls, as scrolling with the keyboard would need something to focus */
+:where(.Content pre:not([class*="fr-"])) {
+  padding: var(--fr-space-3);
+  border: 1px solid var(--fr-theme-500);
+  border-radius: var(--fr-radius);
+  background: rgb(from var(--fr-theme-600) r g b / 50%);
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+:where(.Content pre code) {
+  font-size: inherit;
+}
+
+/* LISTS */
+
+:where(.Content ul:not([class*="fr-"])),
+:where(.Content ol:not([class*="fr-"])) {
+  padding-inline-start: 1.5em;
+}
+
+:where(.Content ul:not([class*="fr-"])) {
+  list-style: square;
+}
+
+:where(.Content li:not([class*="fr-"])) {
+  margin-bottom: var(--fr-space-1);
+}
+
+:where(.Content li > ul, .Content li > ol) {
+  margin: var(--fr-space-1) 0 0;
+}
+
+:where(.Content dt:not([class*="fr-"])) {
+  color: var(--fr-theme-200);
+}
+
+:where(.Content dd:not([class*="fr-"])) {
+  margin: 0 0 var(--fr-space-2) var(--fr-space-3);
+}
+
+/* TABLES */
+
+:where(.Content table:not([class*="fr-"])) {
+  border-collapse: collapse;
+}
+
+:where(.Content th:not([class*="fr-"])),
+:where(.Content td:not([class*="fr-"])) {
+  padding: var(--fr-space-1) var(--fr-space-3) var(--fr-space-1) 0;
+  border-bottom: 1px solid var(--fr-theme-500);
+  text-align: start;
+  vertical-align: top;
+}
+
+:where(.Content th:not([class*="fr-"])) {
+  color: var(--fr-theme-200);
+  font-weight: normal;
+}
+
+/* SPACING */
+
+/* Components have no space around them, so this separates them from the text */
+:where(.Content > [class*="fr-"]) {
+  margin-bottom: var(--fr-space-3);
+}
+
+/* Their text is laid out for the display font, not the taller lines around it */
+:where(.Content--readable > [class*="fr-"]) {
+  line-height: normal;
+}
+
+:where(.Content, .Content blockquote, .Content li, .Content dd) > :where(:first-child) {
+  margin-top: 0;
+}
+
+:where(.Content, .Content blockquote, .Content li, .Content dd) > :where(:last-child) {
+  margin-bottom: 0;
+}

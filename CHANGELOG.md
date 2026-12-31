@@ -13,6 +13,9 @@ new minor version, such as 0.7.0, can include changes that affect your app. Thos
 ### Added
 
 - `SlideSwitch`, an on/off switch with a sliding tab and an indicator light.
+- `Content`, which styles plain HTML such as headings, paragraphs and lists to match the library,
+  including HTML from Markdown.
+- `--fr-font-readable` variable, the plain font that `Content` can use for long text.
 - `useSound` and `useReducedMotion` hooks, for building your own components.
 - `titleWidth` prop for `Meter` and `ProgressBasic`, to line up the bars in a stack.
 

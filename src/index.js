@@ -4,6 +4,7 @@ import './styles/tokens.css';
 export * from './components/AlertBanner';
 export * from './components/Background';
 export * from './components/Button';
+export * from './components/Content';
 export * from './components/CrtScreen';
 export * from './components/Divider';
 export * from './components/Fader';

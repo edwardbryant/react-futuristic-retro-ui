@@ -22,6 +22,7 @@ See [the live Storybook](https://edwardbryant.github.io/react-futuristic-retro-u
 | `AlertBanner`                | A full-width message with an icon, from success to urgent          |
 | [`Background`](#backgrounds) | A faint grid, dots, stars or 3D floor behind a section or page     |
 | `Button`                     | A text button with an optional icon, hotkey label and loader       |
+| [`Content`](#text)           | Styles plain HTML, such as headings, paragraphs and lists          |
 | [`CrtScreen`](#crt-screen)   | A full-window CRT monitor with a frame and screen effects          |
 | `Divider`                    | A line between sections, with an optional label                    |
 | [`FaderHorizontal`](#faders) | A slider that moves left and right, such as for panning sound      |
@@ -160,6 +161,7 @@ Set these on `:root` to change the whole page, or on any element to change just 
 | `--fr-theme-black`                   | The background color                          |
 | `--fr-space-1` to `--fr-space-4`     | Spacing, from smallest to largest             |
 | `--fr-font-display`                  | The font                                      |
+| `--fr-font-readable`                 | The plain font for long text, in `Content`    |
 | `--fr-radius`                        | How rounded the corners are                   |
 
 Most text uses `--fr-theme-300`, and quieter text uses `--fr-theme-400`. The
@@ -333,6 +335,31 @@ const Search = () => {
   );
 };
 ```
+
+## Text
+
+Text in a `Panel` or `CrtScreen` already has the library's font and color. To style headings, links,
+lists and other plain HTML too, or text that's somewhere else, put it in `Content`:
+
+```jsx
+<Content>
+  <h2>Mission log</h2>
+  <p>We lost contact with <strong>Kepler Dock</strong>. See the <a href="/log">full log</a>.</p>
+</Content>
+```
+
+For long text, `font="readable"` uses a plain font that's easier to read. Headings keep the display
+font. To use a font of your own, set `--fr-font-readable`.
+
+It works with HTML from Markdown or a CMS as well. Only use HTML that you trust, or clean it first, as it
+can run scripts:
+
+```jsx
+<Content font="readable" dangerouslySetInnerHTML={{ __html: html }} />
+```
+
+Components inside it keep their own look, and any style of your own beats it. Paragraphs and lists are at
+most 75 characters wide, so lines stay easy to read. To change that, set `max-width` on them.
 
 ## CRT screen
 
