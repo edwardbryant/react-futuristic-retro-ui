@@ -152,7 +152,7 @@ const Loading = () => {
 
 /**
  * Inside a `SoundProvider`, it ticks as the ship reaches each dot, and its motor winds
- * down when it arrives. See [SoundProvider](?path=/docs/sounds-soundprovider--docs) for all of the options.
+ * down when it arrives. See [SoundProvider](?path=/docs/components-soundprovider--docs) for all of the options.
  */
 export const WithSounds = {
   parameters: {

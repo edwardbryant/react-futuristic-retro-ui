@@ -224,7 +224,7 @@ export const NoBlur = {
 
 /**
  * Inside a `SoundProvider`, it clicks at 25 evenly spaced notches, like a real dial, so turning it faster
- * makes it click faster. Use your own sound by passing it as `turn`, or `null` to turn it off. See [SoundProvider](?path=/docs/sounds-soundprovider--docs) for all of the options.
+ * makes it click faster. Use your own sound by passing it as `turn`, or `null` to turn it off. See [SoundProvider](?path=/docs/components-soundprovider--docs) for all of the options.
  */
 export const WithSounds = {
   parameters: {

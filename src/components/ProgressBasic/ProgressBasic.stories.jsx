@@ -168,7 +168,7 @@ const Loading = () => {
 
 /**
  * Inside a `SoundProvider`, it ticks as the percentage goes up, and clacks like a relay when it reaches
- * 100%. See [SoundProvider](?path=/docs/sounds-soundprovider--docs) for all of the options.
+ * 100%. See [SoundProvider](?path=/docs/components-soundprovider--docs) for all of the options.
  */
 export const WithSounds = {
   parameters: {

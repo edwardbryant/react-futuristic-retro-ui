@@ -187,7 +187,7 @@ const LaunchButton = () => {
 };
 
 /**
- * Sounds are off until you wrap your app in `SoundProvider`. See [SoundProvider](?path=/docs/sounds-soundprovider--docs)
+ * Sounds are off until you wrap your app in `SoundProvider`. See [SoundProvider](?path=/docs/components-soundprovider--docs)
  * for all of its options.
  */
 export const WithSounds = {
@@ -208,7 +208,7 @@ import { SoundProvider } from 'react-futuristic-retro-ui/sounds';
 
 /**
  * Pass the URL of your own audio file in `sounds`. Here `null` turns the hover sound off. See
- * [SoundProvider](?path=/docs/sounds-soundprovider--docs) for more examples.
+ * [Sounds](?path=/story/sounds--sounds) for more examples.
  */
 export const WithCustomSound = {
   parameters: {

@@ -32,7 +32,7 @@ import { Radar } from 'react-futuristic-retro-ui';
 - \`width\` sets how wide and tall it is, which is \`240\` pixels unless you change it.
 - \`speed\` is \`1\` by default, which takes 4 seconds to sweep around once. \`0\` holds still, and a negative
   speed goes the other way.
-- Inside a [\`SoundProvider\`](?path=/docs/sounds-soundprovider--docs), it pings each time it sweeps around. Set \`sound={false}\` to stop that.
+- Inside a [\`SoundProvider\`](?path=/docs/components-soundprovider--docs), it pings each time it sweeps around. Set \`sound={false}\` to stop that.
 
 Screen readers can't see the blips or their labels, so say what it has found in the \`accessibleLabel\`.
 
@@ -226,7 +226,7 @@ export const WithoutBlur = {
 /**
  * Inside a `SoundProvider`, it pings each time the line gets back to the top. Browsers block sound until
  * you click or press a key on the page. Use your own sound by passing it as `ping`, or `null` to turn it
- * off. See [SoundProvider](?path=/docs/sounds-soundprovider--docs) for all of the options.
+ * off. See [SoundProvider](?path=/docs/components-soundprovider--docs) for all of the options.
  */
 export const WithSounds = {
   parameters: {

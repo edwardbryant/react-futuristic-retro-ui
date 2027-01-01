@@ -20,6 +20,7 @@ See [the live Storybook](https://edwardbryant.github.io/react-futuristic-retro-u
   <a href="https://edwardbryant.github.io/react-futuristic-retro-ui/?path=/story/design-foundations--design-foundations">Design Foundations</a><br>
   <a href="https://edwardbryant.github.io/react-futuristic-retro-ui/?path=/story/themes--themes">Themes</a><br>
   <a href="https://edwardbryant.github.io/react-futuristic-retro-ui/?path=/story/icons--icons">Icons</a><br>
+  <a href="https://edwardbryant.github.io/react-futuristic-retro-ui/?path=/story/sounds--sounds">Sounds</a><br>
   <a href="https://edwardbryant.github.io/react-futuristic-retro-ui/?path=/story/changelog--changelog">Changelog</a>
 </p>
 
@@ -82,7 +83,8 @@ See [the live Storybook](https://edwardbryant.github.io/react-futuristic-retro-u
 
 **Sounds**
 
-- [`SoundProvider`](#sounds) turns on sounds for the components inside it. Import it from
+- Optional [sounds](https://edwardbryant.github.io/react-futuristic-retro-ui/?path=/story/sounds--sounds), which are off until you add a
+  [`SoundProvider`](https://edwardbryant.github.io/react-futuristic-retro-ui/?path=/docs/components-soundprovider--docs). Import it from
   `react-futuristic-retro-ui/sounds`.
 
 ## Installation
@@ -192,7 +194,7 @@ color is for, and how to use one in JavaScript.
 Two hooks help your components sound and move like the library's:
 
 - `useSound()` returns a function that plays a sound: `click`, `hover`, `slide`, `turn`, `ping`,
-  `progress`, `complete` or `line`. It follows the app's [`SoundProvider`](#sounds), and is silent without one. Pass `false` to
+  `progress`, `complete` or `line`. It follows the app's [`SoundProvider`](https://edwardbryant.github.io/react-futuristic-retro-ui/?path=/docs/components-soundprovider--docs), and is silent without one. Pass `false` to
   turn it off, such as from your component's own `sound` prop.
 - `useReducedMotion()` returns `true` for people who prefer reduced motion. Use it for movement made
   with JavaScript. For CSS animations, use `@media (prefers-reduced-motion: reduce)` instead.
@@ -330,47 +332,6 @@ real link, so people can open it in a new tab or copy its address:
 <Button href="/crew">View crew</Button>
 <IconButton href="https://example.com" target="_blank" accessibleLabel="Help"><InfoIcon /></IconButton>
 ```
-
-## Sounds
-
-Sounds are optional and off by default. To turn them on, wrap your app in
-`SoundProvider`, which is a separate import so other apps never load it:
-
-```jsx
-import { SoundProvider } from 'react-futuristic-retro-ui/sounds';
-
-<SoundProvider volume={0.3} muted={false}>
-  <App />
-</SoundProvider>
-```
-
-Buttons, including `TextInput`'s clear button and the ones in `Toast`, then play a sound on hover (mouse only) and on
-click, and so does `PanelSwitcher`'s list. `SingleSelect` clicks as its menu opens and when an option is chosen. `ProgressBasic`, `ProgressModules` and `ProgressTravel` play one as they progress, and
-another when they're complete. `Terminal` plays one as each line appears, and the faders and `Knob` click
-as they move. `Radar` pings each time it sweeps around. Browsers block audio until the user first clicks or presses a key, so earlier
-sounds are silent. Each of the three progress components has its own built-in sound for when it's
-complete, and `ProgressModules` has its own for progress too, but your own files replace them for all three.
-Progress, fader, knob and radar sounds play 25% quieter than the `volume` you set, including your own files.
-
-To use your own audio files, pass their URLs in `sounds`, as `click`, `hover`,
-`slide`, `turn`, `ping`, `progress`, `complete` or `line`. Leave one out to keep the built-in sound, or set it to
-`null` to turn it off:
-
-```jsx
-import clickSound from './click.wav';
-
-<SoundProvider sounds={{ click: clickSound, hover: null }}>
-  <App />
-</SoundProvider>
-```
-
-To turn sounds off for just one component, set `sound={false}` on it:
-
-```jsx
-<Button sound={false}>Launch</Button>
-```
-
-To change the sound of just one button, wrap it in a `SoundProvider` of its own.
 
 ## Contributing
 

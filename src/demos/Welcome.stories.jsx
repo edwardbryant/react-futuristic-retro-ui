@@ -3,6 +3,7 @@ import { Button } from '../components/Button';
 import { Divider } from '../components/Divider';
 import { Terminal } from '../components/Terminal';
 import GetInvolved from './GetInvolved';
+import { getPageProps } from './getPageProps';
 import LinkCards from './LinkCards';
 import styles from './Welcome.module.css';
 
@@ -45,18 +46,9 @@ const RESOURCES = [
     title: 'Sounds',
     text: 'Optional clicks, ticks and clunks. Turn them on with the Sound menu in the toolbar.',
     link: 'Hear the sounds',
-    page: '/docs/sounds-soundprovider--docs',
+    page: '/story/sounds--sounds',
   },
 ];
-
-/*
- * Stories are inside a frame, so links to other pages in Storybook have to open in the whole window.
- * That reloads the toolbar, so the link passes on what's selected in its Theme and Sound menus.
- */
-const getPageProps = (page, { theme, sound }) => ({
-  href: `./?path=${page}&globals=theme:${theme};sound:${sound}`,
-  target: '_top',
-});
 
 const WelcomePage = ({ globals }) => (
   <main className={styles.Welcome}>

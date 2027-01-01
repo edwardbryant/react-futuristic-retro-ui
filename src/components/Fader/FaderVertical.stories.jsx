@@ -198,7 +198,7 @@ export const NoBlur = {
 
 /**
  * Inside a `SoundProvider`, it clicks like a ratchet as it moves. Use your own sound by passing it as
- * `slide`, or `null` to turn it off. See [SoundProvider](?path=/docs/sounds-soundprovider--docs) for
+ * `slide`, or `null` to turn it off. See [SoundProvider](?path=/docs/components-soundprovider--docs) for
  * all of the options.
  */
 export const WithSounds = {

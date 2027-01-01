@@ -270,7 +270,7 @@ const LaunchForm = () => {
 
 /**
  * Inside a `SoundProvider`, it clicks when the menu opens and when you choose an option. See
- * [SoundProvider](?path=/docs/sounds-soundprovider--docs) for all of the options.
+ * [SoundProvider](?path=/docs/components-soundprovider--docs) for all of the options.
  */
 export const WithSounds = {
   parameters: {

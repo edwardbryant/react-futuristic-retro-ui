@@ -7,13 +7,14 @@ const FULL_PAGES = [
   'design-foundations--design-foundations',
   'themes--themes',
   'icons--icons',
+  'sounds--sounds',
   'changelog--changelog',
 ];
 
 /* Customizes Storybook's own interface. The styles for the name are in manager-head.html. */
 addons.setConfig({
   // Every group in the sidebar starts closed. Add any new group here, in lowercase.
-  sidebar: { collapsedRoots: ['demos', 'sounds', 'components'] },
+  sidebar: { collapsedRoots: ['demos', 'components'] },
   layoutCustomisations: {
     // These pages have no controls or actions, so they get the space instead
     showPanel: ({ storyId }, defaultValue) => (

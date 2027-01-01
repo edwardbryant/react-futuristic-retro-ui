@@ -5,9 +5,31 @@ import SoundProvider from './SoundProvider';
 import blipSound from './files/blip.wav';
 import tickSound from './files/tick.wav';
 
+/* The text at the top of the Docs page, in place of the component's own comment */
+const DESCRIPTION = `
+Turns on sounds for the components inside it. It has its own import, and every prop is optional:
+
+~~~jsx
+import { SoundProvider } from 'react-futuristic-retro-ui/sounds';
+
+<SoundProvider volume={0.3} muted={false} sounds={{ hover: null }}>
+  <App />
+</SoundProvider>
+~~~
+
+- \`volume\` goes from \`0\` to \`1\`.
+- \`muted\` turns every sound off.
+- \`sounds\` replaces built-in sounds with your own audio files, or turns them off with \`null\`.
+
+See [Sounds](?path=/story/sounds--sounds) to hear each one, and for how to use your own.
+`;
+
 const meta = {
-  title: 'Sounds/SoundProvider',
+  title: 'Components/SoundProvider',
   component: SoundProvider,
+  parameters: {
+    docs: { description: { component: DESCRIPTION } },
+  },
   args: { volume: 0.3, muted: false },
   argTypes: {
     volume: {
@@ -33,14 +55,7 @@ export default meta;
 
 const rowStyle = { display: 'flex', alignItems: 'center', gap: 16 };
 
-/**
- * Plays a sound when a button is clicked, and when a mouse moves onto it. `ProgressBasic`,
- * `ProgressModules` and `ProgressTravel` also have sounds, for `progress` as they go and
- * `complete` when they're done, the faders have `slide` and `Knob` has `turn` as they move, `Radar` has `ping` each time it sweeps around, and `Terminal` has one for each `line`. Browsers block sound until the first click or key press on the page, so hovering is
- * silent before that.
- *
- * It's a separate import, so apps that don't use sounds never load it.
- */
+/** Click a button to hear it. Hovering is silent until the first click or key press on the page. */
 export const Default = {
   parameters: {
     docs: {
@@ -65,11 +80,7 @@ export const Default = {
   ),
 };
 
-/**
- * Pass the URLs of your own audio files in `sounds`. The names are `click`, `hover`,
- * `slide`, `turn`, `ping`, `progress`, `complete` and `line`. Leave one out to keep the built-in sound, or set it to `null` to
- * turn it off.
- */
+/** Pass the URLs of your audio files in `sounds`. Any you leave out keep the built-in sound. */
 export const CustomSounds = {
   parameters: {
     docs: {
@@ -88,39 +99,4 @@ import hoverSound from './hover.wav';
     sounds: { click: blipSound, hover: tickSound }
   },
   render: Default.render,
-};
-
-/**
- * Components use the closest `SoundProvider` around them, so give a button its own to change just
- * that one. Here the second button has its own hover and click sounds. Any sound you leave out
- * is the built-in one, and `volume` and `muted` aren't inherited from the provider outside it.
- */
-export const DifferentSoundForOneButton = {
-  parameters: {
-    docs: {
-      source: {
-        code: `import { Button } from 'react-futuristic-retro-ui';
-import { SoundProvider } from 'react-futuristic-retro-ui/sounds';
-import clickSound from './click.wav';
-import hoverSound from './hover.wav';
-
-<SoundProvider>
-  <Button>Built-in sounds</Button>
-  <SoundProvider sounds={{ click: clickSound, hover: hoverSound }}>
-    <Button variant="accent">Custom sounds</Button>
-  </SoundProvider>
-</SoundProvider>`,
-      },
-    },
-  },
-  render: (args) => (
-    <SoundProvider {...args}>
-      <div style={rowStyle}>
-        <Button>Built-in sounds</Button>
-        <SoundProvider {...args} sounds={{ click: tickSound, hover: blipSound }}>
-          <Button variant="accent">Custom sounds</Button>
-        </SoundProvider>
-      </div>
-    </SoundProvider>
-  ),
 };

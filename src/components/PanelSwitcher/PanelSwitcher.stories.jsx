@@ -253,7 +253,7 @@ const Crew = () => {
 
 /**
  * Inside a `SoundProvider`, the list sounds like a `Button`. See
- * [SoundProvider](?path=/docs/sounds-soundprovider--docs) for all of the options.
+ * [SoundProvider](?path=/docs/components-soundprovider--docs) for all of the options.
  */
 export const WithSounds = {
   parameters: {

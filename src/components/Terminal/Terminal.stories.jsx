@@ -24,7 +24,7 @@ const DIAGNOSTICS = [
 
 /* The text at the top of the Docs page, in place of the component's own comment */
 const DESCRIPTION = `
-Shows output one line at a time, like an old computer terminal, and plays a [sound](?path=/docs/sounds-soundprovider--docs)
+Shows output one line at a time, like an old computer terminal, and plays a [sound](?path=/story/sounds--sounds)
 for each. Add to the end of
 \`lines\` to show more. For a command line, pass \`onCommand\`, and add the command and your app's
 response to \`lines\`:
@@ -242,7 +242,7 @@ const StartDemo = (args) => {
 
 /**
  * Inside a `SoundProvider`, each line starts with a burst of clicks, like a computer reading from
- * a disk. See [SoundProvider](?path=/docs/sounds-soundprovider--docs) for all of the options.
+ * a disk. See [SoundProvider](?path=/docs/components-soundprovider--docs) for all of the options.
  */
 export const WithSounds = {
   parameters: {
