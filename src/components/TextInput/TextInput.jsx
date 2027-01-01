@@ -1,23 +1,15 @@
-import { forwardRef, useEffect, useId, useRef, useState } from 'react';
+import { forwardRef, useId, useRef } from 'react';
+import { typeValue } from '../../helpers/typeValue';
 import { useNameWarning } from '../../helpers/useNameWarning';
-import { ChevronRightIcon, CloseIcon, WarningIcon } from '../../icons';
+import { ChevronRightIcon, CloseIcon } from '../../icons';
 import { IconButton } from '../IconButton';
-import { PulsatingText } from '../PulsatingText';
+import FieldError from './FieldError';
 import styles from './TextInput.module.css';
 
-/*
- * Empties the field as if the user had deleted the text, so onChange runs as usual. React ignores
- * a plain `input.value = ''`, so this uses the browser's own setter.
- */
 const clearInput = (input) => {
-  const { set } = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value');
-  set.call(input, '');
-  input.dispatchEvent(new Event('input', { bubbles: true }));
+  typeValue(input, '');
   input.focus();
 };
-
-/* How long the error takes to slide away, in milliseconds. Must match .TextInput__errorSlide. */
-const SLIDE_MS = 200;
 
 /* Only the large field has room for the full-size square button */
 const getClearButtonProps = (size) =>
@@ -66,19 +58,6 @@ const TextInput = ({
   const instructionsId = useId();
   const errorId = useId();
   const hasMessage = Boolean(error) && error !== true;
-
-  // Keeps the last error after it's cleared, to show while it slides away
-  const [lastError, setLastError] = useState(null);
-  if (error && lastError !== error) setLastError(error);
-  const isClosing = !error && lastError !== null;
-  const shownError = error || lastError;
-
-  // A timer rather than the transition's end event, which doesn't come if there's no transition
-  useEffect(() => {
-    if (!isClosing) return undefined;
-    const timer = setTimeout(() => setLastError(null), SLIDE_MS);
-    return () => clearTimeout(timer);
-  }, [isClosing]);
 
   useNameWarning('TextInput', { title, accessibleLabel }, rest, inputId);
 
@@ -129,23 +108,7 @@ const TextInput = ({
           </span>
         )}
       </span>
-      {shownError && (
-        <span
-          className={`${styles.TextInput__errorSlide} ${isClosing ? styles['TextInput__errorSlide--closing'] : ''}`.trim()}
-          aria-hidden={isClosing || undefined}
-        >
-          {shownError === true ? (
-            <span className={`${styles.TextInput__error} ${styles['TextInput__error--empty']}`} />
-          ) : (
-            <span id={errorId} className={styles.TextInput__error} role={isClosing ? undefined : 'alert'}>
-              <PulsatingText blur={blur} className={styles.TextInput__errorMessage}>
-                <WarningIcon className={styles.TextInput__errorIcon} />
-                <span className={styles.TextInput__errorText}>{shownError}</span>
-              </PulsatingText>
-            </span>
-          )}
-        </span>
-      )}
+      <FieldError id={errorId} error={error} blur={blur} />
     </span>
   );
 };
