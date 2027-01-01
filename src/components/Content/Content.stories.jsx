@@ -90,6 +90,42 @@ export const WithComponents = {
   }
 };
 
+/** Each `<section>` has space around it, whether it starts with a heading, text or a component. */
+export const WithSections = {
+  args: {
+    font: 'readable',
+    children: (
+      <>
+        <section>
+          <h2>Life support</h2>
+          <p>Oxygen is holding steady on all decks.</p>
+          <Button>Run checks</Button>
+        </section>
+        <section>
+          <h2>Cargo</h2>
+          <p>The hold is sealed until we dock.</p>
+        </section>
+        <section>
+          <Meter title="Fuel" value={64} unit="%" />
+          <p>Enough to reach Kepler Dock.</p>
+        </section>
+      </>
+    ),
+  },
+  play: async ({ canvasElement }) => {
+    const sections = [...canvasElement.querySelectorAll('.fr-Content > section')];
+    const boxes = sections.map((section) => section.getBoundingClientRect());
+    const content = sections[0].parentElement.getBoundingClientRect();
+    await expect(boxes[1].top - boxes[0].bottom).toBeCloseTo(36);
+    await expect(boxes[2].top - boxes[1].bottom).toBeCloseTo(36);
+    // No extra space at the start or end
+    await expect(boxes[0].top).toBeCloseTo(content.top);
+    await expect(boxes[2].bottom).toBeCloseTo(content.bottom);
+    await expect(getComputedStyle(sections[0].firstElementChild).marginTop).toBe('0px');
+    await expect(getComputedStyle(sections[2].lastElementChild).marginBottom).toBe('0px');
+  },
+};
+
 const html = `<h2>Release notes</h2>
 <p>Made from <em>Markdown</em>, so none of it has class names.</p>
 <ul><li>Faster <code>align</code> command</li><li>Quieter alarms</li></ul>

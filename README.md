@@ -334,6 +334,8 @@ can run scripts:
 <Content font="readable" dangerouslySetInnerHTML={{ __html: html }} />
 ```
 
+To split it into parts, put each in a `<section>`, which adds space between them.
+
 Components inside it keep their own look, and any style of your own beats it. Paragraphs and lists are at
 most 75 characters wide, so lines stay easy to read. To change that, set `max-width` on them.
 

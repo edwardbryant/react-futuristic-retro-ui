@@ -10,6 +10,11 @@ new minor version, such as 0.7.0, can include changes that affect your app. Thos
 
 ## [Unreleased]
 
+### Changed
+
+- Each `<section>` inside `Content` has space around it, and components in one are spaced like those
+  directly inside `Content`.
+
 ## [0.10.0] - 2027-01-01
 
 ### Added

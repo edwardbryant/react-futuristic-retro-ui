@@ -215,20 +215,25 @@
 
 /* SPACING */
 
+/* The same space as above an h2, whatever the section starts or ends with */
+:where(.Content section:not([class*="fr-"])) {
+  margin: calc(1.5 * var(--fr-space-4)) 0;
+}
+
 /* Components have no space around them, so this separates them from the text */
-:where(.Content > [class*="fr-"]) {
+:where(.Content, .Content section:not([class*="fr-"])) > :where([class*="fr-"]) {
   margin-bottom: var(--fr-space-3);
 }
 
 /* Their text is laid out for the display font, not the taller lines around it */
-:where(.Content--readable > [class*="fr-"]) {
+:where(.Content--readable, .Content--readable section:not([class*="fr-"])) > :where([class*="fr-"]) {
   line-height: normal;
 }
 
-:where(.Content, .Content blockquote, .Content li, .Content dd) > :where(:first-child) {
+:where(.Content, .Content section:not([class*="fr-"]), .Content blockquote, .Content li, .Content dd) > :where(:first-child) {
   margin-top: 0;
 }
 
-:where(.Content, .Content blockquote, .Content li, .Content dd) > :where(:last-child) {
+:where(.Content, .Content section:not([class*="fr-"]), .Content blockquote, .Content li, .Content dd) > :where(:last-child) {
   margin-bottom: 0;
 }
