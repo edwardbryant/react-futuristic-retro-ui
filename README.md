@@ -24,6 +24,7 @@ See [the live Storybook](https://edwardbryant.github.io/react-futuristic-retro-u
 | `Button`                             | A text button with an optional icon, hotkey label and loader           |
 | [`Content`](#text)                   | Styles plain HTML, such as headings, paragraphs and lists              |
 | [`CrtScreen`](#crt-screen)           | A full-window CRT monitor with a frame and screen effects              |
+| [`Dialog`](#dialog)                  | A window over the page, for a question or a short form                 |
 | [`DigitalReadout`](#digital-readout) | A number in a box, in the seven-segment digits of an old digital clock |
 | `Divider`                            | A line between sections, with an optional label                        |
 | [`FaderHorizontal`](#faders)         | A slider that moves left and right, such as for panning sound          |
@@ -501,6 +502,44 @@ Screen readers can read the value and its level, but don't announce when it chan
 act right away, show an `AlertBanner` too.
 
 ## Digital readout
+
+## Dialog
+
+`Dialog` is a window over the page, for a question or a short form. It looks like a `Panel`, and nothing
+behind it can be used until it's closed.
+
+```jsx
+import { useState } from 'react';
+import { Button, Dialog } from 'react-futuristic-retro-ui';
+
+const Cargo = () => {
+  const [isOpen, setIsOpen] = useState(false);
+  const close = () => setIsOpen(false);
+
+  return (
+    <>
+      <Button onClick={() => setIsOpen(true)}>Jettison cargo</Button>
+      <Dialog
+        open={isOpen}
+        onClose={close}
+        title="Jettison the cargo?"
+        footer={<Button autoFocus onClick={close}>Keep it</Button>}
+      >
+        <p>All 40 containers will be lost.</p>
+      </Dialog>
+    </>
+  );
+};
+```
+
+- `onClose` runs when people press the close button or Escape. Clicking outside doesn't close it, so a
+  stray click can't lose what they've typed. Without `onClose`, they have to use a button you provide.
+- `autoFocus` picks the field or button to start on. For a risky question, use the safe answer.
+- `variant` is `default` or `accent`, which look the same as `Panel`'s.
+- Whatever is in the `footer` is on the right. Set `footerAlign="left"` to move it.
+- The content is removed when it closes, so a form in it starts fresh each time.
+
+Your [hotkeys](#hotkeys) keep working behind it, so turn off any that shouldn't with `enabled: !isOpen`.
 
 `DigitalReadout` shows a number in a bordered box, with digits made of seven segments like an old digital
 clock.

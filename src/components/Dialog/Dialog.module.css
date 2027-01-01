@@ -1,0 +1,111 @@
+/* Browsers hide it until it's opened, so only set display while it's open */
+.Dialog {
+  box-sizing: border-box;
+  width: 480px;
+  max-width: calc(100vw - 32px);
+  max-height: calc(100dvh - 32px);
+  padding: 0;
+  overflow: visible;
+  border: 0;
+  border-radius: var(--fr-radius);
+  background: var(--fr-theme-black);
+  color: var(--fr-theme-300);
+
+  /* Undoes any text styles from around it */
+  font: 1rem/1.25 var(--fr-font-display);
+  letter-spacing: normal;
+  text-align: start;
+  text-shadow: none;
+  text-transform: none;
+  white-space: normal;
+}
+
+.Dialog[open] {
+  display: flex;
+  animation: dialog-open 200ms ease-out;
+}
+
+/* It has the focus when it opens, unless something in it has autoFocus. The whole window shows that. */
+.Dialog:focus {
+  outline: none;
+}
+
+.Dialog::backdrop {
+  background: rgb(from var(--fr-theme-black) r g b / 80%);
+  animation: dialog-backdrop 200ms ease-out;
+}
+
+/* Stops the page behind it scrolling */
+:root:has(.Dialog[open]) {
+  overflow: hidden;
+}
+
+.Dialog__panel {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.Dialog__panel > * {
+  flex: none;
+}
+
+/* The Panel's body. Only the content scrolls, so the title and footer stay in view. */
+.Dialog__panel > :has(> .Dialog__content) {
+  display: flex;
+  flex: 0 1 auto;
+  flex-direction: column;
+  min-height: 0;
+  padding: 0;
+}
+
+.Dialog__content {
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-color: var(--fr-theme-400) transparent;
+}
+
+.Dialog__content:focus-visible {
+  outline: 2px solid var(--fr-theme-100);
+  outline-offset: -2px;
+}
+
+.Dialog__contentInner {
+  padding: var(--fr-space-3);
+  overflow-wrap: anywhere;
+}
+
+/* Drops the outer margins of the content, as Panel does */
+.Dialog__contentInner > :first-child {
+  margin-top: 0;
+}
+
+.Dialog__contentInner > :last-child {
+  margin-bottom: 0;
+}
+
+/* The Panel's footer, which comes after its body */
+.Dialog--footerRight .Dialog__panel > :has(> .Dialog__content) + * {
+  justify-content: flex-end;
+}
+
+/* OPENING */
+
+/* Opens out from a line across the middle, like a screen turning on. The 16px leaves room for the glow. */
+@keyframes dialog-open {
+  from { clip-path: inset(50% -16px); }
+  to { clip-path: inset(-16px); }
+}
+
+@keyframes dialog-backdrop {
+  from { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .Dialog[open],
+  .Dialog::backdrop {
+    animation: none;
+  }
+}

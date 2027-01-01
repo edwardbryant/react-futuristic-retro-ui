@@ -7,6 +7,7 @@ import { useRef } from 'react';
 import {
   AddIcon,
   Button,
+  Dialog,
   DigitalReadout,
   IconButton,
   ImageBox,
@@ -67,6 +68,7 @@ export const CorrectUses = () => {
       <Knob accessibleLabel="Volume" />
       <Knob aria-labelledby="volume-heading" />
       <TextInput id="ship" />
+      <Dialog open title="Dock" onClose={() => undefined} variant="accent" footer={<Button>Dock</Button>}>Ready</Dialog>
       <PanelSwitcher title="Systems" defaultSelected="cargo" onChange={(id) => id?.trim()}><Panel id="cargo" title="Cargo" /></PanelSwitcher>
       <SingleSelect title="Airlock" name="airlock" options={['Cargo', 2, { value: 3, label: 'Medical', disabled: true }]} onChange={(event) => event.target.value.trim()} />
 
@@ -106,6 +108,8 @@ export const Mistakes = () => {
       <SingleSelect title="Airlock" />
       {/* @ts-expect-error Needs a title or an accessible label */}
       <PanelSwitcher><Panel title="Cargo" /></PanelSwitcher>
+      {/* @ts-expect-error Needs a title or an accessible label */}
+      <Dialog open />
       {/* @ts-expect-error Not a number */}
       <Meter title="Oxygen" value="18" />
       {/* @ts-expect-error Not a side to warn on */}

@@ -6,6 +6,7 @@ export * from './components/Background';
 export * from './components/Button';
 export * from './components/Content';
 export * from './components/CrtScreen';
+export * from './components/Dialog';
 export * from './components/DigitalReadout';
 export * from './components/Divider';
 export * from './components/Fader';
