@@ -27,11 +27,7 @@ See [the live Storybook](https://edwardbryant.github.io/react-futuristic-retro-u
 
 **Themes**
 
-* [Steel](https://edwardbryant.github.io/react-futuristic-retro-ui/?path=/story/themes--themes#steel)
-* [Amber](https://edwardbryant.github.io/react-futuristic-retro-ui/?path=/story/themes--themes#amber)
-* [Matrix](https://edwardbryant.github.io/react-futuristic-retro-ui/?path=/story/themes--themes#matrix)
-* [Nostromo](https://edwardbryant.github.io/react-futuristic-retro-ui/?path=/story/themes--themes#nostromo)
-* [Nixie](https://edwardbryant.github.io/react-futuristic-retro-ui/?path=/story/themes--themes#nixie)
+* 5 Monochrome Themes: [Steel](https://edwardbryant.github.io/react-futuristic-retro-ui/?path=/story/themes--themes#steel), [Amber](https://edwardbryant.github.io/react-futuristic-retro-ui/?path=/story/themes--themes#amber), [Matrix](https://edwardbryant.github.io/react-futuristic-retro-ui/?path=/story/themes--themes#matrix), [Nostromo](https://edwardbryant.github.io/react-futuristic-retro-ui/?path=/story/themes--themes#nostromo), and [Nixie](https://edwardbryant.github.io/react-futuristic-retro-ui/?path=/story/themes--themes#nixie).
 
 **Components**
 
@@ -75,7 +71,7 @@ See [the live Storybook](https://edwardbryant.github.io/react-futuristic-retro-u
 
 **Icons**
 
-Pixel icons that match the size and color of the text around them. See [Icons](#icons).
+* 11 pixel [icons](#icons) that match the size and color of the text around them.
 
 **Hooks**
 
