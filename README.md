@@ -15,11 +15,13 @@ See [the live Storybook](https://edwardbryant.github.io/react-futuristic-retro-u
 
 ## Documentation
 
-* [Welcome](https://edwardbryant.github.io/react-futuristic-retro-ui/?path=/story/welcome--welcome)
-* [Design Foundations](https://edwardbryant.github.io/react-futuristic-retro-ui/?path=/story/design-foundations--design-foundations)
-* [Themes](https://edwardbryant.github.io/react-futuristic-retro-ui/?path=/story/themes--themes)
-* [Icons](https://edwardbryant.github.io/react-futuristic-retro-ui/?path=/story/icons--icons)
-* [Changelog](https://edwardbryant.github.io/react-futuristic-retro-ui/?path=/story/changelog--changelog)
+<p align="center">
+  <a href="https://edwardbryant.github.io/react-futuristic-retro-ui/?path=/story/welcome--welcome">Welcome</a><br>
+  <a href="https://edwardbryant.github.io/react-futuristic-retro-ui/?path=/story/design-foundations--design-foundations">Design Foundations</a><br>
+  <a href="https://edwardbryant.github.io/react-futuristic-retro-ui/?path=/story/themes--themes">Themes</a><br>
+  <a href="https://edwardbryant.github.io/react-futuristic-retro-ui/?path=/story/icons--icons">Icons</a><br>
+  <a href="https://edwardbryant.github.io/react-futuristic-retro-ui/?path=/story/changelog--changelog">Changelog</a>
+</p>
 
 ## What's included
 
