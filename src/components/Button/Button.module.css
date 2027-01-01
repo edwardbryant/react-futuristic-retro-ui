@@ -36,7 +36,7 @@
 /* The gap separates the ring from the button's own border */
 .Button:focus-visible {
   outline: 2px solid var(--fr-theme-100);
-  outline-offset: 3px;
+  outline-offset: 1px;
 }
 
 /* DEFAULT BUTTON */

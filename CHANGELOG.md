@@ -10,6 +10,10 @@ new minor version, such as 0.7.0, can include changes that affect your app. Thos
 
 ## [Unreleased]
 
+### Changed
+
+- The focus ring is closer to `Button`, `IconButton`, `SlideSwitch` and the faders.
+
 ## [0.9.0] - 2026-12-31
 
 ### Added

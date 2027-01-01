@@ -110,7 +110,7 @@
 
 .SlideSwitch__input:focus-visible::before {
   outline: 2px solid var(--fr-theme-100);
-  outline-offset: 2px;
+  outline-offset: 1px;
 }
 
 .SlideSwitch__input:disabled {

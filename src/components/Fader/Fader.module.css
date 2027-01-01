@@ -68,12 +68,12 @@
 
 .Fader__input:focus-visible::-webkit-slider-thumb {
   outline: 2px solid var(--fr-theme-100);
-  outline-offset: 2px;
+  outline-offset: 1px;
 }
 
 .Fader__input:focus-visible::-moz-range-thumb {
   outline: 2px solid var(--fr-theme-100);
-  outline-offset: 2px;
+  outline-offset: 1px;
 }
 
 .Fader__input:disabled {
