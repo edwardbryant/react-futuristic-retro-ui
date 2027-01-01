@@ -9,7 +9,7 @@ const getPeak = async (name, volume) => {
   return samples.reduce((peak, sample) => Math.max(peak, Math.abs(sample)), 0);
 };
 
-test.each(['hover', 'click', 'progress', 'line', 'complete'])('%s makes a sound', async (name) => {
+test.each(['hover', 'click', 'slide', 'turn', 'progress', 'line', 'complete'])('%s makes a sound', async (name) => {
   expect(await getPeak(name, 1)).toBeGreaterThan(0.01);
 });
 

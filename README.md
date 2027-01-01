@@ -206,8 +206,8 @@ const color = getComputedStyle(element).getPropertyValue('--fr-theme-300').trim(
 
 Two hooks help your components sound and move like the library's:
 
-- `useSound()` returns a function that plays a sound: `click`, `hover`, `progress`, `complete` or
-  `line`. It follows the app's [`SoundProvider`](#sounds), and is silent without one. Pass `false` to
+- `useSound()` returns a function that plays a sound: `click`, `hover`, `slide`, `turn`,
+  `progress`, `complete` or `line`. It follows the app's [`SoundProvider`](#sounds), and is silent without one. Pass `false` to
   turn it off, such as from your component's own `sound` prop.
 - `useReducedMotion()` returns `true` for people who prefer reduced motion. Use it for movement made
   with JavaScript. For CSS animations, use `@media (prefers-reduced-motion: reduce)` instead.
@@ -707,13 +707,14 @@ import { SoundProvider } from 'react-futuristic-retro-ui/sounds';
 
 Buttons, including `TextInput`'s clear button, then play a sound on hover (mouse only) and on
 click. `ProgressBasic`, `ProgressModules` and `ProgressTravel` play one as they progress, and
-another when they're complete. `Terminal` plays one as each line appears. Browsers block audio until the user first clicks or presses a key, so earlier
+another when they're complete. `Terminal` plays one as each line appears, and the faders and `Knob` click
+as they move. Browsers block audio until the user first clicks or presses a key, so earlier
 sounds are silent. `ProgressModules` has its own built-in progress sounds, but your own
 files replace them for all three.
-Progress sounds play 25% quieter than the `volume` you set, including your own files.
+Progress, fader and knob sounds play 25% quieter than the `volume` you set, including your own files.
 
 To use your own audio files, pass their URLs in `sounds`, as `click`, `hover`,
-`progress`, `complete` or `line`. Leave one out to keep the built-in sound, or set it to
+`slide`, `turn`, `progress`, `complete` or `line`. Leave one out to keep the built-in sound, or set it to
 `null` to turn it off:
 
 ```jsx

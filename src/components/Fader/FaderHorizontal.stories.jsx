@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { expect, fireEvent, fn, userEvent } from 'storybook/test';
+import { withSounds } from '../../sounds/examples/withSounds';
 import FaderHorizontal from './FaderHorizontal';
 
 const meta = {
@@ -51,6 +52,10 @@ const meta = {
       description: 'Adds a soft glow to the track and handle',
       control: 'boolean',
     },
+    sound: {
+      description: 'Plays a sound as the handle moves, when inside a `SoundProvider`. Turn off to silence just this one',
+      control: 'boolean',
+    },
     id: {
       description: "Id of the `<input>` itself, for tests, styles or scripts. Made for you if you don't set one",
       control: 'text',
@@ -71,14 +76,6 @@ export default meta;
 export const Default = {
   args: {
     onChange: fn()
-  },
-  play: async ({ args, canvas }) => {
-    const input = canvas.getByRole('slider', { name: 'Crossfade' });
-    await fireEvent.change(input, { target: { value: 35 } });
-    await expect(input).toHaveValue('35');
-    await expect(input).toHaveAttribute('aria-valuetext', '35%');
-    await expect(canvas.getByText('35%')).toBeVisible();
-    await expect(args.onChange).toHaveBeenCalledOnce();
   },
 };
 
@@ -172,6 +169,27 @@ export const NoBlur = {
   }
 };
 
+/**
+ * Inside a `SoundProvider`, it clicks like a ratchet as it moves. Use your own sound by passing it as
+ * `slide`, or `null` to turn it off. See [SoundProvider](?path=/docs/sounds-soundprovider--docs) for
+ * all of the options.
+ */
+export const WithSounds = {
+  parameters: {
+    docs: {
+      source: {
+        code: `import { FaderHorizontal } from 'react-futuristic-retro-ui';
+import { SoundProvider } from 'react-futuristic-retro-ui/sounds';
+
+<SoundProvider volume={0.3}>
+  <FaderHorizontal title="Crossfade" defaultValue={72} unit="%" />
+</SoundProvider>`,
+      },
+    },
+  },
+  decorators: [withSounds({ volume: 0.3 })],
+};
+
 /* Only a test, so it isn't shown in Storybook */
 export const FormReset = {
   tags: ['!dev', '!autodocs'],
@@ -189,5 +207,21 @@ export const FormReset = {
     await userEvent.click(canvas.getByRole('button', { name: 'Reset' }));
     await expect(await canvas.findByText('20%')).toBeVisible();
     await expect(getAmount()).toBe('20');
+  },
+};
+
+/* Only a test, so it isn't shown in Storybook. Its move would make a sound each time the story opened. */
+export const Moving = {
+  tags: ['!dev', '!autodocs'],
+  args: {
+    onChange: fn()
+  },
+  play: async ({ args, canvas }) => {
+    const input = canvas.getByRole('slider', { name: 'Crossfade' });
+    await fireEvent.change(input, { target: { value: 35 } });
+    await expect(input).toHaveValue('35');
+    await expect(input).toHaveAttribute('aria-valuetext', '35%');
+    await expect(canvas.getByText('35%')).toBeVisible();
+    await expect(args.onChange).toHaveBeenCalledOnce();
   },
 };

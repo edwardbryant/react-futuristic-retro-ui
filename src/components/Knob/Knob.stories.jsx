@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { expect, fireEvent, fn, userEvent } from 'storybook/test';
+import { withSounds } from '../../sounds/examples/withSounds';
 import Knob from './Knob';
 
 const meta = {
@@ -60,6 +61,10 @@ const meta = {
       description: 'Adds a soft glow to the ring and value',
       control: 'boolean',
     },
+    sound: {
+      description: 'Plays a sound at each of 25 notches as the knob turns, when inside a `SoundProvider`. Turn off to silence just this one',
+      control: 'boolean',
+    },
     id: {
       description: "Id of the `<input>` itself, for tests, styles or scripts. Made for you if you don't set one",
       control: 'text',
@@ -73,14 +78,6 @@ export default meta;
 export const Default = {
   args: {
     onChange: fn()
-  },
-  play: async ({ args, canvas }) => {
-    const input = canvas.getByRole('slider', { name: 'Volume' });
-    await fireEvent.wheel(input, { deltaY: -200 });
-    await expect(input).toHaveValue('72');
-    await expect(input).toHaveAttribute('aria-valuetext', '72%');
-    await expect(canvas.getByText('72%')).toBeVisible();
-    await expect(args.onChange).toHaveBeenCalledOnce();
   },
 };
 
@@ -196,6 +193,26 @@ export const NoBlur = {
   }
 };
 
+/**
+ * Inside a `SoundProvider`, it clicks at 25 evenly spaced notches, like a real dial, so turning it faster
+ * makes it click faster. Use your own sound by passing it as `turn`, or `null` to turn it off. See [SoundProvider](?path=/docs/sounds-soundprovider--docs) for all of the options.
+ */
+export const WithSounds = {
+  parameters: {
+    docs: {
+      source: {
+        code: `import { Knob } from 'react-futuristic-retro-ui';
+import { SoundProvider } from 'react-futuristic-retro-ui/sounds';
+
+<SoundProvider volume={0.3}>
+  <Knob title="Volume" defaultValue={62} unit="%" />
+</SoundProvider>`,
+      },
+    },
+  },
+  decorators: [withSounds({ volume: 0.3 })],
+};
+
 /* Only a test, so it isn't shown in Storybook */
 export const FormReset = {
   tags: ['!dev', '!autodocs'],
@@ -266,5 +283,21 @@ export const DisabledDragging = {
     await fireEvent.pointerMove(dial, { pointerId: 1, clientX: 100, clientY: 60 });
     await fireEvent.wheel(input, { deltaY: -200 });
     await expect(input).toHaveValue('62');
+  },
+};
+
+/* Only a test, so it isn't shown in Storybook. Its move would make a sound each time the story opened. */
+export const Scrolling = {
+  tags: ['!dev', '!autodocs'],
+  args: {
+    onChange: fn()
+  },
+  play: async ({ args, canvas }) => {
+    const input = canvas.getByRole('slider', { name: 'Volume' });
+    await fireEvent.wheel(input, { deltaY: -200 });
+    await expect(input).toHaveValue('72');
+    await expect(input).toHaveAttribute('aria-valuetext', '72%');
+    await expect(canvas.getByText('72%')).toBeVisible();
+    await expect(args.onChange).toHaveBeenCalledOnce();
   },
 };

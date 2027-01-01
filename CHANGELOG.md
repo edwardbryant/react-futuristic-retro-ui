@@ -10,6 +10,12 @@ new minor version, such as 0.7.0, can include changes that affect your app. Thos
 
 ## [Unreleased]
 
+### Added
+
+- `FaderHorizontal`, `FaderVertical` and `Knob` make a sound as they move, inside a `SoundProvider`. In the
+  provider's `sounds`, it's `slide` for the faders and `turn` for `Knob`. Set `sound` to `false` on one to
+  turn it off.
+
 ### Changed
 
 - The focus ring is closer to `Button`, `IconButton`, `SlideSwitch` and the faders.

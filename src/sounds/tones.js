@@ -11,7 +11,7 @@
  *   length: seconds
  *   rise: seconds to fade in, for sounds that build up instead of starting at once (optional)
  *   delay: seconds to wait before starting, to play layers one after another (optional)
- *   level: 0 to 1
+ *   level: 0 to 1, or more for noise that's mostly removed by its cutoff or ring
  *   sharp: dies away fast like something being struck, instead of fading evenly
  */
 
@@ -37,6 +37,16 @@ const tones = {
   click: [
     { type: 'triangle', from: 195, to: 70, length: 0.14, level: 0.8, sharp: true },
     { type: 'noise', cutoff: 700, length: 0.04, level: 0.6, sharp: true },
+  ],
+  // One notch of a ratchet: a small catch ticking into place, then the knock of the metal behind it
+  slide: [
+    { type: 'noise', ring: 1900, vary: 0.1, length: 0.02, level: 1, sharp: true },
+    { type: 'noise', ring: 520, vary: 0.1, length: 0.045, level: 1, delay: 0.004 },
+    { type: 'triangle', from: 190, to: 110, length: 0.04, level: 0.16, sharp: true, delay: 0.004 },
+  ],
+  // One notch of a heavy, padded dial: a soft, muffled tap with no ring
+  turn: [
+    { type: 'noise', cutoff: 450, length: 0.03, rise: 0.001, level: 2.1, sharp: true },
   ],
   progress: createRattle(),
   // A quick, even run of clicks, like a computer reading from a disk

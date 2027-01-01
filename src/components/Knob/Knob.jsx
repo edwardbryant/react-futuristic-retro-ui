@@ -1,12 +1,17 @@
 import { forwardRef, useEffect, useId, useRef } from 'react';
+import { getFraction } from '../../helpers/progress';
 import { useNameWarning } from '../../helpers/useNameWarning';
 import { useRangeValue } from '../../helpers/useRangeValue';
+import { useSound } from '../../sounds/useSound';
 import { listenForScroll, startDrag } from './turnKnob';
 import styles from './Knob.module.css';
 
 /* Three quarters of a circle, clockwise from the lower left. Its length counts as 1. */
 const RING_PATH = 'M11.6 48.4A26 26 0 1 1 48.4 48.4';
 const TURN_DEGREES = 270;
+
+/* It clicks at these fixed positions, so turning it faster makes it click faster, like a real dial */
+const NOTCHES = 25;
 
 /**
  * A round control, like a volume knob on an amplifier. Scroll over it, drag up or down, or use the
@@ -28,6 +33,7 @@ const TURN_DEGREES = 270;
  * @param {'small' | 'medium' | 'large'} [props.size] Size of the knob
  * @param {boolean} [props.scroll] Lets people turn it by scrolling over it. The page doesn't scroll while they do
  * @param {boolean} [props.blur] Adds a soft glow to the ring and value
+ * @param {boolean} [props.sound] Plays a sound at each of 25 notches as the knob turns, when inside a `SoundProvider`. Set to false to turn it off
  * @param {string} [props.id] Id of the `<input>` itself, for tests, styles or scripts. Made for you if you don't set one
  */
 const Knob = ({
@@ -43,6 +49,7 @@ const Knob = ({
   size = 'medium',
   scroll = true,
   blur = true,
+  sound = true,
   id,
   className,
   style,
@@ -51,8 +58,20 @@ const Knob = ({
   const dialRef = useRef(null);
   const ownId = useId();
   const inputId = id ?? ownId;
+  const playSound = useSound(sound);
   const { shownValue, level, valueText, valueLength, handleChange } = useRangeValue({
-    inputId, value, defaultValue, min, max, unit, formatValue, onChange,
+    inputId,
+    value,
+    defaultValue,
+    min,
+    max,
+    unit,
+    formatValue,
+    onChange: (event) => {
+      const getNotch = (number) => Math.round(getFraction(number - min, max - min) * NOTCHES);
+      if (getNotch(event.target.valueAsNumber) !== getNotch(shownValue)) playSound('turn');
+      onChange?.(event);
+    },
   });
 
   useEffect(() => (scroll ? listenForScroll(dialRef.current) : undefined), [scroll]);

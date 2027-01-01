@@ -1,6 +1,7 @@
 import { forwardRef, useId } from 'react';
 import { useNameWarning } from '../../helpers/useNameWarning';
 import { useRangeValue } from '../../helpers/useRangeValue';
+import { useSound } from '../../sounds/useSound';
 import styles from './Fader.module.css';
 
 /* Shared by FaderVertical and FaderHorizontal, which describe its props. Isn't exported by itself. */
@@ -15,6 +16,7 @@ const Fader = ({
   unit,
   formatValue,
   blur = true,
+  sound = true,
   id,
   className,
   style,
@@ -23,8 +25,19 @@ const Fader = ({
 }, ref) => {
   const ownId = useId();
   const inputId = id ?? ownId;
+  const playSound = useSound(sound);
   const { shownValue, level, valueText, valueLength, handleChange } = useRangeValue({
-    inputId, value, defaultValue, min, max, unit, formatValue, onChange,
+    inputId,
+    value,
+    defaultValue,
+    min,
+    max,
+    unit,
+    formatValue,
+    onChange: (event) => {
+      playSound('slide');
+      onChange?.(event);
+    },
   });
 
   useNameWarning(orientation === 'vertical' ? 'FaderVertical' : 'FaderHorizontal', { title, accessibleLabel }, rest, inputId);
