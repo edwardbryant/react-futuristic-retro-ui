@@ -21,6 +21,7 @@ import {
   SingleSelect,
   Terminal,
   TextInput,
+  Toast,
   useHotkey,
   useReducedMotion,
   useSound,
@@ -70,6 +71,7 @@ export const CorrectUses = () => {
       <Knob aria-labelledby="volume-heading" />
       <TextInput id="ship" />
       <Radar blips={[{ angle: 40, distance: 0.7 }, { angle: 90, distance: 1, label: 'Sulaco' }]} />
+      <Toast duration={5000} onClick={(event) => event.currentTarget.form} onClose={() => undefined}>Saved</Toast>
       <Dialog open title="Dock" onClose={() => undefined} variant="accent" footer={<Button>Dock</Button>}>Ready</Dialog>
       <PanelSwitcher title="Systems" defaultSelected="cargo" onChange={(id) => id?.trim()}><Panel id="cargo" title="Cargo" /></PanelSwitcher>
       <SingleSelect title="Airlock" name="airlock" options={['Cargo', 2, { value: 3, label: 'Medical', disabled: true }]} onChange={(event) => event.target.value.trim()} />

@@ -1,0 +1,188 @@
+.Toast {
+  display: inline-flex;
+  box-sizing: border-box;
+  max-width: 100%;
+  min-height: 44px;
+  border: 1px solid var(--fr-theme-300);
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--fr-theme-600) 45%, var(--fr-theme-black));
+  color: var(--fr-theme-300);
+  font: 1.5rem/1 var(--fr-font-display);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.Toast__message,
+.Toast__end {
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  margin: 0;
+  border: 0;
+  border-radius: 2px;
+  background: transparent;
+  color: inherit;
+}
+
+.Toast__message {
+  min-width: 0;
+  padding: var(--fr-space-2) 12px;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: start;
+  text-transform: inherit;
+}
+
+button.Toast__message,
+.Toast__close {
+  cursor: pointer;
+  transition:
+    color 150ms ease,
+    background-color 150ms ease;
+}
+
+.Toast__label {
+  display: flex;
+  align-items: center;
+  gap: var(--fr-space-3);
+  min-width: 0;
+}
+
+.Toast__text {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.Toast__dot {
+  flex: none;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: currentcolor;
+  opacity: 0.45;
+}
+
+/* The close button or timer, after a divider */
+.Toast__end {
+  flex: none;
+  justify-content: center;
+  width: 36px;
+  padding: 0;
+  border-inline-start: 1px solid rgb(from var(--fr-theme-300) r g b / 60%);
+  border-start-start-radius: 0;
+  border-end-start-radius: 0;
+}
+
+/* Inside the edge, as the two buttons touch */
+.Toast__message:focus-visible,
+.Toast__close:focus-visible {
+  outline: 2px solid var(--fr-theme-100);
+  outline-offset: -4px;
+}
+
+/* HOVER */
+
+/* Only the part under the mouse inverts, and only if it can be clicked */
+button.Toast__message:hover,
+.Toast__close:hover {
+  background: var(--fr-theme-300);
+  color: var(--fr-theme-black);
+  outline-color: var(--fr-theme-black);
+}
+
+/* ACCENT */
+
+/* The same stripes as the accent Button and Panel */
+.Toast--accent {
+  --stripe-color: rgb(from var(--fr-theme-300) r g b / 25%);
+  --label-background: var(--fr-theme-black);
+
+  background:
+    linear-gradient(135deg, var(--stripe-color) 20%, transparent 0 50%, var(--stripe-color) 0 70%, transparent 0) 0 0 / 7px 7px,
+    color-mix(in srgb, var(--fr-theme-500) 45%, var(--fr-theme-600));
+}
+
+/* Inverted: dark stripes on a slightly dimmed fill, the same as the accent Button */
+.Toast--accent button.Toast__message:hover,
+.Toast--accent .Toast__close:hover {
+  --stripe-color: rgb(from var(--fr-theme-500) r g b / 25%);
+  --label-background: var(--fr-theme-300);
+
+  background:
+    linear-gradient(135deg, var(--stripe-color) 20%, transparent 0 50%, var(--stripe-color) 0 70%, transparent 0) 0 0 / 7px 7px,
+    color-mix(in srgb, var(--fr-theme-300) 70%, var(--fr-theme-400));
+}
+
+.Toast--accent .Toast__message {
+  padding: 6px;
+}
+
+/* Solid, so the text is readable over the stripes */
+.Toast--accent .Toast__label {
+  padding: 3px var(--fr-space-2);
+  background: var(--label-background);
+  transition: background-color 150ms ease;
+}
+
+/* Brighter, so the icon or timer stands out from the stripes */
+.Toast--accent .Toast__end:not(.Toast__close:hover) {
+  color: var(--fr-theme-100);
+}
+
+/* TIMER */
+
+/* Starts from the top */
+.Toast__timer {
+  transform: rotate(-90deg);
+}
+
+.Toast__track,
+.Toast__timeLeft {
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 4;
+}
+
+.Toast__track {
+  opacity: 0.25;
+}
+
+.Toast__timeLeft {
+  stroke-dasharray: 1;
+}
+
+/* ACTIVE */
+
+.Toast--active .Toast__dot {
+  opacity: 1;
+  animation: toast-blink 1.2s infinite;
+}
+
+@keyframes toast-blink {
+  0%, 50% { opacity: 1; }
+  60%, 90% { opacity: 0.15; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .Toast--active .Toast__dot {
+    animation: none;
+  }
+}
+
+/* GLOW */
+
+.Toast--blur {
+  box-shadow:
+    0 0 6px rgb(from var(--fr-theme-300) r g b / 50%),
+    inset 0 0 12px rgb(from var(--fr-theme-400) r g b / 20%);
+}
+
+.Toast--blur .Toast__message:not(button:hover) .Toast__text {
+  text-shadow:
+    0 0 1px var(--fr-theme-200),
+    0 0 6px rgb(from var(--fr-theme-300) r g b / 35%);
+}
+
+.Toast--blur .Toast__message:not(button:hover) .Toast__dot {
+  box-shadow: 0 0 6px rgb(from var(--fr-theme-300) r g b / 70%);
+}

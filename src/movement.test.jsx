@@ -15,6 +15,7 @@ import {
   Terminal,
   Terrain,
   TextInput,
+  Toast,
   Tooltip,
   useReducedMotion,
 } from './index';
@@ -53,6 +54,7 @@ test.each([
   ['Terminal cursor', <Terminal lines={['Ready.']} instant />],
   ['Terrain flicker', <Terrain speed={0} flicker />],
   ['TextInput error', <TextInput title="Name" error />],
+  ['Toast dot', <Toast>1 new message</Toast>],
 ])('%s', (_, element) => {
   renderForTest(element);
   expect(getEndless().length > 0).toBe(!isReduced);

@@ -51,6 +51,7 @@ See [the live Storybook](https://edwardbryant.github.io/react-futuristic-retro-u
 | [`Terminal`](#terminal)              | Output that appears line by line, with an optional command line        |
 | [`Terrain`](#terrain)                | A box with an endless flight over wireframe hills, for decoration      |
 | `TextInput`                          | A single-line text field with an optional title and error message      |
+| [`Toast`](#toast)                    | A short message with a blinking dot, which can close by itself         |
 | [`Tooltip`](#tooltip)                | An info icon that opens a box of text when clicked                     |
 
 **Icons**
@@ -542,6 +543,43 @@ const Cargo = () => {
 
 Your [hotkeys](#hotkeys) keep working behind it, so turn off any that shouldn't with `enabled: !isOpen`.
 
+## Toast
+
+`Toast` is a short message that something happened, with a blinking dot. Your app shows it, and removes it
+in `onClose`:
+
+```jsx
+import { useState } from 'react';
+import { Toast } from 'react-futuristic-retro-ui';
+
+const Inbox = ({ openMessage }) => {
+  const [isShown, setIsShown] = useState(true);
+
+  return isShown && (
+    <Toast onClick={openMessage} onClose={() => setIsShown(false)}>1 new message</Toast>
+  );
+};
+```
+
+- `onClick` makes the message a button, which inverts when the mouse is over it. It doesn't close the toast, so do that in it too if you want to.
+- `duration` closes it by itself after that many milliseconds, such as `duration={5000}`. A small timer
+  replaces the close button, and shows how long is left. Time stops while the mouse or keyboard focus is on
+  it, or the browser tab is hidden.
+- `variant` is `default`, or `accent` for diagonal stripes that stand out more.
+- `active={false}` makes the dot dim and steady. It doesn't blink for people who prefer reduced motion either.
+
+It appears wherever you put it. For a list of them in the corner, put them in an element of your own:
+
+```jsx
+<div style={{ position: 'fixed', top: 16, right: 16, display: 'grid', justifyItems: 'end', gap: 8 }}>
+  {toasts.map(({ id, text }) => (
+    <Toast key={id} duration={5000} onClose={() => remove(id)}>{text}</Toast>
+  ))}
+</div>
+```
+
+Some people need longer to read, so don't use `duration` for anything they can't find again later.
+
 ## Digital readout
 
 `DigitalReadout` shows a number in a bordered box, with digits made of seven segments like an old digital
@@ -848,7 +886,7 @@ import { SoundProvider } from 'react-futuristic-retro-ui/sounds';
 </SoundProvider>
 ```
 
-Buttons, including `TextInput`'s clear button, then play a sound on hover (mouse only) and on
+Buttons, including `TextInput`'s clear button and the ones in `Toast`, then play a sound on hover (mouse only) and on
 click, and so does `PanelSwitcher`'s list. `SingleSelect` clicks as its menu opens and when an option is chosen. `ProgressBasic`, `ProgressModules` and `ProgressTravel` play one as they progress, and
 another when they're complete. `Terminal` plays one as each line appears, and the faders and `Knob` click
 as they move. `Radar` pings each time it sweeps around. Browsers block audio until the user first clicks or presses a key, so earlier
