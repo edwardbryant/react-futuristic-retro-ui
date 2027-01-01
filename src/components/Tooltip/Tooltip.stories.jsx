@@ -2,9 +2,37 @@ import { expect, fireEvent, userEvent, waitFor, within } from 'storybook/test';
 import { Panel } from '../Panel';
 import Tooltip from './Tooltip';
 
+/* The text at the top of the Docs page, in place of the component's own comment */
+const DESCRIPTION = `
+An info icon that explains something in a box, joined to it by a line. Put it next to the text it explains:
+
+~~~jsx
+import { Tooltip } from 'react-futuristic-retro-ui';
+
+<p>
+  Oxygen: 82%{' '}
+  <Tooltip accessibleLabel="About oxygen">The share of breathable air left in the tanks.</Tooltip>
+</p>
+~~~
+
+- Clicking or tapping the icon opens and closes it, so it works the same on phones. It also closes with
+  Escape, or when people click or tab elsewhere.
+- \`placement\` is the corner of the icon that the box opens at: \`top-left\`, \`top-right\`,
+  \`bottom-left\` or \`bottom-right\`. If there's no room there, it uses another corner.
+- The box can go past the edges of a \`Panel\` or \`CrtScreen\`.
+- A bright pulse runs along the line while the box is open. Set \`pulse\` to \`false\` to turn it off. It's
+  always off for people who prefer reduced motion.
+- \`accessibleLabel\` names the icon for screen readers, which then read the text in the box.
+
+Also accepts all native \`<span>\` attributes.
+`;
+
 const meta = {
   title: 'Components/Tooltip',
   component: Tooltip,
+  parameters: {
+    docs: { description: { component: DESCRIPTION } },
+  },
   args: {
     children: 'The share of breathable air left in the tanks. Refill below 25%.',
     accessibleLabel: 'About oxygen',

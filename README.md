@@ -67,7 +67,7 @@ See [the live Storybook](https://edwardbryant.github.io/react-futuristic-retro-u
 | `TextInput`                          | A single-line text field with an optional title and error message      |
 | [`Toast`](#toast)                    | A short message with a blinking dot, which can close by itself         |
 | [`ToastStack`](#toast)               | A corner of the window for toasts, with a limit on how many show       |
-| [`Tooltip`](#tooltip)                | An info icon that opens a box of text when clicked                     |
+| [`Tooltip`](https://edwardbryant.github.io/react-futuristic-retro-ui/?path=/docs/components-tooltip--docs) | An info icon that opens a box of text when clicked                     |
 
 **Icons**
 
@@ -833,28 +833,6 @@ setLines((current) => [...current, { id: nextId, text }].slice(-200));
 It grows to fit its lines unless you set a height, as here. Then it scrolls to follow the newest one.
 `lineDelay` and `typeDelay` set the speed in milliseconds, and `instant` shows everything at once.
 For people who prefer reduced motion, lines still appear one at a time, but aren't typed out.
-
-## Tooltip
-
-`Tooltip` is an info icon that explains something in a box, joined to it by a line. Put it next to the
-text it explains:
-
-```jsx
-import { Tooltip } from 'react-futuristic-retro-ui';
-
-<p>
-  Oxygen: 82%{' '}
-  <Tooltip accessibleLabel="About oxygen">The share of breathable air left in the tanks.</Tooltip>
-</p>
-```
-
-- Clicking or tapping the icon opens and closes it, so it works the same on phones. It also closes with
-  Escape, or when people click or tab elsewhere.
-- `placement` is the corner of the icon that the box opens at: `top-left`, `top-right`, `bottom-left` or
-  `bottom-right`. If there's no room there, it uses another corner.
-- A bright pulse runs along the line while the box is open. Set `pulse` to `false` to turn it off. It's
-  always off for people who prefer reduced motion.
-- `accessibleLabel` names the icon for screen readers, which then read the text in the box.
 
 ## Sounds
 
