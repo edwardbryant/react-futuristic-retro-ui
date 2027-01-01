@@ -27,7 +27,7 @@
 
 /* A little brighter than TextInput's, which is hard to read over the glow */
 .SingleSelect__placeholder {
-  color: color-mix(in srgb, var(--fr-theme-400) 75%, var(--fr-theme-300));
+  color: color-mix(in srgb, var(--fr-theme-400) 60%, var(--fr-theme-300));
 }
 
 /* On top of the button, but clicks go through to it */
