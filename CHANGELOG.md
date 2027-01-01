@@ -12,6 +12,8 @@ new minor version, such as 0.7.0, can include changes that affect your app. Thos
 
 ### Added
 
+- `Radar`, a round radar screen with a sweeping line that lights up blips from your data.
+  Inside a `SoundProvider`, it makes a `ping` each time it sweeps around.
 - `Dialog`, a window over the page for a question or a short form.
 - `PanelSwitcher`, which shows one `Panel` at a time, with a sidebar or tabs to switch between
   them.

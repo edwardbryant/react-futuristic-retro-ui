@@ -8,7 +8,7 @@ const playNothing = () => {};
  * follows the volume and settings of the closest `SoundProvider`, and does nothing without one.
  *
  * @param {boolean} [enabled] Set to false to play nothing, such as from a component's own `sound` prop
- * @returns {(name: 'click' | 'hover' | 'slide' | 'turn' | 'progress' | 'complete' | 'line') => void}
+ * @returns {(name: 'click' | 'hover' | 'slide' | 'turn' | 'ping' | 'progress' | 'complete' | 'line') => void}
  */
 export const useSound = (enabled = true) => {
   const playSound = useContext(SoundContext);

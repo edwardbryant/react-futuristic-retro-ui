@@ -10,6 +10,7 @@ import {
   ProgressModules,
   ProgressTravel,
   PulsatingText,
+  Radar,
   Scope,
   Terminal,
   Terrain,
@@ -47,6 +48,7 @@ test.each([
   ['ProgressModules', <ProgressModules title="Modules" value={50} />],
   ['ProgressTravel stars', <ProgressTravel value={50} />],
   ['PulsatingText', <PulsatingText>Alert</PulsatingText>],
+  ['Radar flicker', <Radar speed={0} flicker />],
   ['Scope flicker', <Scope level={0} flicker />],
   ['Terminal cursor', <Terminal lines={['Ready.']} instant />],
   ['Terrain flicker', <Terrain speed={0} flicker />],
@@ -74,6 +76,7 @@ const getTrace = () => document.querySelector('.fr-Scope__trace').getAttribute('
 
 test.each([
   ['Planet', <Planet />, getCanvas],
+  ['Radar', <Radar />, getCanvas],
   ['Terrain', <Terrain />, getCanvas],
   ['Scope voice', <Scope />, getTrace],
 ])('%s drawing', async (_, element, getDrawing) => {

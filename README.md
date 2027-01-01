@@ -41,6 +41,7 @@ See [the live Storybook](https://edwardbryant.github.io/react-futuristic-retro-u
 | `ProgressModules`                    | Progress as a grid of squares that fill in a scattered order           |
 | `ProgressTravel`                     | Progress as a ship traveling between two planets                       |
 | `PulsatingText`                      | Text that slowly pulses, for highly important messages                 |
+| [`Radar`](#radar)                    | A round radar screen with a sweeping line that lights up blips         |
 | `Rating`                             | A score as a row of boxes, such as 6/10                                |
 | `RatingGroup`                        | Stacks several `Rating`s so they line up                               |
 | [`Scope`](#scope)                    | A glowing oscilloscope trace, for decoration, data or live sound       |
@@ -210,7 +211,7 @@ const color = getComputedStyle(element).getPropertyValue('--fr-theme-300').trim(
 
 Two hooks help your components sound and move like the library's:
 
-- `useSound()` returns a function that plays a sound: `click`, `hover`, `slide`, `turn`,
+- `useSound()` returns a function that plays a sound: `click`, `hover`, `slide`, `turn`, `ping`,
   `progress`, `complete` or `line`. It follows the app's [`SoundProvider`](#sounds), and is silent without one. Pass `false` to
   turn it off, such as from your component's own `sound` prop.
 - `useReducedMotion()` returns `true` for people who prefer reduced motion. Use it for movement made
@@ -710,6 +711,36 @@ import { Planet } from 'react-futuristic-retro-ui';
 `title`, `accessibleLabel` and `border`, its height, and how it treats reduced motion are the same as for
 [`Terrain`](#terrain).
 
+## Radar
+
+`Radar` is a round radar screen in a patterned border. A line sweeps around it, and lights up each blip as it
+passes:
+
+```jsx
+import { Radar } from 'react-futuristic-retro-ui';
+
+<Radar
+  title="Sector 7"
+  accessibleLabel="Radar: 2 ships nearby"
+  blips={[
+    { angle: 40, distance: 0.7, label: 'Sulaco' },
+    { angle: 250, distance: 0.85 },
+  ]}
+/>
+```
+
+- `angle` is in degrees clockwise from the top, and `distance` is from `0` (the center) to `1` (the edge).
+- To move the blips, pass new ones. The sweep carries on as they change.
+- `width` sets how wide and tall it is, which is `240` pixels unless you change it.
+- `speed` is `1` by default, which takes 4 seconds to sweep around once. `0` holds still, and a negative
+  speed goes the other way.
+- Inside a [`SoundProvider`](#sounds), it pings each time it sweeps around. Set `sound={false}` to stop that.
+
+Screen readers can't see the blips or their labels, so say what it has found in the `accessibleLabel`.
+
+`flicker` adds a brightness flicker, and `grayscale` shows everything inside the border in gray. For people
+who prefer reduced motion, the line holds still and every blip stays lit.
+
 ## Links
 
 To make a `Button` or `IconButton` go to another page, give it an `href`. It looks the same, but is a
@@ -820,13 +851,13 @@ import { SoundProvider } from 'react-futuristic-retro-ui/sounds';
 Buttons, including `TextInput`'s clear button, then play a sound on hover (mouse only) and on
 click, and so does `PanelSwitcher`'s list. `SingleSelect` clicks as its menu opens and when an option is chosen. `ProgressBasic`, `ProgressModules` and `ProgressTravel` play one as they progress, and
 another when they're complete. `Terminal` plays one as each line appears, and the faders and `Knob` click
-as they move. Browsers block audio until the user first clicks or presses a key, so earlier
+as they move. `Radar` pings each time it sweeps around. Browsers block audio until the user first clicks or presses a key, so earlier
 sounds are silent. Each of the three progress components has its own built-in sound for when it's
 complete, and `ProgressModules` has its own for progress too, but your own files replace them for all three.
-Progress, fader and knob sounds play 25% quieter than the `volume` you set, including your own files.
+Progress, fader, knob and radar sounds play 25% quieter than the `volume` you set, including your own files.
 
 To use your own audio files, pass their URLs in `sounds`, as `click`, `hover`,
-`slide`, `turn`, `progress`, `complete` or `line`. Leave one out to keep the built-in sound, or set it to
+`slide`, `turn`, `ping`, `progress`, `complete` or `line`. Leave one out to keep the built-in sound, or set it to
 `null` to turn it off:
 
 ```jsx

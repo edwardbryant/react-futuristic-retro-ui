@@ -17,6 +17,7 @@ import {
   Panel,
   PanelSwitcher,
   ProgressBasic,
+  Radar,
   SingleSelect,
   Terminal,
   TextInput,
@@ -68,6 +69,7 @@ export const CorrectUses = () => {
       <Knob accessibleLabel="Volume" />
       <Knob aria-labelledby="volume-heading" />
       <TextInput id="ship" />
+      <Radar blips={[{ angle: 40, distance: 0.7 }, { angle: 90, distance: 1, label: 'Sulaco' }]} />
       <Dialog open title="Dock" onClose={() => undefined} variant="accent" footer={<Button>Dock</Button>}>Ready</Dialog>
       <PanelSwitcher title="Systems" defaultSelected="cargo" onChange={(id) => id?.trim()}><Panel id="cargo" title="Cargo" /></PanelSwitcher>
       <SingleSelect title="Airlock" name="airlock" options={['Cargo', 2, { value: 3, label: 'Medical', disabled: true }]} onChange={(event) => event.target.value.trim()} />

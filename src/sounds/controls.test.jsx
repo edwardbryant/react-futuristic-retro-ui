@@ -1,5 +1,5 @@
 import { expect, test, vi } from 'vitest';
-import { FaderHorizontal, FaderVertical, Knob } from '../index';
+import { FaderHorizontal, FaderVertical, Knob, Radar } from '../index';
 import { renderForTest } from '../helpers/renderForTest';
 import { SoundContext } from './SoundContext';
 
@@ -51,4 +51,28 @@ test.each([
     moveTo(value);
     expect(play, `at ${value}`).toHaveBeenCalledTimes(times);
   });
+});
+
+test.each([
+  ['forward', { speed: 8 }, true],
+  ['backward', { speed: -8 }, true],
+  ['not when still', { speed: 0 }, false],
+  ['not with sound off', { speed: 8, sound: false }, false],
+])('Radar pings after each full turn: %s', async (_, props, pings) => {
+  const play = vi.fn();
+  renderForTest(
+    <SoundContext.Provider value={play}>
+      <Radar {...props} />
+    </SoundContext.Provider>,
+  );
+  // At this speed, a turn takes half a second
+  await new Promise((resolve) => { setTimeout(resolve, 250); });
+  expect(play).not.toHaveBeenCalled();
+  if (pings) {
+    await expect.poll(() => play.mock.calls.length, { timeout: 4000 }).toBeGreaterThanOrEqual(2);
+    expect(play).toHaveBeenCalledWith('ping');
+  } else {
+    await new Promise((resolve) => { setTimeout(resolve, 700); });
+    expect(play).not.toHaveBeenCalled();
+  }
 });

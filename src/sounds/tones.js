@@ -49,6 +49,12 @@ const tones = {
     { type: 'noise', cutoff: 450, length: 0.03, rise: 0.001, level: 2.1, sharp: true },
   ],
   progress: createRattle(),
+  // Radar's sweep going once around: a deep, round sonar ping, then one soft echo
+  ping: [
+    { type: 'sine', from: 262, to: 256, rise: 0.025, length: 0.75, level: 0.35, sharp: true },
+    { type: 'sine', from: 524, to: 512, rise: 0.02, length: 0.35, level: 0.07, sharp: true },
+    { type: 'sine', from: 258, to: 252, rise: 0.06, length: 0.5, level: 0.087, sharp: true, delay: 0.3 },
+  ],
   // ProgressBasic's complete sound: two quick, dry clacks, the second a little lower, like a switchboard
   relay: [0, 0.09].flatMap((delay, index) => [
     { type: 'noise', cutoff: 3500, length: 0.008, rise: 0.001, level: 1, sharp: true, delay },
