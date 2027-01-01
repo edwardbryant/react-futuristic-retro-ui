@@ -31,11 +31,11 @@ const READ_COLOR = "const color = getComputedStyle(element).getPropertyValue('--
 
 /* A sentence or two about each theme, shown between its name and its example. Empty ones aren't shown. */
 const DESCRIPTIONS = {
-  steel: 'Steel is inspired by the basic bluish-white digital displays used for numerous alarm clocks, as well as the super-cool car stereos of the 1980\'s and 1990\'s. This also provides a more color neutral option that doesn\'t feel as strong as the other themes. It is also worth noting that the use of grayscale in certain components (e.g., ImageBox, Terrain) doesn\'t work as well in this theme given the color similarity',
-  amber: 'Amber is inspired by the terminals and early PC\'s of the 1980\'s. Amber monitors were much more common in Europe while their green cousin was more popular in North America.',
+  steel: 'Steel is inspired by the basic bluish-white digital displays used for numerous alarm clocks, as well as the super-cool car stereos of the 1980\'s and 1990\'s. This also provides a more color-neutral option that doesn\'t feel as strong as the other themes. It is also worth noting that the use of grayscale in certain components (e.g., ImageBox, Terrain) doesn\'t work as well in this theme given the color similarity.',
+  amber: 'Amber is inspired by the terminals and early PCs of the 1980\'s. Amber monitors were much more common in Europe while their green cousin was more popular in North America.',
   matrix: 'Matrix is inspired by the classic green console color made famous by the Matrix (as well as every "Hacker" scene in any movie). This theme fits what most people expect to see when you mention a monochrome user interface.',
-  nostromo: 'Nostromo is inspired by the blue interfaces seen in Alien and Alien: Earth. The name of the theme gets its name from Alien, as it is the name of the spaceship in that movie',
-  nixie: 'Nixie is inspired by the orange-redish colors of nixie tubes, which are those vintage cold-cathode neon readout tubes used to display numbers on electronic gear before the LED came along in the 1970\'s.',
+  nostromo: 'Nostromo is inspired by the blue interfaces seen in Alien and Alien: Earth. The theme gets its name from Alien, as it is the name of the spaceship in that movie.',
+  nixie: 'Nixie is inspired by the orange-reddish colors of nixie tubes, which are those vintage cold-cathode neon readout tubes used to display numbers on electronic gear before the LED came along in the 1970\'s.',
 };
 
 /* From lightest to darkest */
