@@ -1,4 +1,4 @@
-/* For the changelog and design foundations pages. Content styles the text, and this lays out the page. */
+/* For the changelog, design foundations and themes pages. Content styles the text, and this lays out the page. */
 .TextPage__content {
   box-sizing: border-box;
   max-width: 1080px;
@@ -14,6 +14,10 @@
 
 .TextPage__content h2 {
   margin-top: 56px;
+  font-size: 2rem;
+}
+
+.TextPage__wide h2 {
   font-size: 2rem;
 }
 
@@ -36,6 +40,21 @@
   padding: 0 0.3em;
   background: var(--fr-theme-300);
   color: var(--fr-theme-black);
+}
+
+/* As wide as the text, but for something other than text */
+.TextPage__wide {
+  box-sizing: border-box;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 var(--fr-space-4);
+}
+
+.TextPage__cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr));
+  gap: var(--fr-space-3);
+  margin-top: var(--fr-space-4);
 }
 
 .TextPage__comingSoon {

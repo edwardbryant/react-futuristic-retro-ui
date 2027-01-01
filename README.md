@@ -112,20 +112,8 @@ Every component and its props are in the
 
 ## Themes
 
-Steel is the default. To use another theme, set `data-fr-theme` on `<html>`, or
-on any element to theme just that part of the page:
-
-```html
-<html data-fr-theme="amber">
-```
-
-Available themes: `steel`, `amber`, `matrix`, `nostromo`, `nixie`. Click the image to see them
-in the live Storybook:
-
-[![The same panel of colors, progress bars and buttons in each of the five themes: gray-blue steel, yellow amber, green matrix, cyan nostromo and orange nixie](docs/themes.png)](https://edwardbryant.github.io/react-futuristic-retro-ui/?path=/story/themes-all-themes--all-themes)
-
-Every component follows the theme, except `CrtScreen`'s frame, which looks the same in all of
-them.
+There are five color themes. The [Themes page](https://edwardbryant.github.io/react-futuristic-retro-ui/?path=/story/themes--themes) in
+Storybook shows them all, and explains how to choose one.
 
 ## Customizing styles
 
@@ -191,26 +179,8 @@ theme:
 }
 ```
 
-Each color has a role:
-
-| Variable           | Used for                                         |
-| ------------------ | ------------------------------------------------ |
-| `--fr-theme-100`   | Brightest highlights, focused or active text     |
-| `--fr-theme-200`   | Headings, hover text, glows                      |
-| `--fr-theme-300`   | Main text, borders, fills                        |
-| `--fr-theme-400`   | Secondary text, quieter borders                  |
-| `--fr-theme-500`   | Dividers and inactive parts (too dark for text)  |
-| `--fr-theme-600`   | Panel and button backgrounds (too dark for text) |
-| `--fr-theme-black` | Page background                                  |
-
-For a see-through color, use `rgb(from var(--fr-theme-300) r g b / 25%)`.
-
-To use a color in JavaScript, such as for a canvas or chart, read it from an element inside the
-themed part of the page. Read it again if the theme changes:
-
-```js
-const color = getComputedStyle(element).getPropertyValue('--fr-theme-300').trim();
-```
+The [Themes page](https://edwardbryant.github.io/react-futuristic-retro-ui/?path=/story/themes--themes) says what each
+color is for, and how to use one in JavaScript.
 
 Two hooks help your components sound and move like the library's:
 

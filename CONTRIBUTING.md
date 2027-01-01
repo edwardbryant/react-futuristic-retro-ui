@@ -55,8 +55,7 @@ Create `src/components/MyThing/` with `MyThing.jsx`, `MyThing.module.css`,
 1. In `src/styles/tokens.css`, add a color scale with the same steps as the others, then a
    `[data-fr-theme="mytheme"]` block that uses it. The comments give each step's role and
    contrast. Colors used for text need a contrast of 4.5 or more.
-2. Add it to `.storybook/themes.js`, so it's in Storybook's theme menu and stories.
-3. Add its name to the list of themes in the README.
+2. Add it to `.storybook/themes.js`, so it's in Storybook's theme menu and on the Themes page.
 
 ### Code style
 
@@ -114,7 +113,7 @@ that click something with a sound too, as it would play each time someone opened
 
 The `title` in the stories file sets its group in Storybook, such as
 `Components/Button`. Components go in `Components`, which Storybook sorts by name. The other
-groups are `Demos`, `Icons`, `Sounds` and `Themes`.
+groups are `Demos`, `Icons` and `Sounds`.
 
 Each story on a Docs page has a "Show code" button. If a story uses a demo component or
 other story-only code, write the example yourself in `parameters.docs.source.code`, or hide

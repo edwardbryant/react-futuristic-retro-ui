@@ -5,12 +5,12 @@ const config = {
   staticDirs: [{ from: '../src/styles/fonts', to: '/fonts' }],
   addons: ['@storybook/addon-docs', '@storybook/addon-vitest', '@storybook/addon-a11y'],
   // Sorts the groups, and the components in each, by name, except that Welcome, Design
-  // Foundations and Changelog are first, and Themes and Components are the last two groups. Stories
-  // keep the order in their file.
+  // Foundations, Themes and Changelog are first, and Components is the last group. Stories keep the
+  // order in their file.
   storySorts: [
     {
       method: 'alphabetical',
-      order: ['Welcome', 'Design Foundations', 'Changelog', '*', 'Themes', 'Components'],
+      order: ['Welcome', 'Design Foundations', 'Themes', 'Changelog', '*', 'Components'],
     },
   ],
   framework: {

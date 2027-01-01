@@ -33,7 +33,7 @@ const RESOURCES = [
     title: 'Themes',
     text: 'Five color themes, from amber to nixie. Switch between them with the Theme menu in the toolbar.',
     link: 'See the themes',
-    page: '/docs/themes-all-themes--docs',
+    page: '/story/themes--themes',
   },
   {
     title: 'Icons',
