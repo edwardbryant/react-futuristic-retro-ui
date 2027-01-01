@@ -75,7 +75,7 @@ See [the live Storybook](https://edwardbryant.github.io/react-futuristic-retro-u
 
 **Hooks**
 
-- [`useHotkey`](#hotkeys) runs a function when a key is pressed.
+- [`useHotkey`](https://edwardbryant.github.io/react-futuristic-retro-ui/?path=/docs/components-button--docs) runs a function when a key is pressed.
 - [`useReducedMotion`](#building-your-own-components) says whether someone prefers less movement.
 - [`useSound`](#building-your-own-components) plays the library's sounds from your own components.
 - [`useToasts`](https://edwardbryant.github.io/react-futuristic-retro-ui/?path=/docs/components-toaststack--docs) keeps the list of toasts for a `ToastStack`.
@@ -371,24 +371,6 @@ To turn sounds off for just one component, set `sound={false}` on it:
 ```
 
 To change the sound of just one button, wrap it in a `SoundProvider` of its own.
-
-## Hotkeys
-
-Button's `hotkey` prop only shows a label. To make the key work, use the
-`useHotkey` hook with the same key:
-
-```jsx
-import { Button, useHotkey } from 'react-futuristic-retro-ui';
-
-useHotkey('F2', handleSave, { enabled: !saving });
-
-<Button hotkey="F2" loading={saving} onClick={handleSave}>Save</Button>
-```
-
-It works anywhere on the page. If two parts of the page use the same key, such as
-a dialog over a form, set `enabled: false` on the one that shouldn't respond.
-While someone is typing in a field, only `ESC`, F keys, and `CTRL` or `CMD`
-combinations work.
 
 ## Contributing
 

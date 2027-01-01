@@ -7,9 +7,34 @@ import blipSound from '../../sounds/files/blip.wav';
 import { withSounds } from '../../sounds/examples/withSounds';
 import Button from './Button';
 
+/* The text at the top of the Docs page, in place of the component's own comment */
+const DESCRIPTION = `
+A text button for actions, with an optional icon, hotkey label and loading state. With an \`href\`, it's a link
+that looks the same. Also accepts all native \`<button>\` attributes.
+
+### Hotkeys
+
+The \`hotkey\` prop only shows a label. To make the key work, use the \`useHotkey\` hook with the same key:
+
+~~~jsx
+import { Button, useHotkey } from 'react-futuristic-retro-ui';
+
+useHotkey('F2', handleSave, { enabled: !saving });
+
+<Button hotkey="F2" loading={saving} onClick={handleSave}>Save</Button>
+~~~
+
+It works anywhere on the page. If two parts of the page use the same key, such as a dialog over a form, set
+\`enabled: false\` on the one that shouldn't respond. While someone is typing in a field, only \`ESC\`, F keys,
+and \`CTRL\` or \`CMD\` combinations work.
+`;
+
 const meta = {
   title: 'Components/Button',
   component: Button,
+  parameters: {
+    docs: { description: { component: DESCRIPTION } },
+  },
   args: { children: 'Launch' },
   argTypes: {
     variant: {
