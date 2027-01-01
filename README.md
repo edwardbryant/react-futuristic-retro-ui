@@ -57,9 +57,7 @@ See [the live Storybook](https://edwardbryant.github.io/react-futuristic-retro-u
 
 **Icons**
 
-`AddIcon`, `CheckIcon`, `ChevronDownIcon`, `ChevronLeftIcon`, `ChevronRightIcon`,
-`ChevronUpIcon`, `CloseIcon`, `InfoIcon`, `SoundOffIcon`, `SoundOnIcon` and `WarningIcon`. See
-[Icons](#icons) for how to use them.
+Pixel icons that match the size and color of the text around them. See [Icons](#icons).
 
 **Hooks**
 
@@ -849,22 +847,8 @@ import { Tooltip } from 'react-futuristic-retro-ui';
 
 ## Icons
 
-Icons match the size and color of the text around them, and accept any `<svg>` attribute:
-
-```jsx
-import { CloseIcon, SoundOffIcon } from 'react-futuristic-retro-ui';
-
-<CloseIcon />
-<SoundOffIcon width={32} height={32} aria-label="Muted" />
-```
-
-Screen readers skip an icon unless it has an `aria-label`.
-
-To put an icon before a button's text, pass it as `icon`:
-
-```jsx
-<Button icon={<AddIcon />}>Add crew</Button>
-```
+The library includes a set of pixel icons. The [Icons page](https://edwardbryant.github.io/react-futuristic-retro-ui/?path=/story/icons--icons) in
+Storybook shows them all, and explains how to use them.
 
 ## Sounds
 

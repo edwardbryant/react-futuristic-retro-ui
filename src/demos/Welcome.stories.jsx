@@ -39,7 +39,7 @@ const RESOURCES = [
     title: 'Icons',
     text: 'Pixel icons that match the size and color of the text around them.',
     link: 'See the icons',
-    page: '/docs/icons-all-icons--docs',
+    page: '/story/icons--icons',
   },
   {
     title: 'Sounds',

@@ -114,7 +114,7 @@ that click something with a sound too, as it would play each time someone opened
 
 The `title` in the stories file sets its group in Storybook, such as
 `Components/Button`. Components go in `Components`, which Storybook sorts by name. The other
-groups are `Demos`, `Icons` and `Sounds`.
+groups are `Demos` and `Sounds`.
 
 Each story on a Docs page has a "Show code" button. If a story uses a demo component or
 other story-only code, write the example yourself in `parameters.docs.source.code`, or hide

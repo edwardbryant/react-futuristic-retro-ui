@@ -1,4 +1,4 @@
-/* For the changelog, design foundations and themes pages. Content styles the text, and this lays out the page. */
+/* For the changelog, design foundations, themes and icons pages. Content styles the text, and this lays out the page. */
 .TextPage__content {
   box-sizing: border-box;
   max-width: 1080px;
@@ -58,6 +58,25 @@
   box-sizing: border-box;
   max-width: 560px;
   margin: var(--fr-space-4) auto 0;
+}
+
+.TextPage__icons {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: var(--fr-space-3);
+  margin: var(--fr-space-4) 0 0;
+  padding: 0;
+  color: var(--fr-theme-300);
+  font-family: var(--fr-font-display);
+  list-style: none;
+}
+
+.TextPage__icons li {
+  display: grid;
+  justify-items: center;
+  gap: var(--fr-space-3);
+  padding: var(--fr-space-3);
+  border: 2px solid var(--fr-theme-500);
 }
 
 .TextPage__comingSoon {
