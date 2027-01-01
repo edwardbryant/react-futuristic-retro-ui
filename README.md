@@ -856,11 +856,6 @@ import { Tooltip } from 'react-futuristic-retro-ui';
   always off for people who prefer reduced motion.
 - `accessibleLabel` names the icon for screen readers, which then read the text in the box.
 
-## Icons
-
-The library includes a set of pixel icons. The [Icons page](https://edwardbryant.github.io/react-futuristic-retro-ui/?path=/story/icons--icons) in
-Storybook shows them all, and explains how to use them.
-
 ## Sounds
 
 Sounds are optional and off by default. To turn them on, wrap your app in
