@@ -34,6 +34,10 @@ new minor version, such as 0.7.0, can include changes that affect your app. Thos
   airlock for `ProgressModules` and a motor stopping for `ProgressTravel`.
 - The focus ring is closer to `Button`, `IconButton`, `SlideSwitch` and the faders.
 
+### Fixed
+
+- Pressing Escape to close a `Tooltip` no longer closes a dialog around it too.
+
 ## [0.9.0] - 2026-12-31
 
 ### Added
