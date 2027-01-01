@@ -29,6 +29,36 @@ const IN_BUTTON = '<Button icon={<AddIcon />}>Add crew</Button>';
 
 const IN_ICON_BUTTON = '<IconButton accessibleLabel="Close"><CloseIcon /></IconButton>';
 
+const CUSTOM_ICON = `const DownloadIcon = (props) => (
+  <svg
+    viewBox="0 0 24 24"
+    width="1em"
+    height="1em"
+    fill="currentColor"
+    aria-hidden="true"
+    {...props}
+  >
+    <path d="M11 2h2v12h-2V2ZM7 10h2v2H7v-2ZM9 12h2v2H9v-2ZM13 12h2v2h-2v-2ZM15 10h2v2h-2v-2ZM11 14h2v2h-2v-2ZM4 18h16v2H4v-2Z" />
+  </svg>
+);`;
+
+const CUSTOM_IN_BUTTONS = `<Button icon={<DownloadIcon />}>Download</Button>
+<IconButton accessibleLabel="Download"><DownloadIcon /></IconButton>`;
+
+/* The same as CUSTOM_ICON, so the page can show it working */
+const DownloadIcon = (props) => (
+  <svg
+    viewBox="0 0 24 24"
+    width="1em"
+    height="1em"
+    fill="currentColor"
+    aria-hidden="true"
+    {...props}
+  >
+    <path d="M11 2h2v12h-2V2ZM7 10h2v2H7v-2ZM9 12h2v2H9v-2ZM13 12h2v2h-2v-2ZM15 10h2v2h-2v-2ZM11 14h2v2h-2v-2ZM4 18h16v2H4v-2Z" />
+  </svg>
+);
+
 /* Comes from the icons directory's exports, so new ones appear automatically */
 const Gallery = () => (
   <ul className={styles.TextPage__icons}>
@@ -71,6 +101,27 @@ const IconsPage = () => (
         <p>For a button with only an icon, put the icon inside an <code>IconButton</code>. Its <code>accessibleLabel</code> says what the button does, so the icon doesn&apos;t need an <code>aria-label</code>:</p>
         <pre><code>{IN_ICON_BUTTON}</code></pre>
         <IconButton accessibleLabel="Close"><CloseIcon /></IconButton>
+      </section>
+      <section>
+        <h2>Using Custom Icons</h2>
+        <p>You can use your own icons in <code>Button</code> and <code>IconButton</code>, or ones from another icon library. Make each one a component that returns an <code>&lt;svg&gt;</code>:</p>
+        <pre><code>{CUSTOM_ICON}</code></pre>
+        <p>Then use it in the same way as the library&apos;s icons:</p>
+        <pre><code>{CUSTOM_IN_BUTTONS}</code></pre>
+        <p style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+          <Button icon={<DownloadIcon />}>Download</Button>
+          <IconButton accessibleLabel="Download"><DownloadIcon /></IconButton>
+        </p>
+        <h3>What Makes an Icon Compatible</h3>
+        <ul>
+          <li><strong>An inline SVG.</strong> An <code>&lt;img&gt;</code> can&apos;t follow the theme&apos;s color, and <code>IconButton</code> only sizes an <code>&lt;svg&gt;</code>. That has to be directly inside the button, so don&apos;t wrap it in another element.</li>
+          <li><strong>The color of the text.</strong> Use <code>currentColor</code> for the <code>fill</code>, or for the <code>stroke</code> if the icon is made of lines. The icon then follows the theme, and stays visible when the button fills with color on hover. Remove any fixed colors from the shapes inside it.</li>
+          <li><strong>A width and height of 1em.</strong> <code>Button</code> then shows it at the right size for its text. <code>IconButton</code> sets the size itself.</li>
+          <li><strong>A square viewBox.</strong> Without a <code>viewBox</code>, the icon is cropped instead of scaled. The library&apos;s icons use <code>0 0 24 24</code>, with about 2 units of empty space around the shape. Match that so yours look the same size.</li>
+          <li><strong>Hidden from screen readers.</strong> Add <code>aria-hidden=&quot;true&quot;</code>, as the button&apos;s text or <code>accessibleLabel</code> already says what it does.</li>
+        </ul>
+        <p>To match the pixel style as well, draw the icon from squares of 2 by 2 units on the 24 by 24 grid, without curves or diagonal lines. Both buttons show icons at 24 pixels by default, which keeps those squares sharp.</p>
+        <p>If you don&apos;t want to draw your own, we recommend <a href="https://pixelarticons.com/">Pixelarticons</a>, where the library&apos;s icons came from, as it has <strong>more than 1,000 free 24 x 24 icons</strong> to pick from.</p>
       </section>
       <section>
         <Content font="readable">
