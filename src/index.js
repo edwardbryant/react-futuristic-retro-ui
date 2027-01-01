@@ -22,6 +22,7 @@ export * from './components/ProgressTravel';
 export * from './components/PulsatingText';
 export * from './components/Rating';
 export * from './components/Scope';
+export * from './components/SingleSelect';
 export * from './components/SlideSwitch';
 export * from './components/SpecList';
 export * from './components/Terminal';

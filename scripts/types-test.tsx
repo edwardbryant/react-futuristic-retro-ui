@@ -15,6 +15,7 @@ import {
   Meter,
   Panel,
   ProgressBasic,
+  SingleSelect,
   Terminal,
   TextInput,
   useHotkey,
@@ -65,6 +66,7 @@ export const CorrectUses = () => {
       <Knob accessibleLabel="Volume" />
       <Knob aria-labelledby="volume-heading" />
       <TextInput id="ship" />
+      <SingleSelect title="Airlock" name="airlock" options={['Cargo', 2, { value: 3, label: 'Medical', disabled: true }]} onChange={(event) => event.target.value.trim()} />
 
       {/* A handler can return something, which is ignored */}
       <Terminal lines={['Ready', { text: 'OK', type: 'response' }]} onCommand={(command) => command.trim()} />
@@ -98,6 +100,8 @@ export const Mistakes = () => {
       <ImageBox src="/cat.png" />
       {/* @ts-expect-error The items are required */}
       <List />
+      {/* @ts-expect-error The options are required */}
+      <SingleSelect title="Airlock" />
       {/* @ts-expect-error Not a number */}
       <Meter title="Oxygen" value="18" />
       {/* @ts-expect-error Not a side to warn on */}

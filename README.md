@@ -42,6 +42,7 @@ See [the live Storybook](https://edwardbryant.github.io/react-futuristic-retro-u
 | `Rating`                             | A score as a row of boxes, such as 6/10                                |
 | `RatingGroup`                        | Stacks several `Rating`s so they line up                               |
 | [`Scope`](#scope)                    | A glowing oscilloscope trace, for decoration, data or live sound       |
+| [`SingleSelect`](#single-select)     | A field for choosing one option from a menu, to match `TextInput`      |
 | `SlideSwitch`                        | An on/off switch with a sliding tab and an indicator light             |
 | `SpecList`                           | A list of labels and their values, such as a ship's specifications     |
 | [`Terminal`](#terminal)              | Output that appears line by line, with an optional command line        |
@@ -302,8 +303,8 @@ These two props mean the same thing on every component that has them:
 ```
 
 Controls and readings, such as `Knob` and `Meter`, need one or the other. If both are missing, there's a
-warning in the console during development. TypeScript catches it too, except for `TextInput`, which can
-have its own `<label htmlFor>` instead.
+warning in the console during development. TypeScript catches it too, except for `TextInput` and
+`SingleSelect`, which can have their own `<label htmlFor>` instead.
 
 ## Ids
 
@@ -571,6 +572,31 @@ It takes the same `min`, `max`, `step`, `unit` and `formatValue` as the [faders]
 of `small`, `medium` or `large`. The page doesn't scroll while someone turns the knob that way. If
 people might do that by mistake, set `scroll={false}`.
 
+## Single select
+
+`SingleSelect` is a field that opens a menu of options. It matches `TextInput`, with the same sizes, `title`,
+`instructions` and `error`.
+
+```jsx
+import { SingleSelect } from 'react-futuristic-retro-ui';
+
+<SingleSelect
+  title="Airlock"
+  options={[
+    { value: 'cargo', label: 'Cargo airlock' },
+    { value: 'medical', label: 'Medical airlock', disabled: true },
+  ]}
+  onChange={(event) => setAirlock(event.target.value)}
+/>
+```
+
+- `options` can also be a list of text, such as `['Earth', 'Mars']`, if the values are the same as the labels.
+- `defaultValue` is the option it starts with. To keep track of the value yourself, use `value` and `onChange`.
+- In a form, give it a `name`. `required` stops the form being sent until an option is chosen.
+
+The arrow keys, Home and End move through the menu, and typing the start of an option goes to it. Enter,
+Space or Tab chooses it, and Escape closes the menu.
+
 ## Terrain
 
 `Terrain` is a bordered box with an endless flight over wireframe hills:
@@ -728,7 +754,7 @@ import { SoundProvider } from 'react-futuristic-retro-ui/sounds';
 ```
 
 Buttons, including `TextInput`'s clear button, then play a sound on hover (mouse only) and on
-click. `ProgressBasic`, `ProgressModules` and `ProgressTravel` play one as they progress, and
+click. `SingleSelect` clicks as its menu opens and when an option is chosen. `ProgressBasic`, `ProgressModules` and `ProgressTravel` play one as they progress, and
 another when they're complete. `Terminal` plays one as each line appears, and the faders and `Knob` click
 as they move. Browsers block audio until the user first clicks or presses a key, so earlier
 sounds are silent. Each of the three progress components has its own built-in sound for when it's

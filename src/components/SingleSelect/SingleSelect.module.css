@@ -1,0 +1,184 @@
+/*
+ * The title, instructions, field and error use TextInput's classes too, so the two always match. These
+ * are only the parts that differ.
+ */
+.SingleSelect {
+  --arrow-space: 1.75em;
+}
+
+.SingleSelect .SingleSelect__button {
+  padding-inline-end: calc(var(--padding-inline) + var(--arrow-space));
+  cursor: pointer;
+  text-align: start;
+}
+
+/* Keeps the text clear of the prompt, by the same amount as in TextInput */
+.SingleSelect--hasPrompt .SingleSelect__button {
+  padding-inline-start: calc(var(--padding-inline) - 2px + 1.375em);
+}
+
+.SingleSelect__text,
+.SingleSelect__placeholder {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* A little brighter than TextInput's, which is hard to read over the glow */
+.SingleSelect__placeholder {
+  color: color-mix(in srgb, var(--fr-theme-400) 75%, var(--fr-theme-300));
+}
+
+/* On top of the button, but clicks go through to it */
+.SingleSelect__arrow {
+  position: absolute;
+  inset: 0 var(--padding-inline) 0 auto;
+  width: 1.25em;
+  height: 1.25em;
+  margin-block: auto;
+  color: var(--fr-theme-300);
+  pointer-events: none;
+}
+
+/* Under the button, where the browser points its message if nothing was chosen */
+.SingleSelect__value {
+  position: absolute;
+  inset: 0;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* MENU */
+
+/* Browsers hide it until it's opened, so only set display while it's open. useMenu.js sets its position. */
+.SingleSelect__menu {
+  position: fixed;
+  inset: auto;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  overflow: hidden auto;
+  border: 2px solid var(--fr-theme-100);
+  border-radius: var(--fr-radius);
+  background: var(--fr-theme-black);
+  color: var(--fr-theme-300);
+  font-family: var(--fr-font-display);
+  font-size: inherit;
+  letter-spacing: 0.04em;
+  scrollbar-color: var(--fr-theme-400) transparent;
+  animation: single-select-open 120ms ease-out;
+}
+
+/* Shares the field's border on the side where they meet */
+.SingleSelect__menu[data-side="bottom"] {
+  border-top: 0;
+}
+
+.SingleSelect__menu[data-side="top"] {
+  border-bottom: 0;
+  animation-name: single-select-open-up;
+}
+
+.SingleSelect__option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--fr-space-2);
+  padding: max(6px, 0.375em) var(--padding-inline);
+  line-height: 1.2;
+  cursor: pointer;
+}
+
+/* Lines the options up with the text in the field */
+.SingleSelect--hasPrompt .SingleSelect__option {
+  padding-inline-start: calc(var(--padding-inline) - 2px + 1.375em);
+}
+
+.SingleSelect__optionText {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.SingleSelect__check {
+  flex: none;
+  width: 1.25em;
+  height: 1.25em;
+}
+
+.SingleSelect__option[aria-selected="true"] {
+  color: var(--fr-theme-100);
+}
+
+.SingleSelect__option[aria-disabled="true"] {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.SingleSelect__menu .SingleSelect__option--active {
+  background: var(--fr-theme-300);
+  color: var(--fr-theme-black);
+  text-shadow: none;
+}
+
+/* The glow's 12px is left out of the clipping */
+@keyframes single-select-open {
+  from { clip-path: inset(0 -12px 100%); }
+  to { clip-path: inset(0 -12px -12px); }
+}
+
+@keyframes single-select-open-up {
+  from { clip-path: inset(100% -12px 0); }
+  to { clip-path: inset(-12px -12px 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .SingleSelect__menu {
+    animation: none;
+  }
+}
+
+/* GLOW, the same as TextInput's */
+
+.SingleSelect--blur .SingleSelect__button {
+  box-shadow:
+    0 0 6px rgb(from var(--fr-theme-300) r g b / 25%),
+    inset 0 0 12px rgb(from var(--fr-theme-400) r g b / 15%);
+  text-shadow: 0 0 4px rgb(from var(--fr-theme-300) r g b / 35%);
+}
+
+.SingleSelect--blur .SingleSelect__button:focus {
+  box-shadow:
+    0 0 10px rgb(from var(--fr-theme-300) r g b / 60%),
+    inset 0 0 12px rgb(from var(--fr-theme-400) r g b / 22%);
+}
+
+.SingleSelect--blur .SingleSelect__menu {
+  box-shadow: 0 0 10px rgb(from var(--fr-theme-300) r g b / 60%);
+}
+
+.SingleSelect--blur .SingleSelect__arrow {
+  filter: drop-shadow(0 0 3px rgb(from var(--fr-theme-300) r g b / 45%));
+}
+
+/* STATES */
+
+.SingleSelect .SingleSelect__button:disabled {
+  cursor: not-allowed;
+}
+
+.SingleSelect__button[aria-expanded="true"] + .SingleSelect__arrow {
+  scale: 1 -1;
+}
+
+/* The browser can go to the hidden input after its message, so the field shows the focus for it */
+.SingleSelect__value:focus + .SingleSelect__button {
+  border-color: var(--fr-theme-100);
+  outline: 1px solid var(--fr-theme-100);
+}
