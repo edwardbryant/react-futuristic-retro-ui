@@ -12,6 +12,8 @@ new minor version, such as 0.7.0, can include changes that affect your app. Thos
 
 ### Added
 
+- `DigitalReadout`, which shows a number in a bordered box with seven-segment digits, like an old digital
+  clock.
 - `FaderHorizontal`, `FaderVertical` and `Knob` make a sound as they move, inside a `SoundProvider`. In the
   provider's `sounds`, it's `slide` for the faders and `turn` for `Knob`. Set `sound` to `false` on one to
   turn it off.

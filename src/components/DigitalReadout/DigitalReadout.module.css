@@ -1,0 +1,67 @@
+.DigitalReadout {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--fr-space-1);
+  max-width: 100%;
+  color: var(--fr-theme-200);
+  font: 1rem/1.2 var(--fr-font-display);
+  letter-spacing: 0.04em;
+}
+
+/* The same height as a medium Button */
+.DigitalReadout--small {
+  --height: 36px;
+  --padding: 6px;
+
+  font-size: 14px;
+}
+
+.DigitalReadout--medium {
+  --height: 58px;
+  --padding: 10px;
+}
+
+.DigitalReadout--large {
+  --height: 96px;
+  --padding: 16px;
+
+  font-size: 1.4rem;
+}
+
+.DigitalReadout__title {
+  overflow-wrap: anywhere;
+  text-transform: uppercase;
+}
+
+.DigitalReadout__box {
+  box-sizing: border-box;
+  max-width: 100%;
+  height: var(--height);
+  padding: var(--padding) calc(var(--padding) * 1.4);
+  border: 2px solid var(--fr-theme-400);
+  border-radius: var(--fr-radius);
+  background: var(--fr-theme-black);
+}
+
+/* Its width follows from its height. In a narrow space, the digits shrink to fit. */
+.DigitalReadout__digits {
+  display: block;
+  max-width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.DigitalReadout__unlit {
+  fill: var(--fr-theme-600);
+}
+
+.DigitalReadout__lit {
+  fill: var(--fr-theme-300);
+}
+
+/* GLOW */
+
+.DigitalReadout--blur .DigitalReadout__lit {
+  filter: drop-shadow(0 0 4px rgb(from var(--fr-theme-300) r g b / 70%));
+}

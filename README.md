@@ -17,36 +17,37 @@ See [the live Storybook](https://edwardbryant.github.io/react-futuristic-retro-u
 
 **Components**
 
-| Component                    | What it is                                                         |
-| ---------------------------- | ------------------------------------------------------------------ |
-| `AlertBanner`                | A full-width message with an icon, from success to urgent          |
-| [`Background`](#backgrounds) | A faint grid, dots, stars or 3D floor behind a section or page     |
-| `Button`                     | A text button with an optional icon, hotkey label and loader       |
-| [`Content`](#text)           | Styles plain HTML, such as headings, paragraphs and lists          |
-| [`CrtScreen`](#crt-screen)   | A full-window CRT monitor with a frame and screen effects          |
-| `Divider`                    | A line between sections, with an optional label                    |
-| [`FaderHorizontal`](#faders) | A slider that moves left and right, such as for panning sound      |
-| [`FaderVertical`](#faders)   | A slider that moves up and down, such as for volume                |
-| `IconButton`                 | A compact button that shows only an icon                           |
-| `ImageBox`                   | A framed image with an optional caption and screen effects         |
-| [`Knob`](#knob)              | A round dial that turns by scrolling or dragging, such as for gain |
-| `List`                       | A list with square bullets and an optional heading                 |
-| [`Meter`](#meter)            | A reading such as fuel, with marks and warnings at set levels      |
-| `Panel`                      | A bordered box with an optional header, actions and footer         |
-| [`Planet`](#planet)          | A box with a spinning wireframe planet, for decoration             |
-| `ProgressBasic`              | A progress bar in a single row, with a title and percentage        |
-| `ProgressModules`            | Progress as a grid of squares that fill in a scattered order       |
-| `ProgressTravel`             | Progress as a ship traveling between two planets                   |
-| `PulsatingText`              | Text that slowly pulses, for highly important messages             |
-| `Rating`                     | A score as a row of boxes, such as 6/10                            |
-| `RatingGroup`                | Stacks several `Rating`s so they line up                           |
-| [`Scope`](#scope)            | A glowing oscilloscope trace, for decoration, data or live sound   |
-| `SlideSwitch`                | An on/off switch with a sliding tab and an indicator light         |
-| `SpecList`                   | A list of labels and their values, such as a ship's specifications |
-| [`Terminal`](#terminal)      | Output that appears line by line, with an optional command line    |
-| [`Terrain`](#terrain)        | A box with an endless flight over wireframe hills, for decoration  |
-| `TextInput`                  | A single-line text field with an optional title and error message  |
-| [`Tooltip`](#tooltip)        | An info icon that opens a box of text when clicked                 |
+| Component                            | What it is                                                             |
+| ------------------------------------ | ---------------------------------------------------------------------- |
+| `AlertBanner`                        | A full-width message with an icon, from success to urgent              |
+| [`Background`](#backgrounds)         | A faint grid, dots, stars or 3D floor behind a section or page         |
+| `Button`                             | A text button with an optional icon, hotkey label and loader           |
+| [`Content`](#text)                   | Styles plain HTML, such as headings, paragraphs and lists              |
+| [`CrtScreen`](#crt-screen)           | A full-window CRT monitor with a frame and screen effects              |
+| [`DigitalReadout`](#digital-readout) | A number in a box, in the seven-segment digits of an old digital clock |
+| `Divider`                            | A line between sections, with an optional label                        |
+| [`FaderHorizontal`](#faders)         | A slider that moves left and right, such as for panning sound          |
+| [`FaderVertical`](#faders)           | A slider that moves up and down, such as for volume                    |
+| `IconButton`                         | A compact button that shows only an icon                               |
+| `ImageBox`                           | A framed image with an optional caption and screen effects             |
+| [`Knob`](#knob)                      | A round dial that turns by scrolling or dragging, such as for gain     |
+| `List`                               | A list with square bullets and an optional heading                     |
+| [`Meter`](#meter)                    | A reading such as fuel, with marks and warnings at set levels          |
+| `Panel`                              | A bordered box with an optional header, actions and footer             |
+| [`Planet`](#planet)                  | A box with a spinning wireframe planet, for decoration                 |
+| `ProgressBasic`                      | A progress bar in a single row, with a title and percentage            |
+| `ProgressModules`                    | Progress as a grid of squares that fill in a scattered order           |
+| `ProgressTravel`                     | Progress as a ship traveling between two planets                       |
+| `PulsatingText`                      | Text that slowly pulses, for highly important messages                 |
+| `Rating`                             | A score as a row of boxes, such as 6/10                                |
+| `RatingGroup`                        | Stacks several `Rating`s so they line up                               |
+| [`Scope`](#scope)                    | A glowing oscilloscope trace, for decoration, data or live sound       |
+| `SlideSwitch`                        | An on/off switch with a sliding tab and an indicator light             |
+| `SpecList`                           | A list of labels and their values, such as a ship's specifications     |
+| [`Terminal`](#terminal)              | Output that appears line by line, with an optional command line        |
+| [`Terrain`](#terrain)                | A box with an endless flight over wireframe hills, for decoration      |
+| `TextInput`                          | A single-line text field with an optional title and error message      |
+| [`Tooltip`](#tooltip)                | An info icon that opens a box of text when clicked                     |
 
 **Icons**
 
@@ -474,6 +475,27 @@ import { Meter } from 'react-futuristic-retro-ui';
 
 Screen readers can read the value and its level, but don't announce when it changes. If people need to
 act right away, show an `AlertBanner` too.
+
+## Digital readout
+
+`DigitalReadout` shows a number in a bordered box, with digits made of seven segments like an old digital
+clock.
+
+```jsx
+import { DigitalReadout } from 'react-futuristic-retro-ui';
+
+<DigitalReadout title="Altitude" value={1984} digits={6} />
+<DigitalReadout title="Ship time" value="12:45" size="large" />
+```
+
+- `digits` is the fewest digits to have room for. Set it to the longest number you expect, so the box stays
+  the same size. A minus sign takes up one, but dots and colons don't.
+- `leadingZeros` fills the empty digits with zeros, such as `001984`.
+- `value` can also be text, such as `"3.50"` or `"12:45"`. It can have digits, spaces and `-`, `.`, `,` or
+  `:`. Anything else is left blank.
+- `size` is `small`, `medium` or `large`. `small` is as tall as a medium `Button`.
+
+Screen readers can read the number, but don't announce when it changes.
 
 ## Scope
 

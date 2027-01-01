@@ -7,6 +7,7 @@ import { useRef } from 'react';
 import {
   AddIcon,
   Button,
+  DigitalReadout,
   IconButton,
   ImageBox,
   Knob,
@@ -57,6 +58,8 @@ export const CorrectUses = () => {
       <ImageBox ref={figure} src="/cat.png" alt="Jones" width="50%" />
       <List items={['Ore', <b key="fuel">Fuel</b>]} />
       <Meter title="Oxygen" value={18} titleWidth={150} thresholds={[50, { value: 25, warn: 'below', type: 'urgent' }]} />
+      <DigitalReadout title="Altitude" value={1984} />
+      <DigitalReadout accessibleLabel="Ship time" value="12:45" />
       <ProgressBasic title="Loading" value={undefined} titleWidth="10em" />
       {/* Something other than a title can name it */}
       <Knob accessibleLabel="Volume" />
