@@ -24,7 +24,7 @@ const ITEMS = [
 const GetInvolved = () => (
   <>
     <Divider variant="accent" />
-    <LinkCards title="Get involved" items={ITEMS} variant="bracket" />
+    <LinkCards title="Get Involved" items={ITEMS} variant="bracket" />
   </>
 );
 
