@@ -71,7 +71,7 @@ See [the live Storybook](https://edwardbryant.github.io/react-futuristic-retro-u
 
 **Icons**
 
-* 11 pixel [icons](#icons) that match the size and color of the text around them.
+* 11 pixel [icons](https://edwardbryant.github.io/react-futuristic-retro-ui/?path=/story/icons--icons) that match the size and color of the text around them.
 
 **Hooks**
 
