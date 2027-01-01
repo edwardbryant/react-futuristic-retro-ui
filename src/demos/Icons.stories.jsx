@@ -50,28 +50,33 @@ const IconsPage = () => (
     </Background>
     <Divider variant="accent" />
     <Content font="readable" className={styles.TextPage__content}>
-      <h2>Using an Icon</h2>
-      <p>Icons match the size and color of the text around them, and accept any <code>&lt;svg&gt;</code> attribute:</p>
-      <pre><code>{BASIC}</code></pre>
-      <p>
-        <CloseIcon />{' '}
-        <SoundOffIcon width={32} height={32} aria-label="Muted" />
-      </p>
-      <p>Screen readers skip an icon unless it has an <code>aria-label</code>.</p>
-      <p>To put an icon before a button&apos;s text, pass it as <code>icon</code>:</p>
-      <pre><code>{IN_BUTTON}</code></pre>
-      <Button icon={<AddIcon />}>Add crew</Button>
-    </Content>
-    <section className={styles.TextPage__wide}>
-      <Content font="readable">
-        <h2>Currently Available Icons</h2>
-        <p>Import each one by the name below it.</p>
-      </Content>
-      <Gallery />
-    </section>
-    <Content font="readable" className={styles.TextPage__content}>
-      <h2>Credits</h2>
-      <p>The icons are from <a href="https://pixelarticons.com">Pixelarticons</a>, made by <a href="https://x.com/halfmage">Halfmage</a>. They have <a href="https://github.com/edwardbryant/react-futuristic-retro-ui/blob/main/src/icons/PIXELARTICONS-LICENSE.txt">their own license</a>.</p>
+      <section>
+        <h2>Using the Icon Component</h2>
+        <p>Icons match the size and color of the text around them, and accept any <code>&lt;svg&gt;</code> attribute:</p>
+        <pre><code>{BASIC}</code></pre>
+        <p>
+          <CloseIcon />{' '}
+          <SoundOffIcon width={32} height={32} aria-label="Muted" />
+        </p>
+        <p>Remember screen readers skip an icon unless it has an <code>aria-label</code>.</p>
+      </section>
+      <section>
+        <h2>Adding Icons to Button Components</h2>
+        <p>To put an icon before the text on a Button component, pass it as <code>icon</code>:</p>
+        <pre><code>{IN_BUTTON}</code></pre>
+        <Button icon={<AddIcon />}>Add crew</Button>
+      </section>
+      <section>
+        <Content font="readable">
+          <h2>Currently Available Icons</h2>
+          <p>Import each one by the name below it.</p>
+        </Content>
+        <Gallery />
+      </section>
+      <section>
+        <h2>Credits</h2>
+        <p>The icons are from <a href="https://pixelarticons.com">Pixelarticons</a>, made by <a href="https://x.com/halfmage">Halfmage</a>. They have <a href="https://github.com/edwardbryant/react-futuristic-retro-ui/blob/main/src/icons/PIXELARTICONS-LICENSE.txt">their own license</a>.</p>
+      </section>
     </Content>
     <GetInvolved />
   </main>
