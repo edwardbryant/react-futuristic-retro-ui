@@ -22,9 +22,11 @@ import {
   Terminal,
   TextInput,
   Toast,
+  ToastStack,
   useHotkey,
   useReducedMotion,
   useSound,
+  useToasts,
 } from 'react-futuristic-retro-ui';
 import type { ButtonProps, MeterProps } from 'react-futuristic-retro-ui';
 import { SoundProvider } from 'react-futuristic-retro-ui/sounds';
@@ -49,6 +51,10 @@ export const CorrectUses = () => {
   playSound('click');
   playQuietly('complete');
 
+  const { toasts, addToast, removeToast } = useToasts();
+  const toastId: number = addToast('Saved', { duration: 5000, variant: 'accent' });
+  removeToast(toastId);
+
   return (
     <SoundProvider volume={0.3} sounds={{ click: null, hover: '/hover.wav' }}>
       {/* Native attributes, and events with the right element */}
@@ -72,6 +78,8 @@ export const CorrectUses = () => {
       <TextInput id="ship" />
       <Radar blips={[{ angle: 40, distance: 0.7 }, { angle: 90, distance: 1, label: 'Sulaco' }]} />
       <Toast duration={5000} onClick={(event) => event.currentTarget.form} onClose={() => undefined}>Saved</Toast>
+      <ToastStack toasts={toasts} onClose={removeToast} position="bottom-left" />
+      <ToastStack toasts={[{ id: 'new', message: <b>New</b>, onClick: (event) => event.currentTarget.form }]} onClose={(id) => id} />
       <Dialog open title="Dock" onClose={() => undefined} variant="accent" footer={<Button>Dock</Button>}>Ready</Dialog>
       <PanelSwitcher title="Systems" defaultSelected="cargo" onChange={(id) => id?.trim()}><Panel id="cargo" title="Cargo" /></PanelSwitcher>
       <SingleSelect title="Airlock" name="airlock" options={['Cargo', 2, { value: 3, label: 'Medical', disabled: true }]} onChange={(event) => event.target.value.trim()} />
@@ -96,6 +104,8 @@ export const Mistakes = () => {
     <>
       {/* @ts-expect-error Not one of the variants */}
       <Button variant="fancy" />
+      {/* @ts-expect-error The message is missing */}
+      <ToastStack toasts={[{ id: 1 }]} onClose={() => {}} />
       {/* @ts-expect-error No such prop */}
       <Button colour="red" />
       {/* @ts-expect-error Only links have a target */}

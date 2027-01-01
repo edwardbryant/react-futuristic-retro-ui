@@ -10,7 +10,7 @@ const LONGEST_FRAME_MS = 250;
  * A short message that something happened, with a blinking dot. It has a close button, or a small timer
  * if it has a `duration`. The parts that can be clicked invert when the mouse is over them. It doesn't
  * hide itself: your app shows it, and removes it in `onClose`. Also accepts all native `<div>`
- * attributes.
+ * attributes. To show toasts in a corner of the window, use `ToastStack`.
  *
  * @param {object} props
  * @param {import('react').ReactNode} [props.children] The message. Keep it to a few words

@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useState } from 'react';
 import { expect, fn } from 'storybook/test';
 import { withSounds } from '../../sounds/examples/withSounds';
 import { Button } from '../Button';
@@ -130,53 +130,6 @@ export const LongMessage = {
     children: 'The cargo bay doors have been open for more than 10 minutes',
     style: { maxWidth: 360 },
   },
-};
-
-const MESSAGES = ['1 new message', 'Course saved', 'Airlock sealed', 'Signal found'];
-
-const StackDemo = () => {
-  const [toasts, setToasts] = useState([]);
-  const nextId = useRef(0);
-
-  const add = () => {
-    const id = nextId.current;
-    nextId.current += 1;
-    setToasts((current) => [...current, { id, text: MESSAGES[id % MESSAGES.length] }]);
-  };
-  const remove = (id) => setToasts((current) => current.filter((toast) => toast.id !== id));
-
-  return (
-    <div style={{ position: 'relative', minHeight: 260 }}>
-      <Button onClick={add}>Add a toast</Button>
-      <div style={{ position: 'absolute', top: 0, right: 0, display: 'grid', justifyItems: 'end', gap: 8 }}>
-        {toasts.map(({ id, text }) => (
-          <Toast key={id} duration={5000} onClose={() => remove(id)}>{text}</Toast>
-        ))}
-      </div>
-    </div>
-  );
-};
-
-/** Your app decides where they go. Here, new ones are added to a list in the corner. */
-export const InACorner = {
-  args: {
-    onClose: undefined,
-  },
-  parameters: {
-    controls: { disable: true },
-    docs: {
-      source: {
-        code: `import { Toast } from 'react-futuristic-retro-ui';
-
-<div style={{ position: 'fixed', top: 16, right: 16, display: 'grid', justifyItems: 'end', gap: 8 }}>
-  {toasts.map(({ id, text }) => (
-    <Toast key={id} duration={5000} onClose={() => remove(id)}>{text}</Toast>
-  ))}
-</div>`,
-      },
-    },
-  },
-  render: () => <StackDemo />,
 };
 
 export const WithoutBlur = {

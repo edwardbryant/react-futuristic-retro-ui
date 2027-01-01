@@ -13,6 +13,7 @@ new minor version, such as 0.7.0, can include changes that affect your app. Thos
 ### Added
 
 - `Toast`, a short message with a blinking dot, which can be clicked, and closed by hand or by a timer.
+- `ToastStack`, which shows toasts in a corner of the window, and a `useToasts` hook to keep the list.
 - `Radar`, a round radar screen with a sweeping line that lights up blips from your data.
   Inside a `SoundProvider`, it makes a `ping` each time it sweeps around.
 - `Dialog`, a window over the page for a question or a short form.

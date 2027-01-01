@@ -52,6 +52,7 @@ See [the live Storybook](https://edwardbryant.github.io/react-futuristic-retro-u
 | [`Terrain`](#terrain)                | A box with an endless flight over wireframe hills, for decoration      |
 | `TextInput`                          | A single-line text field with an optional title and error message      |
 | [`Toast`](#toast)                    | A short message with a blinking dot, which can close by itself         |
+| [`ToastStack`](#toast)               | A corner of the window for toasts, with a limit on how many show       |
 | [`Tooltip`](#tooltip)                | An info icon that opens a box of text when clicked                     |
 
 **Icons**
@@ -65,6 +66,7 @@ See [the live Storybook](https://edwardbryant.github.io/react-futuristic-retro-u
 - [`useHotkey`](#hotkeys) runs a function when a key is pressed.
 - [`useReducedMotion`](#building-your-own-components) says whether someone prefers less movement.
 - [`useSound`](#building-your-own-components) plays the library's sounds from your own components.
+- [`useToasts`](#toast) keeps the list of toasts for a `ToastStack`.
 
 **Sounds**
 
@@ -568,15 +570,36 @@ const Inbox = ({ openMessage }) => {
 - `variant` is `default`, or `accent` for diagonal stripes that stand out more.
 - `active={false}` makes the dot dim and steady. It doesn't blink for people who prefer reduced motion either.
 
-It appears wherever you put it. For a list of them in the corner, put them in an element of your own:
+It appears wherever you put it. To show toasts in a corner of the window, use `ToastStack`, with `useToasts`
+to keep the list:
 
 ```jsx
-<div style={{ position: 'fixed', top: 16, right: 16, display: 'grid', justifyItems: 'end', gap: 8 }}>
-  {toasts.map(({ id, text }) => (
-    <Toast key={id} duration={5000} onClose={() => remove(id)}>{text}</Toast>
-  ))}
-</div>
+import { Button, ToastStack, useToasts } from 'react-futuristic-retro-ui';
+
+const App = () => {
+  const { toasts, addToast, removeToast } = useToasts();
+  const save = () => addToast('Course saved', { duration: 5000 });
+
+  return (
+    <>
+      <Button onClick={save}>Save course</Button>
+      <ToastStack toasts={toasts} onClose={removeToast} />
+    </>
+  );
+};
 ```
+
+- `addToast` takes the message and any of `Toast`'s props, and returns an `id` you can give to `removeToast`.
+- `position` is `top-right`, `top-left`, `bottom-right` or `bottom-left`.
+- `limit` is how many show at once, which is 3 unless you change it. Newer ones wait for room, and their time
+  doesn't start until they're shown.
+- Leave the stack on the page while it's empty, as screen readers only announce what's added to something
+  already there.
+- To keep it inside something else, such as a `CrtScreen`, put both in an element with `position: relative`,
+  and set `style={{ position: 'absolute' }}` on the stack.
+
+To keep the list yourself, leave out `useToasts`, and pass `toasts` as an array like
+`[{ id: 1, message: 'Course saved', duration: 5000 }]`. An open `Dialog` covers the toasts.
 
 Some people need longer to read, so don't use `duration` for anything they can't find again later.
 
