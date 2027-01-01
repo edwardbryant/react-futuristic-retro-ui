@@ -43,6 +43,8 @@ const Tooltip = ({
 
     const handleKeyDown = (event) => {
       if (event.key !== 'Escape') return;
+      // Stops the same press closing a Dialog around it
+      event.preventDefault();
       // Otherwise the focus would be lost along with the box, such as from a link in it
       if (box.contains(document.activeElement)) button.focus();
       setIsOpen(false);
