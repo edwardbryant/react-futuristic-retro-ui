@@ -20,9 +20,44 @@ const ToastDemo = ({ onClose, ...args }) => {
   );
 };
 
+/* The text at the top of the Docs page, in place of the component's own comment */
+const DESCRIPTION = `
+A short message that something happened, with a blinking dot. Your app shows it, and removes it
+in \`onClose\`:
+
+~~~jsx
+import { useState } from 'react';
+import { Toast } from 'react-futuristic-retro-ui';
+
+const Inbox = ({ openMessage }) => {
+  const [isShown, setIsShown] = useState(true);
+
+  return isShown && (
+    <Toast onClick={openMessage} onClose={() => setIsShown(false)}>1 new message</Toast>
+  );
+};
+~~~
+
+- \`onClick\` makes the message a button, which inverts when the mouse is over it. It doesn't close the toast, so do that in it too if you want to.
+- \`duration\` closes it by itself after that many milliseconds, such as \`duration={5000}\`. A small timer
+  replaces the close button, and shows how long is left. Time stops while the mouse or keyboard focus is on
+  it, or the browser tab is hidden.
+- \`variant\` is \`default\`, or \`accent\` for diagonal stripes that stand out more.
+- \`active={false}\` makes the dot dim and steady. It doesn't blink for people who prefer reduced motion either.
+
+It appears wherever you put it. To show toasts in a corner of the window, use [\`ToastStack\`](?path=/docs/components-toaststack--docs).
+
+Some people need longer to read, so don't use \`duration\` for anything they can't find again later.
+
+Also accepts all native \`<div>\` attributes.
+`;
+
 const meta = {
   title: 'Components/Toast',
   component: Toast,
+  parameters: {
+    docs: { description: { component: DESCRIPTION } },
+  },
   args: {
     children: '1 new message',
     onClose: fn(),

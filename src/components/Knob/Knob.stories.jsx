@@ -3,9 +3,38 @@ import { expect, fireEvent, fn, userEvent } from 'storybook/test';
 import { withSounds } from '../../sounds/examples/withSounds';
 import Knob from './Knob';
 
+/* The text at the top of the Docs page, in place of the component's own comment */
+const DESCRIPTION = `
+A round dial, like the volume knob on an amplifier. People can scroll over it, drag it up or
+down, or use the arrow keys:
+
+~~~jsx
+import { Knob } from 'react-futuristic-retro-ui';
+
+<Knob title="Drive" defaultValue={62} unit="%" />
+<Knob title="Gain" min={-60} max={6} value={gain} onChange={(event) => setGain(event.target.valueAsNumber)} />
+~~~
+
+- \`min\` and \`max\` set the scale, which is from \`0\` to \`100\` unless you change it. \`step\` is the smallest
+  change, which is \`1\` by default.
+- \`unit\` is shown right after the value. For anything else, \`formatValue\` returns the text to show, such
+  as \`\`(value) => (value === 0 ? 'Off' : \`\${value} dB\`)\`\`.
+- \`size\` is \`small\`, \`medium\` or \`large\`.
+
+The page doesn't scroll while someone scrolls over the knob to turn it. If people might do that by mistake, set
+\`scroll={false}\`.
+
+Give it a \`title\`, or an \`accessibleLabel\` if there's no visible text. It's an \`<input type="range">\` underneath,
+so it works in forms, and also accepts all native \`<input>\` attributes, such as \`disabled\` and \`name\`.
+\`className\` and \`style\` go on the box around it.
+`;
+
 const meta = {
   title: 'Components/Knob',
   component: Knob,
+  parameters: {
+    docs: { description: { component: DESCRIPTION } },
+  },
   args: { title: 'Volume', defaultValue: 62, unit: '%' },
   argTypes: {
     title: {

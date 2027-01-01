@@ -6,9 +6,42 @@ import { Meter } from '../Meter';
 import { Panel } from '../Panel';
 import Content from './Content';
 
+/* The text at the top of the Docs page, in place of the component's own comment */
+const DESCRIPTION = `
+Text in a \`Panel\` or \`CrtScreen\` already has the library's font and color. To style headings, links,
+lists and other plain HTML too, or text that's somewhere else, put it in \`Content\`:
+
+~~~jsx
+<Content>
+  <h2>Mission log</h2>
+  <p>We lost contact with <strong>Kepler Dock</strong>. See the <a href="/log">full log</a>.</p>
+</Content>
+~~~
+
+For long text, \`font="readable"\` uses a plain font that's easier to read. Headings keep the display
+font. To use a font of your own, set \`--fr-font-readable\`.
+
+It works with HTML from Markdown or a CMS as well. Only use HTML that you trust, or clean it first, as it
+can run scripts:
+
+~~~jsx
+<Content font="readable" dangerouslySetInnerHTML={{ __html: html }} />
+~~~
+
+To split it into parts, put each in a \`<section>\`, which adds space between them.
+
+Components inside it keep their own look, and any style of your own beats it. Paragraphs and lists are at
+most 75 characters wide, so lines stay easy to read. To change that, set \`max-width\` on them.
+
+Also accepts all native \`<div>\` attributes.
+`;
+
 const meta = {
   title: 'Components/Content',
   component: Content,
+  parameters: {
+    docs: { description: { component: DESCRIPTION } },
+  },
   args: {
     children: (
       <>

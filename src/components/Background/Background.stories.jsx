@@ -9,9 +9,51 @@ const content = (
   </div>
 );
 
+/* The text at the top of the Docs page, in place of the component's own comment */
+const DESCRIPTION = `
+Draws a faint pattern behind its content: \`grid\` (the default), \`dots\`,
+\`stars\` or \`3d-grid\`, a floor along the bottom that stretches away to a horizon.
+Use it for a section, or for the whole page with \`fullPage\`:
+
+~~~jsx
+import { Background } from 'react-futuristic-retro-ui';
+
+<Background variant="stars" fullPage>
+  <App />
+</Background>
+~~~
+
+The pattern is see-through, so it goes on top of any background color you set. To make it
+fainter or brighter, set \`shade\` to one of the theme's colors, from \`600\` (the darkest) to \`100\`
+(the brightest). The default is \`500\`.
+
+\`Panel\` has its own \`background\` prop, which takes the same patterns and draws them behind the
+panel's body, but not its header or footer:
+
+~~~jsx
+<Panel title="Scanner" background="grid" backgroundShade={400}>…</Panel>
+~~~
+
+Inside a \`CrtScreen\`, turn off the screen's own padding so the pattern reaches its edges, and
+use \`minHeight\` instead of \`fullPage\`:
+
+~~~jsx
+<CrtScreen padded={false}>
+  <Background variant="grid" style={{ minHeight: '100%', padding: 24 }}>
+    <App />
+  </Background>
+</CrtScreen>
+~~~
+
+Also accepts all native \`<div>\` attributes.
+`;
+
 const meta = {
   title: 'Components/Background',
   component: Background,
+  parameters: {
+    docs: { description: { component: DESCRIPTION } },
+  },
   args: {
     children: content,
     style: { minHeight: 300, padding: 24 },

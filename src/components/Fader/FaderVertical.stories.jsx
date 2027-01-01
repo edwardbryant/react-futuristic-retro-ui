@@ -3,9 +3,34 @@ import { expect, fireEvent, fn, userEvent } from 'storybook/test';
 import { withSounds } from '../../sounds/examples/withSounds';
 import FaderVertical from './FaderVertical';
 
+/* The text at the top of the Docs page, in place of the component's own comment */
+const DESCRIPTION = `
+A slider that moves up and down, like a volume control on a mixing desk. People can drag it, click the track or use the arrow
+keys:
+
+~~~jsx
+import { FaderVertical } from 'react-futuristic-retro-ui';
+
+<FaderVertical title="Volume" defaultValue={72} unit="%" />
+~~~
+
+- \`min\` and \`max\` set the scale, which is from \`0\` to \`100\` unless you change it. \`step\` is the smallest
+  change, which is \`1\` by default.
+- \`unit\` is shown right after the value. For anything else, \`formatValue\` returns the text to show, such
+  as \`\`(value) => (value === 0 ? 'Off' : \`\${value} dB\`)\`\`.
+- The track is 130 pixels long unless you set a height.
+
+Give it a \`title\`, or an \`accessibleLabel\` if there's no visible text. It's an \`<input type="range">\` underneath,
+so it works in forms, and also accepts all native \`<input>\` attributes, such as \`disabled\` and \`name\`.
+\`className\` and \`style\` go on the box around it.
+`;
+
 const meta = {
   title: 'Components/FaderVertical',
   component: FaderVertical,
+  parameters: {
+    docs: { description: { component: DESCRIPTION } },
+  },
   args: { title: 'Volume', defaultValue: 72, unit: '%' },
   argTypes: {
     title: {

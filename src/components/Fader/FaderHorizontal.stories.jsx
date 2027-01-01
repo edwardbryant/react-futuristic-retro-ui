@@ -3,9 +3,38 @@ import { expect, fireEvent, fn, userEvent } from 'storybook/test';
 import { withSounds } from '../../sounds/examples/withSounds';
 import FaderHorizontal from './FaderHorizontal';
 
+/* The text at the top of the Docs page, in place of the component's own comment */
+const DESCRIPTION = `
+A slider that moves left and right, like a crossfader on a mixing desk. People can drag it, click the track or use the arrow
+keys:
+
+~~~jsx
+import { FaderHorizontal } from 'react-futuristic-retro-ui';
+
+<FaderHorizontal
+  title="Crossfade"
+  value={mix}
+  onChange={(event) => setMix(event.target.valueAsNumber)}
+/>
+~~~
+
+- \`min\` and \`max\` set the scale, which is from \`0\` to \`100\` unless you change it. \`step\` is the smallest
+  change, which is \`1\` by default.
+- \`unit\` is shown right after the value. For anything else, \`formatValue\` returns the text to show, such
+  as \`\`(value) => (value === 0 ? 'Off' : \`\${value} dB\`)\`\`.
+- It fills the width it's given.
+
+Give it a \`title\`, or an \`accessibleLabel\` if there's no visible text. It's an \`<input type="range">\` underneath,
+so it works in forms, and also accepts all native \`<input>\` attributes, such as \`disabled\` and \`name\`.
+\`className\` and \`style\` go on the box around it.
+`;
+
 const meta = {
   title: 'Components/FaderHorizontal',
   component: FaderHorizontal,
+  parameters: {
+    docs: { description: { component: DESCRIPTION } },
+  },
   args: { title: 'Crossfade', defaultValue: 72, unit: '%' },
   argTypes: {
     title: {

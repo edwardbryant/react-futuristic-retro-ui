@@ -34,22 +34,22 @@ See [the live Storybook](https://edwardbryant.github.io/react-futuristic-retro-u
 | Component                            | What it is                                                             |
 | ------------------------------------ | ---------------------------------------------------------------------- |
 | `AlertBanner`                        | A full-width message with an icon, from success to urgent              |
-| [`Background`](#backgrounds)         | A faint grid, dots, stars or 3D floor behind a section or page         |
+| [`Background`](https://edwardbryant.github.io/react-futuristic-retro-ui/?path=/docs/components-background--docs) | A faint grid, dots, stars or 3D floor behind a section or page         |
 | `Button`                             | A text button with an optional icon, hotkey label and loader           |
-| [`Content`](#text)                   | Styles plain HTML, such as headings, paragraphs and lists              |
-| [`CrtScreen`](#crt-screen)           | A full-window CRT monitor with a frame and screen effects              |
-| [`Dialog`](#dialog)                  | A window over the page, for a question or a short form                 |
-| [`DigitalReadout`](#digital-readout) | A number in a box, in the seven-segment digits of an old digital clock |
+| [`Content`](https://edwardbryant.github.io/react-futuristic-retro-ui/?path=/docs/components-content--docs) | Styles plain HTML, such as headings, paragraphs and lists              |
+| [`CrtScreen`](https://edwardbryant.github.io/react-futuristic-retro-ui/?path=/docs/components-crtscreen--docs) | A full-window CRT monitor with a frame and screen effects              |
+| [`Dialog`](https://edwardbryant.github.io/react-futuristic-retro-ui/?path=/docs/components-dialog--docs) | A window over the page, for a question or a short form                 |
+| [`DigitalReadout`](https://edwardbryant.github.io/react-futuristic-retro-ui/?path=/docs/components-digitalreadout--docs) | A number in a box, in the seven-segment digits of an old digital clock |
 | `Divider`                            | A line between sections, with an optional label                        |
-| [`FaderHorizontal`](#faders)         | A slider that moves left and right, such as for panning sound          |
-| [`FaderVertical`](#faders)           | A slider that moves up and down, such as for volume                    |
+| [`FaderHorizontal`](https://edwardbryant.github.io/react-futuristic-retro-ui/?path=/docs/components-faderhorizontal--docs) | A slider that moves left and right, such as for panning sound          |
+| [`FaderVertical`](https://edwardbryant.github.io/react-futuristic-retro-ui/?path=/docs/components-fadervertical--docs) | A slider that moves up and down, such as for volume                    |
 | `IconButton`                         | A compact button that shows only an icon                               |
 | `ImageBox`                           | A framed image with an optional caption and screen effects             |
-| [`Knob`](#knob)                      | A round dial that turns by scrolling or dragging, such as for gain     |
+| [`Knob`](https://edwardbryant.github.io/react-futuristic-retro-ui/?path=/docs/components-knob--docs) | A round dial that turns by scrolling or dragging, such as for gain     |
 | `List`                               | A list with square bullets and an optional heading                     |
-| [`Meter`](#meter)                    | A reading such as fuel, with marks and warnings at set levels          |
+| [`Meter`](https://edwardbryant.github.io/react-futuristic-retro-ui/?path=/docs/components-meter--docs) | A reading such as fuel, with marks and warnings at set levels          |
 | `Panel`                              | A bordered box with an optional header, actions and footer             |
-| [`PanelSwitcher`](#panel-switcher)   | Shows one `Panel` at a time, with a sidebar or tabs to switch          |
+| [`PanelSwitcher`](https://edwardbryant.github.io/react-futuristic-retro-ui/?path=/docs/components-panelswitcher--docs) | Shows one `Panel` at a time, with a sidebar or tabs to switch          |
 | [`Planet`](https://edwardbryant.github.io/react-futuristic-retro-ui/?path=/docs/components-planet--docs) | A box with a spinning wireframe planet, for decoration                 |
 | `ProgressBasic`                      | A progress bar in a single row, with a title and percentage            |
 | `ProgressModules`                    | Progress as a grid of squares that fill in a scattered order           |
@@ -65,8 +65,8 @@ See [the live Storybook](https://edwardbryant.github.io/react-futuristic-retro-u
 | [`Terminal`](https://edwardbryant.github.io/react-futuristic-retro-ui/?path=/docs/components-terminal--docs) | Output that appears line by line, with an optional command line        |
 | [`Terrain`](https://edwardbryant.github.io/react-futuristic-retro-ui/?path=/docs/components-terrain--docs) | A box with an endless flight over wireframe hills, for decoration      |
 | `TextInput`                          | A single-line text field with an optional title and error message      |
-| [`Toast`](#toast)                    | A short message with a blinking dot, which can close by itself         |
-| [`ToastStack`](#toast)               | A corner of the window for toasts, with a limit on how many show       |
+| [`Toast`](https://edwardbryant.github.io/react-futuristic-retro-ui/?path=/docs/components-toast--docs) | A short message with a blinking dot, which can close by itself         |
+| [`ToastStack`](https://edwardbryant.github.io/react-futuristic-retro-ui/?path=/docs/components-toaststack--docs) | A corner of the window for toasts, with a limit on how many show       |
 | [`Tooltip`](https://edwardbryant.github.io/react-futuristic-retro-ui/?path=/docs/components-tooltip--docs) | An info icon that opens a box of text when clicked                     |
 
 **Icons**
@@ -78,7 +78,7 @@ See [the live Storybook](https://edwardbryant.github.io/react-futuristic-retro-u
 - [`useHotkey`](#hotkeys) runs a function when a key is pressed.
 - [`useReducedMotion`](#building-your-own-components) says whether someone prefers less movement.
 - [`useSound`](#building-your-own-components) plays the library's sounds from your own components.
-- [`useToasts`](#toast) keeps the list of toasts for a `ToastStack`.
+- [`useToasts`](https://edwardbryant.github.io/react-futuristic-retro-ui/?path=/docs/components-toaststack--docs) keeps the list of toasts for a `ToastStack`.
 
 **Sounds**
 
@@ -111,7 +111,7 @@ const App = () => (
 
 The stylesheet includes the font. The colors are made for dark backgrounds, so set one on your
 page, such as `background: var(--fr-theme-black)`, or put the page inside a
-[`CrtScreen`](#crt-screen).
+[`CrtScreen`](https://edwardbryant.github.io/react-futuristic-retro-ui/?path=/docs/components-crtscreen--docs).
 
 Import only the components you need. Bundlers that remove unused code, such as Vite, leave the rest
 out of your app's production build. The stylesheet is a single file, so it always includes every
@@ -320,330 +320,6 @@ const Search = () => {
   );
 };
 ```
-
-## Text
-
-Text in a `Panel` or `CrtScreen` already has the library's font and color. To style headings, links,
-lists and other plain HTML too, or text that's somewhere else, put it in `Content`:
-
-```jsx
-<Content>
-  <h2>Mission log</h2>
-  <p>We lost contact with <strong>Kepler Dock</strong>. See the <a href="/log">full log</a>.</p>
-</Content>
-```
-
-For long text, `font="readable"` uses a plain font that's easier to read. Headings keep the display
-font. To use a font of your own, set `--fr-font-readable`.
-
-It works with HTML from Markdown or a CMS as well. Only use HTML that you trust, or clean it first, as it
-can run scripts:
-
-```jsx
-<Content font="readable" dangerouslySetInnerHTML={{ __html: html }} />
-```
-
-To split it into parts, put each in a `<section>`, which adds space between them.
-
-Components inside it keep their own look, and any style of your own beats it. Paragraphs and lists are at
-most 75 characters wide, so lines stay easy to read. To change that, set `max-width` on them.
-
-## CRT screen
-
-`CrtScreen` fills the window with a CRT monitor: a frame around a glowing
-screen. Put the whole page inside it:
-
-```jsx
-import { CrtScreen } from 'react-futuristic-retro-ui';
-
-<CrtScreen frameVariant="black" sweep glare={false}>
-  <App />
-</CrtScreen>
-```
-
-`frameVariant` sets what the frame is made of: `metal` (the default), `white` (slightly
-dirty, yellowed plastic) or `black` (textured plastic). `outerFrameWidth` sets its width in
-pixels (30 by default, and narrower on small windows). With `0`, only the corners show.
-
-To use the screen and its effects with no frame or borders, set `hasFrame={false}`.
-
-To put a title bar or buttons on the frame, pass them as `frameContent` and position them
-yourself. `CrtScreen` sets two variables to help, which follow the frame as it narrows:
-`--fr-crt-frame-width`, and `--fr-crt-frame-gap` for the dark gap between the frame and the
-screen:
-
-```jsx
-<CrtScreen outerFrameWidth={60} frameContent={<header className="title-bar">Bridge</header>}>
-  <App />
-</CrtScreen>
-```
-
-```css
-.title-bar {
-  position: absolute;
-  top: calc(var(--fr-crt-frame-width) * 0.2);
-  left: var(--fr-crt-frame-width);
-  right: var(--fr-crt-frame-width);
-  height: calc(var(--fr-crt-frame-width) * 0.6);
-}
-```
-
-The screen has padding, and scrolls when its content is too tall. For a layout that reaches the
-screen's edges and scrolls its own parts, set `padded={false}` and `scroll={false}`, and give the
-layout `height: 100%`.
-
-Each effect has its own prop. `scanlines`, `flicker`, `vignette`, `glare` and
-`blur` are on by default, and `sweep` is off. The moving effects stop for people who prefer
-reduced motion.
-
-## Backgrounds
-
-`Background` draws a faint pattern behind its content: `grid` (the default), `dots`,
-`stars` or `3d-grid`, a floor along the bottom that stretches away to a horizon.
-Use it for a section, or for the whole page with `fullPage`:
-
-```jsx
-import { Background } from 'react-futuristic-retro-ui';
-
-<Background variant="stars" fullPage>
-  <App />
-</Background>
-```
-
-The pattern is see-through, so it goes on top of any background color you set. To make it
-fainter or brighter, set `shade` to one of the theme's colors, from `600` (the darkest) to `100`
-(the brightest). The default is `500`.
-
-`Panel` has its own `background` prop, which takes the same patterns and draws them behind the
-panel's body, but not its header or footer:
-
-```jsx
-<Panel title="Scanner" background="grid" backgroundShade={400}>…</Panel>
-```
-
-Inside a `CrtScreen`, turn off the screen's own padding so the pattern reaches its edges, and
-use `minHeight` instead of `fullPage`:
-
-```jsx
-<CrtScreen padded={false}>
-  <Background variant="grid" style={{ minHeight: '100%', padding: 24 }}>
-    <App />
-  </Background>
-</CrtScreen>
-```
-
-## Panel switcher
-
-`PanelSwitcher` shows one `Panel` at a time, with a sidebar or a row of tabs that lists them all. Put the
-`Panel`s directly inside it, and each one's `title` becomes its name in the list.
-
-```jsx
-import { Panel, PanelSwitcher } from 'react-futuristic-retro-ui';
-
-<PanelSwitcher title="Systems" defaultSelected="navigation">
-  <Panel id="life-support" title="Life support">…</Panel>
-  <Panel id="navigation" title="Navigation">…</Panel>
-</PanelSwitcher>
-```
-
-- `variant="tabs"` lists them in a single row above the panel instead, with a line from the chosen tab to
-  the panel. The row scrolls if it's too long. To stop the pulse along the line, set `pulse={false}`.
-- It starts with the first panel. To choose another, give the panels an `id` and set `defaultSelected`.
-- To change the panel from elsewhere, such as a button, keep track of it yourself with `selected` and
-  `onChange`, which gets the chosen panel's `id`.
-- `sidebarWidth` is `200` pixels unless you change it. In a narrow space, the sidebar goes above the panel.
-
-Hidden panels stay loaded, so nothing typed in them is lost. The up and down arrow keys, or left
-and right for tabs, move between panels, and so do Home and End.
-
-## Meter
-
-`Meter` shows a reading that goes up and down, such as fuel or temperature. For a task that finishes,
-use `ProgressBasic` instead.
-
-```jsx
-import { Meter } from 'react-futuristic-retro-ui';
-
-<Meter
-  title="Oxygen"
-  value={18}
-  unit="%"
-  thresholds={[
-    { value: 25, warn: 'below' },
-    { value: 10, warn: 'below', type: 'urgent' },
-  ]}
-/>
-```
-
-- `thresholds` marks each value on the bar. With `warn: 'below'` (or `'above'`), the meter gets
-  brighter and shows a warning icon while the value is past it. `type: 'urgent'` adds a striped frame
-  and a pulsing title. A plain number, such as `50`, only adds a mark.
-- `min` and `max` set the scale, which is from `0` to `100` unless you change it.
-- `unit` is shown right after the value. Start it with a space to leave a gap, such as `" kPa"`.
-- `titleWidth` lines up the bars in a stack. Set the same width on each one, such as `150`, with room for
-  the longest title. `ProgressBasic` has it too.
-
-Screen readers can read the value and its level, but don't announce when it changes. If people need to
-act right away, show an `AlertBanner` too.
-
-## Dialog
-
-`Dialog` is a window over the page, for a question or a short form. It looks like a `Panel`, and nothing
-behind it can be used until it's closed.
-
-```jsx
-import { useState } from 'react';
-import { Button, Dialog } from 'react-futuristic-retro-ui';
-
-const Cargo = () => {
-  const [isOpen, setIsOpen] = useState(false);
-  const close = () => setIsOpen(false);
-
-  return (
-    <>
-      <Button onClick={() => setIsOpen(true)}>Jettison cargo</Button>
-      <Dialog
-        open={isOpen}
-        onClose={close}
-        title="Jettison the cargo?"
-        footer={<Button autoFocus onClick={close}>Keep it</Button>}
-      >
-        <p>All 40 containers will be lost.</p>
-      </Dialog>
-    </>
-  );
-};
-```
-
-- `onClose` runs when people press the close button or Escape. Clicking outside doesn't close it, so a
-  stray click can't lose what they've typed. Without `onClose`, they have to use a button you provide.
-- `autoFocus` picks the field or button to start on. For a risky question, use the safe answer.
-- `variant` is `default` or `accent`, which look the same as `Panel`'s.
-- Whatever is in the `footer` is on the right. Set `footerAlign="left"` to move it.
-- The content is removed when it closes, so a form in it starts fresh each time.
-
-Your [hotkeys](#hotkeys) keep working behind it, so turn off any that shouldn't with `enabled: !isOpen`.
-
-## Toast
-
-`Toast` is a short message that something happened, with a blinking dot. Your app shows it, and removes it
-in `onClose`:
-
-```jsx
-import { useState } from 'react';
-import { Toast } from 'react-futuristic-retro-ui';
-
-const Inbox = ({ openMessage }) => {
-  const [isShown, setIsShown] = useState(true);
-
-  return isShown && (
-    <Toast onClick={openMessage} onClose={() => setIsShown(false)}>1 new message</Toast>
-  );
-};
-```
-
-- `onClick` makes the message a button, which inverts when the mouse is over it. It doesn't close the toast, so do that in it too if you want to.
-- `duration` closes it by itself after that many milliseconds, such as `duration={5000}`. A small timer
-  replaces the close button, and shows how long is left. Time stops while the mouse or keyboard focus is on
-  it, or the browser tab is hidden.
-- `variant` is `default`, or `accent` for diagonal stripes that stand out more.
-- `active={false}` makes the dot dim and steady. It doesn't blink for people who prefer reduced motion either.
-
-It appears wherever you put it. To show toasts in a corner of the window, use `ToastStack`, with `useToasts`
-to keep the list:
-
-```jsx
-import { Button, ToastStack, useToasts } from 'react-futuristic-retro-ui';
-
-const App = () => {
-  const { toasts, addToast, removeToast } = useToasts();
-  const save = () => addToast('Course saved', { duration: 5000 });
-
-  return (
-    <>
-      <Button onClick={save}>Save course</Button>
-      <ToastStack toasts={toasts} onClose={removeToast} />
-    </>
-  );
-};
-```
-
-- `addToast` takes the message and any of `Toast`'s props, and returns an `id` you can give to `removeToast`.
-- `position` is `top-right`, `top-left`, `bottom-right` or `bottom-left`.
-- `limit` is how many show at once, which is 3 unless you change it. Newer ones wait for room, and their time
-  doesn't start until they're shown.
-- Leave the stack on the page while it's empty, as screen readers only announce what's added to something
-  already there.
-- To keep it inside something else, such as a `CrtScreen`, put both in an element with `position: relative`,
-  and set `style={{ position: 'absolute' }}` on the stack.
-
-To keep the list yourself, leave out `useToasts`, and pass `toasts` as an array like
-`[{ id: 1, message: 'Course saved', duration: 5000 }]`. An open `Dialog` covers the toasts.
-
-Some people need longer to read, so don't use `duration` for anything they can't find again later.
-
-## Digital readout
-
-`DigitalReadout` shows a number in a bordered box, with digits made of seven segments like an old digital
-clock.
-
-```jsx
-import { DigitalReadout } from 'react-futuristic-retro-ui';
-
-<DigitalReadout title="Altitude" value={1984} digits={6} />
-<DigitalReadout title="Ship time" value="12:45" size="large" />
-```
-
-- `digits` is the fewest digits to have room for. Set it to the longest number you expect, so the box stays
-  the same size. A minus sign takes up one, but dots and colons don't.
-- `leadingZeros` fills the empty digits with zeros, such as `001984`.
-- `value` can also be text, such as `"3.50"` or `"12:45"`. It can have digits, spaces and `-`, `.`, `,` or
-  `:`. Anything else is left blank.
-- `size` is `small`, `medium` or `large`. `small` is as tall as a medium `Button`.
-
-Screen readers can read the number, but don't announce when it changes.
-
-## Faders
-
-`FaderVertical` and `FaderHorizontal` are sliders, like the ones on a mixing desk. People can drag
-them, click the track or use the arrow keys:
-
-```jsx
-import { FaderHorizontal, FaderVertical } from 'react-futuristic-retro-ui';
-
-<FaderVertical title="Volume" defaultValue={72} unit="%" />
-<FaderHorizontal
-  title="Crossfade"
-  value={mix}
-  onChange={(event) => setMix(event.target.valueAsNumber)}
-/>
-```
-
-- `min` and `max` set the scale, which is from `0` to `100` unless you change it. `step` is the smallest
-  change, which is `1` by default.
-- `unit` is shown right after the value. For anything else, `formatValue` returns the text to show, such
-  as `(value) => (value === 0 ? 'Off' : `${value} dB`)`.
-- `FaderVertical`'s track is 130 pixels long unless you set a height. `FaderHorizontal` fills the width
-  it's given.
-
-They're `<input type="range">` elements underneath, so they also accept attributes such as `name` and
-`disabled`, and work in forms.
-
-## Knob
-
-`Knob` is a round dial, like the volume knob on an amplifier. People can scroll over it, drag it up or
-down, or use the arrow keys:
-
-```jsx
-import { Knob } from 'react-futuristic-retro-ui';
-
-<Knob title="Drive" defaultValue={62} unit="%" />
-<Knob title="Gain" min={-60} max={6} value={gain} onChange={(event) => setGain(event.target.valueAsNumber)} />
-```
-
-It takes the same `min`, `max`, `step`, `unit` and `formatValue` as the [faders](#faders), and a `size`
-of `small`, `medium` or `large`. The page doesn't scroll while someone turns the knob that way. If
-people might do that by mistake, set `scroll={false}`.
 
 ## Links
 

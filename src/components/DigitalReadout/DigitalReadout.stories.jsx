@@ -3,9 +3,36 @@ import { expect } from 'storybook/test';
 import { Button } from '../Button';
 import DigitalReadout from './DigitalReadout';
 
+/* The text at the top of the Docs page, in place of the component's own comment */
+const DESCRIPTION = `
+Shows a number in a bordered box, with digits made of seven segments like an old digital
+clock.
+
+~~~jsx
+import { DigitalReadout } from 'react-futuristic-retro-ui';
+
+<DigitalReadout title="Altitude" value={1984} digits={6} />
+<DigitalReadout title="Ship time" value="12:45" size="large" />
+~~~
+
+- \`digits\` is the fewest digits to have room for. Set it to the longest number you expect, so the box stays
+  the same size. A minus sign takes up one, but dots and colons don't.
+- \`leadingZeros\` fills the empty digits with zeros, such as \`001984\`.
+- \`value\` can also be text, such as \`"3.50"\` or \`"12:45"\`. It can have digits, spaces and \`-\`, \`.\`, \`,\` or
+  \`:\`. Anything else is left blank.
+- \`size\` is \`small\`, \`medium\` or \`large\`. \`small\` is as tall as a medium \`Button\`.
+
+Screen readers can read the number, but don't announce when it changes.
+
+Also accepts all native \`<div>\` attributes.
+`;
+
 const meta = {
   title: 'Components/DigitalReadout',
   component: DigitalReadout,
+  parameters: {
+    docs: { description: { component: DESCRIPTION } },
+  },
   // Number controls without a value here start at 0 instead of the component's default
   args: {
     value: 1984,

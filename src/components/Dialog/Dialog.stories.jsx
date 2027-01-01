@@ -28,6 +28,47 @@ const DialogDemo = ({ buttonText = 'Open', footer, onClose, startsOpen = false, 
   );
 };
 
+/* The text at the top of the Docs page, in place of the component's own comment */
+const DESCRIPTION = `
+A window over the page, for a question or a short form. It looks like a \`Panel\`, and nothing
+behind it can be used until it's closed.
+
+~~~jsx
+import { useState } from 'react';
+import { Button, Dialog } from 'react-futuristic-retro-ui';
+
+const Cargo = () => {
+  const [isOpen, setIsOpen] = useState(false);
+  const close = () => setIsOpen(false);
+
+  return (
+    <>
+      <Button onClick={() => setIsOpen(true)}>Jettison cargo</Button>
+      <Dialog
+        open={isOpen}
+        onClose={close}
+        title="Jettison the cargo?"
+        footer={<Button autoFocus onClick={close}>Keep it</Button>}
+      >
+        <p>All 40 containers will be lost.</p>
+      </Dialog>
+    </>
+  );
+};
+~~~
+
+- \`onClose\` runs when people press the close button or Escape. Clicking outside doesn't close it, so a
+  stray click can't lose what they've typed. Without \`onClose\`, they have to use a button you provide.
+- \`autoFocus\` picks the field or button to start on. For a risky question, use the safe answer.
+- \`variant\` is \`default\` or \`accent\`, which look the same as \`Panel\`'s.
+- Whatever is in the \`footer\` is on the right. Set \`footerAlign="left"\` to move it.
+- The content is removed when it closes, so a form in it starts fresh each time.
+
+Your [hotkeys](https://github.com/edwardbryant/react-futuristic-retro-ui#hotkeys) keep working behind it, so turn off any that shouldn't with \`enabled: !isOpen\`.
+
+The content scrolls if it's too tall. Also accepts all native \`<dialog>\` attributes.
+`;
+
 const meta = {
   title: 'Components/Dialog',
   component: Dialog,
@@ -93,7 +134,10 @@ const meta = {
     },
   },
   parameters: {
-    docs: { canvas: { sourceState: 'none' } },
+    docs: {
+      description: { component: DESCRIPTION },
+      canvas: { sourceState: 'none' },
+    },
   },
   render: (args) => <DialogDemo {...args} />,
 };

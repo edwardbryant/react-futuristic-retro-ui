@@ -1,13 +1,67 @@
 import CrtScreen from './CrtScreen';
 import { Button } from '../Button';
 
+/* The text at the top of the Docs page, in place of the component's own comment */
+const DESCRIPTION = `
+Fills the window with a CRT monitor: a frame around a glowing
+screen. Put the whole page inside it:
+
+~~~jsx
+import { CrtScreen } from 'react-futuristic-retro-ui';
+
+<CrtScreen frameVariant="black" sweep glare={false}>
+  <App />
+</CrtScreen>
+~~~
+
+\`frameVariant\` sets what the frame is made of: \`metal\` (the default), \`white\` (slightly
+dirty, yellowed plastic) or \`black\` (textured plastic). \`outerFrameWidth\` sets its width in
+pixels (30 by default, and narrower on small windows). With \`0\`, only the corners show.
+
+To use the screen and its effects with no frame or borders, set \`hasFrame={false}\`.
+
+To put a title bar or buttons on the frame, pass them as \`frameContent\` and position them
+yourself. \`CrtScreen\` sets two variables to help, which follow the frame as it narrows:
+\`--fr-crt-frame-width\`, and \`--fr-crt-frame-gap\` for the dark gap between the frame and the
+screen:
+
+~~~jsx
+<CrtScreen outerFrameWidth={60} frameContent={<header className="title-bar">Bridge</header>}>
+  <App />
+</CrtScreen>
+~~~
+
+~~~css
+.title-bar {
+  position: absolute;
+  top: calc(var(--fr-crt-frame-width) * 0.2);
+  left: var(--fr-crt-frame-width);
+  right: var(--fr-crt-frame-width);
+  height: calc(var(--fr-crt-frame-width) * 0.6);
+}
+~~~
+
+The screen has padding, and scrolls when its content is too tall. For a layout that reaches the
+screen's edges and scrolls its own parts, set \`padded={false}\` and \`scroll={false}\`, and give the
+layout \`height: 100%\`.
+
+Each effect has its own prop. \`scanlines\`, \`flicker\`, \`vignette\`, \`glare\` and
+\`blur\` are on by default, and \`sweep\` is off. The moving effects stop for people who prefer
+reduced motion.
+
+Also accepts all native \`<div>\` attributes.
+`;
+
 const meta = {
   title: 'Components/CrtScreen',
   component: CrtScreen,
   // The component fills the whole window, so on the Docs page each story gets a window of its own
   parameters: {
     layout: 'fullscreen',
-    docs: { story: { inline: false, height: '420px' } },
+    docs: {
+      description: { component: DESCRIPTION },
+      story: { inline: false, height: '420px' },
+    },
   },
   args: {
     scroll: true,

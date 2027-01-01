@@ -9,9 +9,39 @@ import { SpecList } from '../SpecList';
 import { TextInput } from '../TextInput';
 import PanelSwitcher from './PanelSwitcher';
 
+/* The text at the top of the Docs page, in place of the component's own comment */
+const DESCRIPTION = `
+Shows one \`Panel\` at a time, with a sidebar or a row of tabs that lists them all. Put the
+\`Panel\`s directly inside it, and each one's \`title\` becomes its name in the list.
+
+~~~jsx
+import { Panel, PanelSwitcher } from 'react-futuristic-retro-ui';
+
+<PanelSwitcher title="Systems" defaultSelected="navigation">
+  <Panel id="life-support" title="Life support">…</Panel>
+  <Panel id="navigation" title="Navigation">…</Panel>
+</PanelSwitcher>
+~~~
+
+- \`variant="tabs"\` lists them in a single row above the panel instead, with a line from the chosen tab to
+  the panel. The row scrolls if it's too long. To stop the pulse along the line, set \`pulse={false}\`.
+- It starts with the first panel. To choose another, give the panels an \`id\` and set \`defaultSelected\`.
+- To change the panel from elsewhere, such as a button, keep track of it yourself with \`selected\` and
+  \`onChange\`, which gets the chosen panel's \`id\`.
+- \`sidebarWidth\` is \`200\` pixels unless you change it. In a narrow space, the sidebar goes above the panel.
+
+Hidden panels stay loaded, so nothing typed in them is lost. The up and down arrow keys, or left
+and right for tabs, move between panels, and so do Home and End.
+
+Also accepts all native \`<div>\` attributes.
+`;
+
 const meta = {
   title: 'Components/PanelSwitcher',
   component: PanelSwitcher,
+  parameters: {
+    docs: { description: { component: DESCRIPTION } },
+  },
   args: {
     title: 'Systems',
   },
