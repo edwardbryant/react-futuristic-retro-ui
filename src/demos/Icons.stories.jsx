@@ -103,7 +103,7 @@ const IconsPage = () => (
         <IconButton accessibleLabel="Close"><CloseIcon /></IconButton>
       </section>
       <section>
-        <h2>Using Custom Icons</h2>
+        <h2 id="using-custom-icons">Using Custom Icons</h2>
         <p>You can use your own icons in <code>Button</code> and <code>IconButton</code>, or ones from another icon library. Make each one a component that returns an <code>&lt;svg&gt;</code>:</p>
         <pre><code>{CUSTOM_ICON}</code></pre>
         <p>Then use it in the same way as the library&apos;s icons:</p>
@@ -126,7 +126,8 @@ const IconsPage = () => (
       <section>
         <Content font="readable">
           <h2>Currently Available Icons</h2>
-          <p>Import each one by the name below it.</p>
+          {/* Storybook opens links in the whole window, so this one needs _self to stay on the page */}
+          <p>Import each one by the name below it. The library only exports a small set, mostly the icons used in its own components, so if the one you need isn&apos;t here, see <a href="#using-custom-icons" target="_self">Using Custom Icons</a>.</p>
         </Content>
         <Gallery />
       </section>
