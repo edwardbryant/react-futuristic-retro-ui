@@ -13,6 +13,11 @@
     white-space: nowrap;
   }
 
+  /* The sidebar's story icons, in the amber theme's main color. The selected one stays white. */
+  .sidebar-item:not([data-selected="true"]) svg[type="story"] {
+    color: #ffb000;
+  }
+
   @media (prefers-color-scheme: dark) {
     .project-name {
       color: #ffb000;
