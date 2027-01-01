@@ -13,7 +13,7 @@ import { SingleSelect } from '../components/SingleSelect';
 import { SlideSwitch } from '../components/SlideSwitch';
 import { SpecList } from '../components/SpecList';
 import { Terminal } from '../components/Terminal';
-import { Toast } from '../components/Toast';
+import { ToastStack } from '../components/ToastStack';
 
 const meta = {
   title: 'Demos/Tactical Station',
@@ -175,18 +175,6 @@ const headingStyle = {
   font: '2.5rem/44px var(--fr-font-display)',
 };
 
-/* Over the page, so nothing moves when a toast comes or goes */
-const toastsStyle = {
-  position: 'fixed',
-  zIndex: 2,
-  top: 24,
-  right: 24,
-  display: 'grid',
-  justifyItems: 'end',
-  gap: 8,
-  maxWidth: 'calc(100% - 48px)',
-};
-
 const TacticalStationDemo = () => {
   const [state, dispatch] = useReducer(reduce, startState);
   const [range, setRange] = useState(100);
@@ -237,20 +225,6 @@ const TacticalStationDemo = () => {
     <Background variant="grid" shade={600} fullPage>
       <main style={pageStyle}>
         <h1 style={headingStyle}>Tactical station</h1>
-        <div style={toastsStyle}>
-          {toasts.map(({ id, text, contactId }) => (
-            <Toast
-              key={id}
-              variant={contactId ? 'accent' : 'default'}
-              // A new contact stays until they've dealt with it
-              duration={contactId ? undefined : TOAST_MS}
-              onClick={contactId ? () => handleInspect(contactId) : undefined}
-              onClose={() => dispatch({ type: 'dismiss', id })}
-            >
-              {text}
-            </Toast>
-          ))}
-        </div>
         <Divider variant="accent">
           {condition === 'Red' ? <PulsatingText>{status}</PulsatingText> : status}
         </Divider>
@@ -342,6 +316,15 @@ const TacticalStationDemo = () => {
           </div>
         </div>
       </main>
+      <ToastStack
+        toasts={toasts.map(({ id, text, contactId }) => ({
+          id,
+          message: text,
+          // A new contact stays until they've dealt with it
+          ...(contactId ? { variant: 'accent', onClick: () => handleInspect(contactId) } : { duration: TOAST_MS }),
+        }))}
+        onClose={(id) => dispatch({ type: 'dismiss', id })}
+      />
       <Dialog
         open={isAsking}
         onClose={() => setIsAsking(false)}
