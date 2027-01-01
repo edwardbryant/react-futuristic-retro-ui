@@ -13,7 +13,23 @@ See [the live Storybook](https://edwardbryant.github.io/react-futuristic-retro-u
 
 [![A spaceship control screen in the amber theme, built with the library: a journey tracker, panels, progress bars and buttons on a glowing CRT monitor](docs/screenshot.jpg)](https://edwardbryant.github.io/react-futuristic-retro-ui/?path=/story/demos-spaceship--spaceship&globals=theme:amber)
 
+## Documentation
+
+* [Welcome](https://edwardbryant.github.io/react-futuristic-retro-ui/?path=/story/welcome--welcome)
+* [Design Foundations](https://edwardbryant.github.io/react-futuristic-retro-ui/?path=/story/design-foundations--design-foundations)
+* [Themes](https://edwardbryant.github.io/react-futuristic-retro-ui/?path=/story/themes--themes)
+* [Icons](https://edwardbryant.github.io/react-futuristic-retro-ui/?path=/story/icons--icons)
+* [Changelog](https://edwardbryant.github.io/react-futuristic-retro-ui/?path=/story/changelog--changelog)
+
 ## What's included
+
+**Themes**
+
+* Steel
+* Amber
+* Matrix
+* Nostromo
+* Nixie
 
 **Components**
 
@@ -107,11 +123,6 @@ Types for TypeScript are included. Each component's props have a type too, such 
 
 Every component and its props are in the
 [Storybook](https://edwardbryant.github.io/react-futuristic-retro-ui/).
-
-## Themes
-
-There are five color themes. The [Themes page](https://edwardbryant.github.io/react-futuristic-retro-ui/?path=/story/themes--themes) in
-Storybook shows them all, and explains how to choose one.
 
 ## Customizing styles
 
