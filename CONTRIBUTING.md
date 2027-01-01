@@ -56,6 +56,7 @@ Create `src/components/MyThing/` with `MyThing.jsx`, `MyThing.module.css`,
    `[data-fr-theme="mytheme"]` block that uses it. The comments give each step's role and
    contrast. Colors used for text need a contrast of 4.5 or more.
 2. Add it to `.storybook/themes.js`, so it's in Storybook's theme menu and on the Themes page.
+3. Describe it in `DESCRIPTIONS`, in `src/demos/Themes.stories.jsx`.
 
 ### Code style
 

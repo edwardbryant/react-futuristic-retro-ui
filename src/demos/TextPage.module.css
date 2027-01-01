@@ -50,11 +50,14 @@
   padding: 0 var(--fr-space-4);
 }
 
-.TextPage__cards {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr));
-  gap: var(--fr-space-3);
-  margin-top: var(--fr-space-4);
+.TextPage__theme {
+  margin-top: 48px;
+}
+
+.TextPage__example {
+  box-sizing: border-box;
+  max-width: 560px;
+  margin: var(--fr-space-4) auto 0;
 }
 
 .TextPage__comingSoon {
