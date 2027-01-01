@@ -7,9 +7,41 @@ import SingleSelect from './SingleSelect';
 
 const DESTINATIONS = ['Mercury', 'Venus', 'Earth', 'Mars', 'Jupiter', 'Saturn'];
 
+/* The text at the top of the Docs page, in place of the component's own comment */
+const DESCRIPTION = `
+A field that opens a menu of options. It matches \`TextInput\`, with the same sizes, \`title\`,
+\`instructions\` and \`error\`.
+
+~~~jsx
+import { SingleSelect } from 'react-futuristic-retro-ui';
+
+<SingleSelect
+  title="Airlock"
+  options={[
+    { value: 'cargo', label: 'Cargo airlock' },
+    { value: 'medical', label: 'Medical airlock', disabled: true },
+  ]}
+  onChange={(event) => setAirlock(event.target.value)}
+/>
+~~~
+
+- \`options\` can also be a list of text, such as \`['Earth', 'Mars']\`, if the values are the same as the labels.
+- \`defaultValue\` is the option it starts with. To keep track of the value yourself, use \`value\` and \`onChange\`.
+- In a form, give it a \`name\`. \`required\` stops the form being sent until an option is chosen.
+
+The arrow keys, Home and End move through the menu, and typing the start of an option goes to it. Enter,
+Space or Tab chooses it, and Escape closes the menu.
+
+Give it a \`title\`, or an \`accessibleLabel\` if there's no visible text. Also accepts all native \`<button>\`
+attributes, such as \`disabled\`. \`className\` and \`style\` go on the box around it.
+`;
+
 const meta = {
   title: 'Components/SingleSelect',
   component: SingleSelect,
+  parameters: {
+    docs: { description: { component: DESCRIPTION } },
+  },
   args: {
     title: 'Destination',
     options: DESTINATIONS,

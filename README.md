@@ -50,20 +50,20 @@ See [the live Storybook](https://edwardbryant.github.io/react-futuristic-retro-u
 | [`Meter`](#meter)                    | A reading such as fuel, with marks and warnings at set levels          |
 | `Panel`                              | A bordered box with an optional header, actions and footer             |
 | [`PanelSwitcher`](#panel-switcher)   | Shows one `Panel` at a time, with a sidebar or tabs to switch          |
-| [`Planet`](#planet)                  | A box with a spinning wireframe planet, for decoration                 |
+| [`Planet`](https://edwardbryant.github.io/react-futuristic-retro-ui/?path=/docs/components-planet--docs) | A box with a spinning wireframe planet, for decoration                 |
 | `ProgressBasic`                      | A progress bar in a single row, with a title and percentage            |
 | `ProgressModules`                    | Progress as a grid of squares that fill in a scattered order           |
 | `ProgressTravel`                     | Progress as a ship traveling between two planets                       |
 | `PulsatingText`                      | Text that slowly pulses, for highly important messages                 |
-| [`Radar`](#radar)                    | A round radar screen with a sweeping line that lights up blips         |
+| [`Radar`](https://edwardbryant.github.io/react-futuristic-retro-ui/?path=/docs/components-radar--docs) | A round radar screen with a sweeping line that lights up blips         |
 | `Rating`                             | A score as a row of boxes, such as 6/10                                |
 | `RatingGroup`                        | Stacks several `Rating`s so they line up                               |
-| [`Scope`](#scope)                    | A glowing oscilloscope trace, for decoration, data or live sound       |
-| [`SingleSelect`](#single-select)     | A field for choosing one option from a menu, to match `TextInput`      |
+| [`Scope`](https://edwardbryant.github.io/react-futuristic-retro-ui/?path=/docs/components-scope--docs) | A glowing oscilloscope trace, for decoration, data or live sound       |
+| [`SingleSelect`](https://edwardbryant.github.io/react-futuristic-retro-ui/?path=/docs/components-singleselect--docs) | A field for choosing one option from a menu, to match `TextInput`      |
 | `SlideSwitch`                        | An on/off switch with a sliding tab and an indicator light             |
 | `SpecList`                           | A list of labels and their values, such as a ship's specifications     |
 | [`Terminal`](https://edwardbryant.github.io/react-futuristic-retro-ui/?path=/docs/components-terminal--docs) | Output that appears line by line, with an optional command line        |
-| [`Terrain`](#terrain)                | A box with an endless flight over wireframe hills, for decoration      |
+| [`Terrain`](https://edwardbryant.github.io/react-futuristic-retro-ui/?path=/docs/components-terrain--docs) | A box with an endless flight over wireframe hills, for decoration      |
 | `TextInput`                          | A single-line text field with an optional title and error message      |
 | [`Toast`](#toast)                    | A short message with a blinking dot, which can close by itself         |
 | [`ToastStack`](#toast)               | A corner of the window for toasts, with a limit on how many show       |
@@ -603,38 +603,6 @@ import { DigitalReadout } from 'react-futuristic-retro-ui';
 
 Screen readers can read the number, but don't announce when it changes.
 
-## Scope
-
-`Scope` draws a glowing trace, like an oscilloscope. On its own it moves like a voice, for
-decoration, but it can also show real data:
-
-```jsx
-import { Scope } from 'react-futuristic-retro-ui';
-
-<Scope />
-<Scope level={0.6} accessibleLabel="Engine load: 60%" />
-<Scope values={[96, 97, 95, 98]} min={0} max={100} accessibleLabel="Oxygen: 98%" />
-<Scope analyser={analyserNode} accessibleLabel="Microphone" />
-```
-
-- `level` sets the height of the voice, from `0` (flat) to `1`.
-- `values` draws your own numbers as a line. Pass a new array to update it.
-- `thresholds` adds dashed lines, such as `[30, 70]`. Without `values`, the scale is from `-1` (the
-  bottom) to `1` (the top). Use `{ value: 80, warn: 'above' }` (or `'below'`) to brighten the trace
-  while the latest value, or the `level`, is past that line. Add a `label`, such as
-  `{ value: 80, label: 'Max' }`, to show what a line means.
-- `grid` adds faint measuring lines that split the scale into quarters.
-- `grayscale` shows everything inside the box in gray, while the border keeps the theme color.
-- `flicker` adds a brightness flicker, like an old monitor.
-- `analyser` draws live sound from a Web Audio
-  [`AnalyserNode`](https://developer.mozilla.org/en-US/docs/Web/API/AnalyserNode). Your app sets up
-  the audio, and asks for permission if it uses the microphone.
-
-Add a `title` to show a heading in the upper-left corner. It's in a bordered box, unless you set
-`border={false}`. Screen readers skip the trace unless it has a `title` or an `accessibleLabel`, which can
-say more, such as the latest reading. The made-up voice holds still for people who prefer reduced
-motion, but `values` and `analyser` still update.
-
 ## Faders
 
 `FaderVertical` and `FaderHorizontal` are sliders, like the ones on a mixing desk. People can drag
@@ -676,110 +644,6 @@ import { Knob } from 'react-futuristic-retro-ui';
 It takes the same `min`, `max`, `step`, `unit` and `formatValue` as the [faders](#faders), and a `size`
 of `small`, `medium` or `large`. The page doesn't scroll while someone turns the knob that way. If
 people might do that by mistake, set `scroll={false}`.
-
-## Single select
-
-`SingleSelect` is a field that opens a menu of options. It matches `TextInput`, with the same sizes, `title`,
-`instructions` and `error`.
-
-```jsx
-import { SingleSelect } from 'react-futuristic-retro-ui';
-
-<SingleSelect
-  title="Airlock"
-  options={[
-    { value: 'cargo', label: 'Cargo airlock' },
-    { value: 'medical', label: 'Medical airlock', disabled: true },
-  ]}
-  onChange={(event) => setAirlock(event.target.value)}
-/>
-```
-
-- `options` can also be a list of text, such as `['Earth', 'Mars']`, if the values are the same as the labels.
-- `defaultValue` is the option it starts with. To keep track of the value yourself, use `value` and `onChange`.
-- In a form, give it a `name`. `required` stops the form being sent until an option is chosen.
-
-The arrow keys, Home and End move through the menu, and typing the start of an option goes to it. Enter,
-Space or Tab chooses it, and Escape closes the menu.
-
-## Terrain
-
-`Terrain` is a bordered box with an endless flight over wireframe hills:
-
-```jsx
-import { Terrain } from 'react-futuristic-retro-ui';
-
-<Terrain />
-<Terrain speed={2} hills={0.8} style={{ height: 300 }} />
-```
-
-- `speed` is `1` by default. `2` is twice as fast, and `0` holds still. It eases to a new speed when you
-  change it.
-- `hills` sets their height, from `0` (flat) to `1`.
-- `stars` adds a starry sky behind the hills.
-- `crosshair` adds a targeting mark in the center.
-- `rangeFinder` adds a scale of short lines down the right side, like a cockpit display.
-- `reading` points to a value on that scale, from `0` (the bottom) to `1` (the top). To show text beside
-  it, use `{ value: 0.62, label: '1,240 m' }`.
-- `grayscale` shows everything inside the box in gray, while the border keeps the theme color.
-- `flicker` adds a brightness flicker, like an old monitor.
-
-Add a `title` to show a heading in the upper-left corner. Screen readers skip the terrain unless it
-has a `title` or an `accessibleLabel`. It fills the width it's given, and is 200 pixels tall unless you
-set a height. To remove the border, set `border={false}`. It holds still for
-people who prefer reduced motion.
-
-## Planet
-
-`Planet` is a bordered box with a spinning wireframe planet:
-
-```jsx
-import { Planet } from 'react-futuristic-retro-ui';
-
-<Planet />
-<Planet title="Destination" stars scale={0.5} speed={2} />
-```
-
-- `speed` is `1` by default, which takes 16 seconds to turn once. `0` holds still, and a negative speed
-  spins the other way. It eases to a new speed when you change it.
-- `scale` compares the planet to the box. `1` reaches the edges, and more goes past them.
-- `stars` adds stars behind it.
-- `crosshair` adds a targeting mark in the center.
-- `grayscale` shows everything inside the box in gray, while the border keeps the theme color.
-- `flicker` adds a brightness flicker, like an old monitor.
-
-`title`, `accessibleLabel` and `border`, its height, and how it treats reduced motion are the same as for
-[`Terrain`](#terrain).
-
-## Radar
-
-`Radar` is a round radar screen in a patterned border. A line sweeps around it, and lights up each blip as it
-passes:
-
-```jsx
-import { Radar } from 'react-futuristic-retro-ui';
-
-<Radar
-  title="Sector 7"
-  accessibleLabel="Radar: 2 ships nearby"
-  blips={[
-    { angle: 40, distance: 0.7, label: 'Sulaco' },
-    { angle: 250, distance: 0.85 },
-  ]}
-/>
-```
-
-- `angle` is in degrees clockwise from the top, and `distance` is from `0` (the center) to `1` (the edge).
-- To move the blips, pass new ones. The sweep carries on as they change.
-- `width` sets how wide and tall it is, which is `240` pixels unless you change it.
-- `speed` is `1` by default, which takes 4 seconds to sweep around once. `0` holds still, and a negative
-  speed goes the other way.
-- Inside a [`SoundProvider`](#sounds), it pings each time it sweeps around. Set `sound={false}` to stop that.
-
-Screen readers can't see the blips or their labels, so say what it has found in the `accessibleLabel`.
-
-`flicker` adds a brightness flicker, and `grayscale` shows everything inside the border in gray. For people
-who prefer reduced motion, the line holds still and every blip stays lit.
 
 ## Links
 

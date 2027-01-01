@@ -3,9 +3,42 @@ import { expect, waitFor } from 'storybook/test';
 import Button from '../Button/Button';
 import Terrain from './Terrain';
 
+/* The text at the top of the Docs page, in place of the component's own comment */
+const DESCRIPTION = `
+A bordered box with an endless flight over wireframe hills:
+
+~~~jsx
+import { Terrain } from 'react-futuristic-retro-ui';
+
+<Terrain />
+<Terrain speed={2} hills={0.8} style={{ height: 300 }} />
+~~~
+
+- \`speed\` is \`1\` by default. \`2\` is twice as fast, and \`0\` holds still. It eases to a new speed when you
+  change it.
+- \`hills\` sets their height, from \`0\` (flat) to \`1\`.
+- \`stars\` adds a starry sky behind the hills.
+- \`crosshair\` adds a targeting mark in the center.
+- \`rangeFinder\` adds a scale of short lines down the right side, like a cockpit display.
+- \`reading\` points to a value on that scale, from \`0\` (the bottom) to \`1\` (the top). To show text beside
+  it, use \`{ value: 0.62, label: '1,240 m' }\`.
+- \`grayscale\` shows everything inside the box in gray, while the border keeps the theme color.
+- \`flicker\` adds a brightness flicker, like an old monitor.
+
+Add a \`title\` to show a heading in the upper-left corner. Screen readers skip the terrain unless it
+has a \`title\` or an \`accessibleLabel\`. It fills the width it's given, and is 200 pixels tall unless you
+set a height. To remove the border, set \`border={false}\`. It holds still for
+people who prefer reduced motion.
+
+Also accepts all native \`<div>\` attributes.
+`;
+
 const meta = {
   title: 'Components/Terrain',
   component: Terrain,
+  parameters: {
+    docs: { description: { component: DESCRIPTION } },
+  },
   argTypes: {
     title: {
       description: "Heading shown in the upper-left corner. Also names the terrain for screen readers, if there's no `accessibleLabel`",

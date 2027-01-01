@@ -1,9 +1,38 @@
 import { expect, waitFor } from 'storybook/test';
 import Planet from './Planet';
 
+/* The text at the top of the Docs page, in place of the component's own comment */
+const DESCRIPTION = `
+A bordered box with a spinning wireframe planet:
+
+~~~jsx
+import { Planet } from 'react-futuristic-retro-ui';
+
+<Planet />
+<Planet title="Destination" stars scale={0.5} speed={2} />
+~~~
+
+- \`speed\` is \`1\` by default, which takes 16 seconds to turn once. \`0\` holds still, and a negative speed
+  spins the other way. It eases to a new speed when you change it.
+- \`scale\` compares the planet to the box. \`1\` reaches the edges, and more goes past them.
+- \`stars\` adds stars behind it.
+- \`crosshair\` adds a targeting mark in the center.
+- \`grayscale\` shows everything inside the box in gray, while the border keeps the theme color.
+- \`flicker\` adds a brightness flicker, like an old monitor.
+
+Add a \`title\` to show a heading in the upper-left corner. Screen readers skip the planet unless it has a
+\`title\` or an \`accessibleLabel\`. It fills the width it's given, and is 200 pixels tall unless you set a
+height. To remove the border, set \`border={false}\`. It holds still for people who prefer reduced motion.
+
+Also accepts all native \`<div>\` attributes.
+`;
+
 const meta = {
   title: 'Components/Planet',
   component: Planet,
+  parameters: {
+    docs: { description: { component: DESCRIPTION } },
+  },
   argTypes: {
     title: {
       description: "Heading shown in the upper-left corner. Also names the planet for screen readers, if there's no `accessibleLabel`",

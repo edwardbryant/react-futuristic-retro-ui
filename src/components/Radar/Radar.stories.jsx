@@ -9,9 +9,45 @@ const SHIPS = [
   { angle: 250, distance: 0.85 },
 ];
 
+/* The text at the top of the Docs page, in place of the component's own comment */
+const DESCRIPTION = `
+A round radar screen in a patterned border. A line sweeps around it, and lights up each blip as it
+passes:
+
+~~~jsx
+import { Radar } from 'react-futuristic-retro-ui';
+
+<Radar
+  title="Sector 7"
+  accessibleLabel="Radar: 2 ships nearby"
+  blips={[
+    { angle: 40, distance: 0.7, label: 'Sulaco' },
+    { angle: 250, distance: 0.85 },
+  ]}
+/>
+~~~
+
+- \`angle\` is in degrees clockwise from the top, and \`distance\` is from \`0\` (the center) to \`1\` (the edge).
+- To move the blips, pass new ones. The sweep carries on as they change.
+- \`width\` sets how wide and tall it is, which is \`240\` pixels unless you change it.
+- \`speed\` is \`1\` by default, which takes 4 seconds to sweep around once. \`0\` holds still, and a negative
+  speed goes the other way.
+- Inside a [\`SoundProvider\`](?path=/docs/sounds-soundprovider--docs), it pings each time it sweeps around. Set \`sound={false}\` to stop that.
+
+Screen readers can't see the blips or their labels, so say what it has found in the \`accessibleLabel\`.
+
+\`flicker\` adds a brightness flicker, and \`grayscale\` shows everything inside the border in gray. For people
+who prefer reduced motion, the line holds still and every blip stays lit.
+
+Also accepts all native \`<div>\` attributes.
+`;
+
 const meta = {
   title: 'Components/Radar',
   component: Radar,
+  parameters: {
+    docs: { description: { component: DESCRIPTION } },
+  },
   args: {
     blips: SHIPS,
     accessibleLabel: 'Radar: 3 ships nearby',
