@@ -17,8 +17,13 @@ const meta = {
   },
   argTypes: {
     children: {
-      description: "The `Panel`s. Each one's `title` is its name in the sidebar",
+      description: "The `Panel`s. Each one's `title` is its name in the list",
       control: false,
+    },
+    variant: {
+      description: "Where the list is: 'sidebar' is on the left, and 'tabs' is a single row above the panel, with a line from the chosen one",
+      control: 'inline-radio',
+      options: ['sidebar', 'tabs'],
     },
     selected: {
       description: 'The `id` of the panel to show, if your app keeps track of it. Update it in `onChange`',
@@ -29,19 +34,23 @@ const meta = {
       control: false,
     },
     title: {
-      description: 'Shown at the top of the sidebar',
+      description: 'Shown above the list',
       control: 'text',
     },
     accessibleLabel: {
-      description: "Names the sidebar for screen readers, instead of the `title`. Isn't shown on screen. Needed if there's no `title`",
+      description: "Names the list for screen readers, instead of the `title`. Isn't shown on screen. Needed if there's no `title`",
       control: 'text',
     },
     sidebarWidth: {
-      description: 'Width of the sidebar, in pixels or as a CSS length. 200 pixels by default',
+      description: 'Width of the sidebar, in pixels or as a CSS length. 200 pixels by default. Does nothing for tabs',
       control: 'number',
     },
+    pulse: {
+      description: 'Runs a bright pulse along the line from the chosen tab every 2 seconds. Only for tabs',
+      control: 'boolean',
+    },
     blur: {
-      description: 'Adds a soft glow to the sidebar. Each panel has its own `blur`',
+      description: 'Adds a soft glow to the sidebar or tabs. Each panel has its own `blur`',
       control: 'boolean',
     },
     sound: {
@@ -87,6 +96,44 @@ const meta = {
 export default meta;
 
 export const Default = {};
+
+/** The same panels, with a single row of tabs above them. */
+export const Tabs = {
+  args: {
+    variant: 'tabs',
+    title: undefined,
+    accessibleLabel: 'Systems',
+  },
+};
+
+export const TabsWithTitle = {
+  args: {
+    variant: 'tabs',
+  },
+};
+
+export const TabsWithoutPulse = {
+  args: {
+    variant: 'tabs',
+    pulse: false,
+  },
+};
+
+/** The tabs stay in a single row, which scrolls sideways if they don't all fit. */
+export const ManyTabs = {
+  args: {
+    variant: 'tabs',
+    title: 'Decks',
+    defaultSelected: 'deck-9',
+  },
+  render: (args) => (
+    <PanelSwitcher {...args}>
+      {Array.from({ length: 16 }, (_, index) => (
+        <Panel key={index} id={`deck-${index + 1}`} title={`Deck ${index + 1}`}>All seals are closed.</Panel>
+      ))}
+    </PanelSwitcher>
+  ),
+};
 
 /** Give the panels an `id` to choose which one it starts with. */
 export const StartsOnAnother = {
@@ -175,7 +222,7 @@ const Crew = () => {
 };
 
 /**
- * Inside a `SoundProvider`, the sidebar sounds like a `Button`. See
+ * Inside a `SoundProvider`, the list sounds like a `Button`. See
  * [SoundProvider](?path=/docs/sounds-soundprovider--docs) for all of the options.
  */
 export const WithSounds = {
@@ -234,6 +281,45 @@ export const Switching = {
     // Tab goes from the sidebar straight to the panel
     await userEvent.tab();
     await expect(canvas.getByRole('tabpanel')).toHaveFocus();
+  },
+};
+
+/* Only a test, so it isn't shown in Storybook */
+export const SwitchingTabs = {
+  tags: ['!dev', '!autodocs'],
+  args: ManyTabs.args,
+  decorators: [
+    (Story) => (
+      <div style={{ width: 360 }}>
+        <Story />
+      </div>
+    ),
+  ],
+  render: ManyTabs.render,
+  play: async ({ canvas }) => {
+    const list = canvas.getByRole('tablist', { name: 'Decks' });
+    await expect(list).toHaveAttribute('aria-orientation', 'horizontal');
+    const expectInView = async (name) => {
+      const tab = canvas.getByRole('tab', { name, selected: true }).getBoundingClientRect();
+      const row = list.getBoundingClientRect();
+      await expect(tab.left).toBeGreaterThanOrEqual(row.left);
+      await expect(tab.right).toBeLessThanOrEqual(row.right);
+    };
+    await expectInView('Deck 9');
+    const tops = canvas.getAllByRole('tab').map((tab) => tab.offsetTop);
+    await expect(new Set(tops).size).toBe(1);
+
+    await userEvent.tab();
+    await userEvent.keyboard('{ArrowRight}');
+    await expectInView('Deck 10');
+    await userEvent.keyboard('{ArrowLeft}{ArrowLeft}');
+    await expectInView('Deck 8');
+    // Up and down still scroll the page
+    await userEvent.keyboard('{ArrowDown}');
+    await expectInView('Deck 8');
+    await userEvent.keyboard('{End}{ArrowRight}');
+    await expectInView('Deck 1');
+    await expect(canvas.getByRole('tabpanel', { name: 'Deck 1' })).toBeVisible();
   },
 };
 

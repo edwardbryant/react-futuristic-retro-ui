@@ -87,10 +87,124 @@
   outline-offset: 1px;
 }
 
+/* TABS */
+
+.PanelSwitcher--tabs {
+  flex-flow: column nowrap;
+  gap: 0;
+}
+
+/* The line above the panel, which the chosen tab's line joins. The same as a Tooltip's. */
+.PanelSwitcher__tabs {
+  min-width: 0;
+  margin-bottom: 12px;
+  border-bottom: 1px solid var(--fr-theme-300);
+}
+
+.PanelSwitcher--tabs .PanelSwitcher__panels {
+  flex: 1 0 auto;
+  min-width: 0;
+}
+
+/* There's already a line under the tabs, so there's none under the title */
+.PanelSwitcher--tabs .PanelSwitcher__title {
+  margin-bottom: 0;
+  border-bottom: 0;
+}
+
+/*
+ * Always a single row, which scrolls if it's too long. The padding leaves room for the glow, and for the
+ * chosen tab's line below. There's no scrollbar, as it would come between that line and the one it joins.
+ * Part of the next tab always shows instead, and choosing that scrolls the row along.
+ */
+.PanelSwitcher--tabs .PanelSwitcher__list {
+  position: relative;
+  display: flex;
+  padding: 6px var(--fr-space-2) 24px;
+  overflow: auto hidden;
+  scrollbar-width: none;
+}
+
+.PanelSwitcher--tabs .PanelSwitcher__item {
+  position: relative;
+  flex: none;
+  padding-inline: 12px;
+  border: 2px solid var(--fr-theme-500);
+  background-color: rgb(from var(--fr-theme-400) r g b / 5%);
+  white-space: nowrap;
+}
+
+.PanelSwitcher--tabs .PanelSwitcher__item:hover {
+  background-color: rgb(from var(--fr-theme-300) r g b / 15%);
+}
+
+.PanelSwitcher--tabs .PanelSwitcher__item[aria-selected="true"] {
+  border-color: var(--fr-theme-300);
+  background-color: var(--fr-theme-300);
+}
+
+/* THE LINE */
+
+/* The 2px is the tab's border, as positions are measured from inside it */
+.PanelSwitcher__line {
+  position: absolute;
+  top: calc(100% + 2px);
+  left: calc(50% - 0.5px);
+  overflow: visible;
+  fill: none;
+  stroke: var(--fr-theme-300);
+  pointer-events: none;
+  animation: panel-switcher-line 200ms ease-out;
+}
+
+/* A single dash, 6px long, that starts just before the 24px line and moves past its end */
+.PanelSwitcher__pulse {
+  stroke: var(--fr-theme-100);
+  stroke-width: 3px;
+  stroke-dasharray: 6 100;
+  stroke-dashoffset: 6;
+
+  /* Waits for the line to be drawn */
+  animation: panel-switcher-pulse 2s linear 200ms infinite;
+}
+
+/* Draws the line down from the tab. The 6px leaves room for the glow. */
+@keyframes panel-switcher-line {
+  from { clip-path: inset(0 -6px 100%); }
+  to { clip-path: inset(0 -6px -6px); }
+}
+
+/* Runs for the first half a second, then rests */
+@keyframes panel-switcher-pulse {
+  25%, 100% { stroke-dashoffset: -24; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .PanelSwitcher__line {
+    animation: none;
+  }
+
+  .PanelSwitcher__pulse {
+    display: none;
+  }
+}
+
 /* GLOW, the same as a Panel's */
+
+.PanelSwitcher--tabs.PanelSwitcher--blur .PanelSwitcher__item {
+  box-shadow: 0 0 6px rgb(from var(--fr-theme-300) r g b / 35%);
+}
 
 .PanelSwitcher--blur .PanelSwitcher__sidebar {
   box-shadow:
     0 0 6px rgb(from var(--fr-theme-300) r g b / 55%),
     inset 0 0 12px rgb(from var(--fr-theme-400) r g b / 22%);
+}
+
+.PanelSwitcher--blur .PanelSwitcher__tabs {
+  box-shadow: 0 4px 4px -4px rgb(from var(--fr-theme-300) r g b / 70%);
+}
+
+.PanelSwitcher--blur .PanelSwitcher__pulse {
+  filter: drop-shadow(0 0 3px var(--fr-theme-300));
 }
