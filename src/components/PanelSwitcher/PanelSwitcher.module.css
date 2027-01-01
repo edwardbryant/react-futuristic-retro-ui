@@ -1,0 +1,96 @@
+.PanelSwitcher {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--fr-space-3);
+  color: var(--fr-theme-300);
+  font-family: var(--fr-font-display);
+}
+
+/*
+ * The panels take almost all of the spare room, so the sidebar keeps its width beside them. Once they'd
+ * have less than 60% of the space, they wrap below it, and the sidebar grows to the full width.
+ */
+.PanelSwitcher__sidebar {
+  flex: 1 1 200px;
+  box-sizing: border-box;
+  min-width: 0;
+  padding: var(--fr-space-2);
+  border: 2px solid var(--fr-theme-500);
+  border-radius: var(--fr-radius);
+  background: rgb(from var(--fr-theme-400) r g b / 5%);
+}
+
+.PanelSwitcher__panels {
+  display: grid;
+  flex: 9999 1 0;
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 60%;
+}
+
+/* Stretches a short panel to be as tall as the sidebar */
+.PanelSwitcher__panel:not([hidden]) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+/* SIDEBAR */
+
+/* Matches List's title */
+.PanelSwitcher__title {
+  margin-bottom: var(--fr-space-2);
+  padding: 0 var(--fr-space-2) var(--fr-space-1);
+  border-bottom: 1px solid var(--fr-theme-500);
+  color: var(--fr-theme-200);
+  letter-spacing: 0.04em;
+  overflow-wrap: anywhere;
+  text-transform: uppercase;
+}
+
+.PanelSwitcher__list {
+  display: grid;
+  gap: var(--fr-space-1);
+}
+
+.PanelSwitcher__item {
+  min-width: 0;
+  padding: 6px var(--fr-space-2);
+  border: 0;
+  border-radius: var(--fr-radius);
+  background: transparent;
+  color: var(--fr-theme-300);
+  font: 1rem/1.2 var(--fr-font-display);
+  letter-spacing: 0.04em;
+  overflow-wrap: anywhere;
+  text-align: start;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    color 150ms ease,
+    background-color 150ms ease;
+}
+
+.PanelSwitcher__item:hover {
+  background: rgb(from var(--fr-theme-300) r g b / 15%);
+  color: var(--fr-theme-100);
+}
+
+/* Inverted, like a Panel's title */
+.PanelSwitcher__item[aria-selected="true"] {
+  background: var(--fr-theme-300);
+  color: var(--fr-theme-black);
+  text-shadow: none;
+}
+
+.PanelSwitcher__item:focus-visible,
+.PanelSwitcher__panel:focus-visible {
+  outline: 2px solid var(--fr-theme-100);
+  outline-offset: 1px;
+}
+
+/* GLOW, the same as a Panel's */
+
+.PanelSwitcher--blur .PanelSwitcher__sidebar {
+  box-shadow:
+    0 0 6px rgb(from var(--fr-theme-300) r g b / 55%),
+    inset 0 0 12px rgb(from var(--fr-theme-400) r g b / 22%);
+}

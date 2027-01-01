@@ -12,6 +12,7 @@ new minor version, such as 0.7.0, can include changes that affect your app. Thos
 
 ### Added
 
+- `PanelSwitcher`, which shows one `Panel` at a time, with a sidebar that lists them all.
 - `SingleSelect`, a field for choosing one option from a menu, to match `TextInput`.
 - `DigitalReadout`, which shows a number in a bordered box with seven-segment digits, like an old digital
   clock.

@@ -15,6 +15,7 @@ export * from './components/Knob';
 export * from './components/List';
 export * from './components/Meter';
 export * from './components/Panel';
+export * from './components/PanelSwitcher';
 export * from './components/Planet';
 export * from './components/ProgressBasic';
 export * from './components/ProgressModules';

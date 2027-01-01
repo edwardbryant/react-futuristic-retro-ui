@@ -14,6 +14,7 @@ import {
   List,
   Meter,
   Panel,
+  PanelSwitcher,
   ProgressBasic,
   SingleSelect,
   Terminal,
@@ -66,6 +67,7 @@ export const CorrectUses = () => {
       <Knob accessibleLabel="Volume" />
       <Knob aria-labelledby="volume-heading" />
       <TextInput id="ship" />
+      <PanelSwitcher title="Systems" defaultSelected="cargo" onChange={(id) => id?.trim()}><Panel id="cargo" title="Cargo" /></PanelSwitcher>
       <SingleSelect title="Airlock" name="airlock" options={['Cargo', 2, { value: 3, label: 'Medical', disabled: true }]} onChange={(event) => event.target.value.trim()} />
 
       {/* A handler can return something, which is ignored */}
@@ -102,6 +104,8 @@ export const Mistakes = () => {
       <List />
       {/* @ts-expect-error The options are required */}
       <SingleSelect title="Airlock" />
+      {/* @ts-expect-error Needs a title or an accessible label */}
+      <PanelSwitcher><Panel title="Cargo" /></PanelSwitcher>
       {/* @ts-expect-error Not a number */}
       <Meter title="Oxygen" value="18" />
       {/* @ts-expect-error Not a side to warn on */}

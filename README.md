@@ -34,6 +34,7 @@ See [the live Storybook](https://edwardbryant.github.io/react-futuristic-retro-u
 | `List`                               | A list with square bullets and an optional heading                     |
 | [`Meter`](#meter)                    | A reading such as fuel, with marks and warnings at set levels          |
 | `Panel`                              | A bordered box with an optional header, actions and footer             |
+| [`PanelSwitcher`](#panel-switcher)   | Shows one `Panel` at a time, with a sidebar that lists them all        |
 | [`Planet`](#planet)                  | A box with a spinning wireframe planet, for decoration                 |
 | `ProgressBasic`                      | A progress bar in a single row, with a title and percentage            |
 | `ProgressModules`                    | Progress as a grid of squares that fill in a scattered order           |
@@ -447,6 +448,28 @@ use `minHeight` instead of `fullPage`:
 </CrtScreen>
 ```
 
+## Panel switcher
+
+`PanelSwitcher` shows one `Panel` at a time, with a sidebar that lists them all. Put the `Panel`s directly
+inside it, and each one's `title` becomes its name in the sidebar.
+
+```jsx
+import { Panel, PanelSwitcher } from 'react-futuristic-retro-ui';
+
+<PanelSwitcher title="Systems" defaultSelected="navigation">
+  <Panel id="life-support" title="Life support">…</Panel>
+  <Panel id="navigation" title="Navigation">…</Panel>
+</PanelSwitcher>
+```
+
+- It starts with the first panel. To choose another, give the panels an `id` and set `defaultSelected`.
+- To change the panel from elsewhere, such as a button, keep track of it yourself with `selected` and
+  `onChange`, which gets the chosen panel's `id`.
+- `sidebarWidth` is `200` pixels unless you change it. In a narrow space, the sidebar goes above the panel.
+
+Hidden panels stay loaded, so nothing typed in them is lost. In the sidebar, the up and down arrow keys, Home
+and End move between panels.
+
 ## Meter
 
 `Meter` shows a reading that goes up and down, such as fuel or temperature. For a task that finishes,
@@ -754,7 +777,7 @@ import { SoundProvider } from 'react-futuristic-retro-ui/sounds';
 ```
 
 Buttons, including `TextInput`'s clear button, then play a sound on hover (mouse only) and on
-click. `SingleSelect` clicks as its menu opens and when an option is chosen. `ProgressBasic`, `ProgressModules` and `ProgressTravel` play one as they progress, and
+click, and so does `PanelSwitcher`'s sidebar. `SingleSelect` clicks as its menu opens and when an option is chosen. `ProgressBasic`, `ProgressModules` and `ProgressTravel` play one as they progress, and
 another when they're complete. `Terminal` plays one as each line appears, and the faders and `Knob` click
 as they move. Browsers block audio until the user first clicks or presses a key, so earlier
 sounds are silent. Each of the three progress components has its own built-in sound for when it's
