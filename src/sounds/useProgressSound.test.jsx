@@ -4,7 +4,7 @@ import { SoundContext } from './SoundContext';
 import { useProgressSound } from './useProgressSound';
 
 const Progress = ({ filled, count = 10, enabled = true }) => {
-  useProgressSound(filled, count, { enabled, progress: 'tick', complete: 'blip' });
+  useProgressSound(filled, count, { enabled, progress: 'tick', complete: 'relay' });
   return null;
 };
 
@@ -20,7 +20,7 @@ test('plays as it moves forward, and a different sound when it\'s complete', () 
   expect(play).not.toHaveBeenCalled();
   change({ filled: 4 });
   change({ filled: 10 });
-  expect(play.mock.calls).toEqual([['progress', 'tick'], ['complete', 'blip']]);
+  expect(play.mock.calls).toEqual([['progress', 'tick'], ['complete', 'relay']]);
 });
 
 test('is silent when it stays still, moves back or changes its number of steps', () => {

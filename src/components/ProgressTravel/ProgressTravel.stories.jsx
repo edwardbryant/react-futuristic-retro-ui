@@ -151,8 +151,8 @@ const Loading = () => {
 };
 
 /**
- * Inside a `SoundProvider`, it ticks as the ship reaches each dot, and plays a blip when it
- * arrives. See [SoundProvider](?path=/docs/sounds-soundprovider--docs) for all of the options.
+ * Inside a `SoundProvider`, it ticks as the ship reaches each dot, and its motor winds
+ * down when it arrives. See [SoundProvider](?path=/docs/sounds-soundprovider--docs) for all of the options.
  */
 export const WithSounds = {
   parameters: {
@@ -179,7 +179,7 @@ import { SoundProvider } from 'react-futuristic-retro-ui/sounds';
 
 /**
  * Pass the URLs of your own audio files as `progress` and `complete`. Set either to `null` to
- * turn it off, such as to only hear when it's done. This example swaps the two built-in sounds.
+ * turn it off, such as to only hear when it's done. This example beeps as it goes, and ticks when it's done.
  */
 export const WithCustomSounds = {
   parameters: {

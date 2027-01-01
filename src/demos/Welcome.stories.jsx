@@ -43,7 +43,7 @@ const RESOURCES = [
   },
   {
     title: 'Sounds',
-    text: 'Optional clicks, ticks and blips. Turn them on with the Sound menu in the toolbar.',
+    text: 'Optional clicks, ticks and clunks. Turn them on with the Sound menu in the toolbar.',
     link: 'Hear the sounds',
     page: '/docs/sounds-soundprovider--docs',
   },

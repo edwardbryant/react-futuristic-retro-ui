@@ -709,8 +709,8 @@ Buttons, including `TextInput`'s clear button, then play a sound on hover (mouse
 click. `ProgressBasic`, `ProgressModules` and `ProgressTravel` play one as they progress, and
 another when they're complete. `Terminal` plays one as each line appears, and the faders and `Knob` click
 as they move. Browsers block audio until the user first clicks or presses a key, so earlier
-sounds are silent. `ProgressModules` has its own built-in progress sounds, but your own
-files replace them for all three.
+sounds are silent. Each of the three progress components has its own built-in sound for when it's
+complete, and `ProgressModules` has its own for progress too, but your own files replace them for all three.
 Progress, fader and knob sounds play 25% quieter than the `volume` you set, including your own files.
 
 To use your own audio files, pass their URLs in `sounds`, as `click`, `hover`,

@@ -42,7 +42,7 @@ const ProgressBasic = ({
   const fraction = getFraction(value, max);
   const percent = getWholePart(fraction, 100);
 
-  useProgressSound(percent, 100, { enabled: sound, progress: 'tick', complete: 'blip' });
+  useProgressSound(percent, 100, { enabled: sound, progress: 'tick', complete: 'relay' });
 
   useNameWarning('ProgressBasic', { title, accessibleLabel }, rest);
 

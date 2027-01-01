@@ -18,6 +18,8 @@ new minor version, such as 0.7.0, can include changes that affect your app. Thos
 
 ### Changed
 
+- The progress bars have new sounds for when they're complete: two clacks of a relay for `ProgressBasic`, an
+  airlock for `ProgressModules` and a motor stopping for `ProgressTravel`.
 - The focus ring is closer to `Button`, `IconButton`, `SlideSwitch` and the faders.
 
 ## [0.9.0] - 2026-12-31

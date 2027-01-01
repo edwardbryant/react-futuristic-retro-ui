@@ -3,7 +3,7 @@
  * Each sound is one or more layers played together:
  *   type: a wave shape (square, triangle, sine, sawtooth) or 'noise'
  *   from/to: pitch in Hz at the start and end (waves only)
- *   settle: climbs quickly then levels off at 'to', like a motor reaching speed (waves only, optional)
+ *   settle: changes quickly then levels off at 'to', like a motor reaching speed or stopping (waves only, optional)
  *   cutoff: removes noise above this pitch in Hz, so lower is duller (noise only)
  *   ring: keeps only noise close to this pitch in Hz, like a small metal part (noise only)
  *   ringTo: slides the ring to this pitch, levelling off as it gets there (noise only, optional)
@@ -49,9 +49,29 @@ const tones = {
     { type: 'noise', cutoff: 450, length: 0.03, rise: 0.001, level: 2.1, sharp: true },
   ],
   progress: createRattle(),
+  // ProgressBasic's complete sound: two quick, dry clacks, the second a little lower, like a switchboard
+  relay: [0, 0.09].flatMap((delay, index) => [
+    { type: 'noise', cutoff: 3500, length: 0.008, rise: 0.001, level: 1, sharp: true, delay },
+    { type: 'noise', ring: index ? 750 : 1000, length: 0.04, rise: 0.001, level: 2.4, sharp: true, delay },
+    { type: 'triangle', from: index ? 170 : 220, to: 110, length: 0.04, rise: 0.001, level: 0.5, sharp: true, delay },
+  ]),
+  // ProgressTravel's: the ship's motor slowing down, then a tick as it stops
+  spinDown: [
+    { type: 'triangle', from: 240, to: 55, settle: true, rise: 0.04, length: 0.75, level: 0.26 },
+    { type: 'noise', ring: 1100, ringTo: 280, rise: 0.04, length: 0.7, level: 0.95 },
+    { type: 'noise', ring: 700, length: 0.04, rise: 0.001, level: 1.7, sharp: true, delay: 0.72 },
+    { type: 'triangle', from: 160, to: 90, length: 0.05, rise: 0.001, level: 0.37, sharp: true, delay: 0.72 },
+  ],
+  // ProgressModules': a hiss of air, then a heavy door sealing
+  airlock: [
+    { type: 'noise', ring: 3200, ringTo: 1500, rise: 0.05, length: 0.4, level: 0.85 },
+    { type: 'noise', cutoff: 500, length: 0.16, rise: 0.001, level: 2.2, sharp: true, delay: 0.36 },
+    { type: 'triangle', from: 120, to: 50, length: 0.2, rise: 0.001, level: 0.6, sharp: true, delay: 0.36 },
+  ],
   // A quick, even run of clicks, like a computer reading from a disk
   line: Array.from({ length: 7 }, (_, index) => createTick(index * 0.062)).flat(),
-  // A computer drive spinning up: a click, the motor and air speeding up, then the heads ticking
+  // For custom components, as each progress one has its own. A computer drive spinning up: a click, the
+  // motor and air speeding up, then the heads ticking
   complete: [
     { type: 'noise', ring: 1200, length: 0.04, level: 0.8, sharp: true },
     // The quieter one is slightly off pitch, so the motor wavers a little

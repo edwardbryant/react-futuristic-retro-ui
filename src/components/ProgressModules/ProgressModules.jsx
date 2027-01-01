@@ -43,7 +43,7 @@ const ProgressModules = ({
   const percent = getWholePart(fraction, 100);
   const filled = getWholePart(fraction, count);
 
-  useProgressSound(filled, count, { enabled: sound });
+  useProgressSound(filled, count, { enabled: sound, complete: 'airlock' });
 
   useNameWarning('ProgressModules', { title, accessibleLabel }, rest);
 

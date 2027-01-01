@@ -167,7 +167,7 @@ const Loading = () => {
 };
 
 /**
- * Inside a `SoundProvider`, it ticks as the percentage goes up, and plays a blip when it reaches
+ * Inside a `SoundProvider`, it ticks as the percentage goes up, and clacks like a relay when it reaches
  * 100%. See [SoundProvider](?path=/docs/sounds-soundprovider--docs) for all of the options.
  */
 export const WithSounds = {
@@ -189,7 +189,7 @@ import { SoundProvider } from 'react-futuristic-retro-ui/sounds';
 
 /**
  * Pass the URLs of your own audio files as `progress` and `complete`. Set either to `null` to
- * turn it off, such as to only hear when it's done. This example swaps the two built-in sounds.
+ * turn it off, such as to only hear when it's done. This example beeps as it goes, and ticks when it's done.
  */
 export const WithCustomSounds = {
   parameters: {

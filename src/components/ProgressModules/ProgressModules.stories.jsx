@@ -134,8 +134,8 @@ const Loading = () => {
 };
 
 /**
- * Inside a `SoundProvider`, it rattles like an old disk drive as squares fill in, and plays a
- * different sound when it reaches 100%. See [SoundProvider](?path=/docs/sounds-soundprovider--docs) for all of the options.
+ * Inside a `SoundProvider`, it rattles like an old disk drive as squares fill in, and seals
+ * like an airlock when it reaches 100%. See [SoundProvider](?path=/docs/sounds-soundprovider--docs) for all of the options.
  */
 export const WithSounds = {
   parameters: {

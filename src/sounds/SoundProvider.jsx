@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef } from 'react';
 import { SoundContext } from './SoundContext';
-import blipSound from './files/blip.wav';
 import tickSound from './files/tick.wav';
 import { playTone } from './tones';
 
@@ -14,7 +13,7 @@ const MIN_GAP_MS = { hover: 60, slide: 45, turn: 20, progress: 60, complete: 60,
 const VOLUME_SHARE = { slide: 0.75, turn: 0.75, progress: 0.75, complete: 0.75 };
 
 /* Built-in sounds that are audio files. The rest are in tones.js. */
-const BUILT_IN_FILES = { tick: tickSound, blip: blipSound };
+const BUILT_IN_FILES = { tick: tickSound };
 
 const loadFile = (url) => {
   if (!url) return undefined;

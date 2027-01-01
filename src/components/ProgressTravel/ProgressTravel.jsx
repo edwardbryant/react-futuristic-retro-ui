@@ -44,7 +44,7 @@ const ProgressTravel = ({
   const shipDot = getWholePart(fraction, lastDot);
   const hasArrived = shipDot === lastDot;
 
-  useProgressSound(shipDot, lastDot, { enabled: sound, progress: 'tick', complete: 'blip' });
+  useProgressSound(shipDot, lastDot, { enabled: sound, progress: 'tick', complete: 'spinDown' });
 
   // Gives the app the same element that's used here
   useImperativeHandle(ref, () => rootRef.current, []);
