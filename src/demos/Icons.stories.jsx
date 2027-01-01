@@ -2,6 +2,7 @@ import { Background } from '../components/Background';
 import { Button } from '../components/Button';
 import { Content } from '../components/Content';
 import { Divider } from '../components/Divider';
+import { IconButton } from '../components/IconButton';
 import * as icons from '../icons';
 import { AddIcon, CloseIcon, SoundOffIcon } from '../icons';
 import GetInvolved from './GetInvolved';
@@ -25,6 +26,8 @@ const BASIC = `import { CloseIcon, SoundOffIcon } from 'react-futuristic-retro-u
 <SoundOffIcon width={32} height={32} aria-label="Muted" />`;
 
 const IN_BUTTON = '<Button icon={<AddIcon />}>Add crew</Button>';
+
+const IN_ICON_BUTTON = '<IconButton accessibleLabel="Close"><CloseIcon /></IconButton>';
 
 /* Comes from the icons directory's exports, so new ones appear automatically */
 const Gallery = () => (
@@ -65,6 +68,9 @@ const IconsPage = () => (
         <p>To put an icon before the text on a Button component, pass it as <code>icon</code>:</p>
         <pre><code>{IN_BUTTON}</code></pre>
         <Button icon={<AddIcon />}>Add crew</Button>
+        <p>For a button with only an icon, put the icon inside an <code>IconButton</code>. Its <code>accessibleLabel</code> says what the button does, so the icon doesn&apos;t need an <code>aria-label</code>:</p>
+        <pre><code>{IN_ICON_BUTTON}</code></pre>
+        <IconButton accessibleLabel="Close"><CloseIcon /></IconButton>
       </section>
       <section>
         <Content font="readable">
