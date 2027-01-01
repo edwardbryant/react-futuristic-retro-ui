@@ -22,9 +22,59 @@ const DIAGNOSTICS = [
   { type: 'response', text: 'Realigning. Estimated time: 4 minutes.' },
 ];
 
+/* The text at the top of the Docs page, in place of the component's own comment */
+const DESCRIPTION = `
+Shows output one line at a time, like an old computer terminal, and plays a [sound](?path=/docs/sounds-soundprovider--docs)
+for each. Add to the end of
+\`lines\` to show more. For a command line, pass \`onCommand\`, and add the command and your app's
+response to \`lines\`:
+
+~~~jsx
+import { useState } from 'react';
+import { Terminal } from 'react-futuristic-retro-ui';
+
+const ShipComputer = () => {
+  const [lines, setLines] = useState(['Welcome aboard.', 'All systems are stable.']);
+
+  const handleCommand = (command) => {
+    setLines([
+      ...lines,
+      { type: 'command', text: command },
+      { type: 'response', text: \`Unknown command: \${command}\` },
+    ]);
+  };
+
+  return <Terminal lines={lines} onCommand={handleCommand} style={{ height: 240 }} />;
+};
+~~~
+
+- A plain string is typed out after a \`>\`, a character at a time.
+- \`response\` lines are dimmer, and each appears whole.
+- \`command\` lines appear right away, as the user has already typed them.
+
+In the command line, the up and down arrow keys bring back earlier commands. Clicking
+anywhere in the terminal puts the cursor there.
+
+To keep only the latest lines of a long log, give each line a unique \`id\`. Without them, removing old
+lines makes \`Terminal\` show the rest again:
+
+~~~jsx
+setLines((current) => [...current, { id: nextId, text }].slice(-200));
+~~~
+
+It grows to fit its lines unless you set a height, as in the first example. Then it scrolls to follow the newest one.
+\`lineDelay\` and \`typeDelay\` set the speed in milliseconds, and \`instant\` shows everything at once.
+For people who prefer reduced motion, lines still appear one at a time, but aren't typed out.
+
+It has no border, so put it in a \`Panel\` for one. Also accepts all native \`<div>\` attributes.
+`;
+
 const meta = {
   title: 'Components/Terminal',
   component: Terminal,
+  parameters: {
+    docs: { description: { component: DESCRIPTION } },
+  },
   // Number controls without a value here start at 0 instead of the component's default
   args: { lines: WELCOME, lineDelay: 700, typeDelay: 38 },
   argTypes: {

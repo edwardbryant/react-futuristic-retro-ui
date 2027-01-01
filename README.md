@@ -62,7 +62,7 @@ See [the live Storybook](https://edwardbryant.github.io/react-futuristic-retro-u
 | [`SingleSelect`](#single-select)     | A field for choosing one option from a menu, to match `TextInput`      |
 | `SlideSwitch`                        | An on/off switch with a sliding tab and an indicator light             |
 | `SpecList`                           | A list of labels and their values, such as a ship's specifications     |
-| [`Terminal`](#terminal)              | Output that appears line by line, with an optional command line        |
+| [`Terminal`](https://edwardbryant.github.io/react-futuristic-retro-ui/?path=/docs/components-terminal--docs) | Output that appears line by line, with an optional command line        |
 | [`Terrain`](#terrain)                | A box with an endless flight over wireframe hills, for decoration      |
 | `TextInput`                          | A single-line text field with an optional title and error message      |
 | [`Toast`](#toast)                    | A short message with a blinking dot, which can close by itself         |
@@ -790,49 +790,6 @@ real link, so people can open it in a new tab or copy its address:
 <Button href="/crew">View crew</Button>
 <IconButton href="https://example.com" target="_blank" accessibleLabel="Help"><InfoIcon /></IconButton>
 ```
-
-## Terminal
-
-`Terminal` shows output one line at a time, and plays a [sound](#sounds) for each. Add to the end of
-`lines` to show more. For a command line, pass `onCommand`, and add the command and your app's
-response to `lines`:
-
-```jsx
-import { useState } from 'react';
-import { Terminal } from 'react-futuristic-retro-ui';
-
-const ShipComputer = () => {
-  const [lines, setLines] = useState(['Welcome aboard.', 'All systems are stable.']);
-
-  const handleCommand = (command) => {
-    setLines([
-      ...lines,
-      { type: 'command', text: command },
-      { type: 'response', text: `Unknown command: ${command}` },
-    ]);
-  };
-
-  return <Terminal lines={lines} onCommand={handleCommand} style={{ height: 240 }} />;
-};
-```
-
-- A plain string is typed out after a `>`, a character at a time.
-- `response` lines are dimmer, and each appears whole.
-- `command` lines appear right away, as the user has already typed them.
-
-In the command line, the up and down arrow keys bring back earlier commands. Clicking
-anywhere in the terminal puts the cursor there.
-
-To keep only the latest lines of a long log, give each line a unique `id`. Without them, removing old
-lines makes `Terminal` show the rest again:
-
-```jsx
-setLines((current) => [...current, { id: nextId, text }].slice(-200));
-```
-
-It grows to fit its lines unless you set a height, as here. Then it scrolls to follow the newest one.
-`lineDelay` and `typeDelay` set the speed in milliseconds, and `instant` shows everything at once.
-For people who prefer reduced motion, lines still appear one at a time, but aren't typed out.
 
 ## Sounds
 
