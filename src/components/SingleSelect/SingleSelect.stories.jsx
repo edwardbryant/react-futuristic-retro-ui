@@ -61,6 +61,7 @@ const meta = {
     },
     placeholder: {
       description: 'Shown until an option is chosen',
+      table: { defaultValue: { summary: "'Select'" } },
       control: 'text',
     },
     title: {
@@ -77,6 +78,7 @@ const meta = {
     },
     size: {
       description: 'Size of the text and field. Each is the same height as a TextInput or Button of that size',
+      table: { defaultValue: { summary: "'medium'" } },
       control: 'select',
       options: ['small', 'medium', 'large'],
     },
@@ -86,10 +88,12 @@ const meta = {
     },
     prompt: {
       description: 'Shows a > before the text, like a command line',
+      table: { defaultValue: { summary: "true" } },
       control: 'boolean',
     },
     required: {
       description: 'Stops a form being sent until an option is chosen',
+      table: { defaultValue: { summary: "false" } },
       control: 'boolean',
     },
     error: {
@@ -98,10 +102,12 @@ const meta = {
     },
     blur: {
       description: 'Adds a soft glow to the text, border and menu',
+      table: { defaultValue: { summary: "true" } },
       control: 'boolean',
     },
     sound: {
       description: 'Plays a click when the menu opens and an option is chosen, when inside a `SoundProvider`. Turn off to silence just this one',
+      table: { defaultValue: { summary: "true" } },
       control: 'boolean',
     },
     id: {
