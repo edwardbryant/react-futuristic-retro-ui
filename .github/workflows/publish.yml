@@ -1,0 +1,43 @@
+# Publishes the library to npm when a release is published on GitHub
+name: Publish to npm
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+  # Proves to npm that this workflow is allowed to publish, so there's no token to store
+  id-token: write
+
+# One at a time, without cancelling a publish that's already running
+concurrency:
+  group: npm
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+          # Caches can be changed by other workflows, so a release starts fresh
+          package-manager-cache: false
+      - name: Check that the release's tag matches the version in package.json
+        env:
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          VERSION="v$(node -p "require('./package.json').version")"
+          if [ "$TAG" != "$VERSION" ]; then
+            echo "::error::The release is $TAG, but package.json says $VERSION"
+            exit 1
+          fi
+      - run: npm ci
+      # The tests run in a real browser
+      - run: npx playwright install --with-deps chromium
+      # Lints, tests and builds first, and stops if any of them fail. See prepublishOnly in package.json.
+      - run: npm publish

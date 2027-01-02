@@ -154,3 +154,21 @@ component in each theme, using the theme menu in Storybook's toolbar.
 By contributing, you agree that your work is released under the project's [MIT license](LICENSE).
 If you add a font, icon, sound or other file made by someone else, include its license and say
 where it came from.
+
+## Releasing a new version
+
+For maintainers. Publishing a release on GitHub also publishes that version to npm, with the
+[Publish to npm](.github/workflows/publish.yml) workflow.
+
+1. In `CHANGELOG.md`, move the `Unreleased` notes under the new version and today's date, and update the
+   links at the bottom.
+2. Run `npm version 1.2.3 --no-git-tag-version` with the new version, then commit and push to `main`.
+3. When the checks pass, publish a GitHub release with a new tag, such as `v1.2.3`. The tag has to match the
+   version in `package.json`.
+
+The workflow lints, tests and builds once more before it publishes, and stops if anything fails. For a
+temporary problem, such as npm being down, run it again from the Actions tab. For anything that needs a
+fix, delete the release and its tag, fix it on `main`, and publish the release again.
+
+npm only accepts it if the package's settings on npmjs.com list `publish.yml` as a trusted publisher that's
+allowed to run `npm publish`. A new one expires unless it's used within 2 days.
