@@ -111,8 +111,11 @@
   border-top: 2px solid var(--fr-theme-500);
 }
 
+/* The same as a Button's hotkey */
 .Dialog__key {
-  color: var(--fr-theme-300);
+  padding: 0 4px;
+  background: var(--fr-theme-300);
+  color: var(--fr-theme-black);
   font: inherit;
 }
 

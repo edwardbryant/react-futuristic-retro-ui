@@ -13,7 +13,7 @@ import styles from './Dialog.module.css';
  *
  * @param {object} props
  * @param {boolean} [props.open] Whether it's showing. Your app keeps track of this
- * @param {() => void} [props.onClose] Runs when people press the close button or Escape. Set `open` to false in it. Without it, there's no close button or '[ESC] to Close' at the bottom, and Escape does nothing, so they have to use a button you provide
+ * @param {() => void} [props.onClose] Runs when people press the close button or Escape. Set `open` to false in it. Without it, there's no close button or 'ESC to Close' at the bottom, and Escape does nothing, so they have to use a button you provide
  * @param {import('react').ReactNode} [props.children] The content
  * @param {import('react').ReactNode} [props.title] Heading shown at the top, which also names it for screen readers
  * @param {string} [props.accessibleLabel] Names it for screen readers, instead of the `title`. Isn't shown on screen. Needed if there's no `title`
@@ -127,7 +127,7 @@ const Dialog = ({
               {footer && <div className={styles.Dialog__footer}>{footer}</div>}
               {onClose && (
                 <div className={styles.Dialog__hint}>
-                  <kbd className={styles.Dialog__key}>[ESC]</kbd> to Close
+                  <kbd className={styles.Dialog__key}>ESC</kbd> to Close
                 </div>
               )}
             </>

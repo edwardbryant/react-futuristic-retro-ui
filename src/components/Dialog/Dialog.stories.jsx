@@ -298,7 +298,7 @@ export const Closing = {
     await userEvent.click(button);
     await expect(isOpen(dialog)).toBe(true);
     await expect(canvas.getByRole('dialog', { name: 'Dock with station' })).toBeVisible();
-    await expect(dialog).toHaveTextContent(/\[ESC\] to Close$/);
+    await expect(dialog).toHaveTextContent(/ESC to Close$/);
     await expect(dialog).toHaveFocus();
     await userEvent.click(canvas.getByRole('button', { name: 'Close' }));
     await expect(isOpen(dialog)).toBe(false);
