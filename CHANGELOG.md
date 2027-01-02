@@ -10,6 +10,11 @@ new minor version, such as 0.7.0, can include changes that affect your app. Thos
 
 ## [Unreleased]
 
+### Added
+
+- `Table`, for rows of data in columns. Columns can be sortable, and rows can open to show more about
+  them.
+
 ### Changed
 
 - Each `<section>` inside `Content` has space around it, and components in one are spaced like those

@@ -1,0 +1,220 @@
+.Table {
+  color: var(--fr-theme-400);
+  font-family: var(--fr-font-display);
+  font-size: 1.125rem;
+  letter-spacing: 0.04em;
+  line-height: 1.3;
+
+  /* Stops it picking up the glow of a CrtScreen around it */
+  text-shadow: none;
+}
+
+.Table__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--fr-space-2);
+  margin-bottom: var(--fr-space-2);
+}
+
+.Table__title {
+  min-width: 0;
+  margin: 0;
+  color: var(--fr-theme-200);
+  font: inherit;
+  font-size: 1.3rem;
+  overflow-wrap: anywhere;
+  text-transform: uppercase;
+}
+
+.Table__expandAll {
+  margin-inline-start: auto;
+}
+
+.Table__scroller {
+  overflow-x: auto;
+}
+
+.Table__scroller:focus-visible {
+  outline: 2px solid var(--fr-theme-100);
+}
+
+.Table__table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+/* HEADINGS */
+
+.Table__heading {
+  padding: var(--fr-space-2) 12px;
+  border-bottom: 1px solid var(--fr-theme-400);
+  font-size: 1rem;
+  font-weight: normal;
+  letter-spacing: 0.1em;
+  text-align: start;
+  text-transform: uppercase;
+  vertical-align: bottom;
+}
+
+.Table__sort {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--fr-space-1);
+  min-height: 24px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: inherit;
+  text-shadow: inherit;
+  text-transform: inherit;
+  cursor: pointer;
+}
+
+.Table__sort--active,
+.Table__sort:hover {
+  color: var(--fr-theme-200);
+}
+
+.Table__sort:focus-visible {
+  outline: 2px solid var(--fr-theme-100);
+  outline-offset: 2px;
+}
+
+/* One arrow above the other. Each has empty space around it, so they overlap to sit close together. */
+.Table__arrows {
+  display: grid;
+  flex-shrink: 0;
+  color: var(--fr-theme-500);
+}
+
+.Table__arrows > svg {
+  grid-area: 1 / 1;
+  transform: translateY(-4px);
+}
+
+.Table__arrows > svg:last-child {
+  transform: translateY(4px);
+}
+
+.Table__arrows > .Table__arrow--active {
+  color: var(--fr-theme-200);
+}
+
+/* ROWS */
+
+.Table__row {
+  --row-color: var(--fr-theme-400);
+  --row-name-color: var(--fr-theme-300);
+  --row-line: 1px dashed var(--fr-theme-500);
+}
+
+.Table__row--expandable {
+  cursor: pointer;
+}
+
+/* Any lighter, and small text inside an open row would have too little contrast in some themes */
+.Table__row--expandable:hover,
+.Table__row--open,
+.Table__detailsRow {
+  background: rgb(from var(--fr-theme-300) r g b / 7%);
+}
+
+.Table__row--expandable:hover,
+.Table__row--open {
+  --row-color: var(--fr-theme-300);
+  --row-name-color: var(--fr-theme-200);
+}
+
+.Table__row--open {
+  --row-line: 0;
+}
+
+.Table__cell {
+  padding: var(--fr-space-2) 12px;
+  border-bottom: var(--row-line);
+  color: var(--row-color);
+  font-weight: normal;
+  text-align: start;
+  vertical-align: top;
+}
+
+.Table__cell--name {
+  color: var(--row-name-color);
+  text-transform: uppercase;
+}
+
+.Table__name {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--fr-space-1);
+}
+
+/* The negative margins line up the arrow, not the empty space around it, with the heading */
+.Table__toggle {
+  flex: 0 0 24px;
+  height: 24px;
+  margin: 0 0 0 -7px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: inherit;
+}
+
+.Table__toggle:focus-visible {
+  outline: 2px solid var(--fr-theme-100);
+}
+
+.Table__chevron {
+  display: block;
+  width: 24px;
+  height: 24px;
+  transition: transform 150ms ease;
+}
+
+.Table__row--open .Table__chevron {
+  transform: rotate(90deg);
+}
+
+.Table__details {
+  padding: var(--fr-space-1) 12px var(--fr-space-3);
+  border-bottom: 1px dashed var(--fr-theme-500);
+  color: var(--fr-theme-300);
+}
+
+/* Drops the outer margins of the content, so the padding is even */
+.Table__details > :first-child {
+  margin-top: 0;
+}
+
+.Table__details > :last-child {
+  margin-bottom: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .Table__chevron {
+    transition: none;
+  }
+}
+
+/* GLOW */
+
+/* Fainter than the brighter text's glow, which would leave this darker text with too little contrast */
+.Table.Table--blur {
+  text-shadow: 0 0 6px rgb(from var(--fr-theme-300) r g b / 15%);
+}
+
+.Table--blur .Table__title,
+.Table--blur .Table__cell--name {
+  text-shadow: 0 0 6px rgb(from var(--fr-theme-300) r g b / 55%);
+}
+
+/* Icons are SVGs, which text-shadow doesn't affect */
+.Table--blur .Table__chevron {
+  filter: drop-shadow(0 0 3px rgb(from var(--fr-theme-300) r g b / 25%));
+}

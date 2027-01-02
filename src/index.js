@@ -28,6 +28,7 @@ export * from './components/Scope';
 export * from './components/SingleSelect';
 export * from './components/SlideSwitch';
 export * from './components/SpecList';
+export * from './components/Table';
 export * from './components/Terminal';
 export * from './components/Terrain';
 export * from './components/TextInput';

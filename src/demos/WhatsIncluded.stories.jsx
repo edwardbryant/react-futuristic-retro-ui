@@ -52,6 +52,7 @@ const COMPONENTS = [
   { name: 'SingleSelect', text: <>A field for choosing one option from a menu, to match <code>TextInput</code></> },
   { name: 'SlideSwitch', text: 'An on/off switch with a sliding tab and an indicator light' },
   { name: 'SpecList', text: "A list of labels and their values, such as a ship's specifications" },
+  { name: 'Table', text: 'Rows of data, with optional sortable columns and rows that open' },
   { name: 'Terminal', text: 'Output that appears line by line, with an optional command line' },
   { name: 'Terrain', text: 'A box with an endless flight over wireframe hills, for decoration' },
   { name: 'TextInput', text: 'A single-line text field with an optional title and error message' },

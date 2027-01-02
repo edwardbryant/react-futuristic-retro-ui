@@ -19,6 +19,7 @@ import {
   ProgressBasic,
   Radar,
   SingleSelect,
+  Table,
   Terminal,
   TextInput,
   Toast,
@@ -35,6 +36,13 @@ import 'react-futuristic-retro-ui/style.css';
 /* Fails if a type has turned into `any`, which would accept everything */
 type IsAny<Type> = 0 extends 1 & Type ? true : false;
 export const areAny: [IsAny<ButtonProps>, IsAny<MeterProps>, IsAny<MeterProps['value']>] = [false, false, false];
+
+interface Crew {
+  id: number;
+  name: string;
+  age?: number;
+}
+const crew: Crew[] = [{ id: 1, name: 'Ripley', age: 30 }];
 
 export const CorrectUses = () => {
   const button = useRef<HTMLButtonElement>(null);
@@ -84,6 +92,15 @@ export const CorrectUses = () => {
       <PanelSwitcher title="Systems" defaultSelected="cargo" onChange={(id) => id?.trim()}><Panel id="cargo" title="Cargo" /></PanelSwitcher>
       <SingleSelect title="Airlock" name="airlock" options={['Cargo', 2, { value: 3, label: 'Medical', disabled: true }]} onChange={(event) => event.target.value.trim()} />
 
+      <Table
+        title="Crew"
+        columns={[{ key: 'name', title: 'Name', sortable: true }, { key: 'age', title: 'Age', align: 'end', render: (row: Crew) => row.age?.toFixed() }]}
+        rows={crew}
+        defaultSort={{ key: 'name', direction: 'ascending' }}
+        renderDetails={(row: Crew) => row.name.trim()}
+        defaultExpanded={[1]}
+      />
+
       {/* A handler can return something, which is ignored */}
       <Terminal lines={['Ready', { text: 'OK', type: 'response' }]} onCommand={(command) => command.trim()} />
     </SoundProvider>
@@ -126,6 +143,8 @@ export const Mistakes = () => {
       <Dialog open />
       {/* @ts-expect-error Not a number */}
       <Meter title="Oxygen" value="18" />
+      {/* @ts-expect-error The heading is missing */}
+      <Table title="Crew" columns={[{ key: 'name' }]} rows={[]} />
       {/* @ts-expect-error Not a side to warn on */}
       <Meter title="Oxygen" thresholds={[{ value: 25, warn: 'under' }]} />
       {/* @ts-expect-error Needs a title or an accessible label */}
