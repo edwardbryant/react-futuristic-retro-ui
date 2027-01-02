@@ -86,14 +86,34 @@
   margin-bottom: 0;
 }
 
-/* The Panel's footer, which comes after its body. No line above it, so the space below matches the sides. */
+/* The Panel's footer, which comes after its body. Each part of it has its own padding instead. */
 .Dialog__panel > :has(> .Dialog__content) + * {
-  padding-bottom: var(--fr-space-3);
+  display: block;
+  padding: 0;
   border-top: 0;
 }
 
-.Dialog--footerRight .Dialog__panel > :has(> .Dialog__content) + * {
+/* No line above it, so the space below matches the sides */
+.Dialog__footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--fr-space-2);
+  padding: var(--fr-space-2) var(--fr-space-3) var(--fr-space-3);
+}
+
+.Dialog--footerRight .Dialog__footer {
   justify-content: flex-end;
+}
+
+.Dialog__hint {
+  padding: var(--fr-space-1) var(--fr-space-3);
+  border-top: 2px solid var(--fr-theme-500);
+}
+
+.Dialog__key {
+  color: var(--fr-theme-300);
+  font: inherit;
 }
 
 /* OPENING */

@@ -58,7 +58,8 @@ const Cargo = () => {
 ~~~
 
 - \`onClose\` runs when people press the close button or Escape. Clicking outside doesn't close it, so a
-  stray click can't lose what they've typed. Without \`onClose\`, they have to use a button you provide.
+  stray click can't lose what they've typed. A small line at the bottom reminds people of the Escape key.
+- Without \`onClose\`, there's no close button or reminder, and people have to use a button you provide.
 - \`autoFocus\` picks the field or button to start on. For a risky question, use the safe answer.
 - \`variant\` is \`default\` or \`accent\`, which look the same as \`Panel\`'s.
 - Whatever is in the \`footer\` is on the right. Set \`footerAlign="left"\` to move it.
@@ -297,6 +298,7 @@ export const Closing = {
     await userEvent.click(button);
     await expect(isOpen(dialog)).toBe(true);
     await expect(canvas.getByRole('dialog', { name: 'Dock with station' })).toBeVisible();
+    await expect(dialog).toHaveTextContent(/\[ESC\] to Close$/);
     await expect(dialog).toHaveFocus();
     await userEvent.click(canvas.getByRole('button', { name: 'Close' }));
     await expect(isOpen(dialog)).toBe(false);
