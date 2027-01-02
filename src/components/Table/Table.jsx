@@ -20,9 +20,11 @@ const CONTROLS = 'a, button, input, select, textarea, label, summary, [role="but
  * @param {import('react').ReactNode} [props.title] Heading shown above the table, which also names it for screen readers
  * @param {string} [props.accessibleLabel] Names it for screen readers, instead of the `title`. Isn't shown on screen. Needed if there's no `title`
  * @param {1 | 2 | 3 | 4 | 5 | 6} [props.headingLevel] Level of the title's heading, to fit the page's outline. Doesn't change its size
- * @param {{ key: string, direction: 'ascending' | 'descending' }} [props.defaultSort] The column to sort by at the start. The order of `rows` by default
+ * @param {{ key: string, direction: 'ascending' | 'descending' | null }} [props.defaultSort] The column to sort by at the start. The order of `rows` by default. Can be what `onSort` last gave you
+ * @param {(sort: { key: string, direction: 'ascending' | 'descending' | null, ids: (string | number)[] }) => void} [props.onSort] Runs when people sort the table. `key` is the column they clicked, `direction` is null if it's back to the order of `rows`, and `ids` are the rows' `id`s in their new order
  * @param {(row: any) => import('react').ReactNode} [props.renderDetails] Makes the rows open, and returns what to show inside one. Return null for a row that doesn't open
  * @param {(string | number)[]} [props.defaultExpanded] The `id`s of rows that are open at the start
+ * @param {(change: { id: string | number, row: any, expanded: boolean, expandedIds: (string | number)[] }) => void} [props.onExpandRow] Runs when a row opens or closes. `expanded` says which, `row` is its data, and `expandedIds` are all the rows open now. Opening or closing every row runs it once for each that changed
  * @param {boolean} [props.expandAll] Shows a button that opens or closes every row, if rows can open
  * @param {import('react').ReactNode} [props.empty] Shown in place of the rows when there are none. Can be text or any component. 'Nothing to show' by default. Use null for nothing
  * @param {boolean} [props.blur] Adds a soft glow to the text
@@ -36,8 +38,10 @@ const Table = ({
   accessibleLabel,
   headingLevel = 3,
   defaultSort,
+  onSort,
   renderDetails,
   defaultExpanded = [],
+  onExpandRow,
   expandAll = true,
   empty = 'Nothing to show',
   blur = true,
@@ -52,7 +56,7 @@ const Table = ({
   const scrollerRef = useRef(null);
   const tableRef = useRef(null);
   const playSound = useSound(sound);
-  const [sort, setSort] = useState(defaultSort);
+  const [sort, setSort] = useState(defaultSort?.direction ? defaultSort : undefined);
   const [expanded, setExpanded] = useState(defaultExpanded);
   const [isScrollable, setIsScrollable] = useState(false);
   const Heading = `h${headingLevel}`;
@@ -77,7 +81,8 @@ const Table = ({
     const details = renderDetails?.(row) ?? false;
     return { row, index, rowKey: row.id ?? index, details, canOpen: details !== false };
   });
-  const sortColumn = sort && columns.find(({ key }) => key === sort.key);
+  const findColumn = (wanted) => wanted && columns.find(({ key }) => key === wanted.key);
+  const sortColumn = findColumn(sort);
   const shown = sortColumn ? sortRows(entries, sortColumn, sort.direction) : entries;
 
   const openable = entries.filter(({ canOpen }) => canOpen).map(({ rowKey }) => rowKey);
@@ -85,14 +90,30 @@ const Table = ({
 
   const toggleSort = (key) => {
     playSound('click');
-    setSort(getNextSort(sort, key));
+    const next = getNextSort(sort, key);
+    setSort(next);
+    if (!onSort) return;
+    const sorted = next ? sortRows(entries, findColumn(next), next.direction) : entries;
+    onSort({ key, direction: next?.direction ?? null, ids: sorted.map(({ rowKey }) => rowKey) });
+  };
+
+  const changeExpanded = (next) => {
+    setExpanded(next);
+    if (!onExpandRow) return;
+    // Leaves out rows that are gone, or no longer open
+    const expandedIds = openable.filter((rowKey) => next.includes(rowKey));
+    entries.forEach(({ row, rowKey, canOpen }) => {
+      const isOpen = next.includes(rowKey);
+      if (!canOpen || isOpen === expanded.includes(rowKey)) return;
+      onExpandRow({ id: rowKey, row, expanded: isOpen, expandedIds });
+    });
   };
 
   const toggleRow = (rowKey) => {
     playSound('click');
-    setExpanded((current) => (
-      current.includes(rowKey) ? current.filter((other) => other !== rowKey) : [...current, rowKey]
-    ));
+    changeExpanded(expanded.includes(rowKey)
+      ? expanded.filter((other) => other !== rowKey)
+      : [...expanded, rowKey]);
   };
 
   // A larger target for a mouse or finger. The button in the row is for everyone else.
@@ -126,7 +147,7 @@ const Table = ({
               sound={sound}
               icon={allOpen ? <ChevronDownIcon /> : <ChevronRightIcon />}
               className={styles.Table__expandAll}
-              onClick={() => setExpanded(allOpen ? [] : openable)}
+              onClick={() => changeExpanded(allOpen ? [] : openable)}
             >
               {allOpen ? 'Collapse all' : 'Expand all'}
             </Button>

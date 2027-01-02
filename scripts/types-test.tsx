@@ -101,6 +101,8 @@ export const CorrectUses = () => {
         defaultSort={{ key: 'name', direction: 'ascending' }}
         renderDetails={(row: Crew) => row.name.trim()}
         defaultExpanded={[1]}
+        onSort={({ key, direction, ids }) => [key.trim(), direction === null, ids.length]}
+        onExpandRow={({ id, row, expanded, expandedIds }: { id: string | number, row: Crew, expanded: boolean, expandedIds: (string | number)[] }) => expanded && expandedIds.includes(id) && row.name}
         empty={<Button>Add crew</Button>}
       />
 

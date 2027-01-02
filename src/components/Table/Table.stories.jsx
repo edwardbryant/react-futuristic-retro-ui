@@ -1,4 +1,5 @@
-import { expect, userEvent } from 'storybook/test';
+import { useState } from 'react';
+import { expect, fn, userEvent } from 'storybook/test';
 import exampleImage from '../../../docs/example-image.jpg';
 import { AddIcon } from '../../icons';
 import { withSounds } from '../../sounds/examples/withSounds';
@@ -55,6 +56,37 @@ open at once, and they stay open when the table is sorted. To start with some op
 \`defaultExpanded\`. \`expandAll={false}\` hides the button that opens them all.
 
 Give each row a unique \`id\` if you add, remove or reorder them, so the right ones stay open.
+
+### Knowing when it changes
+
+\`onSort\` runs when people sort the table, and \`onExpandRow\` when a row opens or closes. The table still does
+both by itself, so use these to save the choices or load more data:
+
+~~~jsx
+<Table
+  title="Crew"
+  columns={columns}
+  rows={crew}
+  renderDetails={(row) => <p>More about {row.name}</p>}
+  onSort={({ key, direction, ids }) => saveSort({ key, direction })}
+  onExpandRow={({ id, row, expanded, expandedIds }) => expanded && loadDetails(id)}
+/>
+~~~
+
+\`onSort\` gets:
+
+- \`key\`: the column that was clicked.
+- \`direction\`: \`'ascending'\`, \`'descending'\`, or \`null\` when it's back to the order of \`rows\`.
+- \`ids\`: every row's \`id\`, in the new order.
+
+\`onExpandRow\` gets:
+
+- \`id\` and \`row\`: the row that changed, and its data.
+- \`expanded\`: \`true\` if it opened, or \`false\` if it closed.
+- \`expandedIds\`: the \`id\`s of all the rows that are open now.
+
+"Expand all" and "Collapse all" run it once for each row that changed. Rows with no \`id\` give their position in
+\`rows\` instead, starting from 0. To restore what you saved, pass it as \`defaultSort\` and \`defaultExpanded\`.
 
 ### With no rows
 
@@ -194,7 +226,11 @@ const meta = {
       options: [1, 2, 3, 4, 5, 6],
     },
     defaultSort: {
-      description: "The column to sort by at the start, as `{ key, direction }`. `direction` is `'ascending'` or `'descending'`",
+      description: "The column to sort by at the start, as `{ key, direction }`. `direction` is `'ascending'` or `'descending'`. Can be what `onSort` last gave you",
+      control: false,
+    },
+    onSort: {
+      description: "Runs when people sort the table, with `{ key, direction, ids }`. `key` is the column they clicked, `direction` is `null` if it's back to the order of `rows`, and `ids` are the rows' `id`s in their new order",
       control: false,
     },
     renderDetails: {
@@ -203,6 +239,10 @@ const meta = {
     },
     defaultExpanded: {
       description: 'The `id`s of rows that are open at the start',
+      control: false,
+    },
+    onExpandRow: {
+      description: 'Runs when a row opens or closes, with `{ id, row, expanded, expandedIds }`. `expanded` says which, `row` is its data, and `expandedIds` are all the rows open now. Opening or closing every row runs it once for each that changed',
       control: false,
     },
     expandAll: {
@@ -318,6 +358,41 @@ export const SortableAndExpanding = {
     columns: sortableColumns,
     renderDetails: (row) => <p>{row.background}</p>
   }
+};
+
+const TableWithHandlers = (args) => {
+  const [message, setMessage] = useState('Sort the table or open a row');
+  return (
+    <>
+      <Table
+        {...args}
+        onSort={(sort) => setMessage(`onSort: ${JSON.stringify(sort)}`)}
+        onExpandRow={({ id, expanded, expandedIds }) => (
+          setMessage(`onExpandRow: ${JSON.stringify({ id, expanded, expandedIds })}`)
+        )}
+      />
+      <p style={{ color: 'var(--fr-theme-300)', fontFamily: 'var(--fr-font-display)', overflowWrap: 'anywhere' }}>
+        {message}
+      </p>
+    </>
+  );
+};
+
+/** Shows what `onSort` and `onExpandRow` last got, without the `row`, which is all of that row's data. */
+export const Handlers = {
+  parameters: getSource(`<Table
+  accessibleLabel="Crew"
+  columns={sortableColumns}
+  rows={rows}
+  renderDetails={(row) => <p>{row.background}</p>}
+  onSort={({ key, direction, ids }) => {}}
+  onExpandRow={({ id, row, expanded, expandedIds }) => {}}
+/>`),
+  args: {
+    columns: sortableColumns,
+    renderDetails: (row) => <p>{row.background}</p>
+  },
+  render: (args) => <TableWithHandlers {...args} />,
 };
 
 const LEVELS = ['Low', 'Medium', 'High'];
@@ -523,6 +598,57 @@ export const Expanding = {
     await expect(canvas.getAllByRole('button', { expanded: true })).toHaveLength(rows.length - 1);
     await userEvent.click(canvas.getByRole('button', { name: 'Collapse all' }));
     await expect(canvas.queryAllByRole('button', { expanded: true })).toHaveLength(0);
+  },
+};
+
+/* Only a test, so it isn't shown in Storybook */
+export const HandlersTest = {
+  tags: ['!dev', '!autodocs'],
+  args: {
+    columns: sortableColumns,
+    // What onSort gives for the original order, which works as a starting point too
+    defaultSort: { key: 'name', direction: null },
+    // The second one isn't in the table
+    defaultExpanded: ['schulz', 'gone'],
+    renderDetails: (row) => (row.id === 'wade' ? null : <p>{row.background}</p>),
+    onSort: fn(),
+    onExpandRow: fn()
+  },
+  play: async ({ canvas, args: { onSort, onExpandRow } }) => {
+    const ids = rows.map(({ id }) => id);
+    const byName = ['schulz', 'garfield', 'jackson', 'adebayo', 'wade'];
+    await expect(getNames(canvas)).toEqual(rows.map(({ name }) => name));
+    await expect(onSort).not.toHaveBeenCalled();
+    await expect(onExpandRow).not.toHaveBeenCalled();
+
+    const sortButton = canvas.getByRole('button', { name: 'Name' });
+    await userEvent.click(sortButton);
+    await expect(onSort).toHaveBeenLastCalledWith({ key: 'name', direction: 'ascending', ids: byName });
+    await userEvent.click(sortButton);
+    await expect(onSort).toHaveBeenLastCalledWith({ key: 'name', direction: 'descending', ids: byName.toReversed() });
+    await userEvent.click(sortButton);
+    await expect(onSort).toHaveBeenLastCalledWith({ key: 'name', direction: null, ids });
+    await expect(onSort).toHaveBeenCalledTimes(3);
+    await expect(onExpandRow).not.toHaveBeenCalled();
+
+    // With its button, then by clicking elsewhere on the row
+    const change = { id: 'garfield', row: rows[0] };
+    await userEvent.click(canvas.getByRole('button', { name: 'James Garfield' }));
+    await expect(onExpandRow).toHaveBeenLastCalledWith({ ...change, expanded: true, expandedIds: ['garfield', 'schulz'] });
+    await userEvent.click(canvas.getByText('Maintenance Supervisor'));
+    await expect(onExpandRow).toHaveBeenLastCalledWith({ ...change, expanded: false, expandedIds: ['schulz'] });
+    await expect(onExpandRow).toHaveBeenCalledTimes(2);
+
+    // Only for the rows that changed: not Emma, who was open, or Steven, who has nothing to open
+    onExpandRow.mockClear();
+    const openable = ids.filter((id) => id !== 'wade');
+    await userEvent.click(canvas.getByRole('button', { name: 'Expand all' }));
+    await expect(onExpandRow.mock.calls.map(([{ id }]) => id)).toEqual(['garfield', 'adebayo', 'jackson']);
+    await expect(onExpandRow).toHaveBeenLastCalledWith({ id: 'jackson', row: rows[4], expanded: true, expandedIds: openable });
+    onExpandRow.mockClear();
+    await userEvent.click(canvas.getByRole('button', { name: 'Collapse all' }));
+    await expect(onExpandRow.mock.calls.map(([{ id }]) => id)).toEqual(openable);
+    await expect(onExpandRow).toHaveBeenLastCalledWith({ id: 'jackson', row: rows[4], expanded: false, expandedIds: [] });
   },
 };
 
