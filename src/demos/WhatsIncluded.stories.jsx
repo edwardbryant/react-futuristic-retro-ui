@@ -37,6 +37,7 @@ const COMPONENTS = [
   { name: 'ImageBox', text: 'A framed image with an optional caption and screen effects' },
   { name: 'Knob', text: 'A round dial that turns by scrolling or dragging, such as for gain' },
   { name: 'List', text: 'A list with square bullets and an optional heading' },
+  { name: 'Loader', text: 'Shows that a page or panel is loading, in one of three styles' },
   { name: 'Meter', text: 'A reading such as fuel, with marks and warnings at set levels' },
   { name: 'Panel', text: 'A bordered box with an optional header, actions and footer' },
   { name: 'PanelSwitcher', text: <>Shows one <code>Panel</code> at a time, with a sidebar or tabs to switch</> },

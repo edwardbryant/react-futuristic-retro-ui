@@ -1,0 +1,143 @@
+/* Sizes are in em, so the font size scales all of it */
+.Loader {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 1em;
+  color: var(--fr-theme-300);
+  font-family: var(--fr-font-display);
+  line-height: 1;
+
+  /* Stops it picking up the glow of a CrtScreen around it */
+  text-shadow: none;
+}
+
+.Loader--medium {
+  font-size: 16px;
+}
+
+/* Shrinks to fit the narrowest windows. Whole pixels keep the scanner's light in line with its blocks. */
+.Loader--large {
+  font-size: min(28px, round(down, 5.5vw, 1px));
+}
+
+.Loader__title {
+  font-size: 1.25em;
+  letter-spacing: 0.15em;
+  overflow-wrap: anywhere;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+/* Only for screen readers */
+.Loader__label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* SCANNER */
+
+/* 14 blocks, each 1em apart. The mask cuts the gaps between them. */
+.Loader__blocks {
+  width: 13.7em;
+  max-width: 100%;
+  height: 1.2em;
+  overflow: hidden;
+  background: rgb(from var(--fr-theme-300) r g b / 18%);
+  mask: repeating-linear-gradient(90deg, #000 0 0.7em, transparent 0 1em);
+}
+
+/* Two bright blocks with a dimmer one on each side */
+.Loader__light {
+  --dim: rgb(from var(--fr-theme-300) r g b / 45%);
+
+  display: block;
+  width: 4em;
+  height: 100%;
+  background: linear-gradient(90deg, var(--dim) 1em, var(--fr-theme-200) 0 3em, var(--dim) 0);
+  animation: loader-scan 900ms steps(11, jump-none) infinite alternate;
+}
+
+@keyframes loader-scan {
+  from { transform: none; }
+  to { transform: translateX(10em); }
+}
+
+/* MEMORY */
+
+.Loader__squares {
+  display: grid;
+  grid-template-columns: repeat(10, 1em);
+  gap: 0.25em;
+}
+
+.Loader__square {
+  height: 1em;
+  background: var(--fr-theme-300);
+  animation: loader-blink 2s step-end infinite;
+}
+
+@keyframes loader-blink {
+  0% { opacity: 1; }
+  30% { opacity: 0.15; }
+  55% { opacity: 0.5; }
+  70%, 100% { opacity: 0.15; }
+}
+
+/* HAZARD */
+
+/* Two stripes fill a tile, so moving by one tile looks endless */
+.Loader__stripes {
+  --tile: 1.5em;
+
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  width: 16em;
+  max-width: 100%;
+  min-height: 3em;
+  padding: 0.5em;
+  border: 2px solid var(--fr-theme-300);
+  background: linear-gradient(135deg, var(--fr-theme-300) 25%, transparent 0 50%, var(--fr-theme-300) 0 75%, transparent 0) 0 0 / var(--tile) var(--tile);
+  animation: loader-stripes 1s linear infinite;
+}
+
+.Loader__stripes > .Loader__title {
+  padding: 0.25em 0.6em;
+  background: var(--fr-theme-black);
+}
+
+@keyframes loader-stripes {
+  to { background-position: var(--tile) 0; }
+}
+
+/* GLOW */
+
+.Loader--blur .Loader__title {
+  text-shadow: 0 0 6px rgb(from var(--fr-theme-300) r g b / 55%);
+}
+
+.Loader--blur .Loader__squares {
+  filter: drop-shadow(0 0 3px rgb(from var(--fr-theme-300) r g b / 45%));
+}
+
+.Loader--blur .Loader__stripes {
+  box-shadow: 0 0 8px rgb(from var(--fr-theme-300) r g b / 45%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .Loader__light,
+  .Loader__square,
+  .Loader__stripes {
+    animation: none;
+  }
+
+  /* In the middle, rather than stuck at one end */
+  .Loader__light {
+    transform: translateX(5em);
+  }
+}

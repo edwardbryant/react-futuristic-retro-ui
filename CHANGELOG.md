@@ -12,6 +12,8 @@ new minor version, such as 0.7.0, can include changes that affect your app. Thos
 
 ### Added
 
+- `Loader`, for a page or panel that's loading for an unknown time. It can be a row of blocks with a moving
+  light, a grid of blinking squares or a bar of moving stripes, with or without a title.
 - `Table`, for rows of data in columns. Columns can be sortable, and rows can open to show more about
   them.
 
