@@ -1,5 +1,50 @@
 /* The field and menu use SingleSelect's classes. These are only the parts that differ. */
 
+/* WIDTH */
+
+/* How wide the time is. Digits are always as wide as four, and VT323 has the same width for every character. */
+.TimeSelect {
+  --prompt-width: 0em;
+  --time-width: calc(var(--characters) * (1ch + 0.04em));
+}
+
+.TimeSelect--digital {
+  --time-width: 5.1em;
+}
+
+.TimeSelect--digital.TimeSelect--hours24 {
+  --time-width: 3.7em;
+}
+
+/*
+ * Just wide enough for the time and the arrow, with a little to spare. The field and error are in the
+ * first column. The title and instructions go across both, so they don't have to fit that width.
+ */
+.TimeSelect.TimeSelect--fit {
+  display: inline-grid;
+  grid-template-columns:
+    minmax(0, calc(var(--prompt-width) + var(--time-width) + var(--arrow-space) + 2 * var(--padding-inline) + 0.5em + 4px))
+    auto;
+  width: fit-content;
+  max-width: min(100%, 320px);
+  font-family: var(--fr-font-display);
+}
+
+.TimeSelect--prompt {
+  --prompt-width: 1.375em;
+}
+
+.TimeSelect--fit > * {
+  grid-column: 1;
+}
+
+.TimeSelect--fit > label,
+.TimeSelect--fit > label + :not(:has([role="combobox"])) {
+  grid-column: 1 / -1;
+}
+
+/* DIGITS */
+
 /* As dark as a DigitalReadout, so the unlit segments show */
 .TimeSelect--digital [role="combobox"] {
   background: var(--fr-theme-black);

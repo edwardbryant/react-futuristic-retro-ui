@@ -26,7 +26,8 @@ Write every time as 24-hour text, such as \`'09:00'\` or \`'17:30'\`. The value 
 way too, like the browser's own time fields, whichever \`hourFormat\` people see.
 
 To match the \`TextInput\`s and \`SingleSelect\`s around it instead, set \`variant="standard"\`, which shows the
-time as plain text. Both are the same height.
+time as plain text. Both are the same height. The field is only as wide as its times need, so set \`width\` if it
+should line up with wider fields, such as \`width={320}\`.
 
 ### Which times are in the menu
 
@@ -115,7 +116,7 @@ const meta = {
       options: ['small', 'medium', 'large'],
     },
     width: {
-      description: "A fixed width in pixels, such as `300` or `'300px'`, or a percentage of the space around it, such as `'50%'`. 320 pixels by default, and never wider than that space",
+      description: "A fixed width in pixels, such as `300` or `'300px'`, or a percentage of the space around it, such as `'50%'`. Just wide enough for its times by default",
       control: 'text',
     },
     prompt: {
@@ -221,6 +222,22 @@ export const TwentyFourHour = {
   }
 };
 
+/** It's just wide enough for its times, unless you set a `width`. */
+export const Width = {
+  args: {
+    defaultValue: '13:30',
+    width: 320
+  }
+};
+
+/** The title and instructions can be wider than the field. */
+export const WithInstructions = {
+  args: {
+    title: 'Departure from the station',
+    instructions: 'The bay opens at 9:00 am, and closes for lunch.'
+  }
+};
+
 export const WithError = {
   args: {
     defaultValue: '07:15',
@@ -274,7 +291,10 @@ export const AllVariations = {
         { label: 'Error', props: { error: 'The bay is closed then' } },
         { label: 'No blur', props: { blur: false } },
         { label: 'Disabled', props: { disabled: true } },
+        { label: 'Widest', props: { defaultValue: '12:45' } },
         { label: 'Standard', props: { variant: 'standard' } },
+        { label: 'Standard, widest', props: { variant: 'standard', defaultValue: '12:45', placeholder: '' } },
+        { label: 'Standard, 24 hour', props: { variant: 'standard', hourFormat: 24, placeholder: '' } },
         { label: 'Standard, empty', props: { variant: 'standard', defaultValue: undefined } },
       ].flatMap(({ label, props }) =>
         SIZES.map((size) => (
@@ -287,6 +307,17 @@ export const AllVariations = {
     const heights = canvas.getAllByRole('textbox').map(getHeight);
     const fields = canvas.getAllByRole('combobox').map(getHeight);
     await expect(fields).toEqual(fields.map((_, index) => heights[index % 3]));
+
+    // Nothing is cut off, or reaches the arrow
+    for (const field of canvas.getAllByRole('combobox')) {
+      const text = field.lastElementChild;
+      const range = document.createRange();
+      range.selectNodeContents(text);
+      const arrow = field.nextElementSibling.getBoundingClientRect();
+      await expect(text.scrollWidth).toBeLessThanOrEqual(text.clientWidth);
+      await expect(range.getBoundingClientRect().right).toBeLessThan(arrow.left);
+      await expect(field.getBoundingClientRect().width).toBeLessThan(230);
+    }
   },
 };
 

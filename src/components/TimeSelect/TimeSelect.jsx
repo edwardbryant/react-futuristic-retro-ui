@@ -26,7 +26,7 @@ import styles from './TimeSelect.module.css';
  * @param {string} [props.accessibleLabel] Names it for screen readers, instead of the `title`. Isn't shown on screen. Needed if there's no `title` or `<label>`
  * @param {import('react').ReactNode} [props.instructions] More help for choosing, shown between the title and the field
  * @param {'small' | 'medium' | 'large'} [props.size] Size of the text and field. Each is the same height as a TextInput or Button of that size
- * @param {number | string} [props.width] A fixed width in pixels, such as 300, or a percentage of the space around it, such as '50%'. 320 pixels by default, and never wider than that space
+ * @param {number | string} [props.width] A fixed width in pixels, such as 300, or a percentage of the space around it, such as '50%'. Just wide enough for its times by default
  * @param {boolean} [props.prompt] Shows a > before the time, like a command line. Only on by default for 'standard'
  * @param {boolean} [props.required] Stops a form being sent until a time is chosen
  * @param {import('react').ReactNode} [props.error] Says what's wrong with the choice, shown in a striped row attached under the field. Screen readers announce it when it appears. Use `true` to show only the stripes, such as when the message is somewhere else
@@ -46,21 +46,42 @@ const TimeSelect = ({
   defaultValue,
   placeholder = 'Select a time',
   prompt = variant === 'standard',
+  width,
   className,
+  style,
   ...rest
-}, ref) => (
-  <SelectField
-    {...rest}
-    ref={ref}
-    component="TimeSelect"
-    className={[styles.TimeSelect, styles[`TimeSelect--${variant}`], className].filter(Boolean).join(' ')}
-    options={getTimeOptions({ step, start, end, exclude, showExcluded, hourFormat })}
-    value={toOptionValue(value)}
-    defaultValue={toOptionValue(defaultValue)}
-    placeholder={placeholder}
-    prompt={prompt}
-    Chosen={variant === 'digital' ? TimeDigits : undefined}
-  />
-);
+}, ref) => {
+  const is24Hour = Number(hourFormat) === 24;
+  const classes = [
+    styles.TimeSelect,
+    styles[`TimeSelect--${variant}`],
+    is24Hour && styles['TimeSelect--hours24'],
+    prompt && styles['TimeSelect--prompt'],
+    !(width || style?.width) && styles['TimeSelect--fit'],
+    className,
+  ]
+    .filter(Boolean)
+    .join(' ');
+
+  // Has room for the longest time, such as 12:45 pm, and for the placeholder when it's shown
+  const characters = Math.max(is24Hour ? 5 : 8, placeholder.length);
+
+  return (
+    <SelectField
+      {...rest}
+      ref={ref}
+      component="TimeSelect"
+      width={width}
+      className={classes}
+      style={variant === 'digital' ? style : { '--characters': characters, ...style }}
+      options={getTimeOptions({ step, start, end, exclude, showExcluded, hourFormat })}
+      value={toOptionValue(value)}
+      defaultValue={toOptionValue(defaultValue)}
+      placeholder={placeholder}
+      prompt={prompt}
+      Chosen={variant === 'digital' ? TimeDigits : undefined}
+    />
+  );
+};
 
 export default /* @__PURE__ */ forwardRef(TimeSelect);
