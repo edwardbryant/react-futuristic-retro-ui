@@ -64,7 +64,7 @@ const Cargo = () => {
 - Whatever is in the \`footer\` is on the right. Set \`footerAlign="left"\` to move it.
 - The content is removed when it closes, so a form in it starts fresh each time.
 
-Your [hotkeys](https://github.com/edwardbryant/react-futuristic-retro-ui#hotkeys) keep working behind it, so turn off any that shouldn't with \`enabled: !isOpen\`.
+Your [hotkeys](?path=/docs/components-button--docs) keep working behind it, so turn off any that shouldn't with \`enabled: !isOpen\`.
 
 The content scrolls if it's too tall. Also accepts all native \`<dialog>\` attributes.
 `;
