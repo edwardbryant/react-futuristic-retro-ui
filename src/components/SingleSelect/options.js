@@ -13,10 +13,14 @@ export const findNext = (options, from, step) => {
   return from;
 };
 
-/* The option that starts with what was typed. Typing one letter again goes to the next match. */
+/*
+ * The option that starts with what was typed. Typing one letter again goes to the next match, unless an
+ * option starts with both, such as 11:00.
+ */
 export const findTyped = (options, typed, from) => {
   const text = typed.toLowerCase();
-  const isRepeated = [...text].every((letter) => letter === text[0]);
+  const hasMatch = options.some(({ label, disabled }) => !disabled && label.toLowerCase().startsWith(text));
+  const isRepeated = [...text].every((letter) => letter === text[0]) && (text.length === 1 || !hasMatch);
   const search = isRepeated ? text[0] : text;
   const start = isRepeated ? from + 1 : from;
   const matches = options.flatMap(({ label, disabled }, index) =>

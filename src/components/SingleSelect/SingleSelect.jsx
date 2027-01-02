@@ -113,6 +113,8 @@ const SingleSelect = ({
 
   const choose = (index) => {
     setIsOpen(false);
+    // Anything typed after this is a new search
+    typingRef.current.time = 0;
     const item = items[index];
     if (!item || item.disabled) return;
     playSound('click');

@@ -39,3 +39,10 @@ test.each([
 ])('typing %s from option %i goes to option %i', (typed, from, index) => {
   expect(findTyped(options, typed, from)).toBe(index);
 });
+
+test('typing the same character twice goes to an option that starts with both', () => {
+  const times = readOptions(['1:00', '10:00', '11:00', '12:00']);
+  expect(findTyped(times, '1', -1)).toBe(0);
+  expect(findTyped(times, '11', 0)).toBe(2);
+  expect(findTyped(times, '11:', 2)).toBe(2);
+});

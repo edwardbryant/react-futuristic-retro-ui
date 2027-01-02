@@ -19,6 +19,8 @@ new minor version, such as 0.7.0, can include changes that affect your app. Thos
 
 ### Changed
 
+- In `SingleSelect`, typing the same character twice goes to an option that starts with both, if there is one,
+  such as 11. Typing right after choosing an option starts a new search.
 - `Dialog` no longer has a line above its footer. Below it, a small line of text says that Escape closes it.
 - Each `<section>` inside `Content` has space around it, and components in one are spaced like those
   directly inside `Content`.
