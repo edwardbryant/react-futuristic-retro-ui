@@ -261,16 +261,6 @@ const Search = () => {
 };
 ```
 
-## Links
-
-To make a `Button` or `IconButton` go to another page, give it an `href`. It looks the same, but is a
-real link, so people can open it in a new tab or copy its address:
-
-```jsx
-<Button href="/crew">View crew</Button>
-<IconButton href="https://example.com" target="_blank" accessibleLabel="Help"><InfoIcon /></IconButton>
-```
-
 ## Contributing
 
 Found a bug, have an idea or want to help build the library? See

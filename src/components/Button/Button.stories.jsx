@@ -12,6 +12,18 @@ const DESCRIPTION = `
 A text button for actions, with an optional icon, hotkey label and loading state. With an \`href\`, it's a link
 that looks the same. Also accepts all native \`<button>\` attributes.
 
+### Links
+
+To go to another page, give it an \`href\`. It looks the same, but is a real link, so people can open it in a new
+tab or copy its address:
+
+~~~jsx
+<Button href="/crew">View crew</Button>
+~~~
+
+It then accepts native \`<a>\` attributes too, such as \`target\`. For actions on the page, leave out the \`href\`
+and use \`onClick\`.
+
 ### Hotkeys
 
 The \`hotkey\` prop only shows a label. To make the key work, use the \`useHotkey\` hook with the same key:

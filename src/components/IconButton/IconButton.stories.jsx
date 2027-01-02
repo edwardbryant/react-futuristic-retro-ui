@@ -5,9 +5,30 @@ import { CloseIcon, InfoIcon } from '../../icons';
 import blipSound from '../../sounds/files/blip.wav';
 import { withSounds } from '../../sounds/examples/withSounds';
 
+/* The text at the top of the Docs page, in place of the component's own comment */
+const DESCRIPTION = `
+A compact button that shows only an icon, for actions such as closing a panel. With an \`href\`, it's a link that
+looks the same. Also accepts all native \`<button>\` attributes.
+
+### Links
+
+To go to another page, give it an \`href\`. It looks the same, but is a real link, so people can open it in a new
+tab or copy its address:
+
+~~~jsx
+<IconButton href="https://example.com" target="_blank" accessibleLabel="Help"><InfoIcon /></IconButton>
+~~~
+
+It then accepts native \`<a>\` attributes too, such as \`target\`. For actions on the page, leave out the \`href\`
+and use \`onClick\`.
+`;
+
 const meta = {
   title: 'Components/IconButton',
   component: IconButton,
+  parameters: {
+    docs: { description: { component: DESCRIPTION } },
+  },
   args: { accessibleLabel: 'Close', children: <CloseIcon /> },
   argTypes: {
     accessibleLabel: {
