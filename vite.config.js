@@ -59,6 +59,8 @@ export default defineConfig({
     rollupOptions: {
       // Never bundle React: the consuming app provides it.
       external: ['react', 'react-dom', 'react/jsx-runtime'],
+      // Lets server components use the library, such as pages in Next.js. Has to be first in every file.
+      output: { banner: "'use client';" },
     },
     sourcemap: true,
   },

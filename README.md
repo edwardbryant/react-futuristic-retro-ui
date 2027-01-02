@@ -62,6 +62,12 @@ Types for TypeScript are included. Each component's props have a type too, such 
 Every component and its props are in the
 [Storybook](https://edwardbryant.github.io/react-futuristic-retro-ui/).
 
+### Next.js
+
+The components work in server components, such as pages, as they're already marked `'use client'`. Import
+the stylesheet in your root layout. To pass a function to one, such as `onClick`, or to use a hook, do it in
+a file of your own that starts with `'use client'`.
+
 ## Customizing styles
 
 Start with the smallest tool that does the job:

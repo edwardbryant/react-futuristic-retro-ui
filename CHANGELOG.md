@@ -19,6 +19,8 @@ new minor version, such as 0.7.0, can include changes that affect your app. Thos
 - `TimeSelect`, a field for choosing a time from a menu, like `SingleSelect`. It shows the time in
   digits like `DigitalReadout`'s, or as plain text with `variant="standard"`. Set the minutes between times,
   when they start and end, and any to leave out.
+- Support for server components, such as pages in Next.js. The files are marked `'use client'`, so you don't
+  need a wrapper of your own.
 
 ### Changed
 
