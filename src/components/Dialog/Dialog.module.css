@@ -107,14 +107,14 @@
 }
 
 .Dialog__hint {
-  padding: var(--fr-space-1) var(--fr-space-3);
+  padding: var(--fr-space-1) var(--fr-space-2);
   border-top: 2px solid var(--fr-theme-500);
 }
 
-/* The same as a Button's hotkey */
+/* Like a Button's hotkey, but as dim as the text beside it. Any dimmer would be too hard to read. */
 .Dialog__key {
   padding: 0 4px;
-  background: var(--fr-theme-300);
+  background: var(--fr-theme-400);
   color: var(--fr-theme-black);
   font: inherit;
 }
