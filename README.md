@@ -17,75 +17,13 @@ See [the live Storybook](https://edwardbryant.github.io/react-futuristic-retro-u
 
 <p align="center">
   <a href="https://edwardbryant.github.io/react-futuristic-retro-ui/?path=/story/welcome--welcome">Welcome</a><br>
+  <a href="https://edwardbryant.github.io/react-futuristic-retro-ui/?path=/story/what-s-included--whats-included">What's Included</a><br>
   <a href="https://edwardbryant.github.io/react-futuristic-retro-ui/?path=/story/design-foundations--design-foundations">Design Foundations</a><br>
   <a href="https://edwardbryant.github.io/react-futuristic-retro-ui/?path=/story/themes--themes">Themes</a><br>
   <a href="https://edwardbryant.github.io/react-futuristic-retro-ui/?path=/story/icons--icons">Icons</a><br>
   <a href="https://edwardbryant.github.io/react-futuristic-retro-ui/?path=/story/sounds--sounds">Sounds</a><br>
   <a href="https://edwardbryant.github.io/react-futuristic-retro-ui/?path=/story/changelog--changelog">Changelog</a>
 </p>
-
-## What's included
-
-**Themes**
-
-* 5 Monochrome Themes: [Steel](https://edwardbryant.github.io/react-futuristic-retro-ui/?path=/story/themes--themes#steel), [Amber](https://edwardbryant.github.io/react-futuristic-retro-ui/?path=/story/themes--themes#amber), [Matrix](https://edwardbryant.github.io/react-futuristic-retro-ui/?path=/story/themes--themes#matrix), [Nostromo](https://edwardbryant.github.io/react-futuristic-retro-ui/?path=/story/themes--themes#nostromo), and [Nixie](https://edwardbryant.github.io/react-futuristic-retro-ui/?path=/story/themes--themes#nixie).
-
-**Components**
-
-| Component                            | What it is                                                             |
-| ------------------------------------ | ---------------------------------------------------------------------- |
-| `AlertBanner`                        | A full-width message with an icon, from success to urgent              |
-| [`Background`](https://edwardbryant.github.io/react-futuristic-retro-ui/?path=/docs/components-background--docs) | A faint grid, dots, stars or 3D floor behind a section or page         |
-| `Button`                             | A text button with an optional icon, hotkey label and loader           |
-| [`Content`](https://edwardbryant.github.io/react-futuristic-retro-ui/?path=/docs/components-content--docs) | Styles plain HTML, such as headings, paragraphs and lists              |
-| [`CrtScreen`](https://edwardbryant.github.io/react-futuristic-retro-ui/?path=/docs/components-crtscreen--docs) | A full-window CRT monitor with a frame and screen effects              |
-| [`Dialog`](https://edwardbryant.github.io/react-futuristic-retro-ui/?path=/docs/components-dialog--docs) | A window over the page, for a question or a short form                 |
-| [`DigitalReadout`](https://edwardbryant.github.io/react-futuristic-retro-ui/?path=/docs/components-digitalreadout--docs) | A number in a box, in the seven-segment digits of an old digital clock |
-| `Divider`                            | A line between sections, with an optional label                        |
-| [`FaderHorizontal`](https://edwardbryant.github.io/react-futuristic-retro-ui/?path=/docs/components-faderhorizontal--docs) | A slider that moves left and right, such as for panning sound          |
-| [`FaderVertical`](https://edwardbryant.github.io/react-futuristic-retro-ui/?path=/docs/components-fadervertical--docs) | A slider that moves up and down, such as for volume                    |
-| `IconButton`                         | A compact button that shows only an icon                               |
-| `ImageBox`                           | A framed image with an optional caption and screen effects             |
-| [`Knob`](https://edwardbryant.github.io/react-futuristic-retro-ui/?path=/docs/components-knob--docs) | A round dial that turns by scrolling or dragging, such as for gain     |
-| `List`                               | A list with square bullets and an optional heading                     |
-| [`Meter`](https://edwardbryant.github.io/react-futuristic-retro-ui/?path=/docs/components-meter--docs) | A reading such as fuel, with marks and warnings at set levels          |
-| `Panel`                              | A bordered box with an optional header, actions and footer             |
-| [`PanelSwitcher`](https://edwardbryant.github.io/react-futuristic-retro-ui/?path=/docs/components-panelswitcher--docs) | Shows one `Panel` at a time, with a sidebar or tabs to switch          |
-| [`Planet`](https://edwardbryant.github.io/react-futuristic-retro-ui/?path=/docs/components-planet--docs) | A box with a spinning wireframe planet, for decoration                 |
-| `ProgressBasic`                      | A progress bar in a single row, with a title and percentage            |
-| `ProgressModules`                    | Progress as a grid of squares that fill in a scattered order           |
-| `ProgressTravel`                     | Progress as a ship traveling between two planets                       |
-| `PulsatingText`                      | Text that slowly pulses, for highly important messages                 |
-| [`Radar`](https://edwardbryant.github.io/react-futuristic-retro-ui/?path=/docs/components-radar--docs) | A round radar screen with a sweeping line that lights up blips         |
-| `Rating`                             | A score as a row of boxes, such as 6/10                                |
-| `RatingGroup`                        | Stacks several `Rating`s so they line up                               |
-| [`Scope`](https://edwardbryant.github.io/react-futuristic-retro-ui/?path=/docs/components-scope--docs) | A glowing oscilloscope trace, for decoration, data or live sound       |
-| [`SingleSelect`](https://edwardbryant.github.io/react-futuristic-retro-ui/?path=/docs/components-singleselect--docs) | A field for choosing one option from a menu, to match `TextInput`      |
-| `SlideSwitch`                        | An on/off switch with a sliding tab and an indicator light             |
-| `SpecList`                           | A list of labels and their values, such as a ship's specifications     |
-| [`Terminal`](https://edwardbryant.github.io/react-futuristic-retro-ui/?path=/docs/components-terminal--docs) | Output that appears line by line, with an optional command line        |
-| [`Terrain`](https://edwardbryant.github.io/react-futuristic-retro-ui/?path=/docs/components-terrain--docs) | A box with an endless flight over wireframe hills, for decoration      |
-| `TextInput`                          | A single-line text field with an optional title and error message      |
-| [`Toast`](https://edwardbryant.github.io/react-futuristic-retro-ui/?path=/docs/components-toast--docs) | A short message with a blinking dot, which can close by itself         |
-| [`ToastStack`](https://edwardbryant.github.io/react-futuristic-retro-ui/?path=/docs/components-toaststack--docs) | A corner of the window for toasts, with a limit on how many show       |
-| [`Tooltip`](https://edwardbryant.github.io/react-futuristic-retro-ui/?path=/docs/components-tooltip--docs) | An info icon that opens a box of text when clicked                     |
-
-**Icons**
-
-* 11 pixel [icons](https://edwardbryant.github.io/react-futuristic-retro-ui/?path=/story/icons--icons) that match the size and color of the text around them.
-
-**Hooks**
-
-- [`useHotkey`](https://edwardbryant.github.io/react-futuristic-retro-ui/?path=/docs/components-button--docs) runs a function when a key is pressed.
-- [`useReducedMotion`](#building-your-own-components) says whether someone prefers less movement.
-- [`useSound`](#building-your-own-components) plays the library's sounds from your own components.
-- [`useToasts`](https://edwardbryant.github.io/react-futuristic-retro-ui/?path=/docs/components-toaststack--docs) keeps the list of toasts for a `ToastStack`.
-
-**Sounds**
-
-- Optional [sounds](https://edwardbryant.github.io/react-futuristic-retro-ui/?path=/story/sounds--sounds), which are off until you add a
-  [`SoundProvider`](https://edwardbryant.github.io/react-futuristic-retro-ui/?path=/docs/components-soundprovider--docs). Import it from
-  `react-futuristic-retro-ui/sounds`.
 
 ## Installation
 

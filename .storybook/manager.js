@@ -4,6 +4,7 @@ import { storybookThemes } from './storybookThemes';
 
 const FULL_PAGES = [
   'welcome--welcome',
+  'what-s-included--whats-included',
   'design-foundations--design-foundations',
   'themes--themes',
   'icons--icons',

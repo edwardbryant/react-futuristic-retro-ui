@@ -80,6 +80,7 @@ Create `src/components/MyThing/` with `MyThing.jsx`, `MyThing.module.css`,
   `scripts/types-test.tsx`. Add to it if a prop has an unusual type.
 - If your change affects people using the library, update the README too, and add it to `Unreleased` in
   the [changelog](CHANGELOG.md).
+- Add a new component to the list in `src/demos/WhatsIncluded.stories.jsx`.
 
 ### Styles
 
