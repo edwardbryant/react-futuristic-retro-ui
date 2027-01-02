@@ -1,0 +1,52 @@
+/* The field and menu use SingleSelect's classes. These are only the parts that differ. */
+
+/* As dark as a DigitalReadout, so the unlit segments show */
+.TimeSelect--digital [role="combobox"] {
+  background: var(--fr-theme-black);
+}
+
+/* Only for screen readers */
+.TimeSelect__label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* As tall as a line of text, so the field is the same height as a TextInput. The digits go past it. */
+.TimeSelect__time {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  height: 1lh;
+}
+
+.TimeSelect__digits {
+  flex: none;
+  height: 1.25em;
+  overflow: visible;
+}
+
+/* Level with the bottom of the digits */
+.TimeSelect__half {
+  line-height: 1;
+  translate: 0 0.125em;
+}
+
+.TimeSelect__unlit {
+  fill: var(--fr-theme-600);
+}
+
+.TimeSelect__lit {
+  fill: var(--fr-theme-300);
+}
+
+.TimeSelect__time--empty .TimeSelect__lit {
+  fill: var(--fr-theme-400);
+}
+
+.TimeSelect__time--blur:not(.TimeSelect__time--empty) .TimeSelect__lit {
+  filter: drop-shadow(0 0 3px rgb(from var(--fr-theme-300) r g b / 70%));
+}

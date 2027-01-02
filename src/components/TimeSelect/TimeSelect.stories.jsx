@@ -1,10 +1,12 @@
 import { expect, fn, userEvent } from 'storybook/test';
 import { withSounds } from '../../sounds/examples/withSounds';
+import { TextInput } from '../TextInput';
 import TimeSelect from './TimeSelect';
 
 /* The text at the top of the Docs page, in place of the component's own comment */
 const DESCRIPTION = `
-A field that opens a menu of times. It looks and works like
+A field that opens a menu of times, and shows the chosen one in glowing digits like
+[DigitalReadout](?path=/docs/components-digitalreadout--docs). It works like
 [SingleSelect](?path=/docs/components-singleselect--docs), but makes its own options:
 
 ~~~jsx
@@ -22,6 +24,9 @@ import { TimeSelect } from 'react-futuristic-retro-ui';
 
 Write every time as 24-hour text, such as \`'09:00'\` or \`'17:30'\`. The value you get back is written that
 way too, like the browser's own time fields, whichever \`hourFormat\` people see.
+
+To match the \`TextInput\`s and \`SingleSelect\`s around it instead, set \`variant="standard"\`, which shows the
+time as plain text. Both are the same height.
 
 ### Which times are in the menu
 
@@ -49,6 +54,11 @@ const meta = {
   },
   args: { title: 'Departure' },
   argTypes: {
+    variant: {
+      description: "How the field shows the time: in glowing digits, like `DigitalReadout`, or as plain text, to match `TextInput` and `SingleSelect`",
+      control: 'inline-radio',
+      options: ['digital', 'standard'],
+    },
     step: {
       description: 'Minutes between each time, such as `1`, `30` or `60`',
       control: { type: 'number', min: 1 },
@@ -83,7 +93,7 @@ const meta = {
       control: false,
     },
     placeholder: {
-      description: 'Shown until a time is chosen',
+      description: 'Shown until a time is chosen. For `digital`, the field shows `--:--`, and only screen readers get this',
       control: 'text',
     },
     title: {
@@ -100,6 +110,7 @@ const meta = {
     },
     size: {
       description: 'Size of the text and field. Each is the same height as a TextInput or Button of that size',
+      table: { defaultValue: { summary: "'medium'" } },
       control: 'select',
       options: ['small', 'medium', 'large'],
     },
@@ -108,11 +119,12 @@ const meta = {
       control: 'text',
     },
     prompt: {
-      description: 'Shows a > before the text, like a command line',
+      description: 'Shows a > before the time, like a command line. Only on by default for `standard`',
       control: 'boolean',
     },
     required: {
       description: 'Stops a form being sent until a time is chosen',
+      table: { defaultValue: { summary: "false" } },
       control: 'boolean',
     },
     error: {
@@ -121,10 +133,12 @@ const meta = {
     },
     blur: {
       description: 'Adds a soft glow to the text, border and menu',
+      table: { defaultValue: { summary: "true" } },
       control: 'boolean',
     },
     sound: {
       description: 'Plays a click when the menu opens and a time is chosen, when inside a `SoundProvider`. Turn off to silence just this one',
+      table: { defaultValue: { summary: "true" } },
       control: 'boolean',
     },
     id: {
@@ -147,6 +161,14 @@ export const Default = {};
 
 export const Chosen = {
   args: {
+    defaultValue: '13:30'
+  }
+};
+
+/** The same look as `TextInput` and `SingleSelect`. */
+export const Standard = {
+  args: {
+    variant: 'standard',
     defaultValue: '13:30'
   }
 };
@@ -231,6 +253,41 @@ import { SoundProvider } from 'react-futuristic-retro-ui/sounds';
     },
   },
   decorators: [withSounds({ volume: 0.3 })],
+};
+
+const SIZES = ['small', 'medium', 'large'];
+
+/* The TextInputs are there to compare */
+export const AllVariations = {
+  parameters: {
+    controls: { disable: true },
+    docs: { canvas: { sourceState: 'none' } },
+  },
+  render: () => (
+    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 320px))', alignItems: 'start', gap: 16 }}>
+      {SIZES.map((size) => <TextInput key={size} title={`TextInput / ${size}`} size={size} defaultValue="1:30 pm" />)}
+      {[
+        { label: 'Digital', props: {} },
+        { label: 'Empty', props: { defaultValue: undefined } },
+        { label: '24 hour', props: { hourFormat: 24 } },
+        { label: 'Prompt', props: { prompt: true } },
+        { label: 'Error', props: { error: 'The bay is closed then' } },
+        { label: 'No blur', props: { blur: false } },
+        { label: 'Disabled', props: { disabled: true } },
+        { label: 'Standard', props: { variant: 'standard' } },
+        { label: 'Standard, empty', props: { variant: 'standard', defaultValue: undefined } },
+      ].flatMap(({ label, props }) =>
+        SIZES.map((size) => (
+          <TimeSelect key={`${label}-${size}`} title={`${label} / ${size}`} size={size} defaultValue="13:30" {...props} />
+        )))}
+    </div>
+  ),
+  play: async ({ canvas }) => {
+    const getHeight = (field) => Math.round(field.getBoundingClientRect().height);
+    const heights = canvas.getAllByRole('textbox').map(getHeight);
+    const fields = canvas.getAllByRole('combobox').map(getHeight);
+    await expect(fields).toEqual(fields.map((_, index) => heights[index % 3]));
+  },
 };
 
 /* Only a test, so it isn't shown in Storybook */
