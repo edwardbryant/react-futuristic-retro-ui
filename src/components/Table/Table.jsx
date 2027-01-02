@@ -24,6 +24,7 @@ const CONTROLS = 'a, button, input, select, textarea, label, summary, [role="but
  * @param {(row: any) => import('react').ReactNode} [props.renderDetails] Makes the rows open, and returns what to show inside one. Return null for a row that doesn't open
  * @param {(string | number)[]} [props.defaultExpanded] The `id`s of rows that are open at the start
  * @param {boolean} [props.expandAll] Shows a button that opens or closes every row, if rows can open
+ * @param {import('react').ReactNode} [props.empty] Shown in place of the rows when there are none. Can be text or any component. 'Nothing to show' by default. Use null for nothing
  * @param {boolean} [props.blur] Adds a soft glow to the text
  * @param {boolean} [props.sound] Plays sounds, when inside a `SoundProvider`. Set to false to turn them off
  * @param {string} [props.id] Id of the outermost element, for targeting it in tests, styles or scripts
@@ -38,6 +39,7 @@ const Table = ({
   renderDetails,
   defaultExpanded = [],
   expandAll = true,
+  empty = 'Nothing to show',
   blur = true,
   sound = true,
   className,
@@ -171,6 +173,11 @@ const Table = ({
             </tr>
           </thead>
           <tbody className={styles.Table__body}>
+            {rows.length === 0 && empty && (
+              <tr>
+                <td colSpan={columns.length} className={styles.Table__empty}>{empty}</td>
+              </tr>
+            )}
             {shown.map(({ row, index, rowKey, details, canOpen }) => {
               const isOpen = canOpen && expanded.includes(rowKey);
               const nameId = `${ownId}-name-${index}`;

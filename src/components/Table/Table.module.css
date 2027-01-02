@@ -187,12 +187,20 @@
   color: var(--fr-theme-300);
 }
 
+.Table__empty {
+  padding: var(--fr-space-4) 12px;
+  border-bottom: 1px dashed var(--fr-theme-500);
+  text-align: center;
+}
+
 /* Drops the outer margins of the content, so the padding is even */
-.Table__details > :first-child {
+.Table__details > :first-child,
+.Table__empty > :first-child {
   margin-top: 0;
 }
 
-.Table__details > :last-child {
+.Table__details > :last-child,
+.Table__empty > :last-child {
   margin-bottom: 0;
 }
 

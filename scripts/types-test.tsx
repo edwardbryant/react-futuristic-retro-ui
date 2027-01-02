@@ -101,6 +101,7 @@ export const CorrectUses = () => {
         defaultSort={{ key: 'name', direction: 'ascending' }}
         renderDetails={(row: Crew) => row.name.trim()}
         defaultExpanded={[1]}
+        empty={<Button>Add crew</Button>}
       />
 
       {/* A handler can return something, which is ignored */}

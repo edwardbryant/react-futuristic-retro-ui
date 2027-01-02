@@ -15,7 +15,7 @@ new minor version, such as 0.7.0, can include changes that affect your app. Thos
 - `Loader`, for a page or panel that's loading for an unknown time. It can be a row of blocks with a moving
   light, a grid of blinking squares or a bar of moving stripes, with or without a title.
 - `Table`, for rows of data in columns. Columns can be sortable, and rows can open to show more about
-  them.
+  them. With no rows, it shows a message or your own component.
 - `TimeSelect`, a field for choosing a time from a menu, like `SingleSelect`. It shows the time in
   digits like `DigitalReadout`'s, or as plain text with `variant="standard"`. Set the minutes between times,
   when they start and end, and any to leave out.

@@ -1,8 +1,10 @@
 import { expect, userEvent } from 'storybook/test';
 import exampleImage from '../../../docs/example-image.jpg';
+import { AddIcon } from '../../icons';
 import { withSounds } from '../../sounds/examples/withSounds';
 import { Button } from '../Button';
 import { ImageBox } from '../ImageBox';
+import { Loader } from '../Loader';
 import { Rating, RatingGroup } from '../Rating';
 import Table from './Table';
 
@@ -53,6 +55,20 @@ open at once, and they stay open when the table is sorted. To start with some op
 \`defaultExpanded\`. \`expandAll={false}\` hides the button that opens them all.
 
 Give each row a unique \`id\` if you add, remove or reorder them, so the right ones stay open.
+
+### With no rows
+
+The table says "Nothing to show" under its headings. Pass your own text or component as \`empty\` to show that
+instead, such as a button to add the first row, or a \`Loader\` while the rows are on their way:
+
+~~~jsx
+<Table
+  title="Crew"
+  columns={columns}
+  rows={crew}
+  empty={isLoading ? <Loader title="Loading" /> : 'No crew on board'}
+/>
+~~~
 `;
 
 const columns = [
@@ -192,6 +208,10 @@ const meta = {
     expandAll: {
       description: 'Shows a button that opens or closes every row, if rows can open',
       control: 'boolean',
+    },
+    empty: {
+      description: "Shown in place of the rows when there are none. Can be text or any component. Use `null` for nothing",
+      control: 'text',
     },
     blur: {
       description: 'Adds a soft glow to the text',
@@ -359,6 +379,50 @@ const columns = [
   }
 };
 
+/** What it shows with no rows, unless you pass your own `empty`. */
+export const Empty = {
+  args: {
+    rows: []
+  }
+};
+
+/** `empty` can be any component. */
+export const CustomEmpty = {
+  parameters: getSource(`<Table
+  accessibleLabel="Crew"
+  columns={columns}
+  rows={[]}
+  empty={(
+    <>
+      <p>No one has signed on yet.</p>
+      <Button icon={<AddIcon />} onClick={addCrew}>Add crew</Button>
+    </>
+  )}
+/>`),
+  args: {
+    rows: [],
+    empty: (
+      <>
+        <p>No one has signed on yet.</p>
+        <Button icon={<AddIcon />}>Add crew</Button>
+      </>
+    )
+  }
+};
+
+export const EmptyWhileLoading = {
+  parameters: getSource(`<Table
+  accessibleLabel="Crew"
+  columns={columns}
+  rows={crew}
+  empty={isLoading ? <Loader title="Loading" /> : 'No crew on board'}
+/>`),
+  args: {
+    rows: [],
+    empty: <Loader title="Loading" />
+  }
+};
+
 /** In a narrow space, the text wraps. If there still isn't enough room, it scrolls sideways. */
 export const Narrow = {
   parameters: { docs: { canvas: { sourceState: 'none' } } },
@@ -459,5 +523,26 @@ export const Expanding = {
     await expect(canvas.getAllByRole('button', { expanded: true })).toHaveLength(rows.length - 1);
     await userEvent.click(canvas.getByRole('button', { name: 'Collapse all' }));
     await expect(canvas.queryAllByRole('button', { expanded: true })).toHaveLength(0);
+  },
+};
+
+/* Only a test, so it isn't shown in Storybook */
+export const EmptyTest = {
+  tags: ['!dev', '!autodocs'],
+  render: (args) => (
+    <>
+      <Table {...args} accessibleLabel="Default" rows={[]} renderDetails={renderDetails} />
+      <Table {...args} accessibleLabel="Custom" rows={[]} empty={<Button>Add crew</Button>} />
+      <Table {...args} accessibleLabel="Nothing" rows={[]} empty={null} />
+      <Table {...args} accessibleLabel="Full" />
+    </>
+  ),
+  play: async ({ canvas }) => {
+    const getTable = (name) => canvas.getByRole('table', { name });
+    await expect(getTable('Default').tBodies[0]).toHaveTextContent(/^Nothing to show$/);
+    await expect(canvas.queryByRole('button', { name: 'Expand all' })).not.toBeInTheDocument();
+    await expect(getTable('Custom').tBodies[0]).toHaveTextContent(/^Add crew$/);
+    await expect(getTable('Nothing').tBodies[0]).toBeEmptyDOMElement();
+    await expect(getTable('Full').tBodies[0]).not.toHaveTextContent('Nothing to show');
   },
 };
