@@ -10,6 +10,8 @@ new minor version, such as 0.7.0, can include changes that affect your app. Thos
 
 ## [Unreleased]
 
+## [0.11.0] - 2027-01-01
+
 ### Added
 
 - `Loader`, for a page or panel that's loading for an unknown time. It can be a row of blocks with a moving
@@ -230,7 +232,8 @@ The first release.
 - Optional sounds, with `SoundProvider`.
 - The `useHotkey` hook.
 
-[Unreleased]: https://github.com/edwardbryant/react-futuristic-retro-ui/compare/v0.10.0...HEAD
+[Unreleased]: https://github.com/edwardbryant/react-futuristic-retro-ui/compare/v0.11.0...HEAD
+[0.11.0]: https://github.com/edwardbryant/react-futuristic-retro-ui/compare/v0.10.0...v0.11.0
 [0.10.0]: https://github.com/edwardbryant/react-futuristic-retro-ui/compare/v0.9.0...v0.10.0
 [0.9.0]: https://github.com/edwardbryant/react-futuristic-retro-ui/compare/v0.8.0...v0.9.0
 [0.8.0]: https://github.com/edwardbryant/react-futuristic-retro-ui/compare/v0.7.0...v0.8.0
