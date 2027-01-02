@@ -86,7 +86,12 @@
   margin-bottom: 0;
 }
 
-/* The Panel's footer, which comes after its body */
+/* The Panel's footer, which comes after its body. No line above it, so the space below matches the sides. */
+.Dialog__panel > :has(> .Dialog__content) + * {
+  padding-bottom: var(--fr-space-3);
+  border-top: 0;
+}
+
 .Dialog--footerRight .Dialog__panel > :has(> .Dialog__content) + * {
   justify-content: flex-end;
 }

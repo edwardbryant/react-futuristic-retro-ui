@@ -19,6 +19,7 @@ new minor version, such as 0.7.0, can include changes that affect your app. Thos
 
 ### Changed
 
+- `Dialog` no longer has a line above its footer.
 - Each `<section>` inside `Content` has space around it, and components in one are spaced like those
   directly inside `Content`.
 
