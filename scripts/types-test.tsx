@@ -22,6 +22,7 @@ import {
   Table,
   Terminal,
   TextInput,
+  TimeSelect,
   Toast,
   ToastStack,
   useHotkey,
@@ -92,6 +93,7 @@ export const CorrectUses = () => {
       <PanelSwitcher title="Systems" defaultSelected="cargo" onChange={(id) => id?.trim()}><Panel id="cargo" title="Cargo" /></PanelSwitcher>
       <SingleSelect title="Airlock" name="airlock" options={['Cargo', 2, { value: 3, label: 'Medical', disabled: true }]} onChange={(event) => event.target.value.trim()} />
 
+      <TimeSelect title="Departure" step={30} start="09:00" end="17:00" exclude={['15:00', { from: '12:00', to: '13:00' }]} hourFormat={24} name="departure" onChange={(event) => event.target.value.trim()} />
       <Table
         title="Crew"
         columns={[{ key: 'name', title: 'Name', sortable: true }, { key: 'age', title: 'Age', align: 'end', render: (row: Crew) => row.age?.toFixed() }]}
@@ -143,6 +145,8 @@ export const Mistakes = () => {
       <Dialog open />
       {/* @ts-expect-error Not a number */}
       <Meter title="Oxygen" value="18" />
+      {/* @ts-expect-error The range has no end */}
+      <TimeSelect title="Departure" exclude={[{ from: '12:00' }]} />
       {/* @ts-expect-error The heading is missing */}
       <Table title="Crew" columns={[{ key: 'name' }]} rows={[]} />
       {/* @ts-expect-error Not a side to warn on */}

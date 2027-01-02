@@ -33,6 +33,7 @@ export * from './components/Table';
 export * from './components/Terminal';
 export * from './components/Terrain';
 export * from './components/TextInput';
+export * from './components/TimeSelect';
 export * from './components/Toast';
 export * from './components/ToastStack';
 export * from './components/Tooltip';

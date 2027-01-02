@@ -16,6 +16,8 @@ new minor version, such as 0.7.0, can include changes that affect your app. Thos
   light, a grid of blinking squares or a bar of moving stripes, with or without a title.
 - `Table`, for rows of data in columns. Columns can be sortable, and rows can open to show more about
   them.
+- `TimeSelect`, a field for choosing a time from a menu, like `SingleSelect`. Set the minutes between times,
+  when they start and end, and any to leave out.
 
 ### Changed
 

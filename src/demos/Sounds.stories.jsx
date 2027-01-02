@@ -69,7 +69,7 @@ const Hatch = ({ sound = true, onOpen }) => {
 const SOUNDS = [
   {
     name: 'click',
-    use: 'A button or switch is clicked, a Table is sorted or one of its rows opens, a PanelSwitcher panel is chosen, or a SingleSelect menu opens or an option is chosen',
+    use: 'A button or switch is clicked, a Table is sorted or one of its rows opens, a PanelSwitcher panel is chosen, or a SingleSelect or TimeSelect menu opens or an option is chosen',
   },
   {
     name: 'hover',

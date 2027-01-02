@@ -57,6 +57,7 @@ const COMPONENTS = [
   { name: 'Terminal', text: 'Output that appears line by line, with an optional command line' },
   { name: 'Terrain', text: 'A box with an endless flight over wireframe hills, for decoration' },
   { name: 'TextInput', text: 'A single-line text field with an optional title and error message' },
+  { name: 'TimeSelect', text: 'A field for choosing a time from a menu, such as every 15 minutes' },
   { name: 'Toast', text: 'A short message with a blinking dot, which can close by itself' },
   { name: 'ToastStack', text: 'A corner of the window for toasts, with a limit on how many show' },
   { name: 'Tooltip', text: 'An info icon that opens a box of text when clicked' },
